@@ -1,0 +1,2 @@
+# Exported backups hold private data: never commit them
+*.json

@@ -1,0 +1,40 @@
+/* Specialist space: extends style.css */
+#sp{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.sp-top{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.sp-top h1{margin:0;font-size:1.2rem;flex:1}
+.sp-card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.sp-card h2{margin:0 0 10px;font-size:1.02rem}
+.sp-hint{color:var(--sec);font-size:.84rem;margin:0 0 10px}
+.sp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp-row>.inp{flex:1 1 140px;width:auto}
+.sp-row>label{flex:1 1 120px;font-size:.84rem;font-weight:700}
+.sp-card select.inp{width:100%}
+.sp-case{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.sp-case>span:first-child{flex:1}
+.sp-case small{display:block;color:var(--sec)}
+.sp-case.risk{border-color:var(--red)}
+.sp-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.sp-stages{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sp-stages button{min-height:44px;border-radius:10px;background:var(--chip);font-size:.82rem;font-weight:700}
+.sp-stages button.past{background:#D7E7F0;color:#17445E}
+.sp-stages button[aria-current="step"]{background:var(--teal);color:#fff}
+.sp-note{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.sp-note p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sp-note>div{flex:1}
+.sp-note small{color:var(--sec)}
+.sp-risk{border-color:var(--red);background:rgba(237,73,86,.07)}
+.sp-bar{display:grid;grid-template-columns:70px 1fr 44px;gap:10px;align-items:center;margin-top:8px;font-size:.88rem}
+.sp-bar div{height:14px;border-radius:99px;background:var(--chip);overflow:hidden}
+.sp-bar i{display:block;height:100%}
+.sp-err{color:var(--red);font-size:.84rem;font-weight:700;margin:8px 0 0}
+.sp-err:empty{display:none}
+#print{display:none}
+@media(max-width:520px){.sp-stages{grid-template-columns:repeat(3,1fr)}}
+@media print{
+  #sp,#toast{display:none}
+  body{background:#fff;color:#000}
+  #print{display:block;padding:10mm;font-size:12pt;line-height:1.7}
+  #print h1{font-size:17pt;margin:0 0 4mm}
+  #print h2{font-size:13pt;margin:6mm 0 2mm;border-bottom:1px solid #999}
+  #print p,#print li{overflow-wrap:anywhere}
+}
