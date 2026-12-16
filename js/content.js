@@ -507,3 +507,8 @@ Object.assign(T,{
 });
 Object.assign(T,{ fxT:['الحركة والمؤثرات','Mouvement et effets','Motion and effects'], fxOn:['كاملة','Complets','Full'], fxOff:['هادئة','Calmes','Calm'], fxS:['التلقائي يخفف المؤثرات إذا كان الهاتف بطيئًا.','Auto allège les effets si le téléphone est lent.','Auto makes the effects lighter if the phone is slow.'] });
 Object.assign(T,{ aPrev:['السابق','Précédent','Previous'], aNext:['التالي','Suivant','Next'], aDate:['تاريخ اليوم','Date du jour','Date of the day'], aNav:['أقسام التطبيق','Sections de l’application','App sections'] });
+Object.assign(T,{
+  ysLabel:['سماء سنة {0}: {1} يومًا مسجّلًا','Ciel de {0} : {1} jours notés','Sky of {0}: {1} days logged'],
+  ysHint:['كل نجمة يوم بلون مزاجه. النجمة الأكبر فيها لحظات جيدة أكثر. اضغط على نجمة.','Chaque étoile est un jour, de la couleur de son humeur. Plus elle est grande, plus il y a de bons moments. Touchez une étoile.','Each star is a day in the colour of its mood. Bigger stars hold more good moments. Tap a star.'],
+  ysNone:['سجّل أول يوم لتضيء أول نجمة.','Notez un premier jour pour allumer la première étoile.','Log a first day to light the first star.']
+});

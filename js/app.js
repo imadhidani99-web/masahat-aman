@@ -226,7 +226,7 @@ function onKey(e){ if(e.key==='Escape'&&stack.length){ e.preventDefault(); stack
 document.addEventListener('keydown',onKey);
 /** Only the top layer can be reached by keyboard and screen reader; behind the passcode screen nothing can. */
 function shield(){
-  const pin=!!$('#lock:not(.out)'), top=stack[stack.length-1], teen=$('#teenv');
+  const pin=!!$('#lock:not(.out)')||!!SV, top=stack[stack.length-1], teen=$('#teenv');
   for(const id of ['#app','#tabs']){ const n=$(id); if(n) n.inert=pin||!!top||teenOpen; }
   if(teen) teen.inert=pin||!!top; stack.forEach(x=>{ x.node.inert=pin||x!==top; });
 }
@@ -396,7 +396,7 @@ function openStory(start,custom){
     const r=frame.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width; const back=rtl?x>.68:x<.32; showSlide(i+(back?-1:1)); };
   frame.addEventListener('pointerup',end); frame.addEventListener('pointercancel',end);
   document.body.append(node); document.addEventListener('keydown',storyKey,true);
-  SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden';
+  SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden'; shield();
   showStory(si,1); requestAnimationFrame(()=>node.classList.add('on')); SV.raf=requestAnimationFrame(tick);
 }
 
@@ -595,6 +595,13 @@ function monthView(){
   out.append(insightCard(),monthRefl());
   return out;
 }
+/** The living picture of the year, above the twelve small months. */
+function skyCard(n){
+  const names=Array.from({length:12},(_,m)=>new Date(calY,m,1).toLocaleDateString(loc(),{calendar:'gregory',month:LANG==='ar'?'long':'short'}).replace('.','')), lk=likes();
+  const get=k=>{ const D=S.days[k]; return hasDay(D)?{mood:MOOD_KEY[D.mood]||'none',good:D.good.filter(Boolean).length,special:lk.has(k)}:null; };
+  const open=k=>{ const D=S.days[k], has=hasDay(D); return {go:()=>has?openDay(k):openComposer(k),kids:[has&&D.mood?face(D.mood):ic(has?'check':'plus','',2.2),h('span',{},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},has?tv(MOOD_T,D.mood)||t('viewDay'):t('logDay'))),ic('fwd','flipx')]}; };
+  return h('section',{class:'skyc1'},yearSky({year:calY,today:todayKey(),get,months:names,open,label:t('ysLabel',calY,n),center:[h('b',{},n),h('small',{},t('logged'))]}),h('p',{class:'sec'},n?t('ysHint'):t('ysNone')));
+}
 function yearView(){
   const tk=todayKey(); let n=0; const total=(new Date(calY,1,29).getMonth()===1)?366:365;
   const head=h('div',{class:'yhead'},h('h2',{style:'margin:0;font-size:1.25rem'},calY),h('div',{class:'mhead'},h('div',{class:'nav'},
@@ -604,7 +611,7 @@ function yearView(){
     for(let i=0;i<off;i++) g.append(h('i',{class:'e'}));
     for(let d=1;d<=days;d++){ const k=`${calY}-${pad(m+1)}-${pad(d)}`; const D=S.days[k]; const has=hasDay(D); if(has)n++; g.append(h('i',{class:(has?'c-'+(MOOD_KEY[D.mood]||'none'):'')+(k===tk?' t':'')})); }
     grid.append(h('button',{class:'ym press',onclick:()=>{calM=m;calMode='month';render('cal');window.scrollTo(0,0);}},h('h3',{},first.toLocaleDateString(loc(),{calendar:'gregory',month:'long'})),g)); }
-  return h('div',{},head,h('p',{class:'sec',style:'margin:0 14px'},t('yearStat',n,total)),grid,legend());
+  return h('div',{},head,skyCard(n),legend(),h('p',{class:'sec',style:'margin:14px 14px 0'},t('yearStat',n,total)),grid);
 }
 function openDay(k){ sheet(null,h('div',{style:'margin:-12px -16px'},dayPost(k)),{onClose:()=>{ if(dirty.has(view)){ const y=window.scrollY; render(view); window.scrollTo(0,y);} }}); }
 

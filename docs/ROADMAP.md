@@ -21,7 +21,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 - [x] B3. Accessibility: contrast, touch targets, keyboard, screen reader labels, reduced motion, large text.
 
 ### C. Parent and teen
-- [ ] C1. Year sky: a living picture of the year made of the mood colours.
+- [x] C1. Year sky: a living picture of the year made of the mood colours.
 - [ ] C2. Monthly story: an animated summary built only from what was logged.
 - [ ] C3. Richer teen space: daily mood with the orb, private notes that stay private, small wins.
 - [ ] C4. More situations, ready phrases and challenges, in the three languages, respectful and practical.
@@ -49,6 +49,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-16 13:31, C1: the year sky (js/sky.js) in the calendar, Year view: one star a day in the colour of its mood, bigger with more good moments, with rays on special days, a tap shows the day. It stands still in calm mode. Tested with 250 invented days: Arabic dark at 375 px, Arabic light at 1280 px, French in calm mode, tap and opening a day, an empty year. Not tested: frame rate on a phone.
 - 2026-12-16 13:30, B3: touch targets of 44 px, translated labels, readable red in light mode, a visible focus ring; the keyboard and screen readers reach only the top layer and the focus returns where it was; nothing behind the passcode screen can be reached. Tested with a script that measures size, name and contrast on the four pages, settings, hard moment, composer, teen space and seven games, in dark and light; large text (22 px) without overflow on the four pages and seven games. Text over gradients is not measured by the script. Not tested: a real screen reader.
 - 2026-12-16 13:27, B2: the app measures its frame rate and lowers the effects by itself in two levels (still sky and softer orb, then no blur), and Settings has Auto, Full or Calm. Code in js/living.js (`fx`, `measure`), styles at the end of css/games.css. Tested with a simulated clock: no change at 60 frames a second, level 1 then 0 at 29; the three choices in Settings. Not tested: the real frame rate on a phone (the test pane draws about 4 frames a second whatever the page does).
 - 2026-12-16 13:25, A7: 21 new questions, the last ones seen come back last; progress bar, motion and a review of the missed questions in the four quizzes; new box breathing (orb, line around the square, count, 2 to 4 rounds); history in the thermometer; the plan shown at the end of problem solving. The star chart and the conversation cards only got the chapter gift. Tested: the four quizzes, thermometer, problem solving and box breathing played to the end, in Arabic dark or French light at 375 px. Not tested: English, 1280 px for these.
