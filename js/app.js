@@ -193,7 +193,7 @@ const VN=(()=>{
 const fmtDur=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 function voicePlayer(getRec){
   const audio=new Audio(); let url=null; const bars=h('span',{class:'vbars'},...Array.from({length:28},(_,i)=>h('i',{style:`height:${30+Math.round(Math.abs(Math.sin(i*1.7))*60)}%`})));
-  const btn=h('button',{class:'vplay press','aria-label':'play'},ic('play')); const time=h('small',{},'0:00');
+  const btn=h('button',{class:'vplay press','aria-label':t('vnote')},ic('play')); const time=h('small',{},'0:00');
   const box=h('div',{class:'vnote'},btn,bars,time);
   (async()=>{ const r=await getRec(); if(!r||!r.blob){ box.hidden=true; return; } url=URL.createObjectURL(r.blob); audio.src=url; time.textContent=fmtDur(r.dur||0); })();
   btn.addEventListener('click',()=>{ if(audio.paused){ document.querySelectorAll('audio.__p').forEach(a=>a.pause()); audio.play().catch(()=>{}); } else audio.pause(); });
@@ -224,13 +224,21 @@ function recorderUI(state){ // state: {blob,dur,removed}
 const stack=[]; let zTop=80; const zNext=()=>{ if(!stack.length) zTop=(typeof teenOpen!=='undefined'&&teenOpen)?190:80; return ++zTop; };
 function onKey(e){ if(e.key==='Escape'&&stack.length){ e.preventDefault(); stack[stack.length-1].close(); } }
 document.addEventListener('keydown',onKey);
-function lock(){document.body.style.overflow=stack.length?'hidden':'';}
+/** Only the top layer can be reached by keyboard and screen reader; behind the passcode screen nothing can. */
+function shield(){
+  const pin=!!$('#lock:not(.out)'), top=stack[stack.length-1], teen=$('#teenv');
+  for(const id of ['#app','#tabs']){ const n=$(id); if(n) n.inert=pin||!!top||teenOpen; }
+  if(teen) teen.inert=pin||!!top; stack.forEach(x=>{ x.node.inert=pin||x!==top; });
+}
+function lock(){document.body.style.overflow=stack.length?'hidden':'';shield();}
+/** Moves the focus into a new layer and gives back a function that returns it where it was. */
+function holdFocus(node){ const was=document.activeElement; node.tabIndex=-1; node.focus({preventScroll:true}); return ()=>{ if(was&&was.isConnected&&!was.closest('[inert]')) was.focus({preventScroll:true}); }; }
 function sheet(title,body,opts={}){
   const sb=h('div',{class:'sb'},body);
   const sh=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title||''},h('div',{class:'grab'}),title?h('div',{class:'sh'},title):null,sb);
   const scrim=h('div',{class:'scrim'});
   const o=h('div',{class:'ovl'},scrim,sh);
-  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
+  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
   scrim.addEventListener('click',api.close);
   // drag to dismiss
   let y0=null,dy=0,t0=0; const grab=sh.querySelector('.grab'), head=sh.querySelector('.sh');
@@ -238,14 +246,14 @@ function sheet(title,body,opts={}){
   const move=e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`;};
   const up=()=>{if(y0==null)return;sh.style.transition='';const v=dy/(performance.now()-t0);y0=null;if(dy>110||v>.6)api.close();else sh.style.transform='';};
   for(const g of [grab,head].filter(Boolean)){g.addEventListener('pointerdown',down);g.addEventListener('pointermove',move);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);}
-  o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock();
+  o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock(); const back=holdFocus(o);
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
   return api;
 }
 function fullscreen(bar,body,foot){
   const o=h('div',{class:'fsx',role:'dialog','aria-modal':'true'},bar,body,foot||null);
-  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
-  o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock();
+  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
+  o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock(); const back=holdFocus(o);
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
   return api;
 }
@@ -288,7 +296,7 @@ function renderTop(){
 }
 function renderTabs(){
   const b=(v,iconOn,iconOff,label)=>h('button',{class:'press','aria-current':view===v?'page':null,onclick:()=>nav(v)},view===v?h('i',{class:'ind'}):null,ic(view===v?iconOn:iconOff,'',view===v?2.1:1.8),h('span',{class:'tl'},label));
-  $('#tabs').replaceChildren(h('div',{class:'in'},
+  $('#tabs').setAttribute('aria-label',t('aNav')); $('#tabs').replaceChildren(h('div',{class:'in'},
     b('home','homeF','home',t('home')), b('cal','calF','cal',t('cal')),
     h('button',{class:'press plus',onclick:()=>openComposer()},ic('plus'),h('span',{class:'tl'},t('newShort'))),
     b('games','gameF','game',t('games')),
@@ -474,7 +482,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const vstate={blob:null,dur:0,removed:false}; const recUI=VN.canRecord()?recorderUI(vstate):null;
   if(VN.has(k)) VN.get(k).then(r=>{ if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; recUI&&recUI.replaceWith((()=>{const n=recorderUI(vstate);return n;})()); } });
   const ta=h('textarea',{class:'inp',placeholder:t('q1ph'),'aria-label':t('q1')}); ta.value=D.situation; ta.addEventListener('input',()=>{D.situation=ta.value;});
-  const dateIn=h('input',{type:'date',class:'inp',value:key,max:todayKey(),style:'width:auto'});
+  const dateIn=h('input',{type:'date',class:'inp',value:key,'aria-label':t('aDate'),max:todayKey(),style:'width:auto'});
   dateIn.addEventListener('change',()=>{ if(dateIn.value&&dateIn.value<=todayKey()){ key=dateIn.value; const b=S.days[key]; if(b){ Object.assign(D,JSON.parse(JSON.stringify(b))); D.good=[0,1,2].map(i=>D.good[i]||''); ta.value=D.situation; paintAll(); } } });
   const tagBox=h('div',{class:'opts',style:'margin:0'});
   const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
@@ -566,7 +574,7 @@ function monthView(){
   const mv=n=>{calM+=n;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}render('cal');};
   const head=h('div',{class:'mhead'},h('h2',{},title),h('div',{class:'nav'},
     h('button',{class:'todayb press',onclick:()=>{const d=new Date();calY=d.getFullYear();calM=d.getMonth();render('cal');}},t('toToday')),
-    h('button',{class:'press flipx','aria-label':'prev',onclick:()=>mv(-1)},ic('back')),h('button',{class:'press flipx','aria-label':'next',onclick:()=>mv(1)},ic('fwd'))));
+    h('button',{class:'press flipx','aria-label':t('aPrev'),onclick:()=>mv(-1)},ic('back')),h('button',{class:'press flipx','aria-label':t('aNext'),onclick:()=>mv(1)},ic('fwd'))));
   const grid=h('div',{class:'mgrid'});
   for(let i=0;i<off;i++) grid.append(h('span',{class:'cell empty'}));
   const mk=[];
@@ -590,7 +598,7 @@ function monthView(){
 function yearView(){
   const tk=todayKey(); let n=0; const total=(new Date(calY,1,29).getMonth()===1)?366:365;
   const head=h('div',{class:'yhead'},h('h2',{style:'margin:0;font-size:1.25rem'},calY),h('div',{class:'mhead'},h('div',{class:'nav'},
-    h('button',{class:'press flipx','aria-label':'prev',onclick:()=>{calY--;render('cal');}},ic('back')),h('button',{class:'press flipx','aria-label':'next',onclick:()=>{calY++;render('cal');}},ic('fwd')))));
+    h('button',{class:'press flipx','aria-label':t('aPrev'),onclick:()=>{calY--;render('cal');}},ic('back')),h('button',{class:'press flipx','aria-label':t('aNext'),onclick:()=>{calY++;render('cal');}},ic('fwd')))));
   const grid=h('div',{class:'ygrid'});
   for(let m=0;m<12;m++){ const first=new Date(calY,m,1); const days=new Date(calY,m+1,0).getDate(); const off=(first.getDay()+6)%7; const g=h('div',{class:'g'});
     for(let i=0;i<off;i++) g.append(h('i',{class:'e'}));
@@ -1026,7 +1034,7 @@ function pinPad(title,onDone,extra){
   const paint=()=>[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<v.length));
   const press=d=>{ if(v.length>=4)return; v+=d; vib(); paint(); if(v.length===4){ const val=v; setTimeout(async()=>{ const r=await onDone(val); if(r===false){ dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake'); v=''; paint(); } },120);} };
   const keys=['1','2','3','4','5','6','7','8','9',extra||'','0','⌫'];
-  const pad=h('div',{class:'keypad',dir:'ltr'},...keys.map(k=>k===''?h('span'):k instanceof Node?k:h('button',{class:'press','aria-label':k==='⌫'?'delete':k,onclick:()=>{ if(k==='⌫'){v=v.slice(0,-1);paint();} else press(k); }},k)));
+  const pad=h('div',{class:'keypad',dir:'ltr'},...keys.map(k=>k===''?h('span'):k instanceof Node?k:h('button',{class:'press','aria-label':k==='⌫'?t('del'):k,onclick:()=>{ if(k==='⌫'){v=v.slice(0,-1);paint();} else press(k); }},k)));
   const node=h('div',{class:'pinbox'},h('img',{src:LOGO,alt:'',class:'plogo'}),msg,dots,pad);
   node.addEventListener('keydown',e=>{ if(/^\d$/.test(e.key))press(e.key); if(e.key==='Backspace'){v=v.slice(0,-1);paint();} });
   return {node,setMsg:s=>{msg.textContent=s;},reset:()=>{v='';paint();}};
@@ -1034,9 +1042,9 @@ function pinPad(title,onDone,extra){
 function showLock(){
   if(!pinSet()||$('#lock')) return;
   let fc=false; const forgot=h('button',{class:'link',style:'font-size:.8rem',onclick:()=>{ if(!fc){fc=true;p.setMsg(t('forgotQ'));return;} try{[KEY,LIKEK,SEENK,PLAYK,BIOK,PINK,'masahat_v3_teen','masahat_v3_teenmode'].forEach(k=>localStorage.removeItem(k));}catch(e){} S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; lock.remove(); unlocked=true; boot(); }},t('forgot'));
-  const p=pinPad(t('enterPin'),async val=>{ if(await hashPin(val)===lsRaw(PINK)){ unlocked=true; if($('#teenv')) closeTeen(); lock.classList.add('out'); setTimeout(()=>lock.remove(),250); document.body.style.overflow=stack.length?'hidden':''; return true; } p.setMsg(t('pinWrong')); return false; },forgot);
+  const p=pinPad(t('enterPin'),async val=>{ if(await hashPin(val)===lsRaw(PINK)){ unlocked=true; if($('#teenv')) closeTeen(); lock.classList.add('out'); shield(); setTimeout(()=>lock.remove(),250); document.body.style.overflow=stack.length?'hidden':''; return true; } p.setMsg(t('pinWrong')); return false; },forgot);
   const lock=h('div',{class:'lockscr',id:'lock',tabindex:'-1'},p.node,h('button',{class:'btn teenb',onclick:()=>{ lock.remove(); openTeen(); }},h('img',{src:avatar('teen'),alt:''}),t('iAm',tName())));
-  document.body.append(lock); document.body.style.overflow='hidden'; setTimeout(()=>lock.focus(),50);
+  document.body.append(lock); document.body.style.overflow='hidden'; shield(); setTimeout(()=>lock.focus(),50);
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) hiddenAt=Date.now(); else if(pinSet()&&hiddenAt&&Date.now()-hiddenAt>60000){ unlocked=false; showLock(); } });
 function setupPin(onDone){
@@ -1092,10 +1100,10 @@ function openTeen(){
       h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){moods.scrollIntoView({behavior:'smooth'});return;}
         TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl);
   };
-  document.body.append(node); document.body.style.overflow='hidden'; paint();
+  document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));
 }
-function closeTeen(){ const n=$('#teenv'); if(!n) return; teenOpen=false; try{localStorage.removeItem(TMODEK);}catch(e){} n.classList.remove('on'); setTimeout(()=>n.remove(),250); document.body.style.overflow=stack.length?'hidden':''; refreshAll(); }
+function closeTeen(){ const n=$('#teenv'); if(!n) return; teenOpen=false; try{localStorage.removeItem(TMODEK);}catch(e){} n.classList.remove('on'); setTimeout(()=>n.remove(),250); document.body.style.overflow=stack.length?'hidden':''; n.inert=true; shield(); refreshAll(); }
 function exitTeen(){ if(pinSet()){ unlocked=false; showLock(); } else closeTeen(); }
 
 /* ============ conversation cards ============ */
@@ -1150,7 +1158,7 @@ function applyLang(){ const r=document.documentElement; r.lang=LANG; r.dir=LANG=
 function applyTheme(){ const dark=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-mode',dark?'dark':'light'); const m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',dark?'#05151B':'#E6EFF3'); }
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme); }catch(e){}
 function boot(){
-  applyLang(); applyTheme();
+  applyLang(); applyTheme(); shield();
   if(!S.onboarded){ onboarding(); return; }
   $('#tabs').hidden=false;
   $('#app').replaceChildren(h('header',{class:'top',id:'top'}),...VIEWS.map(v=>h('main',{class:'view',id:'v-'+v,hidden:v!==view?true:null})));

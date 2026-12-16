@@ -122,3 +122,9 @@
 :root[data-fx="0"] :is(.hpri,.pathp,.inscard)::before,:root[data-fx="0"] .pathl path.cur,:root[data-fx="0"] .pnode.nx .pc::after{animation:none}
 :root[data-still] *,:root[data-still] *::before,:root[data-still] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}
 :root[data-still] .borb,:root[data-still] .btrack .b{transition-duration:4s!important}
+
+/* touch targets of 44 px, readable red in light mode, a focus ring that shows on every surface */
+:root:not([data-mode="dark"]){--red:#BE2C3B}
+.mhead .nav button,.mhead .nav .todayb{min-width:44px;min-height:44px}.say div button{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;margin:-8px 0}.thead>button:first-child{width:44px;height:44px;display:grid;place-items:center}.thead .btn.sm,.teenv .opt,.teenv .mic{min-height:44px}
+.sw::before{content:"";position:absolute;inset:-8px}
+.ovl,.fsx,.teenv,.lockscr{outline:none}:is(button,a,.wdial):focus-visible{outline:3px solid var(--fg);outline-offset:3px}

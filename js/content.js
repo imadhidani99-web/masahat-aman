@@ -506,3 +506,4 @@ Object.assign(T,{
   bx2:['دورتان','2 tours','2 rounds'], bx3:['3 دورات','3 tours','3 rounds'], bx4:['4 دورات','4 tours','4 rounds'], thHist:['آخر المرات','Les dernières fois','The last few times'], thBA:['قبل التهدئة وبعدها','Avant et après s’être apaisé','Before and after calming down'], psYours:['خطتكم','Votre plan','Your plan']
 });
 Object.assign(T,{ fxT:['الحركة والمؤثرات','Mouvement et effets','Motion and effects'], fxOn:['كاملة','Complets','Full'], fxOff:['هادئة','Calmes','Calm'], fxS:['التلقائي يخفف المؤثرات إذا كان الهاتف بطيئًا.','Auto allège les effets si le téléphone est lent.','Auto makes the effects lighter if the phone is slow.'] });
+Object.assign(T,{ aPrev:['السابق','Précédent','Previous'], aNext:['التالي','Suivant','Next'], aDate:['تاريخ اليوم','Date du jour','Date of the day'], aNav:['أقسام التطبيق','Sections de l’application','App sections'] });
