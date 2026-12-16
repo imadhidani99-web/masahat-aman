@@ -16,7 +16,8 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 ### B. Phone
 - [ ] B1. Installable app that works offline (manifest, service worker with a clear update path, icons).
-- [ ] B2. Lighter effects on slow phones: measure frame rate, then reduce the orb resolution and the sky motion by itself. Add an on/off choice in Settings.
+  - Not started on 16 December: a service worker only runs from a real server, and the preview server could not start because starting it needs a person to approve it. Do not push a service worker that was not tested. Note: `.gitignore` blocks `*.json`, so name the manifest `manifest.webmanifest`.
+- [x] B2. Lighter effects on slow phones: measure frame rate, then reduce the orb resolution and the sky motion by itself. Add an on/off choice in Settings.
 - [ ] B3. Accessibility: contrast, touch targets, keyboard, screen reader labels, reduced motion, large text.
 
 ### C. Parent and teen
@@ -48,6 +49,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-16 13:27, B2: the app measures its frame rate and lowers the effects by itself in two levels (still sky and softer orb, then no blur), and Settings has Auto, Full or Calm. Code in js/living.js (`fx`, `measure`), styles at the end of css/games.css. Tested with a simulated clock: no change at 60 frames a second, level 1 then 0 at 29; the three choices in Settings. Not tested: the real frame rate on a phone (the test pane draws about 4 frames a second whatever the page does).
 - 2026-12-16 13:25, A7: 21 new questions, the last ones seen come back last; progress bar, motion and a review of the missed questions in the four quizzes; new box breathing (orb, line around the square, count, 2 to 4 rounds); history in the thermometer; the plan shown at the end of problem solving. The star chart and the conversation cards only got the chapter gift. Tested: the four quizzes, thermometer, problem solving and box breathing played to the end, in Arabic dark or French light at 375 px. Not tested: English, 1280 px for these.
 - 2026-12-16 13:21, A6: five chapters (CHAPTERS in js/content.js) with one story thread, a lamp carried through a dark house. A finished chapter gives a sky; the chosen sky is kept in the play data (`sky`) and shows on the games page, and on other pages until a mood is logged. All games stay open. Tested: chapter 1 finished for real in Arabic dark (box breathing to its end), chapters 4 and 5 in French light, gift and sky button, path at 375 px and 1280 px. Not tested: a saved older profile opened on this version.
 - 2026-12-16 13:17, A4 A5: added `mandala` (one drawing, two hands), `lights` (light the house) and `echo` (the echo). Tested: all three played to the end in Arabic dark at 375 px, two fingers at once in `mandala` with simulated touches, a wrong answer in `echo`, hint and restart in `lights`; first screens in English light at 375 px, `echo` and `lights` at 1280 px. Not tested: real fingers on a phone, the saved picture file, the French screens of these three.

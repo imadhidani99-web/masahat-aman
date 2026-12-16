@@ -26,6 +26,7 @@ const rawPick=(k,ok,d)=>{const r=(lsRaw(k)||'').replace(/"/g,'');return ok.inclu
 const lsSetRaw=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let LANG=rawPick(LANGK,['ar','fr','en'],'ar');
 let THEME=rawPick(THEMEK,['light','dark','auto'],'dark');
+const FXK='masahat_v3_fx'; let FX=rawPick(FXK,['auto','on','off'],'auto'); LIVE.fx(FX);
 
 /* ============ helpers ============ */
 const LI=()=>({ar:0,fr:1,en:2})[LANG];
@@ -662,6 +663,7 @@ function openSettings(){
     h('label',{class:'fld'},h('span',{},t('spNum')),inp(S.contact,'2126…',v=>S.contact=v.replace(/\D/g,'')||DEFAULT_CONTACT,{inputmode:'tel',dir:'ltr'})),
     h('div',{class:'fld'},h('span',{},t('lang')),segs(LANG,[['ar','العربية'],['fr','Français'],['en','English']],v=>{LANG=v;lsSetRaw(LANGK,v);applyLang();api.close();refreshAll();})),
     h('div',{class:'fld'},h('span',{},t('theme')),segs(THEME,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],v=>{THEME=v;try{localStorage.setItem(THEMEK,v);}catch(e){}applyTheme();})),
+    h('div',{class:'fld'},h('span',{},t('fxT')),segs(FX,[['auto',t('auto')],['on',t('fxOn')],['off',t('fxOff')]],v=>{FX=v;lsSetRaw(FXK,v);LIVE.fx(v);}),h('p',{class:'note'},t('fxS'))),
     h('div',{class:'fld'},h('span',{},t('lockT')),h('div',{class:'toggle'},h('span',{style:'flex:1;font-weight:500;font-size:.86rem'},t('lockS')),lockSw)),
     h('div',{class:'fld'},h('span',{},t('backup')),h('div',{style:'display:grid;gap:8px'},
       h('button',{class:'btn full',onclick:()=>copyText(bundle())},ic('copy'),t('copyData')),

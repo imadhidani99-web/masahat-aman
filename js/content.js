@@ -505,3 +505,4 @@ Object.assign(T,{
   rvT:['لنراجع هذه معًا','À revoir ensemble','Look at these again together'], rvAll:['أصبتم في كل الأسئلة. أيها يشبه موقفًا عشتموه؟','Tout est juste. Laquelle ressemble à une situation vécue ?','All correct. Which one is like something you have lived?'],
   bx2:['دورتان','2 tours','2 rounds'], bx3:['3 دورات','3 tours','3 rounds'], bx4:['4 دورات','4 tours','4 rounds'], thHist:['آخر المرات','Les dernières fois','The last few times'], thBA:['قبل التهدئة وبعدها','Avant et après s’être apaisé','Before and after calming down'], psYours:['خطتكم','Votre plan','Your plan']
 });
+Object.assign(T,{ fxT:['الحركة والمؤثرات','Mouvement et effets','Motion and effects'], fxOn:['كاملة','Complets','Full'], fxOff:['هادئة','Calmes','Calm'], fxS:['التلقائي يخفف المؤثرات إذا كان الهاتف بطيئًا.','Auto allège les effets si le téléphone est lent.','Auto makes the effects lighter if the phone is slow.'] });

@@ -5,6 +5,20 @@ const LIVE = (() => {
   'use strict';
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- how much the phone can draw: 2 everything, 1 a still sky and a softer orb, 0 also no blur ---- */
+  let mode = 'auto', level = 2, frames = 0, spent = 0, warm = 0;
+  const quiet = () => still.matches || mode === 'off';
+  function setLevel(n) { level = n; root.setAttribute('data-fx', n); }
+  /** 'auto' measures and lowers the level by itself, 'on' keeps everything, 'off' stops the decorative motion. */
+  function fx(m) { mode = ['auto', 'on', 'off'].includes(m) ? m : 'auto'; frames = spent = warm = 0; root.toggleAttribute('data-still', mode === 'off'); setLevel(mode === 'off' ? 1 : 2); setTimeout(start, 0); }
+  /** Called with the time between two frames. A level drops when two seconds run under 40 frames a second.
+      The first two seconds do not count (the page is loading), nor gaps over 180 ms (the browser is holding a hidden page back). */
+  function measure(ms) {
+    if (mode !== 'auto' || !level || ms > 180) return; frames++; spent += ms; if (spent < 2000) return;
+    const fps = frames * 1000 / spent; frames = spent = 0;
+    if (warm++ && fps < 40) { setLevel(level - 1); warm = 0; }
+  }
   // two colours and a tempo for each mood; '' is the parent (teal) and the teen (coral) together
   const MOODFX = {
     '': ['#45E6D0', '#FF7A5C', .7], calm: ['#4FF0B0', '#2BB8E0', .4], hopeful: ['#FFCB57', '#FF8A5C', 1],
@@ -22,7 +36,7 @@ const LIVE = (() => {
   function mood(key) {
     goal = MOODFX[key] || MOODFX[''];
     root.style.setProperty('--m1', goal[0]); root.style.setProperty('--m2', goal[1]);
-    if (still.matches) { cur = { a: rgb(goal[0]), b: rgb(goal[1]), s: goal[2] }; draw(); }
+    if (quiet()) { cur = { a: rgb(goal[0]), b: rgb(goal[1]), s: goal[2] }; draw(); }
   }
 
   /* ---- orb ---- */
@@ -66,14 +80,15 @@ const LIVE = (() => {
   cv.addEventListener('webglcontextrestored', () => { init(); start(); });
   function draw() {
     if (!gl || !cv.isConnected) return;
-    const size = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!size) return;
+    const size = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, [.6, 1, 2][level])); if (!size) return;
     if (cv.width !== size) { cv.width = cv.height = size; gl.viewport(0, 0, size, size); }
     gl.uniform2f(U.r, size, size); gl.uniform2f(U.m, mx, my); gl.uniform1f(U.t, time);
     gl.uniform3fv(U.a, cur.a); gl.uniform3fv(U.b, cur.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const visible = () => cv.isConnected && cv.offsetParent !== null && !document.hidden;
   function frame(now) {
-    if (!visible()) { running = false; return; }
+    if (!visible() || quiet()) { running = false; return; }
+    measure(now - last);
     const dt = Math.min((now - last) / 1000, .05); last = now; const k = 1 - Math.exp(-dt * 3.2), A = rgb(goal[0]), B = rgb(goal[1]);
     for (let i = 0; i < 3; i++) { cur.a[i] += (A[i] - cur.a[i]) * k; cur.b[i] += (B[i] - cur.b[i]) * k; }
     cur.s += (goal[2] - cur.s) * k; time += dt * cur.s * 1.6; mx += (tx - mx) * k; my += (ty - my) * k;
@@ -83,7 +98,7 @@ const LIVE = (() => {
   }
   function start() {
     if (!gl) return;
-    if (still.matches) { requestAnimationFrame(draw); return; }
+    if (quiet()) { requestAnimationFrame(draw); return; }
     if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame);
   }
   document.addEventListener('visibilitychange', start);
@@ -99,12 +114,12 @@ const LIVE = (() => {
 
   /** Change page with the browser's own view transition when it has one. */
   function page(change) {
-    if (!document.startViewTransition || still.matches || document.hidden) { change(); return; }
+    if (!document.startViewTransition || quiet() || document.hidden) { change(); return; }
     const tr = document.startViewTransition(change); for (const p of [tr.ready, tr.finished]) p.catch(() => {});
   }
   /** Numbers run up to their value. */
   function count(box) {
-    if (still.matches || document.hidden) return;
+    if (quiet() || document.hidden) return;
     box.querySelectorAll('.hstats b,.mstats b,.pts b,.pst b').forEach(b => {
       const n = [...b.childNodes].find(x => x.nodeType === 3 && /^\d+$/.test(x.data)); if (!n || +n.data < 2) return;
       const end = +n.data, t0 = performance.now(), D = 800;
@@ -112,5 +127,5 @@ const LIVE = (() => {
       requestAnimationFrame(step); setTimeout(() => { n.data = end; }, D + 100);
     });
   }
-  return { mood, orb, page, count, start, get still() { return still.matches; } };
+  return { mood, fx, orb, page, count, start, get still() { return quiet(); } };
 })();
