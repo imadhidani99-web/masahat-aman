@@ -8,7 +8,9 @@ const LIVE = (() => {
   // two colours and a tempo for each mood; '' is the parent (teal) and the teen (coral) together
   const MOODFX = {
     '': ['#45E6D0', '#FF7A5C', .7], calm: ['#4FF0B0', '#2BB8E0', .4], hopeful: ['#FFCB57', '#FF8A5C', 1],
-    tired: ['#B0A2FF', '#5C7BE0', .28], anxious: ['#55C8FF', '#8F7BFF', 1.7], angry: ['#FF7C6C', '#FFB03A', 2.2], sad: ['#86AAFF', '#4FC3D9', .35]
+    tired: ['#B0A2FF', '#5C7BE0', .28], anxious: ['#55C8FF', '#8F7BFF', 1.7], angry: ['#FF7C6C', '#FFB03A', 2.2], sad: ['#86AAFF', '#4FC3D9', .35],
+    // skies won at the end of a chapter (CHAPTERS in js/content.js)
+    sea: ['#3FD8F0', '#3F7BFF', .5], dawn: ['#FF9EC0', '#FFC37A', .6], night: ['#A68BFF', '#3E5BE8', .4], garden: ['#8BE86B', '#1FC7A0', .6], feast: ['#FFD65A', '#FF6FA0', 1]
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   let goal = MOODFX[''], cur = { a: rgb(goal[0]), b: rgb(goal[1]), s: goal[2] };

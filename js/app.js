@@ -328,7 +328,7 @@ function weekStrip(){
       h('span',{class:'wd'+(has?' has':'')},has&&d.mood?face(d.mood):has?ic('check','',2.6):parseKey(k).getDate())); }));
 }
 /** Today's mood colours the whole app. */
-const syncMood=()=>{ const d=S.days[todayKey()]; LIVE.mood(d&&d.mood?MOOD_KEY[d.mood]:''); };
+const syncMood=()=>{ const d=S.days[todayKey()], m=d&&d.mood?MOOD_KEY[d.mood]:''; LIVE.mood(view==='games'?ownSky()||m:m||ownSky()); };
 /** Buttons placed on a circle around the orb, in reading direction. */
 function dial(nodes){
   const dir=document.documentElement.dir==='rtl'?-1:1, n=nodes.length;
@@ -734,18 +734,41 @@ function openSOS(sitId){
 const pathNext=()=>PATH.find(id=>!PLAY.done[id]);
 function celebrate(){ if(typeof window.confetti!=='function') return; const o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
   window.confetti(Object.assign({particleCount:70,spread:75,origin:{x:.5,y:.45}},o)); setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
+/* chapters: a finished chapter gives a sky. What is open comes from the finished games, so nothing else is stored but the chosen sky. */
+const chLeft=c=>c.games.filter(id=>!PLAY.done[id]).length;
+const ownSky=()=>{ const c=CHAPTERS.find(x=>x.sky===PLAY.sky); return c&&!chLeft(c)?c.sky:''; };
+function useSky(k){ PLAY.sky=k; savePlay(); vib(); LIVE.mood(k); }
+/** The sky button of a chapter: locked with the number of games left, or ready to use. */
+function skyChip(c,after){
+  const left=chLeft(c), on=ownSky()===c.sky;
+  return h('button',{class:'skyc press sk-'+c.sky+(left?' lock':''),disabled:left>0,'aria-pressed':String(on),onclick:()=>{ useSky(on?'':c.sky); after&&after(); }},
+    h('i',{'aria-hidden':'true'}),h('span',{},left?t('chLock',tx(c.n),left):tx(c.n)),left?null:h('small',{},on?t('chOn'):t('chUse')));
+}
+/** Shown at the end of the game that finishes a chapter. */
+function chapterGift(c){
+  const box=h('div',{class:'gift sk-'+c.sky}); const paint=()=>box.replaceChildren(h('b',{},t('chDone',CHAPTERS.indexOf(c)+1)),h('p',{},t('chWon',tx(c.n))),skyChip(c,paint),h('small',{},t('chWhere'))); paint(); return box;
+}
+/** The chapter that this first win finishes, if any. Call it before the win is saved. */
+const closing=id=>{ const c=CHAPTERS.find(x=>x.games.includes(id)); return c&&!PLAY.done[id]&&chLeft(c)===1?c:null; };
 function gamePath(){
-  const H=176, X=PATH.concat('').map((_,i)=>Math.round(50+27*Math.sin(i*.95))), Y=i=>i*H+48, n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext();
-  const seg=i=>`M${X[i]} ${Y(i)} C${X[i]} ${Y(i)+H/2} ${X[i+1]} ${Y(i+1)-H/2} ${X[i+1]} ${Y(i+1)}`;
-  const lines=PATH.map((id,i)=>`<path d="${seg(i)}" class="${PLAY.done[id]?'on':''}${i===Math.max(0,PATH.indexOf(nx)-1)&&nx?' cur':''}"/>`).join('');
-  const node=(i,kids,cls,on)=>h(on?'button':'div',{class:'pnode '+cls,style:`left:${X[i]}%;top:${i*H}px`,onclick:on||null},...kids);
+  const n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext(), H=172; let k=0;
+  const chap=(c,ci)=>{
+    const m=c.games.length, last=ci===CHAPTERS.length-1, X=c.games.map(()=>Math.round(50+27*Math.sin((k++)*1.15+.5))), Y=i=>i*H+84, tall=m*H+(last?166:30);
+    const pts=[[50,0],...X.map((x,i)=>[x,Y(i)]),[50,last?m*H+76:tall]];
+    const lines=pts.slice(1).map(([x,y],i)=>{ const [a,b]=pts[i], id=c.games[i]||'', prev=c.games[i-1]; const on=id?PLAY.done[id]:PLAY.done[prev], cur=id&&id===nx;
+      return `<path d="M${a} ${b}C${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y}" class="${on?'on':''}${cur?' cur':''}"/>`; }).join('');
+    const node=(x,y,kids,cls,on)=>h(on?'button':'div',{class:'pnode '+cls,style:`left:${x}%;top:${y}px`,onclick:on||null},...kids);
+    return h('section',{class:'chap sk-'+c.sky+(chLeft(c)?'':' full')},
+      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games'))),
+      h('div',{class:'pathb',style:`height:${tall}px`},
+        h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${tall}" preserveAspectRatio="none">${lines}</svg>`}),
+        ...c.games.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
+          return node(X[i],Y(i)-44,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
+        last?node(50,m*H+32,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':'')):null));
+  };
   return h('div',{class:'path'},
     h('div',{class:'pathp'},h('b',{},done===n?t('pathDone'):t('pathN',done,n)),h('div',{class:'insbar'},h('i',{class:'cr',style:`width:${done/n*100}%`})),done===n?null:h('small',{},t('pathHint'))),
-    h('div',{class:'pathb',style:`height:${n*H+130}px`},
-      h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${n*H+130}" preserveAspectRatio="none">${lines}</svg>`}),
-      ...PATH.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
-        return node(i,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
-      node(n,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':''))));
+    ...CHAPTERS.map(chap));
 }
 
 /* ============ games ============ */
@@ -774,8 +797,8 @@ function gameShell(g){
   return {api,body,foot};
 }
 function endScreen(sh,g,pts,replay,extra){
-  const first=!PLAY.done[g.id]; award(g.id,pts); vib(); if(first) celebrate(); const nx=pathNext();
-  sh.body.replaceChildren(h('div',{class:'endc'},art(first?'trophy':g.id),h('h2',{},first?t('stageDone'):t('endT')),h('p',{class:'sec'},t('endS',pts)),first?h('p',{class:'sec'},t('pathN',PATH.filter(id=>PLAY.done[id]).length,PATH.length)):null,extra||null));
+  const first=!PLAY.done[g.id], gift=closing(g.id); award(g.id,pts); vib(); if(first) celebrate(); const nx=pathNext();
+  sh.body.replaceChildren(h('div',{class:'endc'},art(first?'trophy':g.id),h('h2',{},first?t('stageDone'):t('endT')),h('p',{class:'sec'},t('endS',pts)),first?h('p',{class:'sec'},t('pathN',PATH.filter(id=>PLAY.done[id]).length,PATH.length)):null,gift?chapterGift(gift):null,extra||null));
   const goNext=first&&nx&&!teenOpen;
   sh.foot.replaceChildren(h('div',{style:'display:grid;gap:8px'},goNext?h('button',{class:'btn pri full',onclick:()=>{sh.api.close();openGame(nx);}},t('nextStage')):null,
     h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},h('button',{class:'btn',onclick:replay},t('playAgain')),h('button',{class:'btn'+(goNext?'':' pri'),onclick:()=>sh.api.close()},t('done')))));
@@ -856,7 +879,7 @@ function chartGame(g){
       n>=goal?h('div',{class:'fb'},h('b',{},t('rewardWon')),PLAY.reward||''):null,
       h('label',{class:'fld',style:'margin-top:14px'},h('span',{},t('reward')),reward),
       h('p',{class:'note'},t('chartTip')));
-    sh.foot.replaceChildren(h('button',{class:'btn pri full',onclick:()=>{ if(!PLAY.done.chart){PLAY.done.chart=1;savePlay();celebrate();} dirty.add('games'); sh.api.close(); }},t('done')));
+    sh.foot.replaceChildren(h('button',{class:'btn pri full',onclick:()=>{ const gift=closing('chart'); if(!PLAY.done.chart){PLAY.done.chart=1;savePlay();celebrate();} dirty.add('games'); sh.api.close(); if(gift) sheet(null,chapterGift(gift)); }},t('done')));
   }
   paint();
 }
@@ -1070,7 +1093,7 @@ function talkGame(g){
     card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
     stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+t('swipeHint');
     tabs.replaceChildren(...[0,1,2].map(n=>h('button',{'aria-pressed':String(lv===n),onclick:()=>{lv=n;i=0;show(1);}},t(['lv1','lv2','lv3'][n])))); };
-  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); toast('+25 '+t('points')); } show(1); };
+  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ const gift=closing('talk'); if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); if(gift) sheet(null,chapterGift(gift)); else toast('+25 '+t('points')); } show(1); };
   nextB.onclick=next;
   sh.body.replaceChildren(tabs,stage,info); sh.foot.replaceChildren(nextB); show(0);
 }

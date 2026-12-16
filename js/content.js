@@ -358,8 +358,6 @@ Object.assign(T,{
 
 /* ---------------- game path, mood insights, avatars ---------------- */
 const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
-/** Order of the stages on the game path: calm first, then feelings, thoughts, talk and action. */
-const PATH = ['box','mandala','emo','therm','echo','tri','dist','reframe','under','wave','talk','lights','ps','chart'];
 Object.assign(T,{
   pathT:['الطريق','Parcours','Path'], pathN:['{0} من {1} مراحل','{0} étapes sur {1}','{0} of {1} stages'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
   pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
@@ -447,4 +445,20 @@ Object.assign(T,{
   ecRep:['{0}، أعد المشاعر بالترتيب','{0}, répétez les émotions dans l’ordre','{0}, repeat the feelings in order'], ecWatch:['شاهدا السلسلة معًا','Regardez la suite ensemble','Watch the chain together'],
   ecNo:['ليس هذا. شاهدا السلسلة من جديد','Pas celle-ci. Regardez encore la suite','Not that one. Watch the chain again'], ecAgain:['أعد العرض','Revoir la suite','Show it again'],
   ecEnd:['ستة مشاعر سمعها كل واحد من الآخر. اسأله عن واحد منها.','Six émotions entendues l’un de l’autre. Posez une question sur l’une d’elles.','Six feelings you heard from each other. Ask about one of them.'], ecN:['{0} من {1} مشاعر','{0} émotions sur {1}','{0} of {1} feelings']
+});
+/* ---------------- chapters: one story along the path, one sky for each finished chapter ---------------- */
+/** sky: the key of its two colours in MOODFX (js/living.js). Every game stays open from the start. */
+const CHAPTERS = [
+ {sky:'sea',games:['box','mandala'],t:{ar:'نَفَس',fr:'Un souffle',en:'One breath'},s:{ar:'انطفأ ضوء البيت بعد خلاف. قبل البحث عن المصباح، خذا نفسًا.',fr:'La lumière s’est éteinte après une dispute. Avant de chercher la lampe, respirez.',en:'The lights went out after an argument. Before looking for the lamp, take a breath.'},n:{ar:'سماء البحر',fr:'Ciel de mer',en:'Sea sky'}},
+ {sky:'dawn',games:['emo','therm','echo'],t:{ar:'أسماء المشاعر',fr:'Le nom des émotions',en:'Names for feelings'},s:{ar:'وجدتما المصباح. لا يضيء إلا إذا سمّى كل واحد ما يشعر به.',fr:'La lampe est là. Elle ne s’allume que si chacun nomme ce qu’il ressent.',en:'You found the lamp. It only lights when each of you names a feeling.'},n:{ar:'سماء الفجر',fr:'Ciel d’aube',en:'Dawn sky'}},
+ {sky:'night',games:['tri','dist','reframe','under'],t:{ar:'ظلال على الجدار',fr:'Des ombres au mur',en:'Shadows on the wall'},s:{ar:'على الجدار ظلال كبيرة. اقتربا بالمصباح وانظرا ما هي حقًا.',fr:'Au mur, de grandes ombres. Approchez la lampe pour voir ce qu’elles sont.',en:'There are big shadows on the wall. Bring the lamp closer and see what they are.'},n:{ar:'سماء الليل',fr:'Ciel de nuit',en:'Night sky'}},
+ {sky:'garden',games:['wave','talk'],t:{ar:'ضوءان في غرفة واحدة',fr:'Deux lumières, une pièce',en:'Two lights, one room'},s:{ar:'صار في يد كل واحد ضوء. اجلسا قريبًا وتكلّما.',fr:'Chacun a maintenant sa lumière. Asseyez-vous et parlez.',en:'Now each of you holds a light. Sit close and talk.'},n:{ar:'سماء الحديقة',fr:'Ciel de jardin',en:'Garden sky'}},
+ {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}}
+];
+/** Order of the stages on the game path. */
+const PATH = CHAPTERS.flatMap(c => c.games);
+Object.assign(T,{
+  chN:['الفصل {0}','Chapitre {0}','Chapter {0}'], chDone:['أكملتما الفصل {0}','Chapitre {0} terminé','Chapter {0} finished'], chWon:['هديتكما: {0}','Votre cadeau : {0}','Your gift: {0}'],
+  chLock:['{0} · بقي {1}','{0} · encore {1}','{0} · {1} to go'], chUse:['لوّنوا السماء بها','Utiliser ce ciel','Use this sky'], chOn:['هذه سماؤكم الآن','C’est votre ciel','This is your sky now'], chOff:['السماء العادية','Ciel habituel','Usual sky'],
+  chWhere:['تظهر في صفحة الألعاب، وفي باقي الصفحات قبل تسجيل المزاج.','Visible dans les jeux, et ailleurs avant de noter l’humeur.','You see it in the games, and on other pages until you log a mood.']
 });
