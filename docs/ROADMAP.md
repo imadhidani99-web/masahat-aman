@@ -1,0 +1,49 @@
+# Roadmap
+
+Work list for the `redesign` branch. Take the first unchecked item, finish it, test it, tick it, add a line to the log, push.
+This file is public: never write real names, phone numbers, emails or family data here.
+
+## Items
+
+### A. Games
+- [ ] A1. Research: search GitHub for open-source mini-games and social-emotional learning games in plain JS/HTML/CSS that suit a parent and a teenager. List 8 to 12 candidates in `docs/GAMES.md` with link, licence, what it teaches, and whether to adapt the idea or reuse the code. Choose the best 5.
+- [ ] A2. Build new game 1 from that list, in the living style, in Arabic, French and English, and add it to the path.
+- [ ] A3. Build new game 2 (a two-player one that parent and teen play on one phone).
+- [ ] A4. Build new game 3 (short, physical or drawing based, with touch and motion).
+- [ ] A5. Build new games 4 and 5.
+- [ ] A6. Join the games into one journey: chapters on the path, a story thread, rewards that unlock characters or sky colours. Every game stays open to play at any time.
+- [ ] A7. Raise the nine existing games to the same level: motion, sound-free feedback, varied questions, better endings.
+
+### B. Phone
+- [ ] B1. Installable app that works offline (manifest, service worker with a clear update path, icons).
+- [ ] B2. Lighter effects on slow phones: measure frame rate, then reduce the orb resolution and the sky motion by itself. Add an on/off choice in Settings.
+- [ ] B3. Accessibility: contrast, touch targets, keyboard, screen reader labels, reduced motion, large text.
+
+### C. Parent and teen
+- [ ] C1. Year sky: a living picture of the year made of the mood colours.
+- [ ] C2. Monthly story: an animated summary built only from what was logged.
+- [ ] C3. Richer teen space: daily mood with the orb, private notes that stay private, small wins.
+- [ ] C4. More situations, ready phrases and challenges, in the three languages, respectful and practical.
+
+### D. Specialist space
+- [ ] D1. Progress chart for each case over time, and a board of cases that need follow-up.
+- [ ] D2. Bring in the parent's report by paste or file, shown clearly, nothing sent anywhere.
+- [ ] D3. Check the printed report with the new style.
+
+### E. Quality
+- [ ] E1. Play every game to its end in the three languages and fix what breaks.
+- [ ] E2. Full visual pass: phone 375 px, tablet, desktop, dark and light.
+- [ ] E3. Clean the code: merge style rules that override each other, remove what is unused.
+- [ ] E4. Research again on GitHub for strong open-source interfaces, write 5 new ideas below, then build the best ones.
+
+## New ideas
+
+(Add ideas found while working. Build them after the items above.)
+
+## Needs the owner
+
+(Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
+
+## Log
+
+(Newest first: date and time, item, what changed, what was tested, what was not.)
