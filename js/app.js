@@ -15,7 +15,7 @@ function fill(o){
   for(const k of ['days','weeks','months']) if(!o[k]||typeof o[k]!=='object') o[k]={};
   for(const k of ['plans','sent']) if(!Array.isArray(o[k])) o[k]=[];
   for(const [k,d] of Object.entries(o.days)){ if(!d||typeof d!=='object'){delete o.days[k];continue;}
-    o.days[k]=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],note:'',applied:''},d); if(!Array.isArray(o.days[k].good)) o.days[k].good=[]; }
+    o.days[k]=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:''},d); for(const f of ['good','tags']) if(!Array.isArray(o.days[k][f])) o.days[k][f]=[]; }
   return o;
 }
 let S=fill(lsGet(KEY,null));
@@ -390,6 +390,7 @@ function dayPost(k){
       h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
       likeB,h('button',{class:'more press','aria-label':t('edit')+' / '+t('shareSp'),onclick:()=>postMenu(k)},ic('more'))),
     d.situation?h('p',{class:'etext'},d.situation):null,
+    d.tags&&d.tags.length?h('div',{class:'etags'},...d.tags.map(x=>h('span',{},tv(TAGS,x)))):null,
     facts.length?h('dl',{class:'facts'},...facts.map(([l,v])=>h('div',{},h('dt',{},l),h('dd',{},v)))):null,
     VN.has(k)?voicePlayer(()=>VN.get(k)):null,
     teenLine(k));
@@ -447,7 +448,7 @@ let feedN=10;
 
 /* ============ composer ============ */
 function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
-  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],note:'',applied:''},JSON.parse(JSON.stringify(base)));
+  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:''},JSON.parse(JSON.stringify(base)));
   if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
@@ -459,9 +460,12 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const ta=h('textarea',{class:'inp',placeholder:t('q1ph'),'aria-label':t('q1')}); ta.value=D.situation; ta.addEventListener('input',()=>{D.situation=ta.value;});
   const dateIn=h('input',{type:'date',class:'inp',value:key,max:todayKey(),style:'width:auto'});
   dateIn.addEventListener('change',()=>{ if(dateIn.value&&dateIn.value<=todayKey()){ key=dateIn.value; const b=S.days[key]; if(b){ Object.assign(D,JSON.parse(JSON.stringify(b))); D.good=[0,1,2].map(i=>D.good[i]||''); ta.value=D.situation; paintAll(); } } });
+  const tagBox=h('div',{class:'opts',style:'margin:0'});
+  const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
   const p1=h('div',{class:'pg'},h('div',{style:'display:flex;gap:10px;align-items:center;margin-bottom:12px'},h('img',{src:avatar('parent'),alt:'',style:'width:40px;height:40px;border-radius:50%;object-fit:cover'}),h('b',{},pName()),h('span',{style:'flex:1'}),dateIn),
     h('p',{class:'bigq'},t('q1')),ta,
     h('div',{class:'vrow'},micFor(ta),STT.ok()?h('small',{class:'sec'},t('voiceTip')):null),
+    h('p',{class:'tagq'},t('tagsQ')),tagBox,
     VN.canRecord()?recUI:null);
   const moodBox=h('div',{class:'moods'});
   const p2=h('div',{class:'pg'},h('p',{class:'bigq'},t('q2')),moodBox);
@@ -479,14 +483,14 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const pages=[p1,p2,p3,p4]; const track=h('div',{class:'track'},...pages);
   function paintMoods(){ moodBox.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=D.mood===m?'':m;paintMoods();if(D.mood){vib();setTimeout(()=>show(2),260);}}},face(m),tv(MOOD_T,m)))); }
   function paintOpts(){ const mk=(box,map,f)=>box.replaceChildren(...Object.keys(map).map(v=>h('button',{class:'opt press','aria-pressed':String(D[f]===v),onclick:()=>{D[f]=D[f]===v?'':v;paintOpts();}},tv(map,v)))); mk(prBox,PARENT_R,'parentReaction'); mk(trBox,TEEN_R,'teenReaction'); }
-  function paintAll(){ paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); noteIn.value=D.note; paintPlans(); }
+  function paintAll(){ if(!Array.isArray(D.tags)) D.tags=[]; paintTags(); paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); noteIn.value=D.note; paintPlans(); }
   function show(n){ step=Math.max(0,Math.min(N-1,n)); const dir=document.documentElement.dir==='rtl'?1:-1;
     pages.forEach(p=>p.style.transform=`translateX(${dir*step*100}%)`);
     [...prog.children].forEach((x,i)=>x.classList.toggle('on',i<=step));
     titleEl.textContent=t('stepOf',step+1,N); nextB.textContent=step===N-1?t('publish'):t('next');
     if(step===0) setTimeout(()=>ta.focus({preventScroll:true}),360); }
   nextB.addEventListener('click',()=>{ if(step<N-1) show(step+1); else publish(); });
-  function publish(){ const out={situation:D.situation.trim(),mood:D.mood,parentReaction:D.parentReaction,teenReaction:D.teenReaction,good:D.good.map(s=>s.trim()).filter(Boolean).slice(0,3),note:D.note.trim(),applied:D.applied};
+  function publish(){ const out={situation:D.situation.trim(),mood:D.mood,parentReaction:D.parentReaction,teenReaction:D.teenReaction,good:D.good.map(s=>s.trim()).filter(Boolean).slice(0,3),tags:D.tags,note:D.note.trim(),applied:D.applied};
     if(vstate.blob&&!vstate.orig) VN.put(key,{blob:vstate.blob,dur:vstate.dur,at:new Date().toISOString()});
     if(vstate.removed&&!vstate.blob) VN.del(key);
     if(!hasDay(out)&&vstate.blob){ out.note=t('vnote'); }
@@ -499,6 +503,36 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   api.onClose=()=>{ STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
   paintAll(); show(step);
 }
+
+/* ============ mood insights ============ */
+const GOOD_MOODS=['هادئ','متفائل'];
+function insightData(days){
+  const from=days?addDays(todayKey(),1-days):''; const ks=logged().filter(k=>k>=from&&k<=todayKey()&&MOOD_KEY[S.days[k].mood]);
+  const isGood=k=>GOOD_MOODS.includes(S.days[k].mood); const good=ks.filter(isGood).length, n=ks.length, base=n?good/n:0; const F=new Map();
+  const add=(kind,label,k)=>{ const id=kind+'|'+label; const f=F.get(id)||{kind,label,n:0,good:0}; f.n++; if(isGood(k))f.good++; F.set(id,f); };
+  ks.forEach(k=>{ const d=S.days[k]; new Set(d.tags||[]).forEach(x=>add(t('insTag'),tv(TAGS,x),k));
+    if(d.parentReaction) add(t('insMe'),tv(PARENT_R,d.parentReaction),k); if(d.teenReaction) add(t('insTeen'),tv(TEEN_R,d.teenReaction),k);
+    if(d.good.filter(Boolean).length) add('',t('insGoodM'),k); });
+  const fs=[...F.values()].filter(f=>f.n>=3).map(f=>Object.assign(f,{diff:f.good/f.n-base}));
+  return {n,good,enough:n>=7,up:fs.filter(f=>f.diff>=.1).sort((a,b)=>b.diff-a.diff).slice(0,5),down:fs.filter(f=>f.diff<=-.1).sort((a,b)=>a.diff-b.diff).slice(0,5)};
+}
+function openInsights(){
+  let days=30; const body=h('div',{});
+  const name=f=>(f.kind?f.kind+': ':'')+f.label;
+  const row=(f,good)=>{ const v=good?f.good:f.n-f.good; return h('li',{},h('b',{},name(f)),h('div',{class:'insbar','aria-hidden':'true'},h('i',{class:good?'gd':'hd',style:`width:${v/f.n*100}%`})),h('small',{},t(good?'insGoodN':'insHardN',v,f.n))); };
+  const list=(title,img,fs,good)=>h('section',{class:'clay '+(good?'mint':'rose')},h('div',{class:'ch'},h('h2',{},title),art(img)),fs.length?h('ul',{class:'insl'},...fs.map(f=>row(f,good))):h('p',{},t('insNone')));
+  const paint=()=>{ const D=insightData(days), hard=D.n-D.good;
+    const txt=[t('insT'),days?t('insD',days):t('insAll'),t('insGood')+': '+D.good+' · '+t('insHard')+': '+hard,'',t('insWithGood')+':',...(D.up.length?D.up.map(f=>'- '+name(f)+' ('+t('insGoodN',f.good,f.n)+')'):[t('insNone')]),'',t('insWithHard')+':',...(D.down.length?D.down.map(f=>'- '+name(f)+' ('+t('insHardN',f.n-f.good,f.n)+')'):[t('insNone')]),'',t('insNote')].join('\n');
+    body.replaceChildren(h('div',{class:'segs'},...[30,90,0].map(x=>h('button',{'aria-pressed':String(x===days),onclick:()=>{days=x;paint();}},x?t('insD',x):t('insAll')))),
+      ...(D.enough?[
+        h('div',{class:'insum'},h('div',{class:'clay mint'},art('hopeful'),h('b',{},D.good),h('span',{},t('insGood'))),h('div',{class:'clay rose'},art('sad'),h('b',{},hard),h('span',{},t('insHard')))),
+        list(t('insWithGood'),'chart',D.up,true),list(t('insWithHard'),'anger',D.down,false),
+        h('p',{class:'note'},t('insNote')),
+        h('div',{style:'display:grid;gap:8px;margin-top:14px'},h('a',{class:'btn pri full',href:wa(txt),target:'_blank',rel:'noopener'},ic('send'),t('sendWa')),h('button',{class:'btn full',onclick:()=>copyText(txt)},ic('copy'),t('copy')))
+      ]:[h('div',{class:'clay sky insfew'},art('cal'),h('p',{},t('insFew',D.n)))])); };
+  paint(); sheet(t('insT'),body);
+}
+const insightCard=()=>h('button',{class:'clay sky inscard press',onclick:openInsights},art('dist'),h('span',{},h('b',{},t('insT')),h('small',{},t('insS'))));
 
 /* ============ calendar ============ */
 let calMode='month', calY=new Date().getFullYear(), calM=new Date().getMonth();
@@ -534,7 +568,7 @@ function monthView(){
     out.append(h('div',{class:'secttl'},t('moodMonth')),h('div',{class:'bars'},...MOODS.map(m=>h('div',{class:'r'},h('span',{},tv(MOOD_T,m)),h('span',{class:'tr'},h('i',{class:'c-'+MOOD_KEY[m],style:`width:${moods[m]/max*100}%`})),h('b',{},moods[m])))));
     if(goods.length) out.append(h('div',{class:'secttl'},t('bestMoments')),h('ul',{class:'goodlist'},...goods.slice(-6).reverse().map(([k,g])=>h('li',{},ic('sparkle'),h('span',{style:'flex:1'},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
   } else out.append(h('p',{class:'empty',style:'padding:20px'},t('noMonth')));
-  out.append(monthRefl());
+  out.append(insightCard(),monthRefl());
   return out;
 }
 function yearView(){
@@ -560,7 +594,7 @@ function vProfile(){
     : h('div',{class:'empty'},ic(pTab==='grid'?'plus':'heart'),h('b',{},pTab==='grid'?t('noPosts'):t('noSpecial')),h('span',{},pTab==='grid'?t('noPostsSub'):t('noSpecialSub')),pTab==='grid'?h('div',{style:'margin-top:14px'},h('button',{class:'btn pri',onclick:()=>openComposer()},t('newPost'))):null);
   return h('div',{},
     h('div',{class:'prof'},
-      h('div',{class:'prow'},h('div',{class:'duo'},h('img',{class:'a',src:avatar('parent'),alt:''}),h('img',{class:'b',src:avatar('teen'),alt:''})),
+      h('div',{class:'prow'},h('button',{class:'duo press','aria-label':t('avT'),onclick:()=>openAvatar('parent')},h('img',{class:'a',src:avatar('parent'),alt:''}),h('img',{class:'b',src:avatar('teen'),alt:''})),
         h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))),h('div',{},h('b',{style:'display:inline-flex;align-items:center;gap:2px'},art('fire'),streak()),h('span',{},t('streak'))))),
       h('p',{class:'pname'},pName()+' & '+tName()),
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
@@ -572,14 +606,31 @@ function vProfile(){
     grid);
 }
 
+/* ============ characters ============ */
+const AVS=Array.from({length:12},(_,i)=>'img/avatars/a'+(i+1)+'.svg');
+/** Pick a drawn character, a photo or the original drawing. `only` hides the parent/teen switch. */
+function openAvatar(role,onDone,only){
+  const body=h('div',{}); let r=role;
+  const set=v=>{ S.photos[r]=v; save(); paint(); onDone&&onDone(); if(S.onboarded) refreshAll(); };
+  const paint=()=>{
+    const fi=h('input',{type:'file',accept:'image/*',class:'sr'});
+    fi.addEventListener('change',async()=>{ const f=fi.files&&fi.files[0]; if(!f)return; try{ set(await resizePhoto(f)); }catch(e){ toast(t('badFile')); } });
+    body.replaceChildren(
+      only?null:h('div',{class:'segs'},...['parent','teen'].map(x=>h('button',{'aria-pressed':String(x===r),onclick:()=>{r=x;paint();}},x==='teen'?tName():pName()))),
+      h('img',{class:'avbig',src:avatar(r),alt:''}),
+      h('div',{class:'avgrid'},...AVS.map((s,i)=>h('button',{class:'press','aria-label':t('avN',i+1),'aria-pressed':String(S.photos[r]===s),onclick:()=>{vib();set(s);}},h('img',{src:s,alt:'',loading:'lazy'})))),
+      h('div',{class:'avacts'},h('label',{class:'btn'},t('avUp'),fi),h('button',{class:'btn',onclick:()=>set('')},t('avDef'))),
+      h('p',{class:'note'},t('photoNote')));
+  };
+  paint(); sheet(t('avT'),body);
+}
+
 /* ============ settings ============ */
 function resizePhoto(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,420/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.82)); }; img.onerror=rej; img.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
 function openSettings(){
   let api;
   const inp=(val,ph,on,attrs)=>{const x=h('input',Object.assign({class:'inp',placeholder:ph||''},attrs||{}));x.value=val||'';x.addEventListener('change',()=>{on(x.value.trim());save();refreshAll();});return x;};
-  const photo=role=>{ const img=h('img',{src:avatar(role),alt:''}); const fi=h('input',{type:'file',accept:'image/*',class:'sr'});
-    fi.addEventListener('change',async()=>{ const f=fi.files&&fi.files[0]; if(!f)return; try{ S.photos[role]=await resizePhoto(f); img.src=S.photos[role]; save(); refreshAll(); }catch(e){ toast(t('badFile')); } });
-    return h('label',{},img,role==='teen'?tName():pName(),h('span',{class:'link'},t('changePhoto')),fi); };
+  const photo=role=>{ const img=h('img',{src:avatar(role),alt:''}); return h('button',{class:'press',onclick:()=>openAvatar(role,()=>{img.src=avatar(role);},true)},img,role==='teen'?tName():pName(),h('span',{class:'link'},t('avT'))); };
   const segs=(cur,items,on)=>h('div',{class:'segs'},...items.map(([v,l])=>h('button',{'aria-pressed':String(cur===v),onclick:e=>{on(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}},l)));
   const bio=h('textarea',{class:'inp',style:'min-height:70px',maxlength:'150'}); bio.value=lsGet(BIOK,'')||''; bio.addEventListener('change',()=>{lsSet(BIOK,bio.value.trim());refreshAll();});
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
@@ -627,6 +678,7 @@ function openActivity(){
     const fld=(f,l)=>{const x=h('textarea',{class:'inp',style:'min-height:64px'});x.value=w[f];x.addEventListener('change',()=>{w[f]=x.value.trim();S.weeks[mon]=w;save();paint();});return h('label',{class:'fld'},h('span',{},t(l)),x);};
     body.replaceChildren(
       h('div',{class:'segs',style:'margin-bottom:12px'},h('button',{'aria-pressed':String(repWeek===-1),onclick:()=>{repWeek=-1;paint();}},t('prevWeek')),h('button',{'aria-pressed':String(repWeek===0),onclick:()=>{repWeek=0;paint();}},t('thisWeek'))),
+      h('button',{class:'btn full',style:'margin-bottom:12px',onclick:openInsights},art('dist'),t('insT')),
       reportDue()?h('div',{class:'toggle',style:'margin-bottom:12px'},ic('bell'),h('span',{style:'flex:1'},t('repDue'))):null,
       h('p',{class:'sec',style:'margin:0 0 8px'},t('repSub')),
       h('pre',{class:'inp',style:'white-space:pre-wrap;font:inherit;font-size:.86rem;min-height:0;max-height:240px;overflow:auto'},txt),
@@ -663,20 +715,39 @@ function openSOS(sitId){
     h('p',{class:'note',style:'margin-top:12px'},t('safety'))),{onClose:()=>bt.forEach(clearTimeout)});
 }
 
+/* ============ game path ============ */
+const pathNext=()=>PATH.find(id=>!PLAY.done[id]);
+function celebrate(){ if(typeof window.confetti!=='function') return; const o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
+  window.confetti(Object.assign({particleCount:70,spread:75,origin:{x:.5,y:.45}},o)); setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
+function gamePath(){
+  const H=176, X=[50,73,78,56,28,22,44,74,66,50], Y=i=>i*H+48, n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext();
+  const seg=i=>`M${X[i]} ${Y(i)} C${X[i]} ${Y(i)+H/2} ${X[i+1]} ${Y(i+1)-H/2} ${X[i+1]} ${Y(i+1)}`;
+  const lines=PATH.map((id,i)=>`<path d="${seg(i)}" class="${PLAY.done[id]?'on':''}"/>`).join('');
+  const node=(i,kids,cls,on)=>h(on?'button':'div',{class:'pnode '+cls,style:`left:${X[i]}%;top:${i*H}px`,onclick:on||null},...kids);
+  return h('div',{class:'path'},
+    h('div',{class:'pathp'},h('b',{},done===n?t('pathDone'):t('pathN',done,n)),h('div',{class:'insbar'},h('i',{class:'cr',style:`width:${done/n*100}%`})),done===n?null:h('small',{},t('pathHint'))),
+    h('div',{class:'pathb',style:`height:${n*H+130}px`},
+      h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${n*H+130}" preserveAspectRatio="none">${lines}</svg>`}),
+      ...PATH.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
+        return node(i,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
+      node(n,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':''))));
+}
+
 /* ============ games ============ */
 let gCat='all';
 function vGames(){
-  const cats=[['all','catAll'],['talk','catTalk'],['think','catThink'],['feel','catFeel'],['act','catAct'],['calm','catCalm']];
+  const cats=[['all','pathT'],['talk','catTalk'],['think','catThink'],['feel','catFeel'],['act','catAct'],['calm','catCalm']];
   const list=GAMES.filter(g=>gCat==='all'||g.cat===gCat);
   const card=g=>h('button',{class:'gcard press '+g.c+(g.wide?' wide':''),onclick:()=>openGame(g.id)},
     art(g.id), h('div',{style:g.wide?'flex:1':'display:contents'},h('b',{},tx(g.t)),h('small',{},tx(g.d)),
       h('div',{class:'meta'},h('span',{},t(g.who==='together'?'together':g.who==='parent'?'forParent':'forTeen')),h('span',{},g.mins+' '+t('min')))),
     PLAY.done[g.id]?h('span',{class:'done'},ic('check','',3)):null);
-  const sections=gCat==='all'?cats.slice(1).map(([c,l])=>[l,GAMES.filter(g=>g.cat===c)]):[[cats.find(c=>c[0]===gCat)[1],list]];
+  const sections=gCat==='all'?[]:[[cats.find(c=>c[0]===gCat)[1],list]];
   return h('div',{},
     h('div',{class:'ghero'},art('game'),h('div',{},h('b',{},t('gamesT')),h('small',{},t('gamesS'))),h('div',{class:'pts'},h('b',{},PLAY.points),h('small',{},t('points')))),
     badgesRow(),
     h('div',{class:'chipsrow'},...cats.map(([c,l])=>h('button',{class:'chip press','aria-pressed':String(gCat===c),onclick:()=>{gCat=c;render('games');}},t(l)))),
+    gCat==='all'?gamePath():null,
     ...sections.map(([l,gs])=>[h('div',{class:'gsec'},t(l)),h('div',{class:'ggrid'},...gs.map(card))]),
     h('div',{class:'cbt'},h('b',{},t('cbtT')),t('cbtD')));
 }
@@ -688,9 +759,11 @@ function gameShell(g){
   return {api,body,foot};
 }
 function endScreen(sh,g,pts,replay,extra){
-  award(g.id,pts); vib();
-  sh.body.replaceChildren(h('div',{class:'endc'},ic('trophy'),h('h2',{},t('endT')),h('p',{class:'sec'},t('endS',pts)),extra||null));
-  sh.foot.replaceChildren(h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},h('button',{class:'btn',onclick:replay},t('playAgain')),h('button',{class:'btn pri',onclick:()=>sh.api.close()},t('done'))));
+  const first=!PLAY.done[g.id]; award(g.id,pts); vib(); if(first) celebrate(); const nx=pathNext();
+  sh.body.replaceChildren(h('div',{class:'endc'},art(first?'trophy':g.id),h('h2',{},first?t('stageDone'):t('endT')),h('p',{class:'sec'},t('endS',pts)),first?h('p',{class:'sec'},t('pathN',PATH.filter(id=>PLAY.done[id]).length,PATH.length)):null,extra||null));
+  const goNext=first&&nx&&!teenOpen;
+  sh.foot.replaceChildren(h('div',{style:'display:grid;gap:8px'},goNext?h('button',{class:'btn pri full',onclick:()=>{sh.api.close();openGame(nx);}},t('nextStage')):null,
+    h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},h('button',{class:'btn',onclick:replay},t('playAgain')),h('button',{class:'btn'+(goNext?'':' pri'),onclick:()=>sh.api.close()},t('done')))));
 }
 function quiz(g,items,render1){ // generic multiple-choice runner
   const sh=gameShell(g); let i=0, score=0;
@@ -765,7 +838,7 @@ function chartGame(g){
       n>=goal?h('div',{class:'fb'},h('b',{},t('rewardWon')),PLAY.reward||''):null,
       h('label',{class:'fld',style:'margin-top:14px'},h('span',{},t('reward')),reward),
       h('p',{class:'note'},t('chartTip')));
-    sh.foot.replaceChildren(h('button',{class:'btn pri full',onclick:()=>{ if(!PLAY.done.chart){PLAY.done.chart=1;savePlay();} dirty.add('games'); sh.api.close(); }},t('done')));
+    sh.foot.replaceChildren(h('button',{class:'btn pri full',onclick:()=>{ if(!PLAY.done.chart){PLAY.done.chart=1;savePlay();celebrate();} dirty.add('games'); sh.api.close(); }},t('done')));
   }
   paint();
 }
@@ -936,7 +1009,7 @@ function openTeen(){
   const body=h('div',{class:'tbody'}); let editing=false;
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
   const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true'},
-    h('div',{class:'thead'},h('img',{src:avatar('teen'),alt:''}),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
+    h('div',{class:'thead'},h('button',{class:'press','aria-label':t('avT'),onclick:e=>{const i=e.currentTarget.firstChild;openAvatar('teen',()=>{i.src=avatar('teen');},true);}},h('img',{src:avatar('teen'),alt:''})),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
   const paint=()=>{
     const k=todayKey(); const cur=TEEN.days[k];
     const games=['emo','tri','reframe','box','talk'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
@@ -979,7 +1052,7 @@ function talkGame(g){
     card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
     stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+t('swipeHint');
     tabs.replaceChildren(...[0,1,2].map(n=>h('button',{'aria-pressed':String(lv===n),onclick:()=>{lv=n;i=0;show(1);}},t(['lv1','lv2','lv3'][n])))); };
-  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ PLAY.points+=25; PLAY.done.talk=1; savePlay(); toast('+25 '+t('points')); } show(1); };
+  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); toast('+25 '+t('points')); } show(1); };
   nextB.onclick=next;
   sh.body.replaceChildren(tabs,stage,info); sh.foot.replaceChildren(nextB); show(0);
 }
@@ -1006,9 +1079,10 @@ function shareText(title,txt){ sheet(title,h('div',{},h('pre',{class:'inp',style
 /* ============ onboarding ============ */
 function onboarding(){
   const a=h('input',{class:'inp',placeholder:t('parentName'),maxlength:'40'}); const b=h('input',{class:'inp',placeholder:t('teenName'),maxlength:'40'});
+  const oart=h('div',{class:'oart'}); const po=()=>oart.replaceChildren(h('button',{class:'press',onclick:()=>openAvatar('parent',po)},pair(),h('small',{},t('avTap')))); po();
   const langs=h('div',{class:'segs'},...[['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>h('button',{'aria-pressed':String(LANG===v),onclick:()=>{LANG=v;lsSetRaw(LANGK,v);applyLang();boot();}},l)));
   const go1=h('button',{class:'btn brand full',style:'min-height:48px;font-size:1rem',onclick:()=>{S.names.parent=a.value.trim();S.names.teen=b.value.trim();S.onboarded=true;S.startedOn=S.startedOn||todayKey();save();boot();}},t('start'));
-  $('#app').replaceChildren(h('div',{class:'onb'},h('div',{class:'oart'},pair()),h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
+  $('#app').replaceChildren(h('div',{class:'onb'},oart,h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
   $('#tabs').replaceChildren(); $('#tabs').hidden=true;
 }
 

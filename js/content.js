@@ -355,3 +355,25 @@ Object.assign(T,{
   dblHint:['اضغط على القلب لتجعله يومًا مميّزًا','Touchez le cœur pour en faire un jour marquant','Tap the heart to mark a day as special'],
   noSpecialSub:['اضغط على القلب في أي يوم لتضيفه هنا.','Touchez le cœur d’une journée pour l’ajouter ici.','Tap the heart on any day to add it here.']
 });
+
+/* ---------------- game path, mood insights, avatars ---------------- */
+const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
+/** Order of the stages on the game path: calm first, then feelings, thoughts, talk and action. */
+const PATH = ['box','emo','therm','tri','dist','reframe','talk','ps','chart'];
+Object.assign(T,{
+  pathT:['الطريق','Parcours','Path'], pathN:['{0} من {1} مراحل','{0} étapes sur {1}','{0} of {1} stages'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
+  pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
+  pathHint:['كل المراحل مفتوحة. يمكنكم البدء من أي واحدة.','Toutes les étapes sont ouvertes.','Every stage is open. Start anywhere.'],
+  stageDone:['أكملتم المرحلة!','Étape terminée !','Stage complete!'], nextStage:['المرحلة التالية','Étape suivante','Next stage'],
+  tagsQ:['بماذا يتعلق؟','De quoi s’agit-il ?','What was it about?'],
+  insT:['ما الذي يتكرر مع مزاجك؟','Qu’est-ce qui revient avec votre humeur ?','What goes along with your mood?'], insS:['قارن بين الأيام الجيدة والأيام الصعبة','Comparez les bons jours et les jours difficiles','Compare good days and hard days'],
+  insAll:['كل الأيام','Tous les jours','All days'], insD:['{0} يومًا','{0} jours','{0} days'],
+  insGood:['الأيام الجيدة','Bons jours','Good days'], insHard:['الأيام الصعبة','Jours difficiles','Hard days'],
+  insWithGood:['يتكرر مع الأيام الجيدة','Revient les bons jours','Shows up on good days'], insWithHard:['يتكرر مع الأيام الصعبة','Revient les jours difficiles','Shows up on hard days'],
+  insGoodN:['{0} من {1} أيام كانت جيدة','{0} jours sur {1} étaient bons','{0} of {1} days were good'], insHardN:['{0} من {1} أيام كانت صعبة','{0} jours sur {1} étaient difficiles','{0} of {1} days were hard'],
+  insNone:['لا يوجد فرق واضح بعد.','Pas encore de différence nette.','No clear difference yet.'],
+  insFew:['سجّل المزاج في 7 أيام على الأقل لتظهر المقارنة. لديك الآن {0}.','Notez votre humeur au moins 7 jours pour comparer. Vous en avez {0}.','Log your mood on at least 7 days to compare. You have {0}.'],
+  insNote:['الأيام الجيدة: هادئ ومتفائل. الأيام الصعبة: متعب وقلق وغاضب وحزين. يظهر العنصر إذا تكرر 3 مرات على الأقل. هذا تزامن، ولا يعني أنه السبب. ناقشه مع المختص.','Bons jours : calme, optimiste. Jours difficiles : fatigué, anxieux, en colère, triste. Un élément apparaît à partir de 3 fois. C’est une coïncidence dans le temps, pas une cause. Parlez-en au spécialiste.','Good days: calm, hopeful. Hard days: tired, anxious, angry, sad. An item appears after 3 times. This shows what happens together, not what causes it. Discuss it with the specialist.'],
+  insMe:['تصرّفك','Votre réaction','Your reaction'], insTeen:['رد فعل الابن','Réaction de l’ado','Teen’s reaction'], insTag:['الموضوع','Sujet','Topic'], insGoodM:['لحظة جيدة مسجّلة','Un bon moment noté','A good moment logged'],
+  avT:['اختر الشخصية','Choisir un personnage','Choose a character'], avN:['شخصية {0}','Personnage {0}','Character {0}'], avUp:['استعمل صورة من الجهاز','Utiliser une photo','Use a photo'], avDef:['الرسم الأصلي','Dessin d’origine','Original drawing'], avTap:['اضغط لاختيار الشخصيات','Touchez pour choisir les personnages','Tap to choose your characters']
+});

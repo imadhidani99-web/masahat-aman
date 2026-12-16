@@ -16,13 +16,15 @@
 ## الخصوصية
 
 - تُحفظ المعطيات في متصفح المستعمل فقط، وبلا تشفير. لا توجد قاعدة بيانات.
-- يخرج التقرير الأسبوعي من الجهاز فقط عندما يرسله الوالد بنفسه عبر واتساب.
+- يخرج التقرير الأسبوعي وتقرير المزاج من الجهاز فقط عندما يرسلهما الوالد بنفسه عبر واتساب.
 - هذا المستودع عمومي: لا ترفع إليه أبدًا نسخة احتياطية أو اسمًا أو معطيات تلميذ حقيقي.
 
 ## مصادر التصميم
 
 - أفكار الواجهة مقتبسة من [superdesign-prompts](https://github.com/superdesigndev/superdesign-prompts) (رخصة MIT): تصاميم Fintech Wallet وClaymorphism Habit Tracker وBabyBites.
 - الرسومات ثلاثية الأبعاد: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) من Microsoft (رخصة MIT، النص في `img/3d/LICENSE.txt`).
+- الشخصيات: [Open Peeps](https://www.openpeeps.com/) من Pablo Stanley (رخصة CC0 1.0)، مولّدة بواسطة [DiceBear](https://github.com/dicebear/dicebear) ومحفوظة في `img/avatars`.
+- احتفال نهاية اللعبة: [canvas-confetti](https://github.com/catdad/canvas-confetti) (رخصة ISC، النص في `js/vendor/confetti-LICENSE.txt`).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق
