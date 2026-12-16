@@ -104,7 +104,7 @@ function caseView(c) {
     riskCard(c),
     h('section', { class: 'sp-card' }, h('h2', {}, 'دورة التدخل'),
       h('div', { class: 'sp-stages' }, STAGES.map((s, i) => h('button', { class: i < c.stage ? 'past' : '', 'aria-current': i === c.stage ? 'step' : null, onclick: () => { c.stage = i; save(); render(); } }, s)))),
-    notesCard(c), goalCard(c),
+    h('div', { class: 'sp-cols' }, notesCard(c), goalCard(c)),
     h('div', { style: 'margin-top:18px' }, confirmBtn('حذف الحالة', () => { db.cases = db.cases.filter(x => x !== c); openId = null; save(); render(); }))
   ];
 }
@@ -162,6 +162,7 @@ function render() {
   const c = db.cases.find(x => x.id === openId);
   $('#sp').replaceChildren(...(c ? caseView(c) : listView()).flat().filter(Boolean));
 }
-document.documentElement.setAttribute('data-mode', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const theme = (localStorage.getItem('masahat_v3_theme') || '').replace(/"/g, ''); // same choice as the parent app
+document.documentElement.setAttribute('data-mode', theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
 render();
 })();

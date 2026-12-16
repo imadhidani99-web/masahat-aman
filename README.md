@@ -19,6 +19,12 @@
 - يخرج التقرير الأسبوعي من الجهاز فقط عندما يرسله الوالد بنفسه عبر واتساب.
 - هذا المستودع عمومي: لا ترفع إليه أبدًا نسخة احتياطية أو اسمًا أو معطيات تلميذ حقيقي.
 
+## مصادر التصميم
+
+- أفكار الواجهة مقتبسة من [superdesign-prompts](https://github.com/superdesigndev/superdesign-prompts) (رخصة MIT): تصاميم Fintech Wallet وClaymorphism Habit Tracker وBabyBites.
+- الرسومات ثلاثية الأبعاد: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) من Microsoft (رخصة MIT، النص في `img/3d/LICENSE.txt`).
+- الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
+
 ## حدود التطبيق
 
 التطبيق أداة للتنظيم والتواصل، ولا يقدم تشخيصًا ولا علاجًا. عند خطر مباشر: الإسعاف 15، الشرطة 19.

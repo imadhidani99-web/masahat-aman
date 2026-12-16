@@ -58,6 +58,10 @@ const hasDay=d=>!!(d&&(d.situation||d.mood||d.parentReaction||d.teenReaction||(d
 const logged=()=>Object.keys(S.days).filter(k=>hasDay(S.days[k])).sort().reverse();
 const dayIdx=()=>Math.floor(parseKey(todayKey()).getTime()/864e5);
 const pName=()=>S.names.parent||t('parent'); const tName=()=>S.names.teen||t('teen');
+/** 3D artwork: img/3d, Microsoft Fluent Emoji (MIT). */
+const art=(name,cls)=>h('img',{class:'art '+(cls||''),src:'img/3d/'+name+'.png',alt:'',width:'64',height:'64',draggable:'false'});
+const pair=cls=>h('div',{class:'pair '+(cls||'')},h('img',{src:avatar('parent'),alt:''}),h('img',{src:avatar('teen'),alt:''}));
+const face=m=>art(MOOD_KEY[m]||'memo');
 const avatar=r=>S.photos[r]||(r==='teen'?AV_TEEN:AV_PARENT);
 const likes=()=>new Set(lsGet(LIKEK,[]));
 function setLike(k,on){const s=likes();on?s.add(k):s.delete(k);lsSet(LIKEK,[...s]);}
@@ -280,12 +284,12 @@ function renderTop(){
   top.replaceChildren(left,mid,right);
 }
 function renderTabs(){
-  const b=(v,iconOn,iconOff,label)=>h('button',{class:'press','aria-label':label,'aria-current':view===v?'page':null,onclick:()=>go(v)},ic(view===v?iconOn:iconOff,'',view===v?2.3:1.9));
+  const b=(v,iconOn,iconOff,label)=>h('button',{class:'press','aria-current':view===v?'page':null,onclick:()=>go(v)},ic(view===v?iconOn:iconOff,'',view===v?2.1:1.8),h('span',{class:'tl'},label));
   $('#tabs').replaceChildren(h('div',{class:'in'},
     b('home','homeF','home',t('home')), b('cal','calF','cal',t('cal')),
-    h('button',{class:'press plus','aria-label':t('newPost'),onclick:()=>openComposer()},ic('plus')),
+    h('button',{class:'press plus',onclick:()=>openComposer()},ic('plus'),h('span',{class:'tl'},t('newShort'))),
     b('games','gameF','game',t('games')),
-    h('button',{class:'press','aria-label':t('profile'),'aria-current':view==='profile'?'page':null,onclick:()=>go('profile')},h('img',{class:'av',src:avatar('parent'),alt:''}))));
+    h('button',{class:'press','aria-current':view==='profile'?'page':null,onclick:()=>go('profile')},h('img',{class:'av',src:avatar('parent'),alt:''}),h('span',{class:'tl'},t('profile')))));
 }
 
 /* ============ stories ============ */
@@ -307,13 +311,29 @@ function storyList(){
   if(ls.length){const k=ls[di%ls.length];const d=S.days[k];list.push({id:'memory',title:t('memory'),c:'g5',icn:'sparkle',slides:[{bg:'g4',k:fmt(k,{day:'numeric',month:'long',year:'numeric'}),txt:d.situation||d.good[0]||tv(MOOD_T,d.mood),sub:d.good.filter(Boolean).join(' · ')}]});}
   return list;
 }
-function storiesRow(){
-  const sn=seen(); const done=hasDay(S.days[todayKey()]);
-  const own=h('button',{class:'st own press',onclick:()=>done?openOwnStory():openComposer()},
-    h('span',{class:'ringwrap'},h('span',{class:'ring',style:done?'':'background:none;padding:0'},h('span',{},h('img',{src:avatar('parent'),alt:''}))),done?null:h('b',{class:'addb'},'+')),
-    h('span',{class:'lbl'},t('yourDay')));
-  return h('nav',{class:'stories','aria-label':'stories'},own,...storyList().map((s,i)=>h('button',{class:'st press'+(sn.has(s.id)?' seen':''),onclick:()=>openStory(i)},
-    h('span',{class:'ring'},h('span',{class:s.c},ic(s.icn))),h('span',{class:'lbl'},s.title))));
+function quickRow(){
+  const L=storyList(), at=id=>L.findIndex(s=>s.id===id);
+  const tile=(img,label,on)=>h('button',{class:'press',onclick:on},h('span',{class:'qt'},art(img)),h('span',{},label));
+  return h('div',{class:'quick'}, tile('sos',t('sos'),()=>openSOS()), tile('box',t('breathe'),()=>openStory(at('breath'))),
+    tile('game',t('gameOfDay'),()=>openStory(at('game'))), tile('folder',t('plans'),openPlans));
+}
+/** This week, Monday to Sunday: the mood face of each logged day. */
+function weekStrip(){
+  const tk=todayKey(), mon=mondayOf(tk);
+  return h('div',{class:'week'},...[0,1,2,3,4,5,6].map(i=>{ const k=addDays(mon,i), d=S.days[k], has=hasDay(d);
+    return h('button',{class:'press'+(k===tk?' now':''),disabled:k>tk,'aria-label':fmt(k,{weekday:'long',day:'numeric',month:'long'})+(has&&d.mood?' '+tv(MOOD_T,d.mood):''),onclick:()=>has?openDay(k):openComposer(k)},
+      h('small',{},fmt(k,{weekday:LANG==='ar'?'long':'short'}).replace(/^ال/,'')),
+      h('span',{class:'wd'+(has?' has':'')},has&&d.mood?face(d.mood):has?ic('check','',2.6):parseKey(k).getDate())); }));
+}
+function hero(){
+  const done=hasDay(S.days[todayKey()]);
+  return h('section',{class:'hero'},
+    h('div',{class:'hh'},h('div',{},h('p',{class:'hdate'},fmt(todayKey(),{weekday:'long',day:'numeric',month:'long'})),
+      h('h1',{},done?t('heroDone'):t('promptQ',tName()))),pair('hart')),
+    h('div',{class:'glass'},
+      done?null:h('div',{class:'pick'},...MOODS.map(m=>h('button',{class:'press',onclick:()=>openComposer(todayKey(),0,'','',m)},face(m),h('span',{},tv(MOOD_T,m))))),
+      done?weekStrip():null,
+      h('button',{class:'btn hpri full',onclick:()=>done?openDay(todayKey()):openComposer()},done?t('viewDay'):t('logDay'))));
 }
 let SV=null;
 function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.node; SV=null; n.classList.remove('on'); setTimeout(()=>n.remove(),200); document.removeEventListener('keydown',storyKey,true); lock(); dirty.add('home'); if(view==='home'){pos.home=window.scrollY;render('home');window.scrollTo(0,pos.home);} }
@@ -357,34 +377,22 @@ function openStory(start,custom){
 }
 
 /* ============ posts ============ */
-function postMedia(k,d,big){
-  const m=h('div',{class:'media mood-'+(MOOD_KEY[d.mood]||'none')},
-    h('div',{class:'mtext'},h('span',{class:'k'},d.mood?ic(MOOD_IC[d.mood]):null,d.mood?tv(MOOD_T,d.mood):''),h('p',{},d.situation||d.good.filter(Boolean)[0]||d.note||tv(MOOD_T,d.mood)||'—')),big);
-  return m;
-}
 function dayPost(k){
   const d=S.days[k]; let liked=likes().has(k);
-  const big=ic('heart','bigheart'); const media=postMedia(k,d,big);
-  const likeB=h('button',{class:'like press','aria-pressed':String(liked),'aria-label':t('specialDay')},ic('heart','',1.9));
-  const line=h('div',{class:'cap'});
-  const paint=()=>{likeB.setAttribute('aria-pressed',String(liked));line.replaceChildren(liked?h('b',{},t('likedLine')):'');line.hidden=!liked;};
-  const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on)vib();};
-  likeB.addEventListener('click',()=>toggle(!liked));
-  media.addEventListener('dblclick',()=>{toggle(true);big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');});
-  const chips=[]; if(d.parentReaction)chips.push(t('iReacted')+': '+tv(PARENT_R,d.parentReaction)); if(d.teenReaction)chips.push(t('teenTook')+': '+tv(TEEN_R,d.teenReaction)); if(d.applied)chips.push('✓ '+t('appliedPlan')+': '+planLabel(d.applied));
+  const likeB=h('button',{class:'like press','aria-label':t('specialDay'),title:t('specialDay')},ic('heart','',1.9));
+  const paint=()=>likeB.setAttribute('aria-pressed',String(liked));
+  const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on){vib();toast(t('likedLine'));}};
+  likeB.addEventListener('click',()=>toggle(!liked)); paint();
   const goods=d.good.filter(Boolean);
-  paint();
-  return h('article',{class:'post','data-k':k},
-    h('div',{class:'ph'},h('span',{class:'mini'},h('img',{src:avatar('parent'),alt:''})),h('div',{class:'who'},h('b',{},pName()),h('small',{},fmt(k,{weekday:'long',day:'numeric',month:'long'}))),
-      h('button',{class:'more press','aria-label':'…',onclick:()=>postMenu(k)},ic('more'))),
-    media,
-    h('div',{class:'acts'},likeB,h('button',{class:'press','aria-label':t('edit'),onclick:()=>openComposer(k)},ic('comment')),h('button',{class:'press','aria-label':t('shareSp'),onclick:()=>shareDay(k)},ic('send')),h('span',{class:'sp'})),
-    line,
-    VN.has(k)?h('div',{style:'padding:6px 14px 0'},voicePlayer(()=>VN.get(k))):null,
-    (goods.length||d.note)?h('div',{class:'cap'},h('b',{},pName()),' ',goods.length?h('span',{},goods.join(' · ')):null,d.note?h('div',{class:'sec'},d.note):null):null,
-    chips.length?h('div',{class:'cap'},h('div',{class:'chips'},...chips.map(c=>h('span',{},c)))):null,
-    teenLine(k),
-    h('div',{class:'when'},rel(k)));
+  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join('، ')],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
+  return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
+    h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
+      h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
+      likeB,h('button',{class:'more press','aria-label':t('edit')+' / '+t('shareSp'),onclick:()=>postMenu(k)},ic('more'))),
+    d.situation?h('p',{class:'etext'},d.situation):null,
+    facts.length?h('dl',{class:'facts'},...facts.map(([l,v])=>h('div',{},h('dt',{},l),h('dd',{},v)))):null,
+    VN.has(k)?voicePlayer(()=>VN.get(k)):null,
+    teenLine(k));
 }
 function postMenu(k){
   let api; let confirm=false;
@@ -409,47 +417,38 @@ function shareDay(k){
 }
 function copyText(s){ try{ navigator.clipboard.writeText(s).then(()=>toast(t('copied')),()=>toast(t('copied'))); }catch(e){ toast(t('copied')); } }
 function tipPost(){
-  const di=dayIdx(); const sit=SITS[di%SITS.length];
-  const slides=[{k:t('phrase'),p:tx(sit.l),c:'g0'},...sit.say.map(s=>({k:t('sayLike'),p:'«'+tx(s)+'»',c:'g1'})),{k:t('avoid'),p:tx(sit.avoid),c:'g2'}];
-  const count=h('span',{class:'count'},'1/'+slides.length); const dots=h('div',{class:'dots'},...slides.map((_,i)=>h('i',{class:i?'':'on'})));
-  const car=h('div',{class:'car'},...slides.map(s=>h('div',{class:s.c},h('div',{class:'mtext'},h('span',{class:'k'},s.k),h('p',{},s.p)))));
-  car.addEventListener('scroll',()=>{const n=Math.round(Math.abs(car.scrollLeft)/car.clientWidth);count.textContent=(n+1)+'/'+slides.length;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));},{passive:true});
-  const saveB=h('button',{class:'save press','aria-pressed':'false','aria-label':t('copy'),onclick:()=>copyText(slides.slice(1,-1).map(s=>s.p).join('\n'))},ic('copy'));
-  return h('article',{class:'post'},
-    h('div',{class:'ph'},h('span',{class:'mini plain'},h('img',{class:'logo',src:LOGO,alt:''})),h('div',{class:'who'},h('b',{},t('appName')),h('small',{},t('phrase'))),h('button',{class:'more press','aria-label':t('sos'),onclick:()=>openSOS(sit.id)},ic('pulse'))),
-    h('div',{class:'media'},count,car),
-    h('div',{class:'acts'},h('button',{class:'press','aria-label':t('sos'),onclick:()=>openSOS(sit.id)},ic('chat')),h('button',{class:'press','aria-label':t('shareSp'),onclick:()=>{const txt=slides.map(s=>s.k+': '+s.p).join('\n');sheetShare(txt);}},ic('send')),h('span',{class:'sp'}),dots,h('span',{class:'sp'}),saveB),
-    h('div',{class:'cap'},h('b',{},t('appName')),' ',t('situationFor',tx(sit.l)),' ',h('span',{class:'tags'},'#'+tx(sit.l).replace(/\s+/g,'_'))),
-    h('div',{class:'when'},t('today')));
+  const sit=SITS[dayIdx()%SITS.length];
+  return h('section',{class:'clay sky tip'},
+    h('div',{class:'ch'},h('div',{},h('h2',{},t('situationFor',tx(sit.l))),h('p',{class:'lead'},t('sayLike'))),art(sit.id)),
+    ...sit.say.map(s=>h('blockquote',{},h('p',{},tx(s)),h('button',{class:'press','aria-label':t('copy'),title:t('copy'),onclick:()=>copyText(tx(s))},ic('copy')))),
+    h('p',{class:'tavoid'},h('b',{},t('avoid')+': '),tx(sit.avoid)));
 }
-function sheetShare(txt){ sheet(t('copy'),h('div',{},h('pre',{class:'inp',style:'white-space:pre-wrap;font:inherit;min-height:0'},txt),h('button',{class:'btn pri full',style:'margin-top:12px',onclick:()=>copyText(txt)},ic('copy'),t('copy')))); }
 function challengePost(){
   const ch=CHALLENGES[dayIdx()%CHALLENGES.length];
-  return h('article',{class:'post'},
-    h('div',{class:'ph'},h('span',{class:'mini plain'},h('img',{class:'logo',src:LOGO,alt:''})),h('div',{class:'who'},h('b',{},t('appName')),h('small',{},t('challenge')))),
-    h('div',{class:'media g5'},h('div',{class:'mtext'},h('span',{class:'k'},ic('trophy'),t('challenge')),h('p',{},tx(ch)))),
-    h('div',{style:'padding:10px 12px 0'},h('button',{class:'btn pri full',onclick:()=>openComposer(todayKey(),3,tx(ch))},ic('plus'),t('acceptCh'))),
-    h('div',{class:'when'},t('today')));
+  return h('section',{class:'clay butter chal'},h('div',{class:'ch'},h('div',{},h('h2',{},t('challenge')),h('p',{},tx(ch))),art('trophy')),
+    h('button',{class:'btn',onclick:()=>openComposer(todayKey(),3,tx(ch))},t('acceptCh')));
+}
+function homeStats(){
+  const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
+  const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
+  return h('div',{class:'hstats'},s('fire',streak(),t('streak'),'peach'),s('chart',goods,t('goodN'),'mint'));
 }
 function vHome(){
-  const L=logged(); const frag=h('div',{});
-  frag.append(storiesRow());
-  if(!hasDay(S.days[todayKey()])) frag.append(h('div',{class:'prompt'},h('img',{src:avatar('parent'),alt:''}),h('button',{class:'fake press',onclick:()=>openComposer()},t('promptQ',tName())),h('button',{class:'pb press','aria-label':t('newPost'),onclick:()=>openComposer()},ic('plus'))));
-  if(TEEN.days[todayKey()]&&!hasDay(S.days[todayKey()])) frag.append(h('div',{style:'padding:10px 12px;border-bottom:1px solid var(--line)'},h('p',{class:'sec',style:'margin:0 0 6px;font-size:.8rem;font-weight:700'},t('teenToday',tName())),teenLine(todayKey())));
-  frag.append(tipPost());
-  const shown=L.slice(0,feedN);
-  shown.forEach((k,i)=>{ frag.append(dayPost(k)); if(i===1) frag.append(challengePost()); });
-  if(shown.length<2) frag.append(challengePost());
-  if(L.length>feedN){ const s=h('div',{style:'height:40px'}); frag.append(s); const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); feedN+=10; const y=window.scrollY; render('home'); window.scrollTo(0,y);} }); requestAnimationFrame(()=>io.observe(s)); }
-  else frag.append(h('div',{class:'caught'},ic('check'),h('b',{},t('caught')),h('span',{},t('caughtSub'))));
-  return frag;
+  const L=logged(), shown=L.slice(0,feedN), done=hasDay(S.days[todayKey()]);
+  const body=h('div',{class:'hbody'},quickRow());
+  if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
+  if(TEEN.days[todayKey()]&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
+  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost());
+  if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
+    L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
+  return h('div',{},hero(),body);
 }
 let feedN=10;
 
 /* ============ composer ============ */
-function openComposer(k,startStep,prefillGood,prefillPlan){
+function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],note:'',applied:''},JSON.parse(JSON.stringify(base)));
-  if(prefillPlan) D.applied=prefillPlan; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
+  if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
   const nextB=h('button',{class:'nx press'}); const titleEl=h('div',{class:'t'});
@@ -478,7 +477,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan){
   const p4=h('div',{class:'pg'},h('p',{class:'bigq'},t('q4')),h('div',{style:'display:grid;gap:8px;margin-bottom:16px'},...goodIns),
     h('label',{class:'fld'},h('span',{},t('note')),noteIn,h('div',{class:'vrow',style:'margin-top:8px'},micFor(noteIn))),h('p',{class:'bigq',style:'font-size:1.05rem'},t('planQ')),planBox);
   const pages=[p1,p2,p3,p4]; const track=h('div',{class:'track'},...pages);
-  function paintMoods(){ moodBox.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=D.mood===m?'':m;paintMoods();if(D.mood){vib();setTimeout(()=>show(2),260);}}},ic(MOOD_IC[m],'',1.7),tv(MOOD_T,m)))); }
+  function paintMoods(){ moodBox.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=D.mood===m?'':m;paintMoods();if(D.mood){vib();setTimeout(()=>show(2),260);}}},face(m),tv(MOOD_T,m)))); }
   function paintOpts(){ const mk=(box,map,f)=>box.replaceChildren(...Object.keys(map).map(v=>h('button',{class:'opt press','aria-pressed':String(D[f]===v),onclick:()=>{D[f]=D[f]===v?'':v;paintOpts();}},tv(map,v)))); mk(prBox,PARENT_R,'parentReaction'); mk(trBox,TEEN_R,'teenReaction'); }
   function paintAll(){ paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); noteIn.value=D.note; paintPlans(); }
   function show(n){ step=Math.max(0,Math.min(N-1,n)); const dir=document.documentElement.dir==='rtl'?1:-1;
@@ -522,9 +521,9 @@ function monthView(){
   for(let i=0;i<off;i++) grid.append(h('span',{class:'cell empty'}));
   const mk=[];
   for(let d=1;d<=days;d++){ const k=`${calY}-${pad(calM+1)}-${pad(d)}`; const D=S.days[k]; const has=hasDay(D); if(has)mk.push(k);
-    const cls='cell press'+(has?' logged c-'+(MOOD_KEY[D.mood]||'none'):'')+(k===tk?' today':'')+(k>tk?' future':'');
+    const cls='cell press'+(has?' logged mood-'+(MOOD_KEY[D.mood]||'none'):'')+(k===tk?' today':'')+(k>tk?' future':'');
     grid.append(h('button',{class:cls,disabled:k>tk?true:null,'aria-label':fmt(k,{weekday:'long',day:'numeric',month:'long'}),onclick:()=>has?openDay(k):openComposer(k)},
-      h('span',{},d), has&&D.mood?ic(MOOD_IC[D.mood],'md',2):null, lk.has(k)?ic('heart','hr'):null, has&&D.good.filter(Boolean).length?h('i',{class:'gd'}):null, TEEN.days[k]?h('i',{class:'tdt',title:tName()}):null)); }
+      h('span',{},d), has&&D.mood?face(D.mood):null, lk.has(k)?ic('heart','hr'):null, has&&D.good.filter(Boolean).length?h('i',{class:'gd'}):null, TEEN.days[k]?h('i',{class:'tdt',title:tName()}):null)); }
   let sx=null; grid.addEventListener('pointerdown',e=>{sx=e.clientX;}); grid.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>70){ const rtl=document.documentElement.dir==='rtl'; mv(((dx<0)!==rtl)?1:-1);} });
   const moods={}; MOODS.forEach(m=>moods[m]=0); let goods=[]; mk.forEach(k=>{const D=S.days[k]; if(moods[D.mood]!=null)moods[D.mood]++; D.good.filter(Boolean).forEach(g=>goods.push([k,g]));});
   const max=Math.max(1,...Object.values(moods));
@@ -557,16 +556,16 @@ function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
   const grid=list.length?h('div',{class:'pgrid'},...list.map(k=>{const d=S.days[k];const dt=parseKey(k);return h('button',{class:'tile press mood-'+(MOOD_KEY[d.mood]||'none'),onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})},
-      h('span',{class:'d'},dt.getDate(),h('small',{},dt.toLocaleDateString(loc(),{calendar:'gregory',month:'short'}))),d.situation?h('span',{class:'x'},d.situation):null,d.mood?ic(MOOD_IC[d.mood],'md',2):null,lk.has(k)?ic('heart','hr'):null);}))
+      h('span',{class:'d'},dt.getDate(),h('small',{},dt.toLocaleDateString(loc(),{calendar:'gregory',month:'short'}))),d.situation?h('span',{class:'x'},d.situation):null,d.mood?face(d.mood):null,lk.has(k)?ic('heart','hr'):null);}))
     : h('div',{class:'empty'},ic(pTab==='grid'?'plus':'heart'),h('b',{},pTab==='grid'?t('noPosts'):t('noSpecial')),h('span',{},pTab==='grid'?t('noPostsSub'):t('noSpecialSub')),pTab==='grid'?h('div',{style:'margin-top:14px'},h('button',{class:'btn pri',onclick:()=>openComposer()},t('newPost'))):null);
   return h('div',{},
     h('div',{class:'prof'},
       h('div',{class:'prow'},h('div',{class:'duo'},h('img',{class:'a',src:avatar('parent'),alt:''}),h('img',{class:'b',src:avatar('teen'),alt:''})),
-        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))),h('div',{},h('b',{style:'display:inline-flex;align-items:center;gap:2px'},ic('flame','',2.2),streak()),h('span',{},t('streak'))))),
+        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))),h('div',{},h('b',{style:'display:inline-flex;align-items:center;gap:2px'},art('fire'),streak()),h('span',{},t('streak'))))),
       h('p',{class:'pname'},pName()+' & '+tName()),
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
-    h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},h('span',{class:'g5'},ic('report'))),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},h('span',{class:s.c},ic('chat'))),h('span',{},tx(s.l))))),
+    h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),
@@ -670,12 +669,12 @@ function vGames(){
   const cats=[['all','catAll'],['talk','catTalk'],['think','catThink'],['feel','catFeel'],['act','catAct'],['calm','catCalm']];
   const list=GAMES.filter(g=>gCat==='all'||g.cat===gCat);
   const card=g=>h('button',{class:'gcard press '+g.c+(g.wide?' wide':''),onclick:()=>openGame(g.id)},
-    ic(g.ic,'',1.8), h('div',{style:g.wide?'flex:1':'display:contents'},h('b',{},tx(g.t)),h('small',{},tx(g.d)),
+    art(g.id), h('div',{style:g.wide?'flex:1':'display:contents'},h('b',{},tx(g.t)),h('small',{},tx(g.d)),
       h('div',{class:'meta'},h('span',{},t(g.who==='together'?'together':g.who==='parent'?'forParent':'forTeen')),h('span',{},g.mins+' '+t('min')))),
     PLAY.done[g.id]?h('span',{class:'done'},ic('check','',3)):null);
   const sections=gCat==='all'?cats.slice(1).map(([c,l])=>[l,GAMES.filter(g=>g.cat===c)]):[[cats.find(c=>c[0]===gCat)[1],list]];
   return h('div',{},
-    h('div',{class:'ghero'},ic('game'),h('div',{},h('b',{},t('gamesT')),h('small',{},t('gamesS'))),h('div',{class:'pts'},h('b',{},PLAY.points),h('small',{},t('points')))),
+    h('div',{class:'ghero'},art('game'),h('div',{},h('b',{},t('gamesT')),h('small',{},t('gamesS'))),h('div',{class:'pts'},h('b',{},PLAY.points),h('small',{},t('points')))),
     badgesRow(),
     h('div',{class:'chipsrow'},...cats.map(([c,l])=>h('button',{class:'chip press','aria-pressed':String(gCat===c),onclick:()=>{gCat=c;render('games');}},t(l)))),
     ...sections.map(([l,gs])=>[h('div',{class:'gsec'},t(l)),h('div',{class:'ggrid'},...gs.map(card))]),
@@ -879,7 +878,7 @@ function openSearch(){
     const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,d.note,...d.good,planLabel(d.applied)].join(' ')).includes(q);});
     res.replaceChildren(h('p',{class:'sec',style:'margin:4px 0 8px;font-size:.8rem'},L.length?t('results',L.length):t('noResults')),
       ...L.slice(0,60).map(k=>{const d=S.days[k];return h('button',{class:'srow press',onclick:()=>{sh.close();setTimeout(()=>openDay(k),200);}},
-        h('span',{class:'sq mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?ic(MOOD_IC[d.mood],'',2):null),
+        h('span',{class:'sq mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):null),
         h('span',{style:'flex:1;min-width:0'},h('b',{},fmt(k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('small',{},d.situation||d.good.filter(Boolean).join(' · ')||d.note||'—')));}));
   };
   inp.addEventListener('input',paint);
@@ -918,8 +917,8 @@ function setupPin(onDone){
 
 /* ============ badges ============ */
 function badgeList(){ const ids=Object.keys(PLAY.done);
-  return [['b1','star',ids.length>=1],['b2','trophy',GAMES.every(g=>PLAY.done[g.id])],['b3','sparkle',PLAY.points>=100],['b4','flame',streak()>=7],['b5','cal',logged().length>=30]]; }
-function badgesRow(){ return h('div',{class:'badges'},...badgeList().map(([l,i,on])=>h('div',{class:'bdg'+(on?' on':'')},h('span',{},ic(i,'',2)),h('small',{},t(l))))); }
+  return [['b1','medal',ids.length>=1],['b2','trophy',GAMES.every(g=>PLAY.done[g.id])],['b3','gem',PLAY.points>=100],['b4','fire',streak()>=7],['b5','cal',logged().length>=30]]; }
+function badgesRow(){ return h('div',{class:'badges'},...badgeList().map(([l,i,on])=>h('div',{class:'bdg'+(on?' on':'')},h('span',{},art(i)),h('small',{},t(l))))); }
 
 
 /* ============ teen mode ============ */
@@ -941,9 +940,9 @@ function openTeen(){
   const paint=()=>{
     const k=todayKey(); const cur=TEEN.days[k];
     const games=['emo','tri','reframe','box','talk'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
-    const gamesEl=h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},ic(g.ic,'',1.8),h('b',{},tx(g.t))))));
+    const gamesEl=h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},art(g.id),h('b',{},tx(g.t))))));
     if(cur&&!editing){
-      body.replaceChildren(h('div',{class:'tdone mood-'+(MOOD_KEY[cur.mood]||'none')},cur.mood?ic(MOOD_IC[cur.mood],'',1.6):ic('check'),h('b',{},t('tSent')),
+      body.replaceChildren(h('div',{class:'tdone mood-'+(MOOD_KEY[cur.mood]||'none')},cur.mood?face(cur.mood):ic('check'),h('b',{},t('tSent')),
           h('span',{},[cur.mood?tv(MOOD_T,cur.mood):'',cur.need?tv(NEEDS,cur.need):''].filter(Boolean).join(' · ')),
           h('small',{style:'display:flex;align-items:center;gap:4px'},ic('flame'),t('tStreak',teenStreak()))),
         h('button',{class:'btn full',style:'margin-top:10px',onclick:()=>{editing=true;paint();}},ic('edit'),t('tAgain')),gamesEl);
@@ -951,7 +950,7 @@ function openTeen(){
     }
     const D=Object.assign({mood:'',need:'',msg:'',priv:false},cur||{});
     const moods=h('div',{class:'moods'}); const needs=h('div',{class:'opts'});
-    const pm=()=>moods.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=m;vib();pm();}},ic(MOOD_IC[m],'',1.7),tv(MOOD_T,m))));
+    const pm=()=>moods.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=m;vib();pm();}},face(m),tv(MOOD_T,m))));
     const pn=()=>needs.replaceChildren(...Object.keys(NEEDS).map(n=>h('button',{class:'opt press','aria-pressed':String(D.need===n),onclick:()=>{D.need=D.need===n?'':n;pn();}},tv(NEEDS,n))));
     const ta=h('textarea',{class:'inp',style:'min-height:90px',placeholder:t('tq3ph'),maxlength:'400'}); ta.value=D.msg; ta.addEventListener('input',()=>D.msg=ta.value); const tmic=micFor(ta);
     const sw=h('button',{class:'sw',role:'switch','aria-checked':String(!!D.priv),'aria-label':t('priv'),onclick:()=>{D.priv=!D.priv;sw.setAttribute('aria-checked',String(D.priv));}});
@@ -1009,13 +1008,13 @@ function onboarding(){
   const a=h('input',{class:'inp',placeholder:t('parentName'),maxlength:'40'}); const b=h('input',{class:'inp',placeholder:t('teenName'),maxlength:'40'});
   const langs=h('div',{class:'segs'},...[['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>h('button',{'aria-pressed':String(LANG===v),onclick:()=>{LANG=v;lsSetRaw(LANGK,v);applyLang();boot();}},l)));
   const go1=h('button',{class:'btn brand full',style:'min-height:48px;font-size:1rem',onclick:()=>{S.names.parent=a.value.trim();S.names.teen=b.value.trim();S.onboarded=true;S.startedOn=S.startedOn||todayKey();save();boot();}},t('start'));
-  $('#app').replaceChildren(h('div',{class:'onb'},h('img',{class:'logo',src:LOGO,alt:''}),h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
+  $('#app').replaceChildren(h('div',{class:'onb'},h('div',{class:'oart'},pair()),h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
   $('#tabs').replaceChildren(); $('#tabs').hidden=true;
 }
 
 /* ============ boot ============ */
 function applyLang(){ const r=document.documentElement; r.lang=LANG; r.dir=LANG==='ar'?'rtl':'ltr'; document.title=t('appName')+' | '+t('tagline'); }
-function applyTheme(){ const dark=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-mode',dark?'dark':'light'); const m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',dark?'#0C1014':'#FFFFFF'); }
+function applyTheme(){ const dark=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-mode',dark?'dark':'light'); const m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',dark?'#0C3742':'#0F4C5C'); }
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme); }catch(e){}
 function boot(){
   applyLang(); applyTheme();
