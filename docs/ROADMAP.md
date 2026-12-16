@@ -6,9 +6,9 @@ This file is public: never write real names, phone numbers, emails or family dat
 ## Items
 
 ### A. Games
-- [ ] A1. Research: search GitHub for open-source mini-games and social-emotional learning games in plain JS/HTML/CSS that suit a parent and a teenager. List 8 to 12 candidates in `docs/GAMES.md` with link, licence, what it teaches, and whether to adapt the idea or reuse the code. Choose the best 5.
-- [ ] A2. Build new game 1 from that list, in the living style, in Arabic, French and English, and add it to the path.
-- [ ] A3. Build new game 2 (a two-player one that parent and teen play on one phone).
+- [x] A1. Research: search GitHub for open-source mini-games and social-emotional learning games in plain JS/HTML/CSS that suit a parent and a teenager. List 8 to 12 candidates in `docs/GAMES.md` with link, licence, what it teaches, and whether to adapt the idea or reuse the code. Choose the best 5.
+- [x] A2. Build new game 1 from that list, in the living style, in Arabic, French and English, and add it to the path.
+- [x] A3. Build new game 2 (a two-player one that parent and teen play on one phone).
 - [ ] A4. Build new game 3 (short, physical or drawing based, with touch and motion).
 - [ ] A5. Build new games 4 and 5.
 - [ ] A6. Join the games into one journey: chapters on the path, a story thread, rewards that unlock characters or sky colours. Every game stays open to play at any time.

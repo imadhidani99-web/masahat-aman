@@ -343,7 +343,7 @@ function moodNodes(){ let busy=false;
 function weekNodes(){ const tk=todayKey(), mon=mondayOf(tk);
   return [0,1,2,3,4,5,6].map(i=>{ const k=addDays(mon,i), d=S.days[k], has=hasDay(d);
     return h('button',{class:'press'+(k===tk?' now':'')+(has&&d.mood?' n-'+MOOD_KEY[d.mood]:''),disabled:k>tk,'aria-label':fmt(k,{weekday:'long',day:'numeric',month:'long'})+(has&&d.mood?' '+tv(MOOD_T,d.mood):''),onclick:()=>has?openDay(k):openComposer(k)},
-      h('span',{class:'bub wkd'},has&&d.mood?face(d.mood):has?ic('check','',2.6):parseKey(k).getDate()),h('span',{},fmt(k,{weekday:LANG==='ar'?'long':'short'}).replace(/^Ø§Ù„/,''))); }); }
+      h('span',{class:'bub wkd'},has&&d.mood?face(d.mood):has?ic('check','',2.6):parseKey(k).getDate()),h('span',{},fmt(k,{weekday:LANG==='ar'?'long':'short'}).replace(/^ال/,''))); }); }
 function hero(){
   const done=hasDay(S.days[todayKey()]);
   return h('section',{class:'hero'},h('p',{class:'hdate'},fmt(todayKey(),{weekday:'long',day:'numeric',month:'long'})),
@@ -735,7 +735,7 @@ const pathNext=()=>PATH.find(id=>!PLAY.done[id]);
 function celebrate(){ if(typeof window.confetti!=='function') return; const o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
   window.confetti(Object.assign({particleCount:70,spread:75,origin:{x:.5,y:.45}},o)); setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
 function gamePath(){
-  const H=176, X=[50,73,78,56,28,22,44,74,66,50], Y=i=>i*H+48, n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext();
+  const H=176, X=PATH.concat('').map((_,i)=>Math.round(50+27*Math.sin(i*.95))), Y=i=>i*H+48, n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext();
   const seg=i=>`M${X[i]} ${Y(i)} C${X[i]} ${Y(i)+H/2} ${X[i+1]} ${Y(i+1)-H/2} ${X[i+1]} ${Y(i+1)}`;
   const lines=PATH.map((id,i)=>`<path d="${seg(i)}" class="${PLAY.done[id]?'on':''}${i===Math.max(0,PATH.indexOf(nx)-1)&&nx?' cur':''}"/>`).join('');
   const node=(i,kids,cls,on)=>h(on?'button':'div',{class:'pnode '+cls,style:`left:${X[i]}%;top:${i*H}px`,onclick:on||null},...kids);
@@ -810,7 +810,10 @@ function openGame(id){
   if(id==='ps') return psGame(g);
   if(id==='box') return boxGame(g);
   if(id==='talk') return talkGame(g);
+  if(PLAYS[id]) return PLAYS[id](KIT,g);
 }
+/** What the games in js/games.js may use. shell(g,leave) runs leave() when the game closes. */
+const KIT={h,t,tx,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
 function thermGame(g){
   const sh=gameShell(g); const st={emo:null,before:5,cope:null,after:5}; let stp=0;
   const therm=v=>h('div',{class:'therm'},...Array.from({length:11},(_,i)=>h('i',{style:`height:${12+i*8}%;background:${i<=v?(i<4?'#2E9E6B':i<7?'#E6A23A':'#D9502F'):'var(--chip)'}`})));

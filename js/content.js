@@ -359,7 +359,7 @@ Object.assign(T,{
 /* ---------------- game path, mood insights, avatars ---------------- */
 const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
 /** Order of the stages on the game path: calm first, then feelings, thoughts, talk and action. */
-const PATH = ['box','emo','therm','tri','dist','reframe','talk','ps','chart'];
+const PATH = ['box','emo','therm','tri','dist','reframe','under','wave','talk','ps','chart'];
 Object.assign(T,{
   pathT:['الطريق','Parcours','Path'], pathN:['{0} من {1} مراحل','{0} étapes sur {1}','{0} of {1} stages'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
   pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
@@ -377,3 +377,55 @@ Object.assign(T,{
   insMe:['تصرّفك','Votre réaction','Your reaction'], insTeen:['رد فعل الابن','Réaction de l’ado','Teen’s reaction'], insTag:['الموضوع','Sujet','Topic'], insGoodM:['لحظة جيدة مسجّلة','Un bon moment noté','A good moment logged'],
   avT:['اختر الشخصية','Choisir un personnage','Choose a character'], avN:['شخصية {0}','Personnage {0}','Character {0}'], avUp:['استعمل صورة من الجهاز','Utiliser une photo','Use a photo'], avDef:['الرسم الأصلي','Dessin d’origine','Original drawing'], avTap:['اضغط لاختيار الشخصيات','Touchez pour choisir les personnages','Tap to choose your characters']
 });
+
+/* ---------------- new games: ideas and sources in docs/GAMES.md ---------------- */
+GAMES.push(
+ {id:'under',cat:'think',c:'g1',ic:'sparkle',who:'together',mins:4,t:{ar:'ما وراء الكلام',fr:'Derrière les mots',en:'Behind the words'},d:{ar:'صِلوا كل جملة قاسية بالحاجة التي قد تكون وراءها.',fr:'Relier une phrase dure au besoin qui se cache peut-être derrière.',en:'Join a hard sentence to the need that may be behind it.'}},
+ {id:'wave',cat:'talk',c:'g0',ic:'pulse',who:'together',mins:8,t:{ar:'على الموجة نفسها',fr:'Sur la même longueur d’onde',en:'Same wavelength'},d:{ar:'ضع المؤشر سرًا، ودع الآخر يخمّن أين أنت.',fr:'Placez l’aiguille en secret, l’autre devine où vous êtes.',en:'Place the needle in secret and let the other guess where you are.'}}
+);
+Object.assign(T,{
+  unHow:['اسحب خطًا بين الجملة وما قد يكون وراءها','Tracez une ligne entre la phrase et ce qu’elle cache peut-être','Draw a line from the words to what may be behind them'],
+  unSaid:['ما يُقال','Ce qu’on dit','What is said'], unNeed:['ما قد يكون وراءه','Derrière, peut-être','Maybe behind it'],
+  unSky:['السماء {0} من {1}','Ciel {0} sur {1}','Sky {0} of {1}'], unNot:['ليست هذه. بماذا قد يشعر من يقول هذه الجملة؟','Pas celle-ci. Que ressent peut-être la personne qui dit cela ?','Not this one. What might the person saying this be feeling?'],
+  unYes:['نعم، ربما. اسأله لتتأكد.','Oui, peut-être. Posez la question pour être sûr.','Yes, maybe. Ask them to be sure.'], unFull:['اكتملت السماء. أي جملة تسمعونها في بيتكم؟','Le ciel est complet. Laquelle entendez-vous chez vous ?','The sky is complete. Which one do you hear at home?'],
+  unPick:['اختر جملة تقولها اليوم بدل الكلام القاسي','Choisissez une phrase à dire aujourd’hui','Choose one sentence to say today'],
+  unPicked:['قلها اليوم بصوتك، وبهدوء.','Dites-la aujourd’hui, calmement.','Say it out loud today, calmly.'],
+  wvTurn:['الدور {0} من {1}','Tour {0} sur {1}','Round {0} of {1}'], wvSet:['{0}، أين أنت؟ ضع المؤشر ولا تُرِه لأحد.','{0}, où êtes-vous ? Placez l’aiguille en secret.','{0}, where are you? Place the needle in secret.'],
+  wvHide:['أخفِ جوابي','Cacher ma réponse','Hide my answer'], wvPass:['أعطِ الهاتف لـ{0}','Passez le téléphone : {0}','Give the phone to {0}'], wvPassS:['الجواب مخفي الآن.','La réponse est cachée.','The answer is hidden now.'],
+  wvHave:['الهاتف معي','J’ai le téléphone','I have the phone'], wvGuess:['{1}، أين مؤشر {0}؟','{1}, où est l’aiguille de {0} ?','{1}, where is {0}’s needle?'], wvLock:['هذا تخميني','C’est ma réponse','That is my guess'],
+  wvR0:['على الموجة نفسها تمامًا!','Exactement la même onde !','Exactly the same wavelength!'], wvR1:['قريب جدًا','Tout près','Very close'], wvR2:['ليس بعيدًا','Pas loin','Not far'], wvR3:['مفاجأة! اكتشفت شيئًا جديدًا','Surprise ! Une chose nouvelle à découvrir','Surprise! You found out something new'],
+  wvAsk:['اسأل {0}: ما الذي جعلك تختار هذا المكان؟','Demandez à {0} : pourquoi cet endroit ?','Ask {0}: what made you choose this spot?'], wvMe:['جواب {0}','Réponse de {0}','{0}’s answer'], wvIt:['تخمين {0}','Estimation de {0}','{0}’s guess'],
+  wvTalk:['تكلّموا عن هذه أكثر','Parlez davantage de celle-ci','Talk more about this one'], wvDial:['المؤشر','Aiguille','Needle']
+});
+/** s: what is said, n: the need that may be behind it. Teens and parents both appear. */
+const UNDER = [
+ {s:{ar:'لا أحد يفهمني!',fr:'Personne ne me comprend !',en:'Nobody understands me!'},n:{ar:'اسمعني قبل أن تنصحني',fr:'Écoute-moi avant de me conseiller',en:'Listen to me before you advise me'}},
+ {s:{ar:'المدرسة كلها بلا فائدة',fr:'L’école ne sert à rien',en:'School is useless'},n:{ar:'أنا متأخر في الدروس وأخاف أن أفشل',fr:'J’ai du retard et j’ai peur d’échouer',en:'I am behind and afraid of failing'}},
+ {s:{ar:'اتركوني وحدي!',fr:'Laissez-moi tranquille !',en:'Leave me alone!'},n:{ar:'أحتاج وقتًا لأهدأ، ثم نتكلم',fr:'J’ai besoin de me calmer, puis on parle',en:'I need time to calm down, then we talk'}},
+ {s:{ar:'كل أصدقائي مسموح لهم إلا أنا',fr:'Tous mes amis ont le droit, sauf moi',en:'All my friends are allowed except me'},n:{ar:'ثقوا بي أكثر، ولو بخطوة صغيرة',fr:'Faites-moi un peu plus confiance',en:'Trust me a little more'}},
+ {s:{ar:'لماذا تقارنونني بغيري؟',fr:'Pourquoi me comparer aux autres ?',en:'Why do you compare me to others?'},n:{ar:'أريد أن تروا ما أنجح فيه',fr:'Je veux que vous voyiez mes réussites',en:'I want you to see what I do well'}},
+ {s:{ar:'لا تدخلوا غرفتي!',fr:'N’entrez pas dans ma chambre !',en:'Stay out of my room!'},n:{ar:'أحتاج خصوصية واحترامًا',fr:'J’ai besoin d’intimité et de respect',en:'I need privacy and respect'}},
+ {s:{ar:'الكل ضحك عليّ، لن أذهب غدًا',fr:'Tout le monde a ri, je n’irai pas demain',en:'Everyone laughed, I’m not going tomorrow'},n:{ar:'شعرت بالإحراج وأريد من يقف معي',fr:'J’ai eu honte et je veux du soutien',en:'I felt embarrassed and want someone on my side'}},
+ {s:{ar:'أين كنت كل هذا الوقت؟!',fr:'Où étais-tu tout ce temps ?!',en:'Where have you been all this time?!'},n:{ar:'خفت عليك',fr:'J’ai eu peur pour toi',en:'I was scared for you'}},
+ {s:{ar:'أنت دائمًا على الهاتف!',fr:'Tu es toujours sur ton téléphone !',en:'You are always on your phone!'},n:{ar:'اشتقت إلى وقتنا معًا',fr:'Nos moments ensemble me manquent',en:'I miss our time together'}},
+ {s:{ar:'أنا من يفعل كل شيء في هذا البيت!',fr:'C’est moi qui fais tout ici !',en:'I do everything in this house!'},n:{ar:'أنا متعب وأحتاج مساعدة',fr:'Je suis à bout et j’ai besoin d’aide',en:'I am worn out and need help'}},
+ {s:{ar:'لا ترفع صوتك عليّ!',fr:'Ne me parle pas sur ce ton !',en:'Don’t raise your voice at me!'},n:{ar:'جرحتني طريقة الكلام',fr:'Le ton m’a fait mal',en:'The way you spoke hurt me'}},
+ {s:{ar:'مع من كنت تتكلم؟ أرني!',fr:'Tu parlais à qui ? Montre !',en:'Who were you talking to? Show me!'},n:{ar:'أخاف أن يؤذيك أحد على الإنترنت',fr:'J’ai peur qu’on te fasse du mal en ligne',en:'I worry someone online could hurt you'}}
+];
+/** Two ends of a line: each player says where they are. */
+const WAVE = [
+ {q:{ar:'عندما أغضب',fr:'Quand je suis en colère',en:'When I am angry'},a:{ar:'أريد أن أبقى وحدي',fr:'Je veux être seul·e',en:'I want to be alone'},b:{ar:'أريد من يسمعني',fr:'Je veux qu’on m’écoute',en:'I want someone to listen'}},
+ {q:{ar:'يوم عطلة مثالي',fr:'Un jour de repos idéal',en:'A perfect day off'},a:{ar:'في البيت',fr:'À la maison',en:'At home'},b:{ar:'في الخارج',fr:'Dehors',en:'Outside'}},
+ {q:{ar:'المفاجآت',fr:'Les surprises',en:'Surprises'},a:{ar:'تزعجني',fr:'Elles me dérangent',en:'They bother me'},b:{ar:'أحبها كثيرًا',fr:'Je les adore',en:'I love them'}},
+ {q:{ar:'عندما أخطئ',fr:'Quand je me trompe',en:'When I make a mistake'},a:{ar:'أعترف فورًا',fr:'Je le dis tout de suite',en:'I say so right away'},b:{ar:'أحتاج وقتًا',fr:'Il me faut du temps',en:'I need time'}},
+ {q:{ar:'في الصباح الباكر',fr:'Tôt le matin',en:'Early in the morning'},a:{ar:'لا تكلموني',fr:'Ne me parlez pas',en:'Don’t talk to me'},b:{ar:'نشيط وكثير الكلام',fr:'En forme et bavard·e',en:'Awake and chatty'}},
+ {q:{ar:'المزاح عني أمام الآخرين',fr:'Les blagues sur moi devant les autres',en:'Jokes about me in front of others'},a:{ar:'يضايقني',fr:'Ça me gêne',en:'It bothers me'},b:{ar:'يضحكني',fr:'Ça me fait rire',en:'It makes me laugh'}},
+ {q:{ar:'عندما أحزن',fr:'Quand je suis triste',en:'When I am sad'},a:{ar:'أخفي ذلك',fr:'Je le cache',en:'I hide it'},b:{ar:'أقول ذلك',fr:'Je le dis',en:'I say it'}},
+ {q:{ar:'القرارات',fr:'Les décisions',en:'Decisions'},a:{ar:'أقرر بسرعة',fr:'Je décide vite',en:'I decide fast'},b:{ar:'أفكر طويلًا',fr:'Je réfléchis longtemps',en:'I think for a long time'}},
+ {q:{ar:'عندما أنجح في شيء',fr:'Quand je réussis quelque chose',en:'When I do something well'},a:{ar:'كلمة بيننا تكفيني',fr:'Un mot entre nous me suffit',en:'A quiet word is enough'},b:{ar:'احتفلوا بي أمام الجميع',fr:'Fêtez-moi devant tout le monde',en:'Celebrate me in front of everyone'}},
+ {q:{ar:'الضغط هذا الأسبوع',fr:'La pression cette semaine',en:'Pressure this week'},a:{ar:'خفيف',fr:'Légère',en:'Light'},b:{ar:'ثقيل جدًا',fr:'Très lourde',en:'Very heavy'}},
+ {q:{ar:'الكلام عن مشاعري',fr:'Parler de mes émotions',en:'Talking about my feelings'},a:{ar:'صعب',fr:'Difficile',en:'Hard'},b:{ar:'سهل',fr:'Facile',en:'Easy'}},
+ {q:{ar:'أفضل طريقة لحديث جدي',fr:'Pour une discussion sérieuse',en:'Best way to have a serious talk'},a:{ar:'ونحن نمشي',fr:'En marchant',en:'While walking'},b:{ar:'جالسين وجهًا لوجه',fr:'Assis face à face',en:'Sitting face to face'}},
+ {q:{ar:'النصائح',fr:'Les conseils',en:'Advice'},a:{ar:'فقط إذا طلبتها',fr:'Seulement si je demande',en:'Only if I ask'},b:{ar:'مرحبًا بها دائمًا',fr:'Toujours bienvenus',en:'Always welcome'}},
+ {q:{ar:'تغيير الخطة في آخر لحظة',fr:'Changer de plan à la dernière minute',en:'A last-minute change of plan'},a:{ar:'يوترني',fr:'Ça me stresse',en:'It stresses me'},b:{ar:'لا مشكلة',fr:'Aucun problème',en:'No problem'}}
+];
