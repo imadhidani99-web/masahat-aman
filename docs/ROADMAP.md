@@ -5,6 +5,8 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 ## Items
 
+How to test without a server: the work folder outside the repository has `bundle.ps1`, which packs the app into one HTML file that the built-in browser can open (storage in memory, small pictures, under 2 MB), and `test-kit.js` with helpers.
+
 ### A. Games
 - [x] A1. Research: search GitHub for open-source mini-games and social-emotional learning games in plain JS/HTML/CSS that suit a parent and a teenager. List 8 to 12 candidates in `docs/GAMES.md` with link, licence, what it teaches, and whether to adapt the idea or reuse the code. Choose the best 5.
 - [x] A2. Build new game 1 from that list, in the living style, in Arabic, French and English, and add it to the path.
@@ -24,7 +26,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 - [x] C1. Year sky: a living picture of the year made of the mood colours.
 - [ ] C2. Monthly story: an animated summary built only from what was logged.
 - [ ] C3. Richer teen space: daily mood with the orb, private notes that stay private, small wins.
-- [ ] C4. More situations, ready phrases and challenges, in the three languages, respectful and practical.
+- [x] C4. More situations, ready phrases and challenges, in the three languages, respectful and practical.
 
 ### D. Specialist space
 - [ ] D1. Progress chart for each case over time, and a board of cases that need follow-up.
@@ -45,10 +47,14 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
 
+- Starting the preview server needs a click on Allow, and nobody is there during a scheduled run. Open a session once, let it start the `masahat` server and choose to always allow it. Then B1 (offline) can be built and tested, and real saving can be checked.
+- The new sentences about feelings and lying were written without a professional. Can the specialist read them?
+
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-16 13:32, C4: four new situations (friends and pressure, late nights, money, lying or hiding) with three phrases each, a third phrase for the six older ones, 14 new daily challenges. Tested: a script checked that every situation, challenge, question, card and label exists in the three languages; the new situations open in the hard moment sheet. Not tested: each new phrase looked at on screen. The wording would gain from a reading by the specialist.
 - 2026-12-16 13:31, C1: the year sky (js/sky.js) in the calendar, Year view: one star a day in the colour of its mood, bigger with more good moments, with rays on special days, a tap shows the day. It stands still in calm mode. Tested with 250 invented days: Arabic dark at 375 px, Arabic light at 1280 px, French in calm mode, tap and opening a day, an empty year. Not tested: frame rate on a phone.
 - 2026-12-16 13:30, B3: touch targets of 44 px, translated labels, readable red in light mode, a visible focus ring; the keyboard and screen readers reach only the top layer and the focus returns where it was; nothing behind the passcode screen can be reached. Tested with a script that measures size, name and contrast on the four pages, settings, hard moment, composer, teen space and seven games, in dark and light; large text (22 px) without overflow on the four pages and seven games. Text over gradients is not measured by the script. Not tested: a real screen reader.
 - 2026-12-16 13:27, B2: the app measures its frame rate and lowers the effects by itself in two levels (still sky and softer orb, then no blur), and Settings has Auto, Full or Calm. Code in js/living.js (`fx`, `measure`), styles at the end of css/games.css. Tested with a simulated clock: no change at 60 frames a second, level 1 then 0 at 29; the three choices in Settings. Not tested: the real frame rate on a phone (the test pane draws about 4 frames a second whatever the page does).

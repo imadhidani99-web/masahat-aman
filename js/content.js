@@ -512,3 +512,50 @@ Object.assign(T,{
   ysHint:['كل نجمة يوم بلون مزاجه. النجمة الأكبر فيها لحظات جيدة أكثر. اضغط على نجمة.','Chaque étoile est un jour, de la couleur de son humeur. Plus elle est grande, plus il y a de bons moments. Touchez une étoile.','Each star is a day in the colour of its mood. Bigger stars hold more good moments. Tap a star.'],
   ysNone:['سجّل أول يوم لتضيء أول نجمة.','Notez un premier jour pour allumer la première étoile.','Log a first day to light the first star.']
 });
+/* ---------------- more situations, phrases and challenges ---------------- */
+{ const more = {
+  anger:{ar:'أريد أن أفهمك، ولا أستطيع ذلك ونحن نصرخ. نأخذ خمس دقائق ثم نكمل؟',fr:'Je veux te comprendre, et je n’y arrive pas quand on crie. Cinq minutes de pause ?',en:'I want to understand you, and I can’t while we shout. Five minutes, then we go on?'},
+  refuse:{ar:'ما الجزء الذي تستطيع فعله الآن، ولو كان صغيرًا؟',fr:'Quelle petite partie pourrais-tu faire maintenant ?',en:'Which part could you do now, even a small one?'},
+  screens:{ar:'أرني ما يعجبك في هذه اللعبة. أريد أن أفهمها.',fr:'Montre-moi ce qui te plaît dans ce jeu. J’aimerais comprendre.',en:'Show me what you like in this game. I want to understand it.'},
+  study:{ar:'لنختر درسًا واحدًا الليلة، لا كل شيء.',fr:'Choisissons une seule leçon ce soir, pas tout.',en:'Let’s pick one lesson tonight, not everything.'},
+  silence:{ar:'إن كان الكلام صعبًا، اكتب لي رسالة. سأقرؤها ولن أغضب.',fr:'Si c’est difficile de parler, écris-moi. Je lirai sans me fâcher.',en:'If talking is hard, write to me. I’ll read it and I won’t get angry.'},
+  repair:{ar:'في المرة القادمة سأخرج من الغرفة وأهدأ قبل أن أتكلم.',fr:'La prochaine fois, je sortirai me calmer avant de parler.',en:'Next time I’ll step out and calm down before I speak.'}
+  }; SITS.forEach(x => { if (more[x.id]) x.say.push(more[x.id]); }); }
+SITS.push(
+ {id:'friends',c:'g3',l:{ar:'الأصدقاء والضغط',fr:'Amis et pression',en:'Friends and pressure'},
+  say:[{ar:'أخبرني عن أصدقائك. ما الذي تحبه فيهم؟',fr:'Parle-moi de tes amis. Qu’est-ce que tu aimes chez eux ?',en:'Tell me about your friends. What do you like about them?'},
+       {ar:'إذا طلب منك أحد شيئًا لا يريحك، يمكنك أن تتصل بي في أي وقت وآتي لأخذك.',fr:'Si on te pousse à faire quelque chose qui te gêne, appelle-moi à toute heure, je viens te chercher.',en:'If someone pushes you into something that feels wrong, call me any time and I’ll come and get you.'},
+       {ar:'إذا كان أحد يؤذيك أو يسخر منك، فالخطأ ليس منك. سنبحث عن الحل معًا.',fr:'Si quelqu’un te fait du mal ou se moque de toi, ce n’est pas ta faute. On cherchera une solution ensemble.',en:'If someone hurts you or mocks you, it isn’t your fault. We’ll find a way together.'}],
+  avoid:{ar:'«أصدقاؤك كلهم سيئون.»',fr:'« Tes amis sont tous nuls. »',en:'“All your friends are bad.”'}},
+ {id:'sleep',c:'g1',l:{ar:'السهر والنوم',fr:'Coucher tardif',en:'Late nights'},
+  say:[{ar:'متى تشعر بالنعاس عادة؟ لنختر ساعة تناسبك وتناسب المدرسة.',fr:'Vers quelle heure as-tu sommeil ? Choisissons une heure qui aille aussi pour l’école.',en:'When do you usually get sleepy? Let’s choose a time that also works for school.'},
+       {ar:'الليلة نضع كل الهواتف في الصالون، وهاتفي معها.',fr:'Ce soir, tous les téléphones dorment au salon, le mien aussi.',en:'Tonight all the phones sleep in the living room, mine too.'},
+       {ar:'هل هناك شيء تفكر فيه يمنعك من النوم؟',fr:'Est-ce qu’une pensée t’empêche de dormir ?',en:'Is there something on your mind that keeps you awake?'}],
+  avoid:{ar:'إطفاء الإنترنت فجأة دون كلام.',fr:'Couper internet d’un coup, sans un mot.',en:'Cutting the internet suddenly without a word.'}},
+ {id:'money',c:'g5',l:{ar:'المصروف والطلبات',fr:'Argent et demandes',en:'Money and requests'},
+  say:[{ar:'لا أستطيع شراءه هذا الشهر. لنرَ معًا كيف ندّخر له.',fr:'Je ne peux pas l’acheter ce mois-ci. Voyons comment économiser ensemble.',en:'I can’t buy it this month. Let’s see how we can save for it.'},
+       {ar:'ما الذي يعجبك فيه؟ ساعدني لأفهم لماذا هو مهم لك.',fr:'Qu’est-ce qui te plaît dedans ? Aide-moi à comprendre pourquoi c’est important.',en:'What do you like about it? Help me see why it matters to you.'},
+       {ar:'هذا مصروف الأسبوع. أنت تقرر كيف توزعه.',fr:'Voici l’argent de la semaine. C’est toi qui décides comment le répartir.',en:'This is your money for the week. You decide how to split it.'}],
+  avoid:{ar:'«هل تظن أن المال ينزل من السماء؟»',fr:'« Tu crois que l’argent tombe du ciel ? »',en:'“Do you think money grows on trees?”'}},
+ {id:'trust',c:'g0',l:{ar:'كذب أو إخفاء',fr:'Mensonge ou secret',en:'Lying or hiding'},
+  say:[{ar:'أعرف أن الحقيقة غير ما قلته لي. أريد أن أفهم ما الذي جعل قولها صعبًا.',fr:'Je sais que ce n’est pas la vérité. J’aimerais comprendre ce qui la rendait difficile à dire.',en:'I know that isn’t the truth. I want to understand what made it hard to say.'},
+       {ar:'شكرًا لأنك قلت الحقيقة. أعرف أن ذلك لم يكن سهلًا.',fr:'Merci d’avoir dit la vérité. Je sais que ce n’était pas facile.',en:'Thank you for telling the truth. I know it wasn’t easy.'},
+       {ar:'الثقة تعود خطوة خطوة. ما أول خطوة نتفق عليها؟',fr:'La confiance revient pas à pas. Quel premier pas choisit-on ?',en:'Trust comes back step by step. Which first step do we agree on?'}],
+  avoid:{ar:'«أنت كذاب، لن أصدقك بعد اليوم.»',fr:'« Tu es un menteur, je ne te croirai plus. »',en:'“You’re a liar, I’ll never believe you again.”'}}
+);
+CHALLENGES.push(
+ {ar:'اطرق باب غرفته وانتظر جوابه قبل أن تدخل.',fr:'Frappez à sa porte et attendez sa réponse avant d’entrer.',en:'Knock on their door and wait for an answer before going in.'},
+ {ar:'اطلب منه أن يعلّمك شيئًا يتقنه.',fr:'Demandez-lui de vous apprendre quelque chose qu’il maîtrise.',en:'Ask them to teach you something they are good at.'},
+ {ar:'حضّرا وجبة أو كأس شاي معًا.',fr:'Préparez ensemble un repas ou un thé.',en:'Make a meal or a pot of tea together.'},
+ {ar:'حين يحكي لك مشكلة، اسأله: هل تريد حلًا أم تريد من يسمعك؟',fr:'Quand il raconte un problème, demandez : « Tu veux une solution ou une écoute ? »',en:'When they share a problem, ask: “Do you want a solution, or someone to listen?”'},
+ {ar:'استمع معه إلى أغنية يحبها، دون تعليق عليها.',fr:'Écoutez avec lui une chanson qu’il aime, sans la commenter.',en:'Listen to a song they like with them, without commenting on it.'},
+ {ar:'أعد بكلماتك ما قاله لك، واسأله: هل فهمتك جيدًا؟',fr:'Redites avec vos mots ce qu’il a dit : « Est-ce que j’ai bien compris ? »',en:'Say back what they told you in your own words, then ask: “Did I get that right?”'},
+ {ar:'احكِ له عن خطأ ارتكبته في عمره وما تعلمته منه.',fr:'Racontez une erreur faite à son âge et ce qu’elle vous a appris.',en:'Tell them about a mistake you made at their age and what it taught you.'},
+ {ar:'اشكره على شيء صغير فعله اليوم في البيت.',fr:'Remerciez-le pour une petite chose faite aujourd’hui à la maison.',en:'Thank them for one small thing they did at home today.'},
+ {ar:'اخرجا معًا ربع ساعة، ودعه يختار الطريق.',fr:'Sortez un quart d’heure ensemble et laissez-le choisir le chemin.',en:'Go out together for fifteen minutes and let them choose the way.'},
+ {ar:'ضع هاتفك بعيدًا أثناء العشاء الليلة.',fr:'Ce soir, éloignez votre téléphone pendant le dîner.',en:'Keep your phone away during dinner tonight.'},
+ {ar:'اكتب له رسالة قصيرة تقول فيها إنك فخور به، واذكر السبب.',fr:'Écrivez-lui un petit mot : vous êtes fier·ère de lui, et pourquoi.',en:'Write them a short note saying you are proud of them, and why.'},
+ {ar:'حوّل أمرًا واحدًا إلى سؤال: «متى تريد أن ترتب غرفتك؟»',fr:'Transformez un ordre en question : « Quand veux-tu ranger ta chambre ? »',en:'Turn one order into a question: “When would you like to tidy your room?”'},
+ {ar:'اسأله عن صديق يحبه، واسمع دون أن تحكم عليه.',fr:'Demandez des nouvelles d’un ami, et écoutez sans juger.',en:'Ask about a friend they like, and listen without judging.'},
+ {ar:'خططا معًا لشيء ممتع وبسيط في نهاية الأسبوع.',fr:'Prévoyez ensemble une chose simple et agréable pour le week-end.',en:'Plan one simple, pleasant thing together for the weekend.'}
+);
