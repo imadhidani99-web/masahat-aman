@@ -118,5 +118,118 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave };
+  /* ============ one drawing, two hands: a mirrored drawing at the pace of a slow breath ============ */
+  const INK = { parent: '#45E6D0', teen: '#FF8A6C' }, FOLDS = 10;
+  /** Draws the piece of a stroke that ends at point i, repeated and mirrored around the centre. */
+  function petal(c, size, st, i) {
+    const R = size / 2, P = st.p, b = P[i], a = P[i - 1] || b, z = P[i - 2] || a, m1 = [(z[0] + a[0]) / 2, (z[1] + a[1]) / 2], m2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const w = R * Math.max(.007, .02 - Math.hypot(b[0] - a[0], b[1] - a[1]) * .12);
+    c.strokeStyle = INK[st.who]; c.lineCap = 'round';
+    for (let k = 0; k < FOLDS * 2; k++) {
+      c.setTransform(1, 0, 0, 1, R, R); c.rotate(Math.floor(k / 2) * 2 * Math.PI / FOLDS); if (k % 2) c.scale(-1, 1);
+      c.beginPath(); c.moveTo(m1[0] * R, m1[1] * R); c.quadraticCurveTo(a[0] * R, a[1] * R, m2[0] * R, m2[1] * R);
+      c.globalAlpha = .1; c.lineWidth = w * 4.5; c.stroke(); c.globalAlpha = .95; c.lineWidth = w; c.stroke();
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+  }
+  function mandala(K, g) {
+    const { h, t } = K; let timer = 0, raf = 0; const stop = () => { clearInterval(timer); cancelAnimationFrame(raf); };
+    const sh = K.shell(g, stop);
+    function start() {
+      stop(); const strokes = [], active = new Map(); let pen = 'parent', size = 0;
+      const cv = h('canvas', { class: 'mcv', role: 'img', 'aria-label': t('mdArea') }), c = cv.getContext('2d'), lab = h('b', { class: 'mlab' }, t('inhale'));
+      const ring = h('div', { class: 'mring', 'aria-hidden': 'true' }), pad = h('div', { class: 'mpad' }, ring, cv);
+      const redraw = () => { c.clearRect(0, 0, size, size); strokes.forEach(st => st.p.forEach((_, i) => i && petal(c, size, st, i))); };
+      const fit = () => { const n = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (n && n !== size) { size = cv.width = cv.height = n; redraw(); } };
+      new ResizeObserver(fit).observe(cv);
+      const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; };
+      const sync = () => { undo.disabled = clear.disabled = done.disabled = !strokes.length; };
+      drag(cv, e => { e.preventDefault(); const used = [...active.values()].map(s => s.who), st = { who: used.includes(pen) ? other(pen) : pen, p: [at(e)] }; active.set(e.pointerId, st); strokes.push(st); },
+        e => { const st = active.get(e.pointerId); for (const x of (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e])) { const q = at(x), l = st.p[st.p.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < .012) continue; st.p.push(q); petal(c, size, st, st.p.length - 1); } },
+        e => { const st = active.get(e.pointerId); active.delete(e.pointerId); if (st.p.length < 2) strokes.splice(strokes.indexOf(st), 1); sync(); });
+      const who = r => h('button', { class: 'mwho press', 'aria-pressed': String(r === pen), style: '--pc:' + PCOL[r], onclick: e => { pen = r; [...e.currentTarget.parentNode.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, h('img', { src: K.avatar(r), alt: '' }), K.name(r));
+      const undo = h('button', { class: 'btn', onclick: () => { strokes.pop(); redraw(); sync(); } }, t('mdUndo')), clear = h('button', { class: 'btn', onclick: () => { strokes.length = 0; redraw(); sync(); } }, t('mdClear'));
+      const done = h('button', { class: 'btn pri full', onclick: () => finish(strokes) }, t('mdDone'));
+      // one breath lasts 10 seconds: 4 in, 6 out, the same as the ring in games.css
+      const t0 = performance.now(); timer = setInterval(() => { const s = ((performance.now() - t0) / 1000) % 10, l = t(s < 4 ? 'inhale' : 'exhale'); if (lab.textContent !== l) lab.textContent = l; }, 200);
+      sync(); sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'ghd' }, lab, h('p', {}, t('mdHow'))), pad, h('div', { class: 'mwhos' }, who('parent'), who('teen')), h('div', { class: 'mact' }, undo, clear)));
+      sh.foot.replaceChildren(done); fit();
+    }
+    function finish(strokes) {
+      stop(); const size = 720, cv = h('canvas', { class: 'mcv mfin', width: size, height: size, role: 'img', 'aria-label': t('mdArea') }), c = cv.getContext('2d');
+      const steps = strokes.flatMap(st => st.p.map((_, i) => [st, i])).filter(x => x[1]); let n = 0;
+      const per = LIVE.still ? steps.length : Math.max(2, Math.ceil(steps.length / 150)); // the drawing is made again in about two and a half seconds
+      const run = () => { for (let k = 0; k < per && n < steps.length; k++, n++) petal(c, size, ...steps[n]); if (n < steps.length) raf = requestAnimationFrame(run); }; raf = requestAnimationFrame(run);
+      const save = h('button', { class: 'btn full', onclick: () => {
+        const o = document.createElement('canvas'); o.width = o.height = size; const x = o.getContext('2d'); x.fillStyle = '#071B24'; x.fillRect(0, 0, size, size); steps.forEach(s => petal(x, size, ...s));
+        o.toBlob(b => { const a = h('a', { href: URL.createObjectURL(b), download: 'masahat-aman.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+      } }, t('mdSave'));
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('mdEnd')), h('div', { class: 'mpad fin' }, cv), save));
+    }
+    start();
+  }
+
+  /* ============ light the house: one press flips the window and its neighbours ============ */
+  function lights(K, g) {
+    const { h, t } = K, sh = K.shell(g), LEVELS = [[3, 2], [3, 4], [4, 4]]; let lv = 0;
+    const start = () => { lv = 0; level(); };
+    function level(first) {
+      const [n, k] = LEVELS[lv], todo = new Set(first || K.shuffle([...Array(n * n).keys()]).slice(0, k)), begin = [...todo]; // todo: presses that still solve the house
+      let on = Array(n * n).fill(true), moves = 0, won = false;
+      const flip = i => { const x = i % n, y = Math.floor(i / n); for (const [a, b] of [[x, y], [x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (a >= 0 && b >= 0 && a < n && b < n) on[b * n + a] = !on[b * n + a]; };
+      begin.forEach(flip);
+      const line = h('p', { role: 'status' }), pic = h('img', { alt: '' });
+      const cells = on.map((_, i) => h('button', { class: 'win press', 'aria-label': t('ltCell', i + 1), onclick: () => { if (won) return; flip(i); todo.has(i) ? todo.delete(i) : todo.add(i); moves++; K.vib(); cells.forEach(c => c.classList.remove('tip')); paint(); } }, h('i', { 'aria-hidden': 'true' })));
+      const house = h('div', { class: 'house' }, h('span', { class: 'roof', 'aria-hidden': 'true' }), h('div', { class: 'wins', style: `--n:${n}` }, ...cells));
+      const hint = h('button', { class: 'btn', onclick: () => { const i = [...todo][0]; if (i != null) cells[i].classList.add('tip'); } }, t('ltHint'));
+      const again = h('button', { class: 'btn', onclick: () => level(begin) }, t('ltNew'));
+      function paint() {
+        const r = moves % 2 ? 'teen' : 'parent'; pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]);
+        cells.forEach((c, i) => { c.classList.toggle('lit', on[i]); c.setAttribute('aria-pressed', String(on[i])); });
+        won = on.every(Boolean); house.classList.toggle('won', won); line.textContent = won ? t('ltWin') : t('ltTurn', K.name(r));
+        if (!won) return; pic.hidden = true;
+        const nx = h('button', { class: 'btn pri full', onclick: () => { lv++; lv < LEVELS.length ? level() : K.endScreen(sh, g, 30, start); } }, lv === LEVELS.length - 1 ? t('done') : t('next'));
+        note.textContent = t('ltS' + lv); sh.foot.replaceChildren(nx); nx.focus({ preventScroll: true });
+      }
+      const note = h('p', { class: 'ltnote', role: 'status' });
+      sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'ghd' }, h('b', {}, t('ltLevel', lv + 1, LEVELS.length)), h('div', { class: 'whos' }, pic, line)), house, note));
+      sh.foot.replaceChildren(h('div', { class: 'mact' }, hint, again)); sh.body.scrollTop = 0; paint();
+    }
+    start();
+  }
+
+  /* ============ the echo: repeat the other person's feelings, then add one ============ */
+  function echo(K, g) {
+    const { h, t } = K, GOAL = 6; let timers = []; const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const sh = K.shell(g, stop), later = (f, ms) => timers.push(setTimeout(f, ms));
+    function start() {
+      stop(); const seq = []; let pos = 0, busy = false;
+      const role = () => seq.length % 2 ? 'teen' : 'parent', pic = h('img', { alt: '' }), line = h('p', { role: 'status' }), dots = h('div', { class: 'edots' }, ...Array.from({ length: GOAL }, () => h('i', {}))), num = h('b', {});
+      const orbs = MOODS.map((m, i) => { const a = -Math.PI / 2 + (rtl() ? -1 : 1) * i * Math.PI / 3; return h('button', { class: 'eorb press', style: `left:${50 + 37 * Math.cos(a)}%;top:${50 + 37 * Math.sin(a)}%;--nc:var(--c${i + 1})`, onclick: () => tap(i) }, K.art(MOOD_KEY[m]), h('span', {}, K.tv(MOOD_T, m))); });
+      const ring = h('div', { class: 'ering' }, h('span', { class: 'ecirc', 'aria-hidden': 'true' }), h('div', { class: 'ecen' }, pic, num), ...orbs);
+      const again = h('button', { class: 'btn full', onclick: () => { if (!busy) showChain('ecWatch'); } }, t('ecAgain'));
+      const light = (i, cls) => { const o = orbs[i]; o.classList.remove('on', 'bad'); void o.offsetWidth; o.classList.add(cls || 'on'); later(() => o.classList.remove('on', 'bad'), 520); };
+      function paint() {
+        const r = role(); pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]); num.textContent = pos < seq.length ? pos + ' / ' + seq.length : '+';
+        num.setAttribute('aria-label', t('ecN', seq.length, GOAL)); line.textContent = t(pos < seq.length ? 'ecRep' : 'ecAdd', K.name(r)); [...dots.children].forEach((d, i) => d.classList.toggle('on', i < seq.length)); again.disabled = !seq.length;
+      }
+      function showChain(msg) {
+        busy = true; pos = 0; line.textContent = t(msg); ring.classList.add('busy');
+        seq.forEach((i, k) => later(() => light(i), 700 + k * 750)); later(() => { busy = false; ring.classList.remove('busy'); paint(); }, 800 + seq.length * 750);
+      }
+      function tap(i) {
+        if (busy) return;
+        if (pos < seq.length) { if (seq[pos] !== i) { light(i, 'bad'); showChain('ecNo'); return; } light(i); K.vib(); pos++; paint(); return; }
+        light(i); K.vib(); seq.push(i); pos = 0; paint();
+        if (seq.length === GOAL) { busy = true; line.textContent = t('ecN', GOAL, GOAL); later(() => finish(seq), 900); }
+      }
+      sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'ghd eline' }, line), ring, dots)); sh.foot.replaceChildren(again); paint();
+    }
+    function finish(seq) {
+      K.endScreen(sh, g, 30, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('ecEnd')), h('div', { class: 'elist' }, ...seq.map((i, k) => h('div', { style: `--pc:${PCOL[k % 2 ? 'teen' : 'parent']}` }, K.art(MOOD_KEY[MOODS[i]]), h('b', {}, K.tv(MOOD_T, MOODS[i])), h('small', {}, K.name(k % 2 ? 'teen' : 'parent')))))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo };
 })();

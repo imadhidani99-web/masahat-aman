@@ -9,8 +9,8 @@ This file is public: never write real names, phone numbers, emails or family dat
 - [x] A1. Research: search GitHub for open-source mini-games and social-emotional learning games in plain JS/HTML/CSS that suit a parent and a teenager. List 8 to 12 candidates in `docs/GAMES.md` with link, licence, what it teaches, and whether to adapt the idea or reuse the code. Choose the best 5.
 - [x] A2. Build new game 1 from that list, in the living style, in Arabic, French and English, and add it to the path.
 - [x] A3. Build new game 2 (a two-player one that parent and teen play on one phone).
-- [ ] A4. Build new game 3 (short, physical or drawing based, with touch and motion).
-- [ ] A5. Build new games 4 and 5.
+- [x] A4. Build new game 3 (short, physical or drawing based, with touch and motion).
+- [x] A5. Build new games 4 and 5.
 - [ ] A6. Join the games into one journey: chapters on the path, a story thread, rewards that unlock characters or sky colours. Every game stays open to play at any time.
 - [ ] A7. Raise the nine existing games to the same level: motion, sound-free feedback, varied questions, better endings.
 
@@ -47,3 +47,6 @@ This file is public: never write real names, phone numbers, emails or family dat
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-16 13:17, A4 A5: added `mandala` (one drawing, two hands), `lights` (light the house) and `echo` (the echo). Tested: all three played to the end in Arabic dark at 375 px, two fingers at once in `mandala` with simulated touches, a wrong answer in `echo`, hint and restart in `lights`; first screens in English light at 375 px, `echo` and `lights` at 1280 px. Not tested: real fingers on a phone, the saved picture file, the French screens of these three.
+- 2026-12-16 13:20, A1 A2 A3: wrote docs/GAMES.md (10 projects). Added `under` (Behind the words) and `wave` (Same wavelength, two players) in js/games.js and css/games.css. Fixed garbled letters in weekNodes (js/app.js). Tested: both played to the end in Arabic dark at 375 px, line and dial dragged with the mouse, `wave` also by keyboard; first rounds in French light at 375 px, `wave` at 1280 px. Not tested: real phone, English screens.

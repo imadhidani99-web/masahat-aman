@@ -359,7 +359,7 @@ Object.assign(T,{
 /* ---------------- game path, mood insights, avatars ---------------- */
 const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
 /** Order of the stages on the game path: calm first, then feelings, thoughts, talk and action. */
-const PATH = ['box','emo','therm','tri','dist','reframe','under','wave','talk','ps','chart'];
+const PATH = ['box','mandala','emo','therm','echo','tri','dist','reframe','under','wave','talk','lights','ps','chart'];
 Object.assign(T,{
   pathT:['الطريق','Parcours','Path'], pathN:['{0} من {1} مراحل','{0} étapes sur {1}','{0} of {1} stages'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
   pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
@@ -429,3 +429,22 @@ const WAVE = [
  {q:{ar:'النصائح',fr:'Les conseils',en:'Advice'},a:{ar:'فقط إذا طلبتها',fr:'Seulement si je demande',en:'Only if I ask'},b:{ar:'مرحبًا بها دائمًا',fr:'Toujours bienvenus',en:'Always welcome'}},
  {q:{ar:'تغيير الخطة في آخر لحظة',fr:'Changer de plan à la dernière minute',en:'A last-minute change of plan'},a:{ar:'يوترني',fr:'Ça me stresse',en:'It stresses me'},b:{ar:'لا مشكلة',fr:'Aucun problème',en:'No problem'}}
 ];
+GAMES.push(
+ {id:'mandala',cat:'calm',c:'g4',ic:'sparkle',who:'together',mins:3,t:{ar:'رسمة واحدة بيدين',fr:'Un dessin à deux mains',en:'One drawing, two hands'},d:{ar:'ارسما معًا على إيقاع النفس. كل خط يصير زهرة.',fr:'Dessinez ensemble au rythme du souffle. Chaque trait devient une fleur.',en:'Draw together at the pace of your breath. Every line becomes a flower.'}},
+ {id:'lights',cat:'act',c:'g5',ic:'home',who:'together',mins:5,t:{ar:'أضيئوا البيت',fr:'Éclairez la maison',en:'Light the house'},d:{ar:'كل ضغطة تغيّر النوافذ التي حولها. خططا معًا.',fr:'Chaque geste change les fenêtres voisines. Prévoyez ensemble.',en:'Every press changes the windows around it. Plan together.'}},
+ {id:'echo',cat:'feel',c:'g3',ic:'refresh',who:'together',mins:4,t:{ar:'الصدى',fr:'L’écho',en:'The echo'},d:{ar:'أعد مشاعر الآخر بالترتيب، ثم أضف شعورك.',fr:'Répétez les émotions de l’autre, puis ajoutez la vôtre.',en:'Repeat the other’s feelings in order, then add your own.'}}
+);
+Object.assign(T,{
+  mdHow:['اختر من يرسم، أو ارسما بإصبعين معًا','Choisissez qui dessine, ou dessinez à deux doigts','Choose who draws, or draw with two fingers at once'],
+  mdUndo:['تراجع','Annuler','Undo'], mdClear:['امسح','Effacer','Clear'], mdDone:['انتهت الرسمة','Dessin terminé','The drawing is done'], mdArea:['مساحة الرسم','Zone de dessin','Drawing area'],
+  mdSave:['احفظ الصورة','Enregistrer l’image','Save the picture'], mdEnd:['رسمتماها معًا. أي اسم تعطيانها؟','Vous l’avez faite ensemble. Quel nom lui donner ?','You made it together. What would you call it?'],
+  ltLevel:['البيت {0} من {1}','Maison {0} sur {1}','House {0} of {1}'], ltTurn:['دور {0}. أضيئوا كل النوافذ.','Au tour de {0}. Allumez toutes les fenêtres.','{0}’s turn. Light every window.'],
+  ltHint:['تلميح','Indice','Hint'], ltNew:['من البداية','Recommencer','Start over'], ltWin:['البيت كله مضيء!','Toute la maison est éclairée !','The whole house is lit!'], ltCell:['نافذة {0}','Fenêtre {0}','Window {0}'],
+  ltS0:['ضغطة واحدة غيّرت ما حولها. الكلمة في البيت كذلك.','Un seul geste change ce qui l’entoure. Un mot aussi.','One press changed what was around it. So does a word at home.'],
+  ltS1:['أحيانًا تنطفئ نافذة قبل أن يضيء البيت. الصبر جزء من الحل.','Parfois une fenêtre s’éteint avant que tout s’éclaire. La patience aide.','Sometimes a window goes dark before the house lights up. Patience is part of it.'],
+  ltS2:['نجحتما لأن كل واحد فكّر في خطوة الآخر.','Vous avez réussi en pensant chacun au geste de l’autre.','You did it because each of you thought about the other’s move.'],
+  ecAdd:['{0}، أضف شعورًا مرّ بك هذا الأسبوع، وقل متى','{0}, ajoutez une émotion de votre semaine et dites quand','{0}, add a feeling from your week and say when'],
+  ecRep:['{0}، أعد المشاعر بالترتيب','{0}, répétez les émotions dans l’ordre','{0}, repeat the feelings in order'], ecWatch:['شاهدا السلسلة معًا','Regardez la suite ensemble','Watch the chain together'],
+  ecNo:['ليس هذا. شاهدا السلسلة من جديد','Pas celle-ci. Regardez encore la suite','Not that one. Watch the chain again'], ecAgain:['أعد العرض','Revoir la suite','Show it again'],
+  ecEnd:['ستة مشاعر سمعها كل واحد من الآخر. اسأله عن واحد منها.','Six émotions entendues l’un de l’autre. Posez une question sur l’une d’elles.','Six feelings you heard from each other. Ask about one of them.'], ecN:['{0} من {1} مشاعر','{0} émotions sur {1}','{0} of {1} feelings']
+});

@@ -26,7 +26,7 @@
 - الشخصيات: [Open Peeps](https://www.openpeeps.com/) من Pablo Stanley (رخصة CC0 1.0)، مولّدة بواسطة [DiceBear](https://github.com/dicebear/dicebear) ومحفوظة في `img/avatars`.
 - احتفال نهاية اللعبة: [canvas-confetti](https://github.com/catdad/canvas-confetti) (رخصة ISC، النص في `js/vendor/confetti-LICENSE.txt`).
 - الحركة والضوء (`css/living.css` و`js/living.js`): مستوحاة من [Magic UI](https://github.com/magicuidesign/magicui) (رخصة MIT)، ومكتوبة من جديد بلا نسخ للكود.
-- أفكار الألعاب الجديدة (`js/games.js`): [longwave](https://github.com/cynicaloptimist/longwave) و[constellation-sketcher](https://github.com/svank/constellation-sketcher) (رخصة MIT). أخذنا الفكرة فقط وكتبنا الكود من جديد. القائمة الكاملة في `docs/GAMES.md`.
+- أفكار الألعاب الجديدة (`js/games.js`): [longwave](https://github.com/cynicaloptimist/longwave) و[constellation-sketcher](https://github.com/svank/constellation-sketcher) و[mandala-maker](https://github.com/evoluteur/mandala-maker) و[lightsout](https://github.com/sepandhaghighi/lightsout) (رخصة MIT). أخذنا الفكرة فقط وكتبنا الكود من جديد. القائمة الكاملة في `docs/GAMES.md`.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق
