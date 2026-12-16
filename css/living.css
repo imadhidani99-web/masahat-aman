@@ -1,0 +1,155 @@
+/* Living theme: glass surfaces over a sky that takes the colour of the day's mood. Loaded after theme.css by the parent app.
+   --m1 and --m2 are the two mood colours, set in js/living.js. */
+@property --m1{syntax:"<color>";inherits:true;initial-value:#45E6D0}
+@property --m2{syntax:"<color>";inherits:true;initial-value:#FF7A5C}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  transition:--m1 .9s ease,--m2 .9s ease;--head:var(--font);--on:#04191F;
+  --bg:#E6EFF3;--fg:#0B2830;--sec:#48626B;--line:rgba(11,60,72,.16);--elev:rgba(255,255,255,.66);--chip:rgba(11,70,84,.09);--chip2:rgba(255,255,255,.5);
+  --solid:#F3F8FA;--teal:#0A6470;--teal2:#0A7A86;--edge:rgba(255,255,255,.9);--glow:26%;
+  --clay:inset 0 0 0 1px var(--edge),0 12px 30px rgba(20,70,84,.10);
+  --c1:#19A974;--c2:#C98A00;--c3:#7A68E8;--c4:#1488CC;--c5:#DE4B3B;--c6:#4A72D8;--tint:22%;
+}
+:root[data-mode="dark"]{
+  --bg:#05151B;--fg:#E9F8F9;--sec:#9DBCC2;--line:rgba(150,225,232,.17);--elev:rgba(146,220,230,.085);--chip:rgba(146,220,230,.12);--chip2:rgba(146,220,230,.07);
+  --solid:#0A2129;--teal:#74F0DD;--teal2:#74F0DD;--ink:#EAF8F9;--edge:rgba(170,235,240,.15);--glow:30%;--red:#FF9C8F;--green:#62E5A8;--orange:#FFB08F;
+  --clay:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(220,255,255,.12),0 16px 34px rgba(0,0,0,.28);
+  --c1:#4FF0B0;--c2:#FFCB57;--c3:#B0A2FF;--c4:#55C8FF;--c5:#FF7C6C;--c6:#86AAFF;--tint:19%;
+}
+:root,:root[data-mode="dark"]{
+  --mint:color-mix(in srgb,var(--c1) var(--tint),transparent);--butter:color-mix(in srgb,var(--c2) var(--tint),transparent);--lilac:color-mix(in srgb,var(--c3) var(--tint),transparent);
+  --sky:color-mix(in srgb,var(--c4) var(--tint),transparent);--rose:color-mix(in srgb,var(--c5) var(--tint),transparent);--peach:color-mix(in srgb,#FF8A5C var(--tint),transparent);
+  --veil:radial-gradient(120% 55% at 50% -8%,color-mix(in srgb,var(--m1) 26%,transparent),transparent 70%),radial-gradient(90% 50% at 100% 105%,color-mix(in srgb,var(--m2) 18%,transparent),transparent 70%),var(--bg);
+}
+html{background:var(--bg)}body{background:none}
+h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:600}
+.mood-sad{background:color-mix(in srgb,var(--c6) var(--tint),transparent)}.mood-none{background:var(--chip)}
+.c-calm{background:var(--c1)!important}.c-hopeful{background:var(--c2)!important}.c-tired{background:var(--c3)!important}.c-anxious{background:var(--c4)!important}.c-angry{background:var(--c5)!important}.c-sad{background:var(--c6)!important}
+
+/* Sky */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aura i{position:absolute;width:120vmax;height:120vmax;border-radius:50%;will-change:transform}
+.aura i:nth-child(1){top:-78vmax;left:-30vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--m1) var(--glow),transparent),transparent);animation:drift1 22s ease-in-out infinite alternate}
+.aura i:nth-child(2){bottom:-80vmax;right:-50vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--m2) var(--glow),transparent),transparent);animation:drift2 27s ease-in-out infinite alternate}
+.aura i:nth-child(3){top:10vh;left:-85vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--c4) 16%,transparent),transparent);animation:drift1 31s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(26vmax,12vmax) scale(1.12)}}@keyframes drift2{to{transform:translate(-22vmax,-14vmax) scale(1.15)}}
+
+/* Glass frame */
+.top,:root[data-mode="dark"] .top{background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--fg);view-transition-name:top}
+.top .tb{color:var(--fg);background:var(--elev);box-shadow:inset 0 0 0 1px var(--edge)}.top .dot{top:1px;inset-inline-end:1px;border-color:var(--bg);background:var(--coral)}
+.brand img{background:none;padding:0}:root[data-mode="dark"] .brand img,:root[data-mode="dark"] .shd .lg{background:#fff;padding:3px}
+
+.tabbar .in{view-transition-name:tabs;background:color-mix(in srgb,var(--solid) 80%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--edge),0 18px 40px rgba(0,20,28,.32)}
+.tabbar button{color:var(--sec)}.tabbar button[aria-current="page"]{color:var(--fg)}.tabbar button[aria-current="page"]::after{content:none}
+.tabbar .ind{position:absolute!important;inset:7px 6%;border-radius:20px;background:color-mix(in srgb,var(--m1) 24%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m1) 55%,transparent),0 0 22px color-mix(in srgb,var(--m1) 30%,transparent);z-index:0!important;view-transition-name:ind}
+.tabbar button[aria-current="page"] .av{border-color:var(--m1)}
+.tabbar .plus{color:var(--fg)}.tabbar .plus .i{background:linear-gradient(140deg,#FF9A7A,#FF6A4C);color:#2B0B04;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 30px rgba(255,110,80,.5)}
+.sheet{background:var(--solid);box-shadow:inset 0 1px 0 var(--edge)}.ovl .scrim{background:rgba(2,14,19,.62)}
+.fsx,.teenv,.lockscr{background:var(--veil)}
+.toast span{background:var(--solid);color:var(--fg);box-shadow:inset 0 0 0 1px var(--edge),0 14px 30px rgba(0,0,0,.3)}
+
+/* Controls */
+.btn{border-radius:18px;box-shadow:inset 0 0 0 1px var(--edge)}
+.btn.pri,.btn.brand,:root[data-mode="dark"] .btn.pri{background:linear-gradient(120deg,#5CF2D8,#35C6EA);color:var(--on);box-shadow:0 10px 28px rgba(60,215,220,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:disabled{opacity:.45}
+.inp,textarea.inp,:root[data-mode="dark"] .inp{background:var(--elev);border:1px solid color-mix(in srgb,var(--fg) 38%,transparent)}
+.inp:focus{border-color:var(--teal2);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal2) 22%,transparent)}
+.opt[aria-pressed="true"],.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--m1) 82%,#fff);color:var(--on);border-color:transparent;box-shadow:0 0 22px color-mix(in srgb,var(--m1) 38%,transparent)}
+.chip{box-shadow:inset 0 0 0 1px var(--edge)}
+.seg button[aria-pressed="true"],.segs button[aria-pressed="true"],.ptabs button[aria-selected="true"]{background:var(--solid);color:var(--fg);box-shadow:inset 0 0 0 1px var(--edge),0 4px 14px rgba(0,20,28,.18)}
+.prog i.on{background:linear-gradient(90deg,var(--m1),var(--m2))}
+.steps .n,.sw[aria-checked="true"]{background:var(--teal);color:var(--bg)}
+
+/* Home: the orb with the moods, or the week, in orbit around it */
+.hero{background:none;color:var(--fg);padding:14px 16px 8px;text-align:center}
+.hdate{color:var(--sec)}.hero h1{font-size:clamp(1.5rem,6.2vw,2rem);line-height:1.35}
+.dial{position:relative;width:min(100%,352px);aspect-ratio:1;margin:24px auto 30px}
+.dial .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rings circle{fill:none;stroke:color-mix(in srgb,var(--m1) 45%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;transform-origin:50% 50%}
+.rings .r1{stroke-dasharray:2 9;animation:turn 60s linear infinite}.rings .r2{stroke:color-mix(in srgb,var(--m2) 60%,transparent);stroke-dasharray:46 400;stroke-width:2;stroke-linecap:round;animation:turn 14s linear infinite reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.orbw{position:absolute;inset:14%;display:block}.orbw.flat::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fffb,transparent 34%),linear-gradient(140deg,var(--m1),var(--m2));box-shadow:0 0 50px color-mix(in srgb,var(--m1) 50%,transparent)}
+.orbcv{width:100%;height:100%;display:block}
+.dial .pair{position:absolute;inset:0;margin:auto;pointer-events:none;animation:float 7s ease-in-out infinite}
+.pair img{border:3px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(0,20,28,.35)}
+@keyframes float{50%{translate:0 -6px}}
+.nodes>button{position:absolute;translate:-50% -50%;width:74px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.82rem;line-height:1.25;color:var(--fg);white-space:nowrap;transition:scale .25s}
+.nodes .bub{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--nc,var(--solid)) 26%,color-mix(in srgb,var(--solid) 80%,transparent));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc,var(--sec)) 70%,transparent),0 0 20px color-mix(in srgb,var(--nc,transparent) 35%,transparent);transition:box-shadow .3s}
+.nodes .bub .art{width:40px;height:40px}.nodes .wkd{width:46px;height:46px;font-size:1rem;font-weight:600}.nodes .wkd .art{width:34px;height:34px}
+.nodes>button:disabled{opacity:.72}.nodes>button:disabled .bub{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.nodes .now .bub{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--m1),0 0 26px var(--m1)}
+.nodes>button.sel{scale:1.25;z-index:2}.nodes>button.sel .bub{box-shadow:0 0 0 2px var(--nc),0 0 50px var(--nc)}
+@media(hover:hover){.nodes>button:not(:disabled):hover{scale:1.12}}
+.n-calm{--nc:var(--c1)}.n-hopeful{--nc:var(--c2)}.n-tired{--nc:var(--c3)}.n-anxious{--nc:var(--c4)}.n-angry{--nc:var(--c5)}.n-sad{--nc:var(--c6)}
+.hpri{max-width:352px;min-height:54px;background:linear-gradient(120deg,color-mix(in srgb,var(--m1) 88%,#fff),var(--m1));color:var(--on);border-radius:20px;box-shadow:0 12px 34px color-mix(in srgb,var(--m1) 38%,transparent);position:relative}
+.hbody{background:none;margin-top:14px}.quick{margin-top:0}
+.wk7 .week .now{background:color-mix(in srgb,var(--m1) 26%,transparent)}
+
+/* A light that runs round the edge, and one that follows the pointer */
+.hpri::before,.pathp::before,.inscard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 62%,var(--m2) 80%,#fff 90%,transparent 98%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 5s linear infinite}
+@keyframes beam{to{--ang:360deg}}
+.clay,.qt,.prof,.entry,.pathp,.tile{position:relative}
+.clay::after,.gcard::after,.qt::after,.tile::after,.prof::after,.entry::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--m1) 24%,transparent),transparent 70%)}
+.clay:hover::after,.gcard:hover::after,.qt:hover::after,.tile:hover::after,.prof:hover::after,.entry:hover::after{opacity:1}
+
+/* Cards */
+.tip .lead,.mstats small,.gcard small,.inscard small{color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.tip blockquote{background:var(--elev);box-shadow:inset 0 0 0 1px var(--edge)}.tip blockquote button{color:var(--teal)}.tavoid b{color:var(--red)}
+.chal .btn{background:linear-gradient(120deg,#FFDD8A,#FFB347);color:#2A1B00}
+.gcard .meta span{background:var(--chip);color:var(--ink)}.insl .insbar{background:var(--chip)}
+.ans button{box-shadow:inset 0 0 0 1px var(--edge)}
+.qcard.g0,.tcard.g0,.sframe.g0{background:linear-gradient(150deg,#0E7C8C,#063642)}.qcard,.tcard{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 20px 44px rgba(0,20,28,.3)}
+.sframe[class*="mood-"],.onb{color:var(--fg)}.story{background:var(--bg)}
+.cell:not(.logged):not(.empty){box-shadow:inset 0 0 0 1px var(--line)}.cell.logged{box-shadow:inset 0 0 0 1px var(--edge)}.cell.today{outline-color:var(--m1);box-shadow:0 0 22px color-mix(in srgb,var(--m1) 45%,transparent)}
+.ghero{background:none;color:var(--fg)}.em{background:var(--chip)}
+.insbar .cr{background:linear-gradient(90deg,var(--m1),var(--m2))}.insbar .gd{background:var(--c1)}.insbar .hd{background:var(--c5)}
+.avgrid button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--m1),0 0 26px var(--m1)}
+
+/* Small fixes */
+.cell.empty{padding:0}.ans.tri button{padding-inline:4px;font-size:.84rem}.fbar .t{font-size:1rem;line-height:1.25;text-wrap:balance}
+
+/* Game path: energy runs to the next stage */
+.pathl path,:root[data-mode="dark"] .pathl path:not(.on){stroke:color-mix(in srgb,var(--sec) 55%,transparent);stroke-width:5;stroke-dasharray:1 15}
+.pathl path.on{stroke:var(--m1);stroke-width:5;stroke-dasharray:none;filter:drop-shadow(0 0 7px var(--m1))}
+.pathl path.cur,:root[data-mode="dark"] .pathl path.cur{stroke:var(--m1);stroke-width:7;stroke-dasharray:1 15;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.pc{border:0;box-shadow:inset 0 0 0 1.5px var(--edge),inset 0 -10px 20px rgba(0,30,40,.16),0 12px 28px rgba(0,20,28,.25)}
+.pc{background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.38),transparent 40%),linear-gradient(var(--p),var(--p)),var(--solid)}
+.pnode:active .pc{transform:scale(.93);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.pnode.ok .pc{box-shadow:inset 0 0 0 2px var(--m1),0 0 24px color-mix(in srgb,var(--m1) 35%,transparent)}
+.pnode.nx .pc::before,.pnode.nx .pc::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--coral);animation:ping 2.4s ease-out infinite}.pnode.nx .pc::after{animation-delay:1.2s}
+@keyframes ping{from{scale:1;opacity:.9}to{scale:1.6;opacity:0}}
+.pl{background:color-mix(in srgb,var(--bg) 72%,transparent)}.pok{background:var(--c1);color:var(--solid);border-color:var(--solid)}
+.bdg.on span{background:var(--butter);box-shadow:inset 0 0 0 1px var(--c2),0 0 22px color-mix(in srgb,var(--c2) 35%,transparent)}
+
+/* First run */
+.onb{background:none}.onb p,.oart small{color:var(--sec)}
+.onb .oart{position:relative;width:270px;height:270px}.onb .oart button{position:absolute;inset:0;display:grid;place-items:center;align-content:center}.onb .orbw{inset:0}
+.onb .oart .pair{width:150px;height:122px;animation:float 7s ease-in-out infinite}.onb .oart .pair img{width:90px;height:90px;border-width:4px}
+.onb .oart small{position:absolute;inset-inline:0;bottom:-6px}
+.onb .segs{background:var(--chip)}.onb .segs button{color:var(--fg)}.onb .segs button[aria-pressed="true"]{background:var(--solid);color:var(--fg)}
+.onb .inp,:root[data-mode="dark"] .onb .inp{background:var(--elev);color:var(--fg);border-color:color-mix(in srgb,var(--fg) 38%,transparent)}.onb .inp::placeholder{color:var(--sec)}
+
+/* Motion */
+@media(prefers-reduced-motion:no-preference){
+  .nodes.in>button{animation:orbit .7s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(var(--i)*60ms + .1s)}
+  .orbw{animation:wake 1s cubic-bezier(.2,.9,.2,1) both}
+  @supports(animation-timeline:view()){
+    .hbody>*,.days>.entry,.gcard,.pnode,.bars,.mstats>div,.inscard,.tile,.goodlist li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+  ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.25,.4,1)}
+  ::view-transition-old(root){animation:vout .2s ease both}::view-transition-new(root){animation:vin .4s cubic-bezier(.2,.9,.2,1) both}
+}
+::view-transition{pointer-events:none}
+@keyframes orbit{from{opacity:0;scale:.2;left:50%;top:50%}}
+@keyframes wake{from{opacity:0;scale:.6}}
+@keyframes rise{from{opacity:.15;translate:0 44px;scale:.93}}
+@keyframes vout{to{opacity:0;scale:.97}}@keyframes vin{from{opacity:0;translate:0 26px}}
+
+@media(min-width:900px){
+  .top,:root[data-mode="dark"] .top{border-radius:0 0 26px 26px}
+  .tabbar .ind{inset:0;border-radius:18px}.tabbar .plus{background:linear-gradient(120deg,#FF9A7A,#FF6A4C);color:#2B0B04}.tabbar .plus .i{background:none;box-shadow:none;color:inherit}
+  .dial{width:430px}.hpri{max-width:430px}.nodes>button{width:92px;font-size:.95rem}.nodes .bub{width:68px;height:68px}.nodes .bub .art{width:50px;height:50px}.nodes .wkd{width:56px;height:56px}.nodes .wkd .art{width:42px;height:42px}
+  .dial .pair{width:146px;height:124px}.dial .pair img{width:90px;height:90px}
+}
+@media print{.aura{display:none}}

@@ -163,6 +163,6 @@ function render() {
   $('#sp').replaceChildren(...(c ? caseView(c) : listView()).flat().filter(Boolean));
 }
 const theme = (localStorage.getItem('masahat_v3_theme') || '').replace(/"/g, ''); // same choice as the parent app
-document.documentElement.setAttribute('data-mode', theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+document.documentElement.setAttribute('data-mode', theme !== 'light' && (theme !== 'auto' || matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
 render();
 })();

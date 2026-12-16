@@ -1,0 +1,114 @@
+/* The living layer: a mood-coloured sky, a WebGL orb, page transitions and small motion helpers.
+   Loaded before app.js. Everything is decorative: without WebGL or with reduced motion the app works the same.
+   The cursor glow and border light follow ideas from Magic UI (MIT), rewritten here in plain CSS and JS. */
+const LIVE = (() => {
+  'use strict';
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // two colours and a tempo for each mood; '' is the parent (teal) and the teen (coral) together
+  const MOODFX = {
+    '': ['#45E6D0', '#FF7A5C', .7], calm: ['#4FF0B0', '#2BB8E0', .4], hopeful: ['#FFCB57', '#FF8A5C', 1],
+    tired: ['#B0A2FF', '#5C7BE0', .28], anxious: ['#55C8FF', '#8F7BFF', 1.7], angry: ['#FF7C6C', '#FFB03A', 2.2], sad: ['#86AAFF', '#4FC3D9', .35]
+  };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  let goal = MOODFX[''], cur = { a: rgb(goal[0]), b: rgb(goal[1]), s: goal[2] };
+
+  /* ---- sky ---- */
+  const aura = document.createElement('div');
+  aura.className = 'aura'; aura.setAttribute('aria-hidden', 'true'); aura.innerHTML = '<i></i><i></i><i></i>';
+  document.body.prepend(aura);
+  function mood(key) {
+    goal = MOODFX[key] || MOODFX[''];
+    root.style.setProperty('--m1', goal[0]); root.style.setProperty('--m2', goal[1]);
+    if (still.matches) { cur = { a: rgb(goal[0]), b: rgb(goal[1]), s: goal[2] }; draw(); }
+  }
+
+  /* ---- orb ---- */
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;uniform vec2 r,m;uniform float t;uniform vec3 a,b;
+  float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+  float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float f(vec3 p){return n(p)*.55+n(p*2.1)*.3+n(p*4.3)*.15;}
+  void main(){
+    vec2 p=(gl_FragCoord.xy*2.-r)/r.y*1.38;float an=atan(p.y,p.x);
+    float R=1.+.022*sin(an*3.+t*1.3)+.016*sin(an*5.-t*1.7);float d=length(p)/R;
+    vec3 c=vec3(0.);float al=0.;
+    if(d<1.){float z=sqrt(1.-d*d);vec3 N=vec3(p/R,z);
+      vec3 q=N*1.35+vec3(0.,t*.16,t*.11);float w=f(q+1.7*f(q+vec3(t*.12)));
+      c=mix(b*.95,a*.9,smoothstep(.38,.6,w));c=mix(c,a*1.15+.12,smoothstep(.62,.86,w)*.7);
+      vec3 L=normalize(vec3(m*.9+vec2(-.35,.55),.9));float li=max(dot(N,L),0.);
+      c*=.42+.72*li;c+=pow(li,38.)*.75;c+=a*pow(1.-z,2.4)*.95;al=smoothstep(1.,.975,d);}
+    float g=exp(-max(d-1.,0.)*7.)*.42*smoothstep(1.38,1.12,length(p));
+    gl_FragColor=vec4(c*al+a*g*(1.-al),al+g*(1.-al));}`;
+  const cv = document.createElement('canvas'); cv.className = 'orbcv'; cv.setAttribute('aria-hidden', 'true');
+  let gl = null, U = null, time = 0, last = 0, running = false, mx = 0, my = 0, tx = 0, ty = 0;
+  function init() {
+    gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return;
+    const pr = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl = null; return; }
+      gl.attachShader(pr, s);
+    }
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    U = Object.fromEntries(['r', 'm', 't', 'a', 'b'].map(k => [k, gl.getUniformLocation(pr, k)]));
+  }
+  init();
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; });
+  cv.addEventListener('webglcontextrestored', () => { init(); start(); });
+  function draw() {
+    if (!gl || !cv.isConnected) return;
+    const size = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!size) return;
+    if (cv.width !== size) { cv.width = cv.height = size; gl.viewport(0, 0, size, size); }
+    gl.uniform2f(U.r, size, size); gl.uniform2f(U.m, mx, my); gl.uniform1f(U.t, time);
+    gl.uniform3fv(U.a, cur.a); gl.uniform3fv(U.b, cur.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  const visible = () => cv.isConnected && cv.offsetParent !== null && !document.hidden;
+  function frame(now) {
+    if (!visible()) { running = false; return; }
+    const dt = Math.min((now - last) / 1000, .05); last = now; const k = 1 - Math.exp(-dt * 3.2), A = rgb(goal[0]), B = rgb(goal[1]);
+    for (let i = 0; i < 3; i++) { cur.a[i] += (A[i] - cur.a[i]) * k; cur.b[i] += (B[i] - cur.b[i]) * k; }
+    cur.s += (goal[2] - cur.s) * k; time += dt * cur.s * 1.6; mx += (tx - mx) * k; my += (ty - my) * k;
+    const box = cv.getBoundingClientRect();
+    if (box.bottom > 0 && !document.body.style.overflow) draw(); // skip while scrolled away or covered by a sheet
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (!gl) return;
+    if (still.matches) { requestAnimationFrame(draw); return; }
+    if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', start);
+  /** The one orb on the page; it moves to whichever view asks for it. */
+  function orb() { setTimeout(start, 0); const w = document.createElement('span'); w.className = gl ? 'orbw' : 'orbw flat'; w.append(cv); return w; }
+
+  /* ---- light that follows the finger or the mouse ---- */
+  addEventListener('pointermove', e => {
+    tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2;
+    const c = e.target.closest && e.target.closest('.clay,.gcard,.qt,.tile,.prof,.entry');
+    if (c) { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px'); }
+  }, { passive: true });
+
+  /** Change page with the browser's own view transition when it has one. */
+  function page(change) {
+    if (!document.startViewTransition || still.matches || document.hidden) { change(); return; }
+    const tr = document.startViewTransition(change); for (const p of [tr.ready, tr.finished]) p.catch(() => {});
+  }
+  /** Numbers run up to their value. */
+  function count(box) {
+    if (still.matches || document.hidden) return;
+    box.querySelectorAll('.hstats b,.mstats b,.pts b,.pst b').forEach(b => {
+      const n = [...b.childNodes].find(x => x.nodeType === 3 && /^\d+$/.test(x.data)); if (!n || +n.data < 2) return;
+      const end = +n.data, t0 = performance.now(), D = 800;
+      const step = now => { const p = Math.min(1, (now - t0) / D); n.data = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); setTimeout(() => { n.data = end; }, D + 100);
+    });
+  }
+  return { mood, orb, page, count, start, get still() { return still.matches; } };
+})();
