@@ -803,31 +803,40 @@ function endScreen(sh,g,pts,replay,extra){
   sh.foot.replaceChildren(h('div',{style:'display:grid;gap:8px'},goNext?h('button',{class:'btn pri full',onclick:()=>{sh.api.close();openGame(nx);}},t('nextStage')):null,
     h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},h('button',{class:'btn',onclick:replay},t('playAgain')),h('button',{class:'btn'+(goNext?'':' pri'),onclick:()=>sh.api.close()},t('done')))));
 }
-function quiz(g,items,render1){ // generic multiple-choice runner
-  const sh=gameShell(g); let i=0, score=0;
-  const run=()=>{ i=0; score=0; step(); };
+/** n items of a list, the ones from the last play come last. */
+function pick(id,items,n){
+  const last=new Set((PLAY.last||{})[id]||[]); const order=shuffle([...items.keys()]).sort((a,b)=>last.has(a)-last.has(b)).slice(0,n);
+  PLAY.last=Object.assign({},PLAY.last,{[id]:order}); savePlay(); return order.map(i=>items[i]);
+}
+function quiz(g,deal,render1){ // generic multiple-choice runner; deal() gives the questions of one play
+  const sh=gameShell(g); let i=0, score=0, items=[], res=[], missed=[];
+  const run=()=>{ i=0; score=0; res=[]; missed=[]; items=deal(); step(); };
+  const bar=()=>h('div',{class:'qprog','aria-hidden':'true'},...items.map((_,j)=>h('i',{class:j<res.length?(res[j]?'ok':'no'):j===i?'cur':''})));
+  const review=()=>missed.length?h('div',{class:'endx'},h('p',{class:'bigq'},t('rvT')),h('ul',{class:'wlog'},...missed.map(m=>h('li',{},h('span',{},m.q),h('b',{},ic('check','',2.6),m.a)))))
+    :h('p',{class:'rvall'},t('rvAll'));
   function step(){
-    if(i>=items.length) return endScreen(sh,g,score*10,run);
+    if(i>=items.length) return endScreen(sh,g,score*10,run,review());
     const it=items[i]; const {q,opts,a,expl,c,kick}=render1(it,i); let answered=false;
-    const fb=h('div',{});
+    const fb=h('div',{role:'status'}); const prog=h('div',{},bar()), pts=h('span',{},t('scoreL')+': '+score*10);
     const nextB=h('button',{class:'btn pri full',disabled:true,onclick:()=>{i++;step();}},i===items.length-1?t('done'):t('next'));
-    const ans=h('div',{class:'ans'+(opts.length===3&&opts[0].ic?' tri':'')},...opts.map((o,j)=>h('button',{class:'press',onclick:e=>{
-      if(answered)return; answered=true; const ok=j===a; if(ok){score++;vib();}
-      e.currentTarget.classList.add(ok?'ok':'no'); if(!ok) ans.children[a].classList.add('ok');
-      fb.replaceChildren(h('div',{class:'fb'},h('b',{},ok?t('correct'):t('notQuite')),expl||'')); nextB.disabled=false; }},o.ic?ic(o.ic):null,o.l)));
-    sh.body.replaceChildren(h('div',{class:'qcard '+(c||g.c)},h('small',{},kick||t('qOf',i+1,items.length)),h('p',{},q)),ans,fb);
-    sh.foot.replaceChildren(h('div',{class:'score'},h('span',{},t('qOf',i+1,items.length)),h('span',{},t('scoreL')+': '+score*10)),nextB);
+    const card=h('div',{class:'qcard qin '+(c||g.c)},h('small',{},kick||t('qOf',i+1,items.length)),h('p',{},q),art(g.id,'qart'));
+    const ans=h('div',{class:'ans qans'+(opts.length===3&&opts[0].ic?' tri':'')},...opts.map((o,j)=>h('button',{class:'press',style:`--i:${j}`,onclick:e=>{
+      if(answered)return; answered=true; const ok=j===a; res.push(ok); if(ok){score++;vib();pts.textContent=t('scoreL')+': '+score*10;} else missed.push({q,a:opts[a].l});
+      e.currentTarget.classList.add(ok?'ok':'no'); if(!ok) ans.children[a].classList.add('ok'); ans.classList.add('off'); card.classList.add(ok?'yes':'hmm');
+      prog.replaceChildren(bar()); fb.replaceChildren(h('div',{class:'fb'},h('b',{},ok?t('correct'):t('notQuite')),expl||'')); nextB.disabled=false; nextB.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:LIVE.still?'auto':'smooth'}); }},o.ic?ic(o.ic):null,o.l)));
+    sh.body.replaceChildren(prog,card,ans,fb); sh.body.scrollTop=0;
+    sh.foot.replaceChildren(h('div',{class:'score'},h('span',{},t('qOf',i+1,items.length)),pts),nextB);
   }
   run();
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function openGame(id){
   const g=GAMES.find(x=>x.id===id); if(!g) return;
-  if(id==='tri') return quiz(g,shuffle(TRI),it=>({q:tx(it),kick:t('triQ'),opts:[{l:t('thought'),ic:'chat'},{l:t('feeling'),ic:'heart'},{l:t('behaviour'),ic:'game'}],a:it.a,expl:tx(TRI_EXPL[it.a])}));
-  if(id==='dist') return quiz(g,shuffle(DISTQ).slice(0,6),it=>{ const others=shuffle([0,1,2,3,4].filter(x=>x!==it.a)).slice(0,2); const idx=shuffle([it.a,...others]);
+  if(id==='tri') return quiz(g,()=>pick(id,TRI,7),it=>({q:tx(it),kick:t('triQ'),opts:[{l:t('thought'),ic:'chat'},{l:t('feeling'),ic:'heart'},{l:t('behaviour'),ic:'game'}],a:it.a,expl:tx(TRI_EXPL[it.a])}));
+  if(id==='dist') return quiz(g,()=>pick(id,DISTQ,6),it=>{ const others=shuffle([0,1,2,3,4].filter(x=>x!==it.a)).slice(0,2); const idx=shuffle([it.a,...others]);
     return {q:tx(it),kick:t('whichDist'),opts:idx.map(x=>({l:tx(DIST[x].n)})),a:idx.indexOf(it.a),expl:tx(DIST[it.a].d)}; });
-  if(id==='reframe') return quiz(g,shuffle(REFRAME),it=>{ const idx=shuffle([0,1,2]); return {q:tx(it.q),kick:t('pickBalanced'),opts:idx.map(x=>({l:tx(it.o[x])})),a:idx.indexOf(it.a),c:'g3'}; });
-  if(id==='emo') return quiz(g,shuffle(EMO),it=>{ const idx=shuffle([0,1,2]); return {q:tx(it.q),kick:t('emoQ'),opts:idx.map(x=>({l:tx(it.o[x])})),a:idx.indexOf(it.a),c:'g4'}; });
+  if(id==='reframe') return quiz(g,()=>pick(id,REFRAME,5),it=>{ const idx=shuffle([0,1,2]); return {q:tx(it.q),kick:t('pickBalanced'),opts:idx.map(x=>({l:tx(it.o[x])})),a:idx.indexOf(it.a),c:'g3'}; });
+  if(id==='emo') return quiz(g,()=>pick(id,EMO,6),it=>{ const idx=shuffle([0,1,2]); return {q:tx(it.q),kick:t('emoQ'),opts:idx.map(x=>({l:tx(it.o[x])})),a:idx.indexOf(it.a),c:'g4'}; });
   if(id==='therm') return thermGame(g);
   if(id==='chart') return chartGame(g);
   if(id==='ps') return psGame(g);
@@ -846,7 +855,7 @@ function thermGame(g){
   next.onclick=()=>{ if(stp===0&&st.emo==null)return; if(stp===2&&st.cope==null)return; stp++; paint(); };
   function paint(){
     if(stp>3){ const drop=st.before-st.after; PLAY.therm.push({d:todayKey(),e:st.emo,b:st.before,a:st.after}); savePlay();
-      return endScreen(sh,g,30,()=>{stp=0;st.emo=null;st.cope=null;paint();},h('p',{style:'font-weight:600'},drop>0?t('thermRes',st.before,st.after):t('thermSame'))); }
+      return endScreen(sh,g,30,()=>{stp=0;st.emo=null;st.cope=null;paint();},h('div',{},h('p',{style:'font-weight:600'},drop>0?t('thermRes',st.before,st.after):t('thermSame')),PLAY.therm.length>1?h('div',{},h('p',{class:'sec'},t('thHist')),h('div',{class:'thist','aria-hidden':'true'},...PLAY.therm.slice(-7).map(x=>h('div',{},h('i',{style:`height:${8+x.b*9.2}%`}),h('i',{style:`height:${8+x.a*9.2}%`})))),h('small',{class:'sec'},t('thBA'))):null)); }
     const q=[t('thermQ1'),t('thermQ2'),t('thermQ3'),t('thermQ4')][stp]; let content;
     if(stp===0) content=h('div',{class:'opts'},...EMOTIONS.map((e,i)=>h('button',{class:'opt press','aria-pressed':String(st.emo===i),onclick:()=>{st.emo=i;paint();}},tx(e))));
     if(stp===1) content=slider(st.before,v=>{st.before=v;st.after=v;});
@@ -903,21 +912,28 @@ function psGame(g){
   }
   next.onclick=()=>{ if(stp===0&&!st.problem.trim())return; if(stp===1&&st.sols.filter(s=>s.trim()).length<1)return; if(stp<4){stp++;return paint();}
     const ch=st.sols[st.choice]||''; PLAY.plans.push({problem:st.problem.trim(),choice:ch.trim(),plan:st.plan.trim(),review:st.review.trim(),d:fmt(todayKey(),{day:'numeric',month:'short'})}); savePlay();
-    endScreen(sh,g,40,()=>{st=JSON.parse(JSON.stringify(P0));stp=0;paint();}); };
+    const P=PLAY.plans[PLAY.plans.length-1]; endScreen(sh,g,40,()=>{st=JSON.parse(JSON.stringify(P0));stp=0;paint();},h('div',{class:'planend'},h('small',{},t('psYours')),h('b',{},P.choice),P.plan?h('p',{},P.plan):null,P.review?h('p',{class:'sec'},P.review):null)); };
   paint();
 }
 function boxGame(g){
-  const sh=gameShell(g); let timers=[];
-  const dot=h('i',{class:'dt'}); const lb=h('div',{class:'lb'},t('boxS')); const box=h('div',{class:'bx'},h('div',{class:'sq'}),dot,lb);
-  const start=h('button',{class:'btn pri full'},t('begin'));
-  const clear=()=>{timers.forEach(clearTimeout);timers=[];};
-  sh.api.onClose=()=>{clear(); if(view==='games')render('games');};
-  start.onclick=()=>{ clear(); start.disabled=true; const pts=[['0%','0%'],['100%','0%'],['100%','100%'],['0%','100%']]; const labels=['inhale','hold','exhale','hold']; let tm=0;
-    dot.style.transition='none'; dot.style.left='-11px'; dot.style.top='-11px';
-    for(let r=0;r<4;r++) for(let s=0;s<4;s++){ const [x,y]=pts[(s+1)%4]; const lab=labels[s];
-      timers.push(setTimeout(()=>{ dot.style.transition='left 4s linear, top 4s linear'; dot.style.left=`calc(${x} - 11px)`; dot.style.top=`calc(${y} - 11px)`; lb.textContent=t(lab)+' · '+(r+1)+'/4'; },tm)); tm+=4000; }
-    timers.push(setTimeout(()=>{ start.disabled=false; endScreen(sh,g,20,()=>{sh.body.replaceChildren(box);lb.textContent=t('boxS');sh.foot.replaceChildren(start);}); },tm)); };
-  sh.body.replaceChildren(box); sh.foot.replaceChildren(start);
+  const sh=gameShell(g); let timer=0, rounds=4;
+  const stop=()=>clearInterval(timer), c0=sh.api.onClose; sh.api.onClose=()=>{ stop(); c0(); };
+  function ready(){
+    stop(); const word=h('b',{},''), num=h('span',{},''), lab=h('div',{class:'bl',role:'status'},word), orb=h('i',{class:'borb'});
+    const box=h('div',{class:'bx2'},h('span',{class:'btrack','aria-hidden':'true',html:'<svg viewBox="0 0 100 100"><rect class="a" x="3" y="3" width="94" height="94" rx="20"/><rect class="b" pathLength="4" x="3" y="3" width="94" height="94" rx="20"/></svg>'}),orb,num);
+    const seg=h('div',{class:'segs'},...[2,3,4].map(n=>h('button',{'aria-pressed':String(n===rounds),onclick:e=>{ rounds=n; [...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); }},t('bx'+n))));
+    const dots=h('div',{class:'edots'}); word.textContent=t('boxS').split(/[،,]/)[0];
+    const start=h('button',{class:'btn pri full',onclick:()=>{
+      start.disabled=true; seg.replaceWith(dots); dots.replaceChildren(...Array.from({length:rounds},()=>h('i',{}))); const trace=box.querySelector('.b'); let s=0;
+      const tick=()=>{ if(s>=rounds*16){ stop(); endScreen(sh,g,20,ready); return; }
+        const side=Math.floor(s/4)%4; num.textContent=4-s%4;
+        if(s%4===0){ word.textContent=t(['inhale','hold','exhale','hold'][side]); orb.className='borb '+(side===0||side===1?'big':''); if(side===0){ trace.style.transition='none'; trace.style.strokeDashoffset=4; void trace.getBoundingClientRect(); }
+          trace.style.transition='stroke-dashoffset 4s linear'; trace.style.strokeDashoffset=3-side; [...dots.children].forEach((d,j)=>d.classList.toggle('on',j<=Math.floor(s/16))); vib(); }
+        s++; };
+      tick(); timer=setInterval(tick,1000); }},t('begin'));
+    sh.body.replaceChildren(h('div',{class:'wstage'},lab,box,seg)); sh.foot.replaceChildren(start);
+  }
+  ready();
 }
 
 

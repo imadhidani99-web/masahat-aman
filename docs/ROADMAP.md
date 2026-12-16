@@ -12,7 +12,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 - [x] A4. Build new game 3 (short, physical or drawing based, with touch and motion).
 - [x] A5. Build new games 4 and 5.
 - [x] A6. Join the games into one journey: chapters on the path, a story thread, rewards that unlock characters or sky colours. Every game stays open to play at any time.
-- [ ] A7. Raise the nine existing games to the same level: motion, sound-free feedback, varied questions, better endings.
+- [x] A7. Raise the nine existing games to the same level: motion, sound-free feedback, varied questions, better endings.
 
 ### B. Phone
 - [ ] B1. Installable app that works offline (manifest, service worker with a clear update path, icons).
@@ -48,6 +48,7 @@ This file is public: never write real names, phone numbers, emails or family dat
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-16 13:25, A7: 21 new questions, the last ones seen come back last; progress bar, motion and a review of the missed questions in the four quizzes; new box breathing (orb, line around the square, count, 2 to 4 rounds); history in the thermometer; the plan shown at the end of problem solving. The star chart and the conversation cards only got the chapter gift. Tested: the four quizzes, thermometer, problem solving and box breathing played to the end, in Arabic dark or French light at 375 px. Not tested: English, 1280 px for these.
 - 2026-12-16 13:21, A6: five chapters (CHAPTERS in js/content.js) with one story thread, a lamp carried through a dark house. A finished chapter gives a sky; the chosen sky is kept in the play data (`sky`) and shows on the games page, and on other pages until a mood is logged. All games stay open. Tested: chapter 1 finished for real in Arabic dark (box breathing to its end), chapters 4 and 5 in French light, gift and sky button, path at 375 px and 1280 px. Not tested: a saved older profile opened on this version.
 - 2026-12-16 13:17, A4 A5: added `mandala` (one drawing, two hands), `lights` (light the house) and `echo` (the echo). Tested: all three played to the end in Arabic dark at 375 px, two fingers at once in `mandala` with simulated touches, a wrong answer in `echo`, hint and restart in `lights`; first screens in English light at 375 px, `echo` and `lights` at 1280 px. Not tested: real fingers on a phone, the saved picture file, the French screens of these three.
 - 2026-12-16 13:12, A1 A2 A3: wrote docs/GAMES.md (10 projects). Added `under` (Behind the words) and `wave` (Same wavelength, two players) in js/games.js and css/games.css. Fixed garbled letters in weekNodes (js/app.js). Tested: both played to the end in Arabic dark at 375 px, line and dial dragged with the mouse, `wave` also by keyboard; first rounds in French light at 375 px, `wave` at 1280 px. Not tested: real phone, English screens.

@@ -146,11 +146,11 @@ const SITS = [
  {id:'anger',c:'g2',l:{ar:'غضب وصراخ',fr:'Colère et cris',en:'Anger and shouting'},
   say:[{ar:'أرى أنك غاضب جدًا. أنا هنا، وسنتكلم حين نهدأ نحن الاثنين.',fr:'Je vois que tu es très en colère. Je suis là, on en parlera quand on sera calmes.',en:'I can see you’re really angry. I’m here, and we’ll talk when we’ve both calmed down.'},
        {ar:'من حقك أن تغضب، لكن لا نؤذي ولا نُهين بعضنا.',fr:'Tu as le droit d’être en colère, mais on ne se blesse pas.',en:'You’re allowed to be angry, but we don’t hurt or insult each other.'}],
-  avoid:{ar:'«اخفض صوتك وإلا سترى ما سأفعل.»',fr:'« Baisse le ton, sinon tu vas voir. »',en:'“Lower your voice or you’ll see.”'}},
+  avoid:{ar:'«اخفض صوتك وإلا سترى ما سأفعل.»',fr:'« Baisse le ton, sinon tu vas voir. »',en:'“Lower your voice or you’ll see.”'}},
  {id:'refuse',c:'g1',l:{ar:'رفض وعناد',fr:'Refus et opposition',en:'Refusal and defiance'},
   say:[{ar:'أفهم أنك لا تريد ذلك الآن. ما الذي يجعله صعبًا؟',fr:'Je comprends que tu n’en as pas envie. Qu’est-ce qui est difficile ?',en:'I get that you don’t want to right now. What makes it hard?'},
        {ar:'لديك خياران: الآن أو بعد العشاء. أيّهما يناسبك؟',fr:'Deux options : maintenant ou après le dîner. Laquelle ?',en:'Two options: now or after dinner. Which works for you?'}],
-  avoid:{ar:'«لأنني قلت ذلك، وانتهى الكلام.»',fr:'« Parce que je l’ai dit, point. »',en:'“Because I said so.”'}},
+  avoid:{ar:'«لأنني قلت ذلك، وانتهى الكلام.»',fr:'« Parce que je l’ai dit, point. »',en:'“Because I said so.”'}},
  {id:'screens',c:'g3',l:{ar:'الهاتف والشاشات',fr:'Téléphone et écrans',en:'Phone and screens'},
   say:[{ar:'أعرف أن ما تشاهده ممتع. بعد عشر دقائق نغلقه معًا.',fr:'Je sais que c’est sympa. Dans dix minutes, on éteint ensemble.',en:'I know it’s fun. In ten minutes we’ll switch it off together.'},
        {ar:'لنتفق على قاعدة واحدة نلتزم بها كلنا، وأنا أيضًا.',fr:'Fixons une règle que nous respectons tous, moi aussi.',en:'Let’s agree on one rule we all follow, me included.'}],
@@ -162,18 +162,18 @@ const SITS = [
  {id:'silence',c:'g4',l:{ar:'انعزال وصمت',fr:'Repli et silence',en:'Withdrawal and silence'},
   say:[{ar:'لاحظت أنك هادئ مؤخرًا. لن أضغط عليك، وأنا موجود حين تريد.',fr:'Tu es silencieux ces temps-ci. Je n’insiste pas, je suis là.',en:'You’ve been quiet lately. I won’t push; I’m here when you want.'},
        {ar:'هل نخرج نتمشّى قليلًا؟',fr:'On sort marcher un peu ?',en:'Shall we go for a short walk?'}],
-  avoid:{ar:'«ما بك؟ تكلّم الآن!»',fr:'« Qu’est-ce que tu as ? Parle ! »',en:'“What’s wrong? Talk now!”'}},
+  avoid:{ar:'«ما بك؟ تكلّم الآن!»',fr:'« Qu’est-ce que tu as ? Parle ! »',en:'“What’s wrong? Talk now!”'}},
  {id:'repair',c:'g0',l:{ar:'بعد خطأ منّي',fr:'Après mon erreur',en:'After my mistake'},
   say:[{ar:'صرخت عليك قبل قليل، وكان ذلك خطأ منّي. أنا آسف.',fr:'J’ai crié tout à l’heure, c’était une erreur. Je suis désolé·e.',en:'I shouted earlier, and that was my mistake. I’m sorry.'},
        {ar:'كيف شعرت حين حدث ذلك؟',fr:'Comment t’es-tu senti ?',en:'How did you feel when it happened?'}],
-  avoid:{ar:'«أنا آسف، لكن أنت من بدأ.»',fr:'« Désolé·e, mais c’est toi qui as commencé. »',en:'“Sorry, but you started it.”'}}
+  avoid:{ar:'«أنا آسف، لكن أنت من بدأ.»',fr:'« Désolé·e, mais c’est toi qui as commencé. »',en:'“Sorry, but you started it.”'}}
 ];
 
 const CHALLENGES = [
- {ar:'اسأل ابنك سؤالًا مفتوحًا: ما أفضل شيء حدث لك اليوم؟',fr:'Posez une question ouverte : « Quelle est la meilleure chose de ta journée ? »',en:'Ask an open question: “What was the best part of your day?”'},
+ {ar:'اسأل ابنك سؤالًا مفتوحًا: ما أفضل شيء حدث لك اليوم؟',fr:'Posez une question ouverte : « Quelle est la meilleure chose de ta journée ? »',en:'Ask an open question: “What was the best part of your day?”'},
  {ar:'امدح مجهوده لا نتيجته، بجملة واحدة محدّدة.',fr:'Félicitez l’effort, pas le résultat, en une phrase précise.',en:'Praise the effort, not the result, in one specific sentence.'},
  {ar:'خصّص عشر دقائق بلا هاتف لتسمعه فقط.',fr:'Dix minutes sans téléphone, juste pour l’écouter.',en:'Ten phone-free minutes, just to listen.'},
- {ar:'قل له شيئًا تقدّره فيه، دون أن تضيف «لكن».',fr:'Dites-lui une qualité que vous appréciez, sans « mais ».',en:'Tell them one thing you appreciate, without a “but”.'},
+ {ar:'قل له شيئًا تقدّره فيه، دون أن تضيف «لكن».',fr:'Dites-lui une qualité que vous appréciez, sans « mais ».',en:'Tell them one thing you appreciate, without a “but”.'},
  {ar:'اطلب رأيه في قرار عائلي صغير.',fr:'Demandez son avis sur une petite décision familiale.',en:'Ask their opinion on a small family decision.'},
  {ar:'شاركه ذكرى جميلة من طفولته.',fr:'Partagez un beau souvenir de son enfance.',en:'Share a happy memory from their childhood.'},
  {ar:'إذا أخطأت اليوم، اعتذر بجملة قصيرة وصادقة.',fr:'Si vous vous êtes trompé·e, excusez-vous simplement.',en:'If you got it wrong today, apologise in one short, sincere sentence.'}
@@ -181,13 +181,13 @@ const CHALLENGES = [
 
 /* ---------------- CBT games content ---------------- */
 const TRI = [
- {ar:'«سيفشل في الامتحان مثل المرة الماضية.»',fr:'« Il va rater l’examen comme la dernière fois. »',en:'“He’ll fail the exam like last time.”',a:0},
+ {ar:'«سيفشل في الامتحان مثل المرة الماضية.»',fr:'« Il va rater l’examen comme la dernière fois. »',en:'“He’ll fail the exam like last time.”',a:0},
  {ar:'شعرت بضيق في صدري وتوتر.',fr:'J’ai senti une boule dans la poitrine, de la tension.',en:'I felt tightness in my chest and tension.',a:1},
  {ar:'رفعت صوتي وأغلقت الباب بقوة.',fr:'J’ai haussé le ton et claqué la porte.',en:'I raised my voice and slammed the door.',a:2},
- {ar:'«لا أحد في هذا البيت يحترمني.»',fr:'« Personne ne me respecte dans cette maison. »',en:'“Nobody in this house respects me.”',a:0},
+ {ar:'«لا أحد في هذا البيت يحترمني.»',fr:'« Personne ne me respecte dans cette maison. »',en:'“Nobody in this house respects me.”',a:0},
  {ar:'حزن وخيبة أمل.',fr:'De la tristesse et de la déception.',en:'Sadness and disappointment.',a:1},
  {ar:'دخل غرفته ولم يتكلم طوال المساء.',fr:'Il est allé dans sa chambre et n’a plus parlé.',en:'He went to his room and didn’t talk all evening.',a:2},
- {ar:'«ربما كان متعبًا من المدرسة فقط.»',fr:'« Il était peut-être juste fatigué de l’école. »',en:'“Maybe he was just tired from school.”',a:0},
+ {ar:'«ربما كان متعبًا من المدرسة فقط.»',fr:'« Il était peut-être juste fatigué de l’école. »',en:'“Maybe he was just tired from school.”',a:0},
  {ar:'ارتياح بعد أن تكلّمنا.',fr:'Du soulagement après avoir parlé.',en:'Relief after we talked.',a:1},
  {ar:'جلست بجانبه وسألته عن يومه.',fr:'Je me suis assis·e à côté de lui et l’ai questionné sur sa journée.',en:'I sat next to him and asked about his day.',a:2}
 ];
@@ -197,42 +197,42 @@ const TRI_EXPL = [
  {ar:'السلوك ما نفعله ويستطيع الآخرون رؤيته.',fr:'Un comportement est ce que l’on fait et que les autres voient.',en:'Behaviour is what we do that others can see.'}
 ];
 const DIST = [
- {n:{ar:'التعميم',fr:'Généralisation',en:'Overgeneralising'},d:{ar:'نحكم على كل شيء انطلاقًا من موقف واحد («دائمًا»، «أبدًا»).',fr:'Tirer une règle générale d’un seul fait (« toujours », « jamais »).',en:'Drawing a rule from one event (“always”, “never”).'}},
+ {n:{ar:'التعميم',fr:'Généralisation',en:'Overgeneralising'},d:{ar:'نحكم على كل شيء انطلاقًا من موقف واحد («دائمًا»، «أبدًا»).',fr:'Tirer une règle générale d’un seul fait (« toujours », « jamais »).',en:'Drawing a rule from one event (“always”, “never”).'}},
  {n:{ar:'قراءة الأفكار',fr:'Lecture de pensée',en:'Mind reading'},d:{ar:'نفترض أننا نعرف ما يفكر فيه الآخر دون دليل.',fr:'Supposer savoir ce que l’autre pense, sans preuve.',en:'Assuming we know what others think, without evidence.'}},
  {n:{ar:'التهويل',fr:'Catastrophisme',en:'Catastrophising'},d:{ar:'نتوقع أسوأ نتيجة ممكنة ونعاملها كأنها أكيدة.',fr:'Imaginer le pire comme s’il était certain.',en:'Expecting the worst as if it were certain.'}},
  {n:{ar:'الكل أو لا شيء',fr:'Tout ou rien',en:'All-or-nothing'},d:{ar:'نرى الأمور أبيض أو أسود، بلا منطقة وسطى.',fr:'Voir en noir ou blanc, sans nuance.',en:'Seeing things as black or white, no middle ground.'}},
  {n:{ar:'إلصاق التسميات',fr:'Étiquetage',en:'Labelling'},d:{ar:'نصف شخصًا كله بكلمة واحدة بسبب تصرّف.',fr:'Résumer une personne à un mot à cause d’un acte.',en:'Summing up a whole person with one word.'}}
 ];
 const DISTQ = [
- {ar:'«لا يرتّب غرفته أبدًا.»',fr:'« Il ne range jamais sa chambre. »',en:'“He never tidies his room.”',a:0},
- {ar:'«لم يردّ على رسالتي، أكيد لا يحترمني.»',fr:'« Il n’a pas répondu, c’est sûr qu’il ne me respecte pas. »',en:'“He didn’t reply, so he must not respect me.”',a:1},
- {ar:'«إذا رسب في هذا الامتحان سيضيع مستقبله.»',fr:'« S’il rate cet examen, son avenir est fichu. »',en:'“If he fails this exam, his future is ruined.”',a:2},
- {ar:'«إمّا أن يحصل على 20/20 أو أنه فاشل.»',fr:'« Soit il a 20/20, soit c’est un échec. »',en:'“Either he gets full marks or he’s a failure.”',a:3},
- {ar:'«ابني كسول.»',fr:'« Mon fils est paresseux. »',en:'“My son is lazy.”',a:4},
- {ar:'«أصدقاؤه يرونني أمًّا قاسية.»',fr:'« Ses amis me trouvent sévère. »',en:'“His friends think I’m a harsh mum.”',a:1},
- {ar:'«كل مرة نتكلم ينتهي الأمر بشجار.»',fr:'« À chaque fois qu’on parle, ça finit en dispute. »',en:'“Every time we talk it ends in a fight.”',a:0}
+ {ar:'«لا يرتّب غرفته أبدًا.»',fr:'« Il ne range jamais sa chambre. »',en:'“He never tidies his room.”',a:0},
+ {ar:'«لم يردّ على رسالتي، أكيد لا يحترمني.»',fr:'« Il n’a pas répondu, c’est sûr qu’il ne me respecte pas. »',en:'“He didn’t reply, so he must not respect me.”',a:1},
+ {ar:'«إذا رسب في هذا الامتحان سيضيع مستقبله.»',fr:'« S’il rate cet examen, son avenir est fichu. »',en:'“If he fails this exam, his future is ruined.”',a:2},
+ {ar:'«إمّا أن يحصل على 20/20 أو أنه فاشل.»',fr:'« Soit il a 20/20, soit c’est un échec. »',en:'“Either he gets full marks or he’s a failure.”',a:3},
+ {ar:'«ابني كسول.»',fr:'« Mon fils est paresseux. »',en:'“My son is lazy.”',a:4},
+ {ar:'«أصدقاؤه يرونني أمًّا قاسية.»',fr:'« Ses amis me trouvent sévère. »',en:'“His friends think I’m a harsh mum.”',a:1},
+ {ar:'«كل مرة نتكلم ينتهي الأمر بشجار.»',fr:'« À chaque fois qu’on parle, ça finit en dispute. »',en:'“Every time we talk it ends in a fight.”',a:0}
 ];
 const REFRAME = [
- {q:{ar:'«ابني لا يسمع كلامي أبدًا.»',fr:'« Mon fils ne m’écoute jamais. »',en:'“My son never listens to me.”'},
-  o:[{ar:'«لا فائدة من الكلام معه.»',fr:'« Inutile de lui parler. »',en:'“There’s no point talking to him.”'},
-     {ar:'«لم يسمع هذه المرة، وقد سمعني في مواقف أخرى. سأجرّب طريقة مختلفة.»',fr:'« Pas cette fois, mais il m’a écouté d’autres fois. J’essaie autrement. »',en:'“Not this time, but he has listened before. I’ll try another way.”'},
-     {ar:'«سأعاقبه حتى يسمع.»',fr:'« Je vais le punir jusqu’à ce qu’il écoute. »',en:'“I’ll punish him until he listens.”'}],a:1},
- {q:{ar:'«أنا أمّ/أب فاشل.»',fr:'« Je suis un mauvais parent. »',en:'“I’m a failure as a parent.”'},
-  o:[{ar:'«أخطأت اليوم، وأستطيع أن أصلح وأتعلّم.»',fr:'« Je me suis trompé·e aujourd’hui, je peux réparer et apprendre. »',en:'“I got it wrong today, and I can repair and learn.”'},
-     {ar:'«كل الآباء أفضل منّي.»',fr:'« Tous les parents font mieux que moi. »',en:'“Every other parent does better.”'},
-     {ar:'«لا يهم، هو المخطئ.»',fr:'« Peu importe, c’est sa faute. »',en:'“Whatever, it’s his fault.”'}],a:0},
- {q:{ar:'«سيقضي حياته على الهاتف.»',fr:'« Il va passer sa vie sur son téléphone. »',en:'“He’ll spend his whole life on his phone.”'},
-  o:[{ar:'«يجب أن أكسر الهاتف.»',fr:'« Je dois casser ce téléphone. »',en:'“I should break that phone.”'},
-     {ar:'«لا حل لهذا الجيل.»',fr:'« Cette génération est perdue. »',en:'“This generation is hopeless.”'},
-     {ar:'«يستعمل الهاتف كثيرًا الآن. يمكننا الاتفاق على أوقات واضحة.»',fr:'« Il l’utilise beaucoup en ce moment ; on peut fixer des horaires. »',en:'“He uses it a lot right now; we can agree on clear times.”'}],a:2},
- {q:{ar:'«لا يحبّني، يفضّل أصدقاءه.»',fr:'« Il ne m’aime pas, il préfère ses amis. »',en:'“He doesn’t love me, he prefers his friends.”'},
-  o:[{ar:'«من الطبيعي أن يقترب المراهق من أصدقائه، وما زال يحتاجني.»',fr:'« C’est normal à son âge d’aller vers ses amis ; il a encore besoin de moi. »',en:'“It’s normal for teens to lean on friends; he still needs me.”'},
-     {ar:'«سأمنعه من رؤيتهم.»',fr:'« Je vais l’empêcher de les voir. »',en:'“I’ll stop him from seeing them.”'},
-     {ar:'«لم أعد مهمًّا في حياته.»',fr:'« Je ne compte plus pour lui. »',en:'“I don’t matter to him anymore.”'}],a:0},
- {q:{ar:'«(للابن) أبي لا يفهمني أبدًا.»',fr:'« (Ado) Mon père ne me comprend jamais. »',en:'“(Teen) My dad never understands me.”'},
-  o:[{ar:'«لا فائدة من الكلام.»',fr:'« Ça ne sert à rien de parler. »',en:'“There’s no point talking.”'},
-     {ar:'«لم يفهمني اليوم. يمكنني أن أشرح بهدوء أو أكتب له.»',fr:'« Il ne m’a pas compris aujourd’hui ; je peux expliquer calmement ou lui écrire. »',en:'“He didn’t get me today; I can explain calmly or write to him.”'},
-     {ar:'«سأتجاهله.»',fr:'« Je vais l’ignorer. »',en:'“I’ll ignore him.”'}],a:1}
+ {q:{ar:'«ابني لا يسمع كلامي أبدًا.»',fr:'« Mon fils ne m’écoute jamais. »',en:'“My son never listens to me.”'},
+  o:[{ar:'«لا فائدة من الكلام معه.»',fr:'« Inutile de lui parler. »',en:'“There’s no point talking to him.”'},
+     {ar:'«لم يسمع هذه المرة، وقد سمعني في مواقف أخرى. سأجرّب طريقة مختلفة.»',fr:'« Pas cette fois, mais il m’a écouté d’autres fois. J’essaie autrement. »',en:'“Not this time, but he has listened before. I’ll try another way.”'},
+     {ar:'«سأعاقبه حتى يسمع.»',fr:'« Je vais le punir jusqu’à ce qu’il écoute. »',en:'“I’ll punish him until he listens.”'}],a:1},
+ {q:{ar:'«أنا أمّ/أب فاشل.»',fr:'« Je suis un mauvais parent. »',en:'“I’m a failure as a parent.”'},
+  o:[{ar:'«أخطأت اليوم، وأستطيع أن أصلح وأتعلّم.»',fr:'« Je me suis trompé·e aujourd’hui, je peux réparer et apprendre. »',en:'“I got it wrong today, and I can repair and learn.”'},
+     {ar:'«كل الآباء أفضل منّي.»',fr:'« Tous les parents font mieux que moi. »',en:'“Every other parent does better.”'},
+     {ar:'«لا يهم، هو المخطئ.»',fr:'« Peu importe, c’est sa faute. »',en:'“Whatever, it’s his fault.”'}],a:0},
+ {q:{ar:'«سيقضي حياته على الهاتف.»',fr:'« Il va passer sa vie sur son téléphone. »',en:'“He’ll spend his whole life on his phone.”'},
+  o:[{ar:'«يجب أن أكسر الهاتف.»',fr:'« Je dois casser ce téléphone. »',en:'“I should break that phone.”'},
+     {ar:'«لا حل لهذا الجيل.»',fr:'« Cette génération est perdue. »',en:'“This generation is hopeless.”'},
+     {ar:'«يستعمل الهاتف كثيرًا الآن. يمكننا الاتفاق على أوقات واضحة.»',fr:'« Il l’utilise beaucoup en ce moment ; on peut fixer des horaires. »',en:'“He uses it a lot right now; we can agree on clear times.”'}],a:2},
+ {q:{ar:'«لا يحبّني، يفضّل أصدقاءه.»',fr:'« Il ne m’aime pas, il préfère ses amis. »',en:'“He doesn’t love me, he prefers his friends.”'},
+  o:[{ar:'«من الطبيعي أن يقترب المراهق من أصدقائه، وما زال يحتاجني.»',fr:'« C’est normal à son âge d’aller vers ses amis ; il a encore besoin de moi. »',en:'“It’s normal for teens to lean on friends; he still needs me.”'},
+     {ar:'«سأمنعه من رؤيتهم.»',fr:'« Je vais l’empêcher de les voir. »',en:'“I’ll stop him from seeing them.”'},
+     {ar:'«لم أعد مهمًّا في حياته.»',fr:'« Je ne compte plus pour lui. »',en:'“I don’t matter to him anymore.”'}],a:0},
+ {q:{ar:'«(للابن) أبي لا يفهمني أبدًا.»',fr:'« (Ado) Mon père ne me comprend jamais. »',en:'“(Teen) My dad never understands me.”'},
+  o:[{ar:'«لا فائدة من الكلام.»',fr:'« Ça ne sert à rien de parler. »',en:'“There’s no point talking.”'},
+     {ar:'«لم يفهمني اليوم. يمكنني أن أشرح بهدوء أو أكتب له.»',fr:'« Il ne m’a pas compris aujourd’hui ; je peux expliquer calmement ou lui écrire. »',en:'“He didn’t get me today; I can explain calmly or write to him.”'},
+     {ar:'«سأتجاهله.»',fr:'« Je vais l’ignorer. »',en:'“I’ll ignore him.”'}],a:1}
 ];
 const EMO = [
  {q:{ar:'انتظر نتيجة الامتحان طوال الليل ولم ينم.',fr:'Il a attendu son résultat toute la nuit sans dormir.',en:'He waited all night for his exam result and couldn’t sleep.'},o:[{ar:'قلق',fr:'Inquiet',en:'Anxious'},{ar:'ملل',fr:'Ennui',en:'Bored'},{ar:'فخر',fr:'Fier',en:'Proud'}],a:0},
@@ -461,4 +461,47 @@ Object.assign(T,{
   chN:['الفصل {0}','Chapitre {0}','Chapter {0}'], chDone:['أكملتما الفصل {0}','Chapitre {0} terminé','Chapter {0} finished'], chWon:['هديتكما: {0}','Votre cadeau : {0}','Your gift: {0}'],
   chLock:['{0} · بقي {1}','{0} · encore {1}','{0} · {1} to go'], chUse:['لوّنوا السماء بها','Utiliser ce ciel','Use this sky'], chOn:['هذه سماؤكم الآن','C’est votre ciel','This is your sky now'], chOff:['السماء العادية','Ciel habituel','Usual sky'],
   chWhere:['تظهر في صفحة الألعاب، وفي باقي الصفحات قبل تسجيل المزاج.','Visible dans les jeux, et ailleurs avant de noter l’humeur.','You see it in the games, and on other pages until you log a mood.']
+});
+/* ---------------- more questions for the first games ---------------- */
+TRI.push(
+ {ar:'«إن قلت رأيي سيغضب مني.»',fr:'« Si je donne mon avis, il va se fâcher. »',en:'“If I say what I think, they’ll get angry.”',a:0},
+ {ar:'«أستطيع أن أتعلم هذا الدرس إذا طلبت المساعدة.»',fr:'« Je peux comprendre ce cours si je demande de l’aide. »',en:'“I can learn this lesson if I ask for help.”',a:0},
+ {ar:'خوف خفيف قبل الكلام أمام القسم.',fr:'Une petite peur avant de parler devant la classe.',en:'A little fear before speaking in front of the class.',a:1},
+ {ar:'فخر عندما رأيت العلامة.',fr:'De la fierté en voyant la note.',en:'Pride when I saw the mark.',a:1},
+ {ar:'كتبت له رسالة قصيرة أعتذر فيها.',fr:'Je lui ai écrit un petit mot pour m’excuser.',en:'I wrote a short note to say sorry.',a:2},
+ {ar:'أغلقت الهاتف ونزلت إلى العشاء.',fr:'J’ai posé le téléphone et je suis venu dîner.',en:'I put the phone away and came down to dinner.',a:2}
+);
+DISTQ.push(
+ {ar:'«نظر إليّ الأستاذ، أكيد يظن أنني لم أدرس.»',fr:'« Le prof m’a regardé, il pense sûrement que je n’ai pas révisé. »',en:'“The teacher looked at me, he must think I didn’t study.”',a:1},
+ {ar:'«تأخرت ربع ساعة، لا بد أن حادثًا وقع.»',fr:'« Un quart d’heure de retard : il y a eu un accident, c’est sûr. »',en:'“Fifteen minutes late: there must have been an accident.”',a:2},
+ {ar:'«إذا لم أكن الأول فلا قيمة لما فعلته.»',fr:'« Si je ne suis pas premier, ça ne vaut rien. »',en:'“If I’m not first, what I did is worthless.”',a:3},
+ {ar:'«أنا غبي.»',fr:'« Je suis nul. »',en:'“I’m stupid.”',a:4},
+ {ar:'«أبي لا يوافق على أي شيء أطلبه أبدًا.»',fr:'« Mon père ne dit jamais oui. »',en:'“My dad never says yes to anything.”',a:0},
+ {ar:'«إمّا أن تثقوا بي تمامًا أو لا تثقوا بي.»',fr:'« Soit vous me faites totalement confiance, soit pas du tout. »',en:'“Either you trust me completely or not at all.”',a:3}
+);
+REFRAME.push(
+ {q:{ar:'«(للابن) رسبت في الفرض، انتهى كل شيء.»',fr:'« (Ado) J’ai raté le contrôle, tout est fini. »',en:'“(Teen) I failed the test, it’s all over.”'},
+  o:[{ar:'«فرض واحد صعب. أعرف الآن ما يجب أن أراجعه.»',fr:'« Un contrôle difficile. Je sais maintenant quoi revoir. »',en:'“One hard test. Now I know what to go over.”'},
+     {ar:'«سأخفي الورقة.»',fr:'« Je vais cacher la copie. »',en:'“I’ll hide the paper.”'},
+     {ar:'«الأستاذ يكرهني.»',fr:'« Le prof me déteste. »',en:'“The teacher hates me.”'}],a:0},
+ {q:{ar:'«يخفي عني كل شيء.»',fr:'« Il me cache tout. »',en:'“He hides everything from me.”'},
+  o:[{ar:'«سأفتش هاتفه الليلة.»',fr:'« Je vais fouiller son téléphone ce soir. »',en:'“I’ll search his phone tonight.”'},
+     {ar:'«يحتفظ ببعض الأمور لنفسه. سأترك الباب مفتوحًا للكلام.»',fr:'« Il garde certaines choses pour lui. Je laisse la porte ouverte. »',en:'“He keeps some things to himself. I’ll keep the door open.”'},
+     {ar:'«أكيد يفعل شيئًا سيئًا.»',fr:'« Il fait sûrement une bêtise. »',en:'“He must be doing something bad.”'}],a:1},
+ {q:{ar:'«(للابن) كل الناس ينظرون إليّ.»',fr:'« (Ado) Tout le monde me regarde. »',en:'“(Teen) Everyone is staring at me.”'},
+  o:[{ar:'«لن أخرج بعد اليوم.»',fr:'« Je ne sortirai plus. »',en:'“I’m never going out again.”'},
+     {ar:'«شكلي هو المشكلة.»',fr:'« C’est mon apparence le problème. »',en:'“My looks are the problem.”'},
+     {ar:'«أغلبهم مشغولون بأنفسهم، كما أنشغل أنا بنفسي.»',fr:'« La plupart pensent à eux-mêmes, comme moi. »',en:'“Most of them are busy with themselves, just like me.”'}],a:2}
+);
+EMO.push(
+ {q:{ar:'وصلته دعوة من أصدقاء جدد إلى مباراة.',fr:'De nouveaux amis l’ont invité à un match.',en:'New friends invited him to a match.'},o:[{ar:'حماس',fr:'Enthousiaste',en:'Excited'},{ar:'ذنب',fr:'Coupable',en:'Guilty'},{ar:'ملل',fr:'Ennuyé',en:'Bored'}],a:0},
+ {q:{ar:'كسر كأس أمه المفضلة ولم يخبرها بعد.',fr:'Il a cassé la tasse préférée de sa mère et ne l’a pas encore dit.',en:'He broke his mum’s favourite cup and hasn’t told her yet.'},o:[{ar:'فخر',fr:'Fier',en:'Proud'},{ar:'ذنب',fr:'Coupable',en:'Guilty'},{ar:'حماس',fr:'Enthousiaste',en:'Excited'}],a:1},
+ {q:{ar:'حصل صديقه على الهاتف الذي كان يتمناه.',fr:'Son ami a eu le téléphone dont il rêvait.',en:'His friend got the phone he had been wishing for.'},o:[{ar:'ارتياح',fr:'Soulagé',en:'Relieved'},{ar:'خوف',fr:'Effrayé',en:'Scared'},{ar:'غيرة',fr:'Jaloux',en:'Jealous'}],a:2},
+ {q:{ar:'بقيت أخته بجانبه طوال الليل وهو مريض.',fr:'Sa sœur est restée près de lui toute la nuit quand il était malade.',en:'His sister stayed beside him all night when he was ill.'},o:[{ar:'امتنان',fr:'Reconnaissant',en:'Grateful'},{ar:'إحراج',fr:'Gêné',en:'Embarrassed'},{ar:'غضب',fr:'En colère',en:'Angry'}],a:0},
+ {q:{ar:'انتقل أعز أصدقائه إلى مدينة أخرى.',fr:'Son meilleur ami a déménagé dans une autre ville.',en:'His best friend moved to another city.'},o:[{ar:'فخر',fr:'Fier',en:'Proud'},{ar:'حزن',fr:'Triste',en:'Sad'},{ar:'انزعاج',fr:'Agacé',en:'Annoyed'}],a:1},
+ {q:{ar:'أعاد الواجب ثلاث مرات ولم ينجح.',fr:'Il a refait l’exercice trois fois sans y arriver.',en:'He redid the exercise three times and still couldn’t do it.'},o:[{ar:'غيرة',fr:'Jaloux',en:'Jealous'},{ar:'حماس',fr:'Enthousiaste',en:'Excited'},{ar:'إحباط',fr:'Frustré',en:'Frustrated'}],a:2}
+);
+Object.assign(T,{
+  rvT:['لنراجع هذه معًا','À revoir ensemble','Look at these again together'], rvAll:['أصبتم في كل الأسئلة. أيها يشبه موقفًا عشتموه؟','Tout est juste. Laquelle ressemble à une situation vécue ?','All correct. Which one is like something you have lived?'],
+  bx2:['دورتان','2 tours','2 rounds'], bx3:['3 دورات','3 tours','3 rounds'], bx4:['4 دورات','4 tours','4 rounds'], thHist:['آخر المرات','Les dernières fois','The last few times'], thBA:['قبل التهدئة وبعدها','Avant et après s’être apaisé','Before and after calming down'], psYours:['خطتكم','Votre plan','Your plan']
 });

@@ -93,3 +93,24 @@
 .skyc.lock{opacity:1;background:var(--chip);color:var(--sec)}.skyc.lock i{filter:grayscale(.75);opacity:.6}
 .skyc[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--s1),0 0 24px color-mix(in srgb,var(--s1) 45%,transparent)}
 .gift{text-align:center;display:grid;justify-items:center;gap:8px;margin:22px 0 0;padding:20px 18px;border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 26%,transparent),color-mix(in srgb,var(--s2) 24%,transparent));box-shadow:inset 0 0 0 1.5px var(--s1),0 0 50px color-mix(in srgb,var(--s1) 28%,transparent)}.gift p{margin:0;font:600 1.25rem/1.4 var(--head)}.gift>small{color:var(--sec);line-height:1.5}
+
+/* the first games: progress, motion and a review at the end */
+.qprog{display:flex;gap:6px;margin-bottom:14px}.qprog i{flex:1;height:7px;border-radius:7px;background:var(--chip);transition:background .3s}.qprog .ok{background:var(--pp);box-shadow:0 0 10px color-mix(in srgb,var(--pp) 60%,transparent)}.qprog .no{background:var(--c2)}.qprog .cur{background:color-mix(in srgb,var(--fg) 45%,transparent)}
+.qcard{position:relative;overflow:hidden}.qcard>*{position:relative}.qcard .qart{position:absolute;width:120px;height:120px;inset-inline-end:-22px;bottom:-30px;opacity:.26;transform:rotate(-12deg);pointer-events:none}
+.qin{animation:qin .45s cubic-bezier(.2,1.2,.4,1) both}@keyframes qin{from{opacity:0;transform:translateY(26px) scale(.95)}}
+.qans button{animation:qopt .4s ease both;animation-delay:calc(.12s + var(--i)*.07s)}@keyframes qopt{from{opacity:0;transform:translateY(14px)}}
+.qans.off button:not(.ok):not(.no){opacity:.5}
+.qcard.yes{animation:qyes .5s ease}@keyframes qyes{40%{transform:scale(1.03);box-shadow:0 0 0 3px var(--pp),0 0 60px color-mix(in srgb,var(--pp) 60%,transparent)}}
+.qcard.hmm{animation:qhmm .45s ease}@keyframes qhmm{30%{transform:rotate(-1.2deg)}70%{transform:rotate(1.2deg)}}
+.endc .wlog .i{padding:0;margin-bottom:0;background:none;width:18px;height:18px;margin-inline-end:6px;color:var(--pp);vertical-align:-4px}.wlog li>span:first-child{display:block;margin-bottom:4px;color:var(--sec)}
+.rvall{margin:20px auto 0;max-width:320px;font-weight:600;line-height:1.6}
+/* box breathing: a light that grows and a line that walks around the square */
+.bl{text-align:center;min-height:2.4em}.bl b{font:600 1.7rem/1.4 var(--head)}
+.bx2{position:relative;width:min(78vw,300px,42vh);aspect-ratio:1;margin:14px auto 34px;display:grid;place-items:center}.bx2>*{grid-area:1/1}
+.btrack{position:absolute;inset:0}.btrack svg{width:100%;height:100%;overflow:visible}.btrack rect{fill:none;stroke-width:2.4}.btrack .a{stroke:var(--edge)}.btrack .b{stroke:var(--m1);stroke-linecap:round;stroke-dasharray:4;stroke-dashoffset:4;filter:drop-shadow(0 0 5px var(--m1))}
+.borb{width:74%;height:74%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffc,transparent 34%),radial-gradient(circle at 60% 70%,var(--m2),transparent 70%),var(--m1);box-shadow:0 0 60px color-mix(in srgb,var(--m1) 60%,transparent);transform:scale(.5);transition:transform 4s ease-in-out}.borb.big{transform:scale(1.08)}
+.bx2>span:last-child{position:relative;font:700 2.6rem/1 var(--head);color:#04191F}
+/* thermometer history and the plan */
+.thist{display:flex;justify-content:center;align-items:flex-end;gap:14px;height:104px;margin:10px 0 4px}.thist>div{display:flex;align-items:flex-end;gap:3px;height:100%}.thist i{width:13px;border-radius:7px;background:var(--c5);animation:tgrow .7s cubic-bezier(.2,1.1,.4,1) both;transform-origin:bottom}.thist i+i{background:var(--pp);animation-delay:.25s}@keyframes tgrow{from{transform:scaleY(0)}}
+.planend{display:grid;gap:8px;margin-top:20px;padding:18px;border-radius:24px;text-align:start;background:var(--elev);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pp) 55%,transparent)}.planend small{color:var(--sec);font-weight:600}.planend b{font-size:1.1rem}.planend p{margin:0;white-space:pre-line}
+@media (prefers-reduced-motion:reduce){.qin,.qans button,.qcard.yes,.qcard.hmm,.thist i{animation:none}}
