@@ -8,7 +8,7 @@ const TYPES = {
   judgement: { l: 'حكم', c: '#B23A48', d: 'رأي في الشخص. أعد صياغته كواقعة؛ لا يظهر في التقرير.' },
   hypothesis: { l: 'فرضية', c: '#9A4F0C', d: 'تفسير محتمل يحتاج إلى تحقق، وليس تشخيصًا.' },
   missing: { l: 'معطى ناقص', c: '#0E5566', d: 'ما لا نعرفه بعد، ومن يمكن أن نسأله.' },
-  parent: { l: 'تقرير الوالد', c: '#5B3FD1', d: 'ألصق هنا التقرير الأسبوعي الذي وصلك من تطبيق الوالد.' }
+  parent: { l: 'تقرير الوالد', c: '#5B3FD1', d: 'ملاحظة قصيرة عمّا قاله الوالد. لصق التقرير الأسبوعي كاملًا يكون في بطاقة «تقارير الوالد».' }
 };
 
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -22,6 +22,7 @@ function clean(o) {
     notes: (Array.isArray(c.notes) ? c.notes : []).filter(n => isObj(n) && Object.hasOwn(TYPES, n.type)).map(n => ({ id: str(n.id) || uid(), type: n.type, text: str(n.text), at: str(n.at) })),
     risk: { on: !!(c.risk && c.risk.on), what: str(c.risk && c.risk.what), reported: str(c.risk && c.risk.reported) },
     next: isDate(c.next) ? c.next : '',
+    reports: (Array.isArray(c.reports) ? c.reports : []).filter(r => isObj(r) && str(r.text)).map(r => ({ id: str(r.id) || uid(), at: isDate(r.at) ? r.at : '', text: str(r.text).slice(0, 20000) })),
     goal: cleanGoal(c.goal)
   })) };
 }
@@ -75,7 +76,7 @@ function listView() {
     const v = code.value.trim();
     if (!v) { err.textContent = 'أدخل رمز الحالة.'; return code.focus(); }
     if (db.cases.some(c => c.code === v)) { err.textContent = 'هذا الرمز مستعمل في حالة أخرى.'; return code.focus(); }
-    const c = { id: uid(), code: v, level: level.value.trim(), reason: reason.value.trim(), opened: today(), stage: 0, notes: [], risk: { on: false, what: '', reported: '' }, next: '', goal: { name: '', before: null, target: null, now: null, hist: [] } };
+    const c = { id: uid(), code: v, level: level.value.trim(), reason: reason.value.trim(), opened: today(), stage: 0, notes: [], risk: { on: false, what: '', reported: '' }, next: '', reports: [], goal: { name: '', before: null, target: null, now: null, hist: [] } };
     db.cases.unshift(c); save(); openId = c.id; render();
   };
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async () => {
@@ -119,6 +120,7 @@ function caseView(c) {
       h('label', { class: 'fld sp-next' }, h('span', {}, 'موعد المتابعة القادم'),
         h('input', { class: 'inp', type: 'date', value: c.next, onchange: e => { c.next = isDate(e.target.value) ? e.target.value : ''; save(); render(); } }))),
     h('div', { class: 'sp-cols' }, notesCard(c), goalCard(c)),
+    reportsCard(c),
     h('div', { style: 'margin-top:18px' }, confirmBtn('حذف الحالة', () => { db.cases = db.cases.filter(x => x !== c); openId = null; save(); render(); }))
   ];
 }
@@ -201,6 +203,64 @@ function goalCard(c) {
     g.hist.length ? h('ul', { class: 'sp-hist' }, [...g.hist].reverse().map(p => h('li', {}, h('span', {}, p.at), h('b', {}, String(p.v)), confirmBtn('حذف', () => { g.hist = g.hist.filter(x => x !== p); set(); })))) : null);
 }
 
+/* ---------- parent reports: the weekly text from the parent app, pasted or read from a file on this computer ---------- */
+const MOODC = { calm: '#3FD8A0', hopeful: '#FFB547', tired: '#A68BFF', anxious: '#35C6EA', angry: '#FF6B6B', sad: '#6F95FF' };
+const MOODW = { 'هادئ': 'calm', calme: 'calm', calm: 'calm', 'متفائل': 'hopeful', optimiste: 'hopeful', hopeful: 'hopeful', 'متعب': 'tired', 'fatigué·e': 'tired', tired: 'tired',
+  'قلق': 'anxious', 'anxieux·se': 'anxious', anxious: 'anxious', 'غاضب': 'angry', 'en colère': 'angry', angry: 'angry', 'حزين': 'sad', triste: 'sad', sad: 'sad' };
+const LABELS = { moods: ['المزاج', 'Humeur', 'Mood'], sits: ['المواقف', 'Situations'], refl: ['تأمّل الأسبوع', 'Réflexion', 'Reflection'], plans: ['الخطط المطبّقة', 'Plans appliqués', 'Plans applied'], teen: ['تسجيلات الابن', 'Check-ins de l’ado', 'Teen check-ins'] };
+const label = (line, k) => LABELS[k].find(l => line.startsWith(l));
+/** Reads the weekly report written by the parent app (in Arabic, French or English). What it does not recognise stays as plain lines. */
+function parseReport(text) {
+  const R = { week: '', days: null, moods: [], sits: [], refl: [], plans: '', teen: '', other: [] }; let sec = '';
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    let m, l;
+    if (!R.week && /مساحة أمان|Masahat Aman/.test(line)) { R.week = line.replace(/\s*[—-]\s*(مساحة أمان|Masahat Aman)\s*$/, ''); continue; }
+    if (R.days == null && (m = line.match(/(\d+)\s*(?:من|sur|of)\s*7\b/))) { R.days = +m[1]; continue; }
+    if ((l = label(line, 'moods')) && /[:：]/.test(line.slice(l.length, l.length + 3))) {
+      R.moods = line.slice(line.indexOf(':') + 1).split(/[،,]/).map(x => { const mm = x.trim().match(/^(.+?)\s*×\s*(\d+)$/); return mm ? { name: mm[1], k: MOODW[mm[1].toLowerCase()] || '', n: +mm[2] } : null; }).filter(Boolean); sec = ''; continue; }
+    if ((l = label(line, 'plans')) && line.includes(':')) { R.plans = line.slice(line.indexOf(':') + 1).trim(); sec = ''; continue; }
+    if ((l = label(line, 'teen'))) { R.teen = line.slice(line.indexOf(':') + 1).trim(); sec = ''; continue; }
+    if (label(line, 'sits') && line.endsWith(':')) { sec = 'sits'; continue; }
+    if (label(line, 'refl') && line.endsWith(':')) { sec = 'refl'; continue; }
+    if (sec === 'sits' && line.startsWith('✦') && R.sits.length) { R.sits[R.sits.length - 1].good = line.replace(/^✦\s*/, ''); continue; }
+    if (sec === 'sits' && line.startsWith('- ')) { const [head, ...rest] = line.slice(2).split(' | '); const i = head.indexOf(': '); R.sits.push({ day: i > 0 ? head.slice(0, i) : '', text: i > 0 ? head.slice(i + 2) : head, more: rest, good: '' }); continue; }
+    if (sec === 'refl' && line.startsWith('- ')) { R.refl.push(line.slice(2)); continue; }
+    R.other.push(line);
+  }
+  R.ok = !!(R.week || R.days != null || R.moods.length || R.sits.length);
+  return R;
+}
+function reportView(r) {
+  const P = parseReport(r.text);
+  const raw = h('details', { class: 'sp-raw' }, h('summary', {}, 'النص كما وصل'), h('pre', {}, r.text));
+  if (!P.ok) return [h('p', { class: 'sp-hint' }, 'لم نتعرف على شكل التقرير، فهذا نصه كما هو.'), h('pre', { class: 'sp-pre' }, r.text)];
+  const tot = P.moods.reduce((s, x) => s + x.n, 0) || 1;
+  return [
+    h('div', { class: 'sp-rtop' },
+      P.days != null ? h('div', { class: 'sp-ring', style: `--p:${P.days / 7}`, role: 'img', 'aria-label': 'أيام مسجلة: ' + P.days + ' من 7' }, h('b', {}, String(P.days)), h('small', {}, 'من 7')) : null,
+      h('div', { style: 'flex:1;min-width:0' }, h('b', {}, P.week || 'تقرير أسبوعي'), h('small', {}, 'وصل في ', h('bdi', {}, r.at)),
+        P.moods.length ? h('div', { class: 'sp-mbar', role: 'img', 'aria-label': P.moods.map(x => x.name + ' ' + x.n).join('، ') }, P.moods.map((x, i) => h('i', { style: `flex:${x.n / tot};background:${MOODC[x.k] || 'var(--sec)'};--d:${(i * .08).toFixed(2)}s` }))) : null,
+        P.moods.length ? h('div', { class: 'sp-mkey' }, P.moods.map(x => h('span', { style: '--c:' + (MOODC[x.k] || 'var(--sec)') }, x.name + ' ×' + x.n))) : null)),
+    P.sits.length ? h('ol', { class: 'sp-sits' }, P.sits.map(s => h('li', {}, h('small', {}, s.day), h('p', {}, s.text), s.more.length ? h('span', { class: 'sp-more' }, s.more.join(' · ')) : null, s.good ? h('span', { class: 'sp-good' }, '✦ ' + s.good) : null))) : null,
+    P.plans ? h('p', { class: 'sp-line' }, h('b', {}, 'الخطط المطبّقة: '), P.plans) : null,
+    P.teen ? h('p', { class: 'sp-line' }, h('b', {}, 'تسجيلات الابن: '), P.teen) : null,
+    P.refl.length ? h('div', { class: 'sp-refl' }, h('b', {}, 'تأمّل الوالد'), h('ul', {}, P.refl.map(x => h('li', {}, x)))) : null,
+    raw];
+}
+function reportsCard(c) {
+  const ta = h('textarea', { class: 'inp', style: 'min-height:110px', placeholder: 'ألصق هنا التقرير الأسبوعي كما وصلك من تطبيق الوالد', 'aria-label': 'نص تقرير الوالد', maxlength: '20000' });
+  const err = h('p', { class: 'sp-err', role: 'alert' });
+  const keep = text => { text = String(text || '').trim().slice(0, 20000); if (!text) { err.textContent = 'لا يوجد نص.'; return ta.focus(); }
+    if (c.reports.some(r => r.text === text)) { err.textContent = 'هذا التقرير محفوظ من قبل.'; return; }
+    c.reports.unshift({ id: uid(), at: today(), text }); save(); render(); toast('حُفظ تقرير الوالد'); };
+  const file = h('input', { type: 'file', accept: '.txt,text/plain', class: 'sr', 'aria-label': 'ملف نصي', onchange: async () => { const f = file.files[0]; if (!f) return; if (f.size > 200000) { err.textContent = 'الملف كبير جدًا.'; return; } keep(await f.text()); } });
+  return h('section', { class: 'sp-card sp-reps' }, h('h2', {}, 'تقارير الوالد'),
+    h('p', { class: 'sp-hint' }, 'يُقرأ التقرير على هذا الجهاز فقط، ولا يُرسل إلى أي مكان.'),
+    ta, h('div', { class: 'sp-row', style: 'margin-top:10px' }, h('button', { class: 'btn pri', onclick: () => keep(ta.value) }, 'احفظ التقرير'), h('label', { class: 'btn sm', style: 'flex:0 0 auto' }, 'أو افتح ملفًا نصيًا', file)), err,
+    c.reports.map((r, i) => h('article', { class: 'sp-rep', style: `--d:${(i * .06).toFixed(2)}s` }, reportView(r), h('div', { style: 'margin-top:8px' }, confirmBtn('حذف التقرير', () => { c.reports = c.reports.filter(x => x !== r); save(); render(); })))));
+}
+
 /* ---------- board: the cases that need a look, most urgent first ---------- */
 function reasons(c) {
   const R = [], t = today(), last = [c.opened, ...c.notes.map(n => n.at), ...c.goal.hist.map(p => p.at)].filter(isDate).sort().pop();
@@ -234,6 +294,8 @@ function printReport(c) {
     ...(c.risk.on ? [h('h2', {}, 'خطر على السلامة'), h('p', {}, c.risk.what || 'لم يوصف بعد.'), h('p', {}, c.risk.reported ? 'رُفع إلى المدير في ' + c.risk.reported + '.' : 'لم يُسجَّل رفعه إلى المدير بعد.')] : []),
     ...sec('الوقائع', 'fact'), ...sec('فرضيات للتحقق', 'hypothesis'), ...sec('معطيات ناقصة', 'missing'),
     ...(g.name || g.before != null || g.target != null || g.now != null ? [h('h2', {}, 'قياس النتيجة'), h('p', {}, [g.name || 'المؤشر', g.before != null && 'قبل التدخل: ' + g.before, g.now != null && 'الآن: ' + g.now, g.target != null && 'الهدف: ' + g.target].filter(Boolean).join(' — ')), ...(g.hist.length ? [h('ul', {}, g.hist.map(p => h('li', {}, p.at + ': ' + p.v)))] : []), ...(progress(g) != null ? [h('p', {}, 'التقدم نحو الهدف: ' + Math.round(progress(g) * 100) + '%')] : [])] : []),
+    chart(c, true) || '',
+    ...(() => { const L = c.reports.map(r => parseReport(r.text)).filter(P => P.ok); return L.length ? [h('h2', {}, 'ما نقله الوالد'), h('ul', {}, L.map(P => h('li', {}, [P.week || 'أسبوع', P.days != null && 'أيام مسجّلة: ' + P.days + ' من 7', P.moods.length && 'المزاج: ' + P.moods.map(x => x.name + ' ×' + x.n).join('، ')].filter(Boolean).join(' — '))))] : []; })(),
     h('p', { style: 'margin-top:8mm' }, 'هذا التقرير وصف اجتماعي تربوي، وليس تشخيصًا سريريًا.'),
     h('p', { style: 'margin-top:10mm' }, 'التوقيع:'));
   window.print();
