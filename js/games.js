@@ -432,5 +432,112 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses };
+  /* ============ the thank-you jar: each drops a short thanks for the other; paper notes fall and pile up ============
+     A small own physics (Verlet): each note is a circle; gravity, walls, a rounded floor, and notes pushing each other apart.
+     The jar is 100 units wide and 120 high; it stops computing as soon as everything is still. */
+  const JW = 100, JL = 7, JR = 93, JF = 113, JC = 16, NR = 8.2, JMAX = 36;
+  function jarSim(box, onTap, label) {
+    let B = [], raf = 0, calm = 0;
+    const step = () => {
+      for (const b of B) { const vx = (b.x - b.px) * .985, vy = (b.y - b.py) * .985 + .09; b.px = b.x; b.py = b.y; b.x += vx; b.y += vy; }
+      for (let k = 0; k < 4; k++) {
+        for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+          const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || .01;
+          if (d < NR * 2) { const p = (NR * 2 - d) / d * .5; a.x -= dx * p; a.y -= dy * p; c.x += dx * p; c.y += dy * p; }
+        }
+        for (const b of B) {
+          if (b.x < JL + NR) { b.x = JL + NR; b.px = b.x + (b.x - b.px) * .3; }
+          if (b.x > JR - NR) { b.x = JR - NR; b.px = b.x + (b.x - b.px) * .3; }
+          if (b.y > JF - NR) { b.y = JF - NR; b.px += (b.x - b.px) * .25; }
+          for (const cx of [JL + JC, JR - JC]) { // the rounded bottom corners
+            const cy = JF - JC, dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy);
+            if (dy > 0 && (cx < 50 ? dx < 0 : dx > 0) && d > JC - NR) { const p = (JC - NR) / d; b.x = cx + dx * p; b.y = cy + dy * p; }
+          }
+        }
+      }
+    };
+    const paint = () => {
+      const s = box.clientWidth / JW;
+      for (const b of B) { const tilt = Math.max(-28, Math.min(28, b.r0 + (b.x - b.px) * 40)); b.el.style.transform = `translate(${(b.x * s).toFixed(1)}px,${(b.y * s).toFixed(1)}px) translate(-50%,-50%) rotate(${tilt.toFixed(1)}deg)`; }
+    };
+    const loop = () => {
+      step(); paint(); const m = B.reduce((m, b) => Math.max(m, Math.abs(b.x - b.px) + Math.abs(b.y - b.py)), 0);
+      calm = m < .02 ? calm + 1 : 0; raf = calm > 30 || !box.isConnected ? 0 : requestAnimationFrame(loop);
+    };
+    const run = () => { if (LIVE.still) { for (let i = 0; i < 700; i++) step(); paint(); return; } calm = 0; if (!raf) raf = requestAnimationFrame(loop); };
+    const make = (n, i) => {
+      const el = document.createElement('button'); el.className = 'tjn press'; el.style.setProperty('--pc', PCOL[n.r]); el.style.setProperty('--d', (i % 5) * .3 + 's');
+      el.innerHTML = '<i aria-hidden="true"></i>'; el.setAttribute('aria-label', label(n)); el.addEventListener('click', () => onTap(n, el)); box.append(el);
+      return { el, n, r0: ((i * 37) % 30) - 15, x: 0, y: 0, px: 0, py: 0 };
+    };
+    return {
+      /** the notes already in the jar: placed as a settled pile at once */
+      fill(list) {
+        B.forEach(b => b.el.remove()); B = list.map((n, i) => { const b = make(n, i), col = i % 5; b.x = b.px = 18 + col * 16 + (i % 2) * 3; b.y = b.py = JF - NR - Math.floor(i / 5) * 15; return b; });
+        for (let i = 0; i < 400; i++) step(); requestAnimationFrame(paint); paint(); return B.map(b => b.el);
+      },
+      /** one new note falls in from the neck of the jar */
+      drop(n) {
+        if (B.length >= JMAX) { B.shift().el.remove(); }
+        const b = make(n, B.length + 3), x = 50 + (Math.random() - .5) * 24; b.x = x; b.px = x - (Math.random() - .5) * 1.6; b.y = 6; b.py = 5; b.el.classList.add('new');
+        B.push(b); run(); return b.el;
+      },
+      shake() { for (const b of B) { b.px = b.x + (Math.random() - .5) * 3.5; b.py = b.y + 2.2 + Math.random() * 2.4; } run(); },
+      get count() { return B.length; }
+    };
+  }
+  function jar(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), P = K.play(); let turn, made;
+    P.thanks = Array.isArray(P.thanks) ? P.thanks : [];
+    const roleOf = k => k % 2 ? 'teen' : 'parent', when = d => K.fmt(d, { day: 'numeric', month: 'short' });
+    function stage(extra, top) {
+      const box = h('div', { class: 'tjbox', role: 'group', 'aria-label': t('tjJar') }), read = h('div', { class: 'tjread', role: 'status', 'aria-live': 'polite' });
+      const jarEl = h('div', { class: 'tjar' }, h('div', { class: 'tjlid', 'aria-hidden': 'true' }), box, h('div', { class: 'tjshine', 'aria-hidden': 'true' }));
+      let open = null;
+      const sim = jarSim(box, (n, el) => {
+        if (open) open.classList.remove('on'); if (open === el) { open = null; read.replaceChildren(); return; } open = el; el.classList.add('on');
+        read.replaceChildren(h('article', { class: 'tjcard', style: `--pc:${PCOL[n.r]}` }, h('small', {}, t('tjFrom', K.name(n.r), K.name(other(n.r))) + ' · ' + when(n.d)), h('p', {}, n.x)));
+      }, n => t('tjNote', K.name(n.r)));
+      const count = h('b', { class: 'tjcount' });
+      const paintCount = () => { count.textContent = t('tjN', sim.count); };
+      const wrap = h('div', { class: 'wstage tjstage' }, top || null, h('div', { class: 'tjwrap' }, jarEl, count), read, extra || null);
+      sh.body.replaceChildren(wrap); sh.body.scrollTop = 0;
+      sim.fill(P.thanks.slice(-JMAX)); paintCount();
+      return { sim, paintCount, read, shake: h('button', { class: 'btn tjshk', onclick: () => { sim.shake(); jarEl.classList.remove('wob'); void jarEl.offsetWidth; jarEl.classList.add('wob'); K.vib(); } }, t('tjShake')) };
+    }
+    const start = () => { turn = 0; made = 0; intro(); };
+    function intro() {
+      const st = stage(h('div', {}, h('p', { class: 'sec tjhow' }, t(P.thanks.length ? 'tjTap' : 'tjHow'))),
+        h('div', { class: 'ghd' }, h('h2', {}, t('tjT')), h('p', { class: 'sec' }, t('tjS'))));
+      const go = h('button', { class: 'btn pri full', onclick: write }, t('tjGo'));
+      sh.foot.replaceChildren(P.thanks.length ? h('div', { style: 'display:grid;grid-template-columns:auto 1fr;gap:8px' }, st.shake, go) : go);
+    }
+    function write() {
+      const r = roleOf(turn), o = other(r);
+      const pic = h('img', { alt: '' }); pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]);
+      const ta = h('textarea', { class: 'tjin', maxlength: '120', rows: '2', placeholder: t('tjPh', K.name(o)), 'aria-label': t('tjAsk', K.name(r), K.name(o)) });
+      const ideas = h('div', { class: 'cnideas cnsug tjideas' }, ...K.shuffle(THANKS_IDEAS).slice(0, 3).map(x => h('button', { class: 'press', onclick: () => { ta.value = tx(x); go.disabled = false; ta.focus(); } }, tx(x))));
+      const go = h('button', { class: 'btn pri full', disabled: true }, K.ic('heart'), t('tjDrop'));
+      ta.addEventListener('input', () => { go.disabled = !ta.value.trim(); });
+      const st = stage(h('div', { class: 'tjwrite' }, ta, ideas), h('div', { class: 'ghd' }, h('div', { class: 'whos' }, pic, h('p', {}, t('tjAsk', K.name(r), K.name(o))))));
+      go.onclick = () => {
+        const v = ta.value.trim().slice(0, 120); if (!v) return ta.focus();
+        const n = { d: K.todayKey(), r, x: v }; P.thanks = [...P.thanks, n].slice(-60); K.savePlay(); made++;
+        const el = st.sim.drop(n); st.paintCount(); K.vib(); ta.disabled = true; ideas.remove(); turn++;
+        ta.closest('.tjwrite').replaceChildren(h('p', { class: 'tjin done' }, t('tjIn', K.name(o))));
+        const nx = roleOf(turn);
+        sh.foot.replaceChildren(turn % 2
+          ? h('button', { class: 'btn pri full', onclick: write }, t('cnPass', K.name(nx)))
+          : h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' }, h('button', { class: 'btn', onclick: write }, t('tjMore')), h('button', { class: 'btn pri', onclick: finish }, t('done'))));
+        setTimeout(() => el.classList.remove('new'), 1200);
+      };
+      sh.foot.replaceChildren(go);
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('tjEnd', made)), h('p', { class: 'sec' }, t('tjTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar };
 })();

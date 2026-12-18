@@ -32,6 +32,7 @@
 - فكرة لعبة «خمس حواس»: [calm-toolkit](https://github.com/skodoli/calm-toolkit) (بلا ملف رخصة: الفكرة فقط، والكود من عندنا). صورة الورقة من Fluent Emoji (MIT).
 - فكرة «ذكرى» على رفّ اللحظات (هزّ الهاتف): [gratitude-jar](https://github.com/raghavendrashivam474/gratitude-jar) (بلا رخصة: الفكرة فقط).
 - فكرة الإيقاع الهادئ في «تنفّس المربّع»: [breathe-relaxer](https://github.com/zerosoul/breathe-relaxer) (بلا رخصة: الفكرة فقط).
+- فكرة لعبة «جرّة الشكر»: [gratitude-jar](https://github.com/chitrakulkarni2830/gratitude-jar) (بلا رخصة: الفكرة فقط؛ هو يستعمل matter-js، ونحن كتبنا فيزياء صغيرة خاصة بنا). صورة الرسالة من Fluent Emoji (MIT).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

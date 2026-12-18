@@ -743,5 +743,35 @@ Object.assign(T,{
   shkT:['تذكّرا هذه اللحظة','Souvenez-vous de ce moment','Remember this moment'], shkAsk:['ماذا يتذكر كل واحد منكما عنها؟','De quoi chacun se souvient-il ?','What does each of you remember about it?'],
   shkMore:['لحظة أخرى','Un autre','Another one'], shkOpen:['افتح اليوم','Ouvrir le jour','Open the day']
 });
+/* ---------------- the thank-you jar (I12): each drops a short thanks for the other. Idea from gratitude-jar, own code. ---------------- */
+const THANKS_IDEAS = [
+ {ar:'شكرًا لأنك استمعت إليّ.',fr:'Merci de m’avoir écouté·e.',en:'Thanks for listening to me.'},
+ {ar:'شكرًا على الضحكة اليوم.',fr:'Merci pour le fou rire aujourd’hui.',en:'Thanks for the laugh today.'},
+ {ar:'شكرًا لأنك ساعدتني في البيت.',fr:'Merci pour ton aide à la maison.',en:'Thanks for helping at home.'},
+ {ar:'شكرًا لأنك صبرت عليّ.',fr:'Merci pour ta patience avec moi.',en:'Thanks for being patient with me.'},
+ {ar:'شكرًا لأنك سألت عن يومي.',fr:'Merci d’avoir demandé comment allait ma journée.',en:'Thanks for asking about my day.'},
+ {ar:'شكرًا على الوقت الذي قضيناه معًا.',fr:'Merci pour ce moment passé ensemble.',en:'Thanks for the time we spent together.'}
+];
+GAMES.push(
+ {id:'jar',cat:'talk',c:'g4',ic:'heart',who:'together',mins:3,t:{ar:'جرّة الشكر',fr:'Le bocal des mercis',en:'The thank-you jar'},d:{ar:'يكتب كل واحد شكرًا صغيرًا للآخر ويُسقطه في الجرّة.',fr:'Chacun écrit un petit merci pour l’autre et le glisse dans le bocal.',en:'Each of you writes a small thanks for the other and drops it in the jar.'}}
+);
+CHAPTERS.push(
+ {sky:'honey',games:['jar'],t:{ar:'كلمة شكر',fr:'Un merci',en:'A word of thanks'},s:{ar:'قبل النوم، يترك كل واحد كلمة شكر للآخر. تمتلئ الجرّة شيئًا فشيئًا.',fr:'Avant de dormir, chacun laisse un merci à l’autre. Le bocal se remplit peu à peu.',en:'Before sleep, each of you leaves a thank-you for the other. The jar fills up little by little.'},n:{ar:'سماء العسل',fr:'Ciel de miel',en:'Honey sky'}}
+);
+PATH.push('jar');
+Object.assign(T,{
+  tjT:['جرّة الشكر','Le bocal des mercis','The thank-you jar'], tjJar:['الجرّة','Le bocal','The jar'],
+  tjS:['شكر صغير يكفي: كلمة، ضحكة، مساعدة.','Un petit merci suffit : un mot, un rire, un coup de main.','A small thanks is enough: a word, a laugh, a helping hand.'],
+  tjHow:['يكتب كل واحد بدوره شكرًا للآخر ويُسقطه في الجرّة.','Chacun à son tour écrit un merci pour l’autre et le glisse dans le bocal.','Each of you in turn writes a thanks for the other and drops it in the jar.'],
+  tjTap:['المس ورقة لتقرأها.','Touchez un papier pour le lire.','Tap a paper to read it.'],
+  tjGo:['اكتبا شكرًا','Écrire un merci','Write a thanks'], tjShake:['هزّ الجرّة','Secouer','Shake'],
+  tjAsk:['{0}، اشكر {1} على شيء صغير','{0}, remerciez {1} pour une petite chose','{0}, thank {1} for something small'],
+  tjPh:['شكرًا يا {0} لأن…','Merci {0}, parce que…','Thank you, {0}, for…'], tjDrop:['أسقِطه في الجرّة','Le glisser dans le bocal','Drop it in the jar'],
+  tjIn:['في الجرّة الآن. سيقرؤه {0}.','C’est dans le bocal. {0} pourra le lire.','It is in the jar. {0} can read it.'],
+  tjFrom:['من {0} إلى {1}','De {0} pour {1}','From {0} to {1}'], tjN:['{0} في الجرّة','{0} dans le bocal','{0} in the jar'],
+  tjNote:['شكر من {0}','Un merci de {0}','A thanks from {0}'], tjMore:['جولة أخرى','Encore un tour','One more round'],
+  tjEnd:['أوراق شكر جديدة في الجرّة اليوم: {0}','Nouveaux mercis dans le bocal aujourd’hui : {0}','New thank-you notes in the jar today: {0}'],
+  tjTip:['في يوم صعب، افتحا الجرّة واقرآ ورقة معًا.','Un jour difficile, ouvrez le bocal et lisez un papier ensemble.','On a hard day, open the jar and read one together.']
+});
 /* ---------------- box breathing, a second rhythm (I15) ---------------- */
 Object.assign(T,{ bxSq:['مربّع 4·4·4·4','Carré 4·4·4·4','Square 4·4·4·4'], bxSoft:['هادئ 4·6','Doux 4·6','Soft 4·6'], bxSoftL:['شهيق 4 ثوانٍ، زفير 6','Inspire 4 s, expire 6 s','In for 4, out for 6'] });

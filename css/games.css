@@ -83,7 +83,7 @@
 @media (prefers-reduced-motion:reduce){.mring,.mfin,.win.tip::after{animation:none}.eorb.on .art{animation:none;background:var(--nc)}}
 
 /* chapters on the path: each one carries the two colours of its sky */
-.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}.sk-aurora{--s1:#7CF5D6;--s2:#B46BFF}.sk-prism{--s1:#FF8FD8;--s2:#6BD8FF}.sk-cosmos{--s1:#8FA8FF;--s2:#FFD27A}
+.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}.sk-aurora{--s1:#7CF5D6;--s2:#B46BFF}.sk-prism{--s1:#FF8FD8;--s2:#6BD8FF}.sk-cosmos{--s1:#8FA8FF;--s2:#FFD27A}.sk-honey{--s1:#FFB65C;--s2:#E77BD0}
 .chap{margin-top:22px}.chap .pathb{margin-top:0}
 .chead{position:relative;overflow:hidden;display:grid;justify-items:start;gap:4px;padding:20px 22px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 24%,transparent),color-mix(in srgb,var(--s2) 20%,transparent)),var(--elev);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s1) 45%,transparent)}
 .chead::before{content:"";position:absolute;width:190px;height:190px;inset-block-start:-84px;inset-inline-end:-56px;border-radius:50%;background:radial-gradient(circle at 38% 34%,var(--s1),var(--s2) 70%);opacity:.3;filter:blur(3px)}.chap.full .chead::before{opacity:.75}
@@ -258,3 +258,44 @@
 .snend i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sh) 60%);box-shadow:0 0 16px var(--sh);animation:snpop .6s var(--d) cubic-bezier(.2,1.5,.4,1) both}
 @media (prefers-reduced-motion:reduce){.snring::before,.snorb,.sndot.on,.snrip,.snend i{animation:none}.snrip{display:none}}
 .bxopts{display:grid;gap:8px;width:100%}
+
+/* the thank-you jar: a glass jar, paper notes in each player's colour that fall and pile up (physics in js/games.js) */
+.tjstage{text-align:center}
+.tjstage .ghd .whos{justify-content:center}
+.tjwrap{position:relative;width:min(100%,300px,46vh * 100 / 120);margin:6px auto 0}
+.tjar{position:relative;aspect-ratio:100/120;border-radius:22% 22% 30% 30% / 12% 12% 22% 22%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,182,92,.32),transparent 60%),linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 30%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.12));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.34),inset 0 -14px 34px rgba(255,190,110,.22),0 24px 50px rgba(20,10,40,.3),0 0 60px color-mix(in srgb,var(--m1) 25%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root[data-mode="light"] .tjar{background:radial-gradient(ellipse at 50% 100%,rgba(255,170,70,.28),transparent 60%),linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.35) 30%,rgba(255,255,255,.3) 70%,rgba(255,255,255,.65));
+  box-shadow:inset 0 0 0 2px rgba(60,50,90,.22),inset 0 -14px 34px rgba(255,170,70,.18),0 20px 44px rgba(60,40,90,.16)}
+.tjar.wob{animation:tjwob .6s ease-in-out}
+@keyframes tjwob{20%{transform:rotate(-4deg)}45%{transform:rotate(3.5deg)}70%{transform:rotate(-2deg)}}
+.tjlid{position:absolute;top:-4%;left:16%;right:16%;height:9%;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#FFD08A,#E9944A);box-shadow:0 3px 0 rgba(120,60,20,.25),inset 0 2px 0 rgba(255,255,255,.5);z-index:2}
+.tjlid::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-30%;height:40%;border-radius:6px;background:linear-gradient(180deg,#F5B266,#C97638)}
+.tjshine{position:absolute;inset:12% auto 14% 9%;width:9%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none;z-index:1}
+.tjbox{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.tjn{position:absolute;left:0;top:0;width:20%;aspect-ratio:10/7;padding:0;border:0;border-radius:4px;cursor:pointer;will-change:transform;
+  background:linear-gradient(135deg,#FFFDF5 0 70%,#EFE6D2 70.5%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 3px 0 0 var(--pc),0 3px 8px rgba(30,20,50,.28);-webkit-tap-highlight-color:transparent}
+.tjn i{position:absolute;inset:0;margin:auto;width:34%;aspect-ratio:1;background:var(--pc);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-8.5-4.9-8.5-11A4.9 4.9 0 0 1 12 6.7a4.9 4.9 0 0 1 8.5 2.8c0 6.1-8.5 11-8.5 11z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-8.5-4.9-8.5-11A4.9 4.9 0 0 1 12 6.7a4.9 4.9 0 0 1 8.5 2.8c0 6.1-8.5 11-8.5 11z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tjn.new{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 3px 0 0 var(--pc),0 0 0 2px var(--pc),0 0 22px var(--pc)}
+.tjn.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 3px 0 0 var(--pc),0 0 0 2.5px #fff,0 0 20px var(--pc);outline:3px solid #fff;outline-offset:1px;z-index:3}
+.tjn:focus-visible{outline:2px solid #fff;outline-offset:2px;z-index:3}
+.tjcount{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;font-size:.85rem;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge)}
+.tjread:empty{display:none}
+.tjcard{margin:12px auto 0;max-width:420px;padding:14px 16px;border-radius:18px;text-align:start;background:linear-gradient(135deg,#FFFDF5,#F6EEDC);color:#2A2238;
+  box-shadow:inset 4px 0 0 var(--pc),0 12px 30px rgba(20,10,40,.25);animation:tjin .45s cubic-bezier(.2,1.3,.4,1)}
+:root[dir="rtl"] .tjcard{box-shadow:inset -4px 0 0 var(--pc),0 12px 30px rgba(20,10,40,.25)}
+.tjcard small{display:block;color:#5E5470;font-weight:600}
+.tjcard p{margin:6px 0 0;font:600 1.08rem/1.5 var(--head);overflow-wrap:anywhere}
+@keyframes tjin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.tjhow{margin-top:12px}
+.tjwrite{margin-top:12px;text-align:start}
+.tjin{width:100%;min-height:64px;padding:12px 16px;border-radius:18px;border:0;resize:none;font:inherit;font-weight:600;font-size:1.02rem;color:var(--fg);background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.tjin:focus{outline:none;box-shadow:inset 0 0 0 2px var(--m1),0 0 0 4px color-mix(in srgb,var(--m1) 25%,transparent)}
+.tjin.done{display:grid;place-items:center;min-height:0;text-align:center;color:var(--fg);background:color-mix(in srgb,var(--m1) 14%,var(--elev))}
+.tjideas{margin-top:10px}
+.tjshk{min-width:96px}
+@media (prefers-reduced-motion:reduce){.tjar.wob,.tjcard{animation:none}}
