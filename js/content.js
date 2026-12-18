@@ -933,3 +933,28 @@ Object.assign(T,{
   cpEnd:['أن تقبل كلمة طيبة مهارة أيضًا.','Accepter un mot gentil, c’est aussi une compétence.','Taking a kind word is a skill too.'],
   cpTip:['جرّبا مديحًا محددًا واحدًا كل يوم هذا الأسبوع.','Essayez un compliment précis par jour cette semaine.','Try one specific compliment a day this week.']
 });
+/* ---------------- show me a feeling (I21): emotion charades, one shows a feeling without words, the other guesses. Idea from EmotionCharades (MIT), own code. ---------------- */
+GAMES.push(
+ {id:'mime',cat:'feel',c:'g3',ic:'smile',who:'together',mins:5,t:{ar:'أرني شعورك',fr:'Montre-moi ton émotion',en:'Show me a feeling'},d:{ar:'يمثّل واحد شعورًا بوجهه وجسمه بلا كلام، والآخر يخمّن.',fr:'L’un mime une émotion sans mots, l’autre devine.',en:'One acts out a feeling without words, the other guesses.'}}
+);
+CHAPTERS.push(
+ {sky:'ember',games:['mime'],t:{ar:'وجوه تتكلم',fr:'Des visages qui parlent',en:'Faces that speak'},s:{ar:'في البيت المضيء، نقرأ الوجوه قبل الكلمات، ونسأل قبل أن نحكم.',fr:'Dans la maison éclairée, on lit les visages avant les mots, et on demande avant de juger.',en:'In the bright house, we read faces before words, and ask before we judge.'},n:{ar:'سماء الجمر',fr:'Ciel de braise',en:'Ember sky'}}
+);
+PATH.push('mime');
+Object.assign(T,{
+  miHide:['{0} يمثّل. {1}، أغمض عينيك أو التفت قليلًا.','{0} mime. {1}, fermez les yeux ou tournez-vous.','{0} acts. {1}, close your eyes or look away.'],
+  miShow:['أرني الشعور','Voir l’émotion','Show my feeling'],
+  miSecret:['شعورك السري','Ton émotion secrète','Your secret feeling'],
+  miHow:['أظهره بوجهك وجسمك. بلا كلام وبلا أصوات.','Montrez-la avec le visage et le corps. Sans mots, sans bruits.','Show it with your face and body. No words, no sounds.'],
+  miReady:['جاهز، أخفِ الشعور','Prêt, cacher l’émotion','Ready, hide it'],
+  miAct:['{0} يمثّل الآن','{0} mime maintenant','{0} is acting now'],
+  miWatch:['{0}، انظر جيدًا: الوجه، اليدان، الكتفان.','{0}, regardez bien : le visage, les mains, les épaules.','{0}, watch closely: face, hands, shoulders.'],
+  miGuessB:['أعرف، سأخمّن','Je sais, je devine','I know, let me guess'],
+  miPick:['{0}، ما الشعور؟','{0}, quelle émotion ?','{0}, which feeling?'],
+  miYes:['قرأتَ وجهه!','Bien lu !','You read it!'],
+  miClose:['ليس هذه المرة. كان: {0}','Pas cette fois. C’était : {0}','Not this time. It was: {0}'],
+  miAsk:['{0}، متى شعرت بهذا آخر مرة؟ احكِ في جملة واحدة.','{0}, quand avez-vous ressenti cela la dernière fois ? En une phrase.','{0}, when did you last feel this? Say it in one sentence.'],
+  miRead:['قرأتم {0} من {1}','Lus : {0} sur {1}','Read: {0} of {1}'],
+  miEnd:['الوجه يتكلم قبل الكلمات. وإذا لم تفهمه، اسأل بلطف.','Le visage parle avant les mots. Si vous ne comprenez pas, demandez doucement.','Faces speak before words. If you are not sure, ask gently.'],
+  miTip:['هذا الأسبوع، قل ما تراه: «تبدو متعبًا، هل أنا محق؟»','Cette semaine, dites ce que vous voyez : « Tu as l’air fatigué, c’est ça ? »','This week, say what you see: “You look tired, am I right?”']
+});

@@ -662,5 +662,61 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl };
+  /* ============ show me a feeling: one acts out a secret feeling without words, the other guesses from four ============ */
+  function mime(K, g) {
+    const { h, t, tx } = K, TURNS = 4, SECS = 40; let k, got, log, timer = 0;
+    const sh = K.shell(g, () => clearInterval(timer));
+    const roleOf = n => n % 2 ? 'teen' : 'parent';
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { k = 0; got = 0; log = []; hide(); };
+    /** A feeling not used yet in this game: a mood and one of its finer words. */
+    const draw = () => { const used = log.map(x => x.m); const ms = MOODS.filter(m => !used.includes(m)); const m = K.shuffle(ms.length ? ms : MOODS)[0]; return { m, i: MOODS.indexOf(m), w: K.shuffle(FINER[m])[0] }; };
+    function hide() {
+      const ac = roleOf(k), gs = other(ac), f = draw();
+      sh.body.replaceChildren(h('div', { class: 'wstage wpass mistage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS))), face(ac), h('h2', {}, t('miHide', K.name(ac), K.name(gs)))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => secret(f) }, K.ic('sparkle'), t('miShow'))); sh.body.scrollTop = 0;
+    }
+    function secret(f) {
+      const card = h('div', { class: 'micard', style: `--nc:var(--c${f.i + 1})` }, h('small', {}, t('miSecret')), h('div', { class: 'miart' }, K.art(MOOD_KEY[f.m])), h('b', {}, tx(f.w)), h('span', {}, K.tv(MOOD_T, f.m)));
+      sh.body.replaceChildren(h('div', { class: 'wstage mistage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS))), card, h('p', { class: 'bigq' }, t('miHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => act(f) }, t('miReady'))); sh.body.scrollTop = 0; K.vib();
+    }
+    function act(f) {
+      const ac = roleOf(k), gs = other(ac); let left = SECS;
+      const C = 2 * Math.PI * 46, arc = s('circle', { class: 'lsarc', cx: 50, cy: 50, r: 46, 'stroke-dasharray': C.toFixed(1), 'stroke-dashoffset': '0' });
+      const ring = h('div', { class: 'lsring miring on' }, s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('circle', { class: 'lstrack', cx: 50, cy: 50, r: 46 }), arc), h('div', { class: 'mimask', 'aria-hidden': 'true' }, h('img', { alt: '', src: 'img/3d/mime.png' })), h('b', { class: 'lsnum' }, '?'));
+      const go = () => { clearInterval(timer); timer = 0; guess(f); };
+      timer = setInterval(() => { left--; arc.setAttribute('stroke-dashoffset', (C * (1 - left / SECS)).toFixed(1)); if (left === 10) ring.classList.add('end'); if (left <= 0) { K.vib(); go(); } }, 1000);
+      sh.body.replaceChildren(h('div', { class: 'wstage mistage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS))), ring,
+        h('p', { class: 'bigq' }, t('miAct', K.name(ac))), h('p', { class: 'sec' }, t('miWatch', K.name(gs)))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: go }, t('miGuessB'))); sh.body.scrollTop = 0;
+    }
+    function guess(f) {
+      const ac = roleOf(k), gs = other(ac);
+      const others = K.shuffle(MOODS.filter(m => m !== f.m)).slice(0, 3).map(m => ({ m, i: MOODS.indexOf(m), w: K.shuffle(FINER[m])[0] }));
+      const opts = K.shuffle([f, ...others]), msg = h('p', { class: 'bigq', role: 'status' });
+      const next = h('button', { class: 'btn pri full', disabled: true, onclick: () => { k++; k < TURNS ? hide() : finish(); } }, k === TURNS - 1 ? t('done') : t('next'));
+      const row = h('div', { class: 'miopts' }, ...opts.map((o, j) => { const b = h('button', { class: 'miopt press', style: `--nc:var(--c${o.i + 1});--d:${j * .06}s` }, h('span', { class: 'miart' }, K.art(MOOD_KEY[o.m])), tx(o.w)); b._o = o; return b; }));
+      row.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const ok = b._o === f; row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x._o === f) x.classList.add('right'); });
+        if (!ok) b.classList.add('soft'); else { got++; K.vib(); }
+        log.push({ m: f.m, i: f.i, w: f.w, r: ac, ok });
+        msg.replaceChildren(ok ? t('miYes') : t('miClose', tx(f.w)));
+        after.replaceChildren(h('div', { class: 'whos' }, face(ac), h('p', {}, t('miAsk', K.name(ac)))));
+        next.disabled = false;
+      });
+      const after = h('div', { class: 'miafter' });
+      sh.body.replaceChildren(h('div', { class: 'wstage mistage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS)), h('div', { class: 'whos' }, face(gs), h('p', {}, t('miPick', K.name(gs))))),
+        row, msg, after));
+      sh.foot.replaceChildren(next); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'sec' }, t('miRead', got, TURNS)),
+        h('div', { class: 'elist' }, ...log.map(x => h('div', { style: `--pc:${PCOL[x.r]}` }, K.art(MOOD_KEY[x.m]), h('b', {}, tx(x.w)), h('small', {}, K.name(x.r))))),
+        h('p', { class: 'bigq' }, t('miEnd')), h('p', { class: 'sec' }, t('miTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime };
 })();
