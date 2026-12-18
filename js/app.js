@@ -614,6 +614,14 @@ function openDay(k){ sheet(null,h('div',{style:'margin:-12px -16px'},dayPost(k))
 
 /* ============ profile ============ */
 let pTab='grid';
+/** Shelf of good moments (I4): the latest good moments the parent logged, as small orbs in the colour of the day's mood. Nothing new is stored. */
+function shelf(L){
+  const items=[]; for(const k of L){ for(const g of S.days[k].good.filter(Boolean)){ if(items.length<10) items.push([k,g]); } if(items.length>=10) break; }
+  if(!items.length) return null;
+  return h('section',{class:'shelf','aria-label':t('shelfT')},h('h3',{class:'secttl'},t('shelfT')),
+    h('div',{class:'orbs'},...items.map(([k,g],i)=>h('button',{class:'morb press n-'+(MOOD_KEY[S.days[k].mood]||'none'),style:'--i:'+i,onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})+': '+g},
+      h('i',{'aria-hidden':'true'}),h('span',{},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
+}
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
@@ -628,6 +636,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
+    shelf(L),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),

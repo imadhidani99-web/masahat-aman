@@ -225,3 +225,15 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 :root[data-still] .torb::after,:root[data-still] .tpane,:root[data-still] .tjar i{animation:none!important}
 .tjar{border-radius:26% 26% 38% 38%/16% 16% 30% 30%;margin-top:-4px}.tjarw{gap:0}.tjarn{margin-top:8px}
 .tlid{display:block;width:104px;height:16px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--m1) 45%,var(--elev)),color-mix(in srgb,var(--m1) 20%,var(--chip)));border:1px solid color-mix(in srgb,var(--m1) 40%,var(--line));position:relative;z-index:1}
+
+/* shelf of good moments on the profile: glowing orbs that float a little */
+.shelf{margin:8px 0 12px}.shelf .secttl{margin:0 16px 8px}
+.orbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 12px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.orbs::-webkit-scrollbar{display:none}
+.morb{flex:0 0 118px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 10px 12px;border-radius:22px;text-align:center;color:var(--fg);background:var(--elev);background:color-mix(in srgb,var(--solid) 72%,transparent);box-shadow:inset 0 0 0 1px var(--edge)}
+.morb i{width:46px;height:46px;border-radius:50%;background:var(--nc,var(--m1));background:radial-gradient(circle at 32% 28%,#fff 0,color-mix(in srgb,var(--nc,var(--m1)) 65%,#fff) 16%,var(--nc,var(--m1)) 55%,color-mix(in srgb,var(--nc,var(--m1)) 45%,#000) 100%);box-shadow:0 0 22px color-mix(in srgb,var(--nc,var(--m1)) 55%,transparent);animation:mbob 4.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.7s)}
+.morb span{font-size:.8rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.morb small{font-size:.7rem;color:var(--sec)}
+@keyframes mbob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.morb i{animation:none}}
+:root[data-fx="0"] .morb i,:root[data-fx="1"] .morb i{animation:none}
