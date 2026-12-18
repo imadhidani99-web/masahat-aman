@@ -311,7 +311,20 @@ Object.assign(T,{
   priv:['خاص: لن يرى والداي هذه الرسالة','Privé : mes parents ne verront pas ce message','Private: my parents won’t see this message'],
   tSend:['أرسل','Envoyer','Send'], tSent:['شكرًا! سجّلنا مزاجك اليوم.','Merci ! Ton humeur est notée.','Thanks! Your mood is saved.'],
   tAgain:['عدّل تسجيل اليوم','Modifier aujourd’hui','Edit today’s check-in'], tGames:['ألعاب لك','Jeux pour toi','Games for you'],
-  tStreak:['سلسلتك: {0} أيام','Ta série : {0} jours','Your streak: {0} days'], back2:['رجوع','Retour','Back'],
+  tToday:['اليوم','Aujourd’hui','Today'], tNotes:['دفتري','Mon carnet','My notes'], tWins:['انتصاراتي','Mes victoires','My wins'],
+  tDaysN:['أيام سجّلت فيها مزاجك: {0}','Jours où tu as noté ton humeur : {0}','Days you shared your mood: {0}'],
+  tSure:['متأكد؟','Sûr ?','Sure?'],
+  tNotesPriv:['هذا الدفتر لك وحدك: لا يظهر في شاشات والديك ولا في التقارير ولا في ملخص الشهر ولا في ملف النسخة الاحتياطية. يبقى على هذا الهاتف فقط، فمن يفتح مساحتك هنا يستطيع قراءته.','Ce carnet est à toi : il n’apparaît ni dans les écrans de tes parents, ni dans les bilans, ni dans le fichier de sauvegarde. Il reste sur ce téléphone, donc quelqu’un qui ouvre ton espace ici peut le lire.','This notebook is yours: it never shows in your parents’ screens, the reports, the month recap or the backup file. It stays on this phone only, so someone who opens your space here can read it.'],
+  tNotePh:['اكتب ما تريد، لنفسك فقط…','Écris ce que tu veux, juste pour toi…','Write anything, just for you…'],
+  tKeep:['احفظ في دفتري','Garder dans mon carnet','Keep in my notes'], tNoNotes:['لا شيء هنا بعد.','Rien ici pour l’instant.','Nothing here yet.'],
+  tWinQ:['ما انتصارك الصغير اليوم؟','Ta petite victoire du jour ?','What is your small win today?'],
+  tWinPh:['مثلًا: أنهيت واجبي قبل العشاء','Par ex. : j’ai fini mes devoirs avant le dîner','e.g. I finished my homework before dinner'],
+  tWinShare:['يمكن لـ{0} أن يراه','{0} peut le voir','{0} can see it'], tWinSeen:['يراه {0}','{0} le voit','{0} sees it'],
+  tWinAdd:['أضف إلى جرّتي','Ajouter à mon bocal','Add to my jar'],
+  tWinsN:['في جرّتك {0} من الانتصارات الصغيرة. كل واحد منها مهم.','{0} petites victoires dans ton bocal. Chacune compte.','{0} small wins in your jar. Each one counts.'],
+  tWinsNone:['جرّتك تنتظر أول انتصار صغير.','Ton bocal attend sa première petite victoire.','Your jar is waiting for its first small win.'],
+  tWinOf:['انتصار صغير','Petite victoire','Small win'],
+  back2:['رجوع','Retour','Back'],
   teenSaid:['{0} قال','{0} a dit','{0} said'], needs:['يحتاج','Besoin','Needs'], privMsg:['رسالة خاصة','Message privé','Private message'],
   teenToday:['سجّل {0} مزاجه اليوم','{0} a noté son humeur','{0} checked in today'], repTeen:['تسجيلات الابن','Check-ins de l’ado','Teen check-ins'],
   switchTeen:['سلّم الهاتف لـ{0}','Passer le téléphone à {0}','Hand the phone to {0}'],
@@ -570,3 +583,13 @@ CHALLENGES.push(
  {ar:'اسأله عن صديق يحبه، واسمع دون أن تحكم عليه.',fr:'Demandez des nouvelles d’un ami, et écoutez sans juger.',en:'Ask about a friend they like, and listen without judging.'},
  {ar:'خططا معًا لشيء ممتع وبسيط في نهاية الأسبوع.',fr:'Prévoyez ensemble une chose simple et agréable pour le week-end.',en:'Plan one simple, pleasant thing together for the weekend.'}
 );
+
+/* ideas for the teen's small wins */
+const TEEN_WINS = [
+ {ar:'طلبت المساعدة',fr:'J’ai demandé de l’aide',en:'I asked for help'},
+ {ar:'أنهيت شيئًا أجّلته',fr:'J’ai fini un truc que je repoussais',en:'I finished something I put off'},
+ {ar:'كنت لطيفًا مع أحد',fr:'J’ai été gentil·le avec quelqu’un',en:'I was kind to someone'},
+ {ar:'جرّبت شيئًا جديدًا',fr:'J’ai essayé quelque chose de nouveau',en:'I tried something new'},
+ {ar:'أخذت استراحة حين احتجتها',fr:'J’ai fait une pause quand il fallait',en:'I took a break when I needed it'},
+ {ar:'قلت ما أشعر به',fr:'J’ai dit ce que je ressens',en:'I said how I feel'}
+];

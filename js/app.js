@@ -102,6 +102,7 @@ const P={
  refresh:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
  smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
  thermo:'<path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/><path d="M12 11v6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
  star:'<path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/>',
  puzzle:'<path d="M19.4 14.5a2 2 0 1 0 0-3V8a1 1 0 0 0-1-1h-3.5a2 2 0 1 0-3 0H8a1 1 0 0 0-1 1v3.5a2 2 0 1 0 0 3V18a1 1 0 0 0 1 1h3.5a2 2 0 1 1 3 0h3.9a1 1 0 0 0 1-1z"/>',
  square:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
@@ -462,7 +463,7 @@ function vHome(){
   const L=logged(), shown=L.slice(0,feedN), done=hasDay(S.days[todayKey()]);
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
-  if(TEEN.days[todayKey()]&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
+  if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
   body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
@@ -665,8 +666,8 @@ function openSettings(){
   const segs=(cur,items,on)=>h('div',{class:'segs'},...items.map(([v,l])=>h('button',{'aria-pressed':String(cur===v),onclick:e=>{on(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}},l)));
   const bio=h('textarea',{class:'inp',style:'min-height:70px',maxlength:'150'}); bio.value=lsGet(BIOK,'')||''; bio.addEventListener('change',()=>{lsSet(BIOK,bio.value.trim());refreshAll();});
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
-  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const app=o.app||o; if(!app.days) throw 0; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){TEEN=o.teen;saveTeen();} toast(t('imported')); api.close(); refreshAll(); }catch(e){ toast(t('badFile')); } }; r.readAsText(f); });
-  const bundle=()=>JSON.stringify({app:S,likes:[...likes()],play:PLAY,teen:TEEN,bio:lsGet(BIOK,''),exportedAt:new Date().toISOString()});
+  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const app=o.app||o; if(!app.days) throw 0; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); }catch(e){ toast(t('badFile')); } }; r.readAsText(f); });
+  const bundle=()=>JSON.stringify({app:S,likes:[...likes()],play:PLAY,teen:teenShared(),bio:lsGet(BIOK,''),exportedAt:new Date().toISOString()});
   const lockSw=h('button',{class:'sw',role:'switch','aria-checked':String(pinSet()),'aria-label':t('lockT'),onclick:()=>{ if(pinSet()){ try{localStorage.removeItem(PINK);}catch(e){} lockSw.setAttribute('aria-checked','false'); toast(t('pinOff')); } else setupPin(ok=>lockSw.setAttribute('aria-checked',String(!!ok))); }});
   let rc=false; const resetB=h('button',{class:'btn full',style:'color:var(--red)',onclick:()=>{ if(!rc){rc=true;resetB.textContent=t('resetQ');return;} try{[KEY,LIKEK,SEENK,PLAYK,BIOK,'masahat_v3_pin','masahat_v3_teen','masahat_v3_teenmode'].forEach(k=>localStorage.removeItem(k));}catch(e){} S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; api.close(); boot(); }},t('reset'));
   api=sheet(t('settings'),h('div',{},
@@ -1070,42 +1071,80 @@ function badgesRow(){ return h('div',{class:'badges'},...badgeList().map(([l,i,o
 
 /* ============ teen mode ============ */
 const TEENK='masahat_v3_teen', TMODEK='masahat_v3_teenmode';
-let TEEN=Object.assign({days:{}},lsGet(TEENK,{})); if(!TEEN.days||typeof TEEN.days!=='object') TEEN.days={};
+// days: the daily check-in, seen by the parent (a private message shows only as "private");
+// notes: the teen's own notebook, never shown in a parent screen, a report or the backup file; wins: small wins, shown to the parent only when the teen chooses
+const loadTeen=()=>{ const o=Object.assign({days:{}},lsGet(TEENK,{})); if(!o.days||typeof o.days!=='object') o.days={}; if(!Array.isArray(o.notes)) o.notes=[]; if(!Array.isArray(o.wins)) o.wins=[]; return o; };
+let TEEN=loadTeen();
 const saveTeen=()=>lsSet(TEENK,TEEN);
+const teenShared=()=>({days:TEEN.days,wins:TEEN.wins.filter(w=>w.share)}); // what may leave the teen space
 let teenOpen=false;
-function teenStreak(){let n=0,k=TEEN.days[todayKey()]?todayKey():addDays(todayKey(),-1);while(TEEN.days[k]&&n<999){n++;k=addDays(k,-1);}return n;}
-function teenLine(k){ const d=TEEN.days[k]; if(!d) return null;
-  const parts=[d.mood?tv(MOOD_T,d.mood):'', d.need?t('needs')+': '+tv(NEEDS,d.need):''].filter(Boolean).join(' · ');
-  return h('div',{class:'teenl'},h('img',{src:avatar('teen'),alt:''}),h('div',{},h('b',{},t('teenSaid',tName())),h('span',{},parts),
-    d.msg?(d.priv?h('em',{},t('privMsg')):h('q',{},d.msg)):null)); }
+function teenLine(k){ const d=TEEN.days[k], wins=TEEN.wins.filter(w=>w.share&&w.day===k); if(!d&&!wins.length) return null;
+  const parts=d?[d.mood?tv(MOOD_T,d.mood):'', d.need?t('needs')+': '+tv(NEEDS,d.need):''].filter(Boolean).join(' · '):'';
+  return h('div',{class:'teenl'},h('img',{src:avatar('teen'),alt:''}),h('div',{},h('b',{},t('teenSaid',tName())),parts?h('span',{},parts):null,
+    d&&d.msg?(d.priv?h('em',{},t('privMsg')):h('q',{},d.msg)):null,
+    wins.length?h('span',{class:'twinl'},ic('star'),t('tWinOf')+': '+wins.map(w=>w.txt).join(' · ')):null)); }
 function openTeen(){
   if($('#teenv')) return; teenOpen=true; lsSetRaw(TMODEK,'1'); zTop=Math.max(zTop,190);
-  const body=h('div',{class:'tbody'}); let editing=false;
+  const body=h('div',{class:'tbody'}); let editing=false, tt='today';
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
   const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true'},
     h('div',{class:'thead'},h('button',{class:'press','aria-label':t('avT'),onclick:e=>{const i=e.currentTarget.firstChild;openAvatar('teen',()=>{i.src=avatar('teen');},true);}},h('img',{src:avatar('teen'),alt:''})),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
-  const paint=()=>{
-    const k=todayKey(); const cur=TEEN.days[k];
-    const games=['emo','tri','reframe','box','talk'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
-    const gamesEl=h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},art(g.id),h('b',{},tx(g.t))))));
-    if(cur&&!editing){
-      body.replaceChildren(h('div',{class:'tdone mood-'+(MOOD_KEY[cur.mood]||'none')},cur.mood?face(cur.mood):ic('check'),h('b',{},t('tSent')),
-          h('span',{},[cur.mood?tv(MOOD_T,cur.mood):'',cur.need?tv(NEEDS,cur.need):''].filter(Boolean).join(' · ')),
-          h('small',{style:'display:flex;align-items:center;gap:4px'},ic('flame'),t('tStreak',teenStreak()))),
-        h('button',{class:'btn full',style:'margin-top:10px',onclick:()=>{editing=true;paint();}},ic('edit'),t('tAgain')),gamesEl);
-      return;
-    }
+  const tabs=[['today','tToday','smile'],['notes','tNotes','lock'],['wins','tWins','star']];
+  const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;editing=false;paint();body.scrollTop=0;}},ic(i),t(l))));
+  // the orb at the top takes the colour of the teen's mood of the day
+  const hero=(cur,mk)=>{ LIVE.mood(mk||''); return h('div',{class:'thero'},h('div',{class:'torb'},LIVE.orb()),h('div',{class:'ttxt'},h('p',{},t('tHi',tName())),h('b',{},cur&&cur.mood?tv(MOOD_T,cur.mood):t('tq1')))); };
+  const gamesEl=()=>{ const games=['emo','tri','reframe','box','talk'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
+    return h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},art(g.id),h('b',{},tx(g.t)))))); };
+  const sure=(btn,go)=>{ let arm=false; btn.onclick=()=>{ if(!arm){ arm=true; btn.classList.add('arm'); btn.lastChild.textContent=t('tSure'); setTimeout(()=>{ if(btn.isConnected){ arm=false; btn.classList.remove('arm'); btn.lastChild.textContent=t('del'); } },3000); return; } go(); }; return btn; };
+  function today(k,cur){
+    if(cur&&!editing) return [h('div',{class:'tdone mood-'+(MOOD_KEY[cur.mood]||'none')},cur.mood?face(cur.mood):ic('check'),h('b',{},t('tSent')),
+        h('span',{},[cur.mood?tv(MOOD_T,cur.mood):'',cur.need?tv(NEEDS,cur.need):''].filter(Boolean).join(' · ')),
+        h('small',{},t('tDaysN',Object.keys(TEEN.days).length))),
+      h('button',{class:'btn full',style:'margin-top:10px',onclick:()=>{editing=true;paint();}},ic('edit'),t('tAgain')),gamesEl()];
     const D=Object.assign({mood:'',need:'',msg:'',priv:false},cur||{});
     const moods=h('div',{class:'moods'}); const needs=h('div',{class:'opts'});
-    const pm=()=>moods.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=m;vib();pm();}},face(m),tv(MOOD_T,m))));
+    const pm=()=>moods.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=m;vib();LIVE.mood(MOOD_KEY[m]);$('.ttxt b',node).textContent=tv(MOOD_T,m);pm();}},face(m),tv(MOOD_T,m))));
     const pn=()=>needs.replaceChildren(...Object.keys(NEEDS).map(n=>h('button',{class:'opt press','aria-pressed':String(D.need===n),onclick:()=>{D.need=D.need===n?'':n;pn();}},tv(NEEDS,n))));
     const ta=h('textarea',{class:'inp',style:'min-height:90px',placeholder:t('tq3ph'),maxlength:'400'}); ta.value=D.msg; ta.addEventListener('input',()=>D.msg=ta.value); const tmic=micFor(ta);
     const sw=h('button',{class:'sw',role:'switch','aria-checked':String(!!D.priv),'aria-label':t('priv'),onclick:()=>{D.priv=!D.priv;sw.setAttribute('aria-checked',String(D.priv));}});
     pm(); pn();
-    body.replaceChildren(h('p',{class:'sec',style:'margin:0 0 6px'},t('tHi',tName())),h('p',{class:'bigq'},t('tq1')),moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
+    return [h('p',{class:'bigq'},t('tq1')),moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
       h('p',{class:'bigq'},t('tq3')),ta,h('div',{class:'vrow',style:'margin-top:8px'},tmic),h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('priv')),sw),
       h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){moods.scrollIntoView({behavior:'smooth'});return;}
-        TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl);
+        TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl()];
+  }
+  // a notebook that stays in the teen space: no parent screen, report, recap or backup file reads TEEN.notes
+  function notes(){
+    const ta=h('textarea',{class:'inp',style:'min-height:120px',placeholder:t('tNotePh'),maxlength:'2000','aria-label':t('tNotes')}); const list=h('div',{class:'tnotes'});
+    const pl=()=>list.replaceChildren(...(TEEN.notes.length?TEEN.notes.slice().reverse().map(n=>h('article',{class:'tnote'},
+        h('div',{class:'tnh'},h('small',{},rel(n.day)),sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.notes=TEEN.notes.filter(x=>x.id!==n.id);saveTeen();pl();})),
+        h('p',{},n.txt))):[h('p',{class:'tempty'},t('tNoNotes'))]));
+    pl();
+    return [h('div',{class:'tlock'},ic('lock'),h('p',{},t('tNotesPriv'))),ta,h('div',{class:'vrow',style:'margin-top:8px'},micFor(ta)),
+      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;} TEEN.notes.push({id:uid('n'),day:todayKey(),txt:v}); saveTeen(); ta.value=''; vib(); toast(t('saved')); pl(); }},ic('lock'),t('tKeep')),list];
+  }
+  // small wins: a jar that fills with light; no goal, no count of days in a row
+  function wins(){
+    const inp=h('input',{class:'inp',placeholder:t('tWinPh'),maxlength:'140','aria-label':t('tWinPh')}); let share=false;
+    const sw=h('button',{class:'sw',role:'switch','aria-checked':'false','aria-label':t('tWinShare',pName()),onclick:()=>{share=!share;sw.setAttribute('aria-checked',String(share));}});
+    const jar=h('div',{class:'tjar','aria-hidden':'true'}), count=h('p',{class:'tjarn'}), list=h('div',{class:'twins'});
+    const pj=fresh=>{ const n=TEEN.wins.length; jar.replaceChildren(...TEEN.wins.slice(-80).map((w,i)=>{ const j=Math.min(i,62), row=Math.floor(j/7), col=j%7, z=Math.sin(i*12.9898)*43758.5453%1;
+        return h('i',{class:(w.share?'sh':'')+(fresh&&i===Math.min(n,80)-1?' new':''),style:`left:${17+col*11+(row%2)*5.5+z*3}%;top:${88-row*10.5+z*2}%;--d:${(i%12)*.07}s`}); }));
+      count.textContent=n?t('tWinsN',n):t('tWinsNone'); };
+    const pl=()=>list.replaceChildren(...TEEN.wins.slice().reverse().slice(0,30).map(w=>h('div',{class:'twin'},ic('star'),h('div',{},h('p',{},w.txt),h('small',{},rel(w.day)+(w.share?' · '+t('tWinSeen',pName()):''))),
+        h('button',{class:'tshare press','aria-pressed':String(!!w.share),'aria-label':t('tWinShare',pName()),onclick:()=>{w.share=!w.share;saveTeen();dirty.add('home');dirty.add('cal');pj();pl();}},ic('heart')),
+        sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.wins=TEEN.wins.filter(x=>x.id!==w.id);saveTeen();dirty.add('home');pj();pl();}))));
+    const add=()=>{ const v=inp.value.trim(); if(!v){inp.focus();return;} TEEN.wins.push({id:uid('w'),day:todayKey(),txt:v,share}); saveTeen(); inp.value=''; vib(); celebrate(); dirty.add('home'); dirty.add('cal'); pj(true); pl(); };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();add();} });
+    pj(); pl();
+    return [h('div',{class:'tjarw'},h('span',{class:'tlid','aria-hidden':'true'}),jar,count),h('p',{class:'bigq'},t('tWinQ')),inp,
+      h('div',{class:'tideas'},...TEEN_WINS.map(x=>h('button',{class:'opt press',onclick:()=>{inp.value=tx(x);inp.focus();}},tx(x)))),
+      h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('tWinShare',pName())),sw),
+      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:add},ic('star'),t('tWinAdd')),list];
+  }
+  const paint=()=>{
+    const k=todayKey(); const cur=TEEN.days[k];
+    body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():today(k,cur))));
   };
   document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));
@@ -1191,7 +1230,7 @@ function boot(){
   if(pinSet()&&!unlocked) showLock();
 }
 STT.init().then(()=>{}); VN.init().then(()=>{ VIEWS.forEach(v=>dirty.add(v)); if(S.onboarded&&$('#v-'+view)){ const y=window.scrollY; render(view); window.scrollTo(0,y);} });
-window.addEventListener('storage',e=>{ if(e.key===KEY){ S=fill(lsGet(KEY,null)); refreshAll(); } if(e.key===TEENK){ TEEN=Object.assign({days:{}},lsGet(TEENK,{})); if(!TEEN.days||typeof TEEN.days!=='object') TEEN.days={}; refreshAll(); } });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ S=fill(lsGet(KEY,null)); refreshAll(); } if(e.key===TEENK){ TEEN=loadTeen(); refreshAll(); } });
 boot();
 })();
 

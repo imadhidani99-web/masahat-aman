@@ -187,3 +187,38 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 @media(prefers-reduced-motion:reduce){.mvs::before,.mvs .sbody *{animation:none!important}}
 :root[data-still] .mvs::before,:root[data-still] .mvs .sbody *{animation:none!important}
 :root[data-fx="0"] .mvbub .b{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,32,42,.72)}:root:is([data-fx="1"],[data-fx="0"]) .mvs::before{animation:none}
+
+/* teen space: the orb in the mood of the day, three parts, a private notebook and a jar of small wins */
+.teenv .tbody{background:radial-gradient(120% 50% at 50% -6%,color-mix(in srgb,var(--m1) 26%,transparent),transparent 70%) no-repeat}
+.thero{display:flex;align-items:center;gap:14px;padding:4px 0 14px}
+.torb{position:relative;width:112px;height:112px;flex-shrink:0}.torb .orbw{inset:0}
+.torb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--m1) 50%,transparent);animation:mvring 3.4s ease-out infinite;pointer-events:none}
+.ttxt p{margin:0;color:var(--sec);font-size:.9rem}.ttxt b{display:block;font-family:var(--head);font-size:1.45rem;line-height:1.3;margin-top:2px}
+.tsegs{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--chip);margin-bottom:16px}
+.tsegs button{flex:1;min-height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:.88rem;color:var(--sec);transition:background .25s,color .25s}
+.tsegs button .i{width:18px;height:18px}.tsegs button[aria-selected="true"]{background:var(--elev);color:var(--fg);box-shadow:inset 0 0 0 1px var(--edge,transparent),0 4px 14px rgba(0,20,28,.16)}
+.tpane{animation:mvin .35s cubic-bezier(.2,.9,.3,1.1) both}
+.tlock{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin-bottom:12px;border-radius:18px;background:color-mix(in srgb,var(--violet,#8F80D6) 16%,transparent);border:1px solid color-mix(in srgb,var(--violet,#8F80D6) 36%,transparent);font-size:.88rem;line-height:1.55}
+.tlock .i{width:22px;height:22px;flex-shrink:0;margin-top:2px}.tlock p{margin:0}
+.tnotes,.twins{display:grid;gap:10px;margin-top:16px}
+.tnote{padding:12px 14px;border-radius:18px;background:var(--elev);border:1px solid var(--line)}.tnote p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.tnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.tnh small,.twin small{color:var(--sec);font-size:.8rem}
+.tdel{min-height:44px;min-width:44px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--sec);font-size:.8rem}
+.tdel span{display:none}.tdel.arm{background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--fg)}.tdel.arm span{display:inline}.tdel .i{width:18px;height:18px}
+.tempty{color:var(--sec);text-align:center;padding:10px}
+.tjarw{display:grid;justify-items:center;gap:8px;margin-bottom:8px}
+.tjar{position:relative;width:170px;aspect-ratio:1;border-radius:46% 46% 40% 40%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.22),transparent 40%),color-mix(in srgb,var(--m1) 10%,var(--chip));border:1px solid color-mix(in srgb,var(--m1) 40%,var(--line));box-shadow:inset 0 -18px 40px color-mix(in srgb,var(--m1) 18%,transparent),0 18px 40px rgba(0,20,28,.18);overflow:hidden}
+.tjar i{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#FFCB57 55%);box-shadow:0 0 12px #FFCB57;animation:mvpop .5s cubic-bezier(.3,1.5,.5,1) var(--d) both,twink 3.5s ease-in-out calc(var(--d) + .5s) infinite alternate}
+.tjar i.sh{background:radial-gradient(circle at 35% 30%,#fff,#FF8A6C 55%);box-shadow:0 0 12px #FF8A6C}
+.tjar i.new{animation:tdrop .9s cubic-bezier(.3,1.3,.5,1) both,twink 3.5s ease-in-out .9s infinite alternate}
+.tjarn{margin:0;text-align:center;color:var(--sec);font-size:.9rem;max-width:300px}
+.tideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tideas .opt{font-size:.82rem;min-height:40px}
+.twin{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--elev);border:1px solid var(--line)}
+.twin>.i{width:20px;height:20px;color:#E0A21A;flex-shrink:0}.twin>div{flex:1;min-width:0}.twin p{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tshare{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--sec)}.tshare[aria-pressed="true"]{color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}.tshare .i{width:20px;height:20px}
+.twinl{display:flex;align-items:center;gap:4px;margin-top:4px}.twinl .i{width:15px;height:15px;color:#E0A21A}
+@keyframes twink{to{opacity:.6;transform:scale(.85)}}@keyframes tdrop{from{transform:translateY(-120px) scale(1.6);opacity:0}60%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.torb::after,.tpane,.tjar i{animation:none!important}}
+:root[data-still] .torb::after,:root[data-still] .tpane,:root[data-still] .tjar i{animation:none!important}
+.tjar{border-radius:26% 26% 38% 38%/16% 16% 30% 30%;margin-top:-4px}.tjarw{gap:0}.tjarn{margin-top:8px}
+.tlid{display:block;width:104px;height:16px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--m1) 45%,var(--elev)),color-mix(in srgb,var(--m1) 20%,var(--chip)));border:1px solid color-mix(in srgb,var(--m1) 40%,var(--line));position:relative;z-index:1}
