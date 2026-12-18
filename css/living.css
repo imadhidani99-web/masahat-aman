@@ -153,3 +153,37 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
   .dial .pair{width:146px;height:124px}.dial .pair img{width:90px;height:90px}
 }
 @media print{.aura{display:none}}
+
+/* monthly story (js/month.js): a sky in the month's two main mood colours, --a and --b set on the frame */
+.sframe.mvs{background:#061820;isolation:isolate}
+.sframe.mvs::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 25% 25%,color-mix(in srgb,var(--a) 55%,transparent),transparent 70%),radial-gradient(45% 40% at 80% 75%,color-mix(in srgb,var(--b) 45%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 110%,#0B3A48,transparent 70%);animation:mvdrift 16s ease-in-out infinite alternate}
+.mvs .sbody{gap:14px}.mvs .stext{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.mvgrid{align-self:center;display:grid;grid-template-columns:repeat(7,1fr);gap:9px;width:min(270px,78%)}
+.mvgrid i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.13);animation:mvpop .5s cubic-bezier(.3,1.5,.5,1) var(--d) both}
+.mvgrid i.on{background:radial-gradient(circle at 35% 30%,#fff,var(--c) 45%);box-shadow:0 0 14px var(--c);transform:scale(var(--z))}.mvgrid i.e{visibility:hidden}
+.mvnum{align-self:center;font-family:var(--head);font-size:clamp(4.6rem,25vw,7.2rem);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(160deg,#fff 30%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px color-mix(in srgb,var(--a) 55%,transparent))}
+.mvrib{width:100%}.mvlines{display:flex;align-items:flex-end;gap:2px;height:150px}
+.mvlines i{flex:1;height:var(--h);border-radius:4px;background:var(--c);transform-origin:bottom;animation:mvgrow .6s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mvlines i.on{background:linear-gradient(to top,color-mix(in srgb,var(--c) 55%,transparent),var(--c));box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+.mvshare{display:flex;gap:3px;height:10px;margin-top:16px;border-radius:99px;overflow:hidden}.mvshare i{background:var(--c);animation:mvfade .5s var(--d) both}
+.mvorb{position:relative;align-self:center;width:170px;height:170px}
+.mvorb i{position:absolute;inset:0;border-radius:50%}
+.mvorb i:first-child{inset:18px;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 38%,color-mix(in srgb,var(--c) 30%,#061820) 75%);box-shadow:0 0 60px var(--c);animation:mvbreathe 5s ease-in-out infinite}
+.mvorb i:not(:first-child){border:1.5px solid var(--c);animation:mvring 3.2s ease-out infinite}.mvorb i:last-child{animation-delay:1.6s}
+.mvbub{display:flex;flex-direction:column;gap:12px}
+.mvbub .b{padding:14px 18px;border-radius:22px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px rgba(0,0,0,.2);animation:mvin .6s cubic-bezier(.2,.9,.3,1.2) var(--d) both,mvfloat var(--f) ease-in-out calc(var(--d) + .6s) infinite alternate}
+.mvbub .b:nth-child(odd){margin-inline-end:26px}.mvbub .b:nth-child(even){margin-inline-start:26px}
+.mvbub p{margin:0;font-weight:700;font-size:1.08rem;line-height:1.45;overflow-wrap:anywhere}.mvbub small{opacity:.8;font-size:.8rem}
+.mvrise{align-self:center;display:flex;align-items:flex-end;gap:30px;height:190px}
+.mvrise .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;width:74px;height:100%}
+.mvrise .c i{width:100%;height:calc(var(--h) * .68);border-radius:16px 16px 6px 6px;background:linear-gradient(to top,var(--b),var(--a));opacity:var(--o);transform-origin:bottom;animation:mvgrow .8s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mvrise b{font-size:1.35rem}.mvrise small{opacity:.8;font-size:.8rem}
+.mvpair{align-self:center;display:flex}.mvpair img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#FDFCF7;border:3px solid rgba(255,255,255,.7);box-shadow:0 0 34px color-mix(in srgb,var(--a) 60%,transparent);animation:mvin .7s cubic-bezier(.2,.9,.3,1.2) both}
+.mvpair img+img{margin-inline-start:-20px;animation-delay:.2s}
+@keyframes mvpop{from{transform:scale(0);opacity:0}}@keyframes mvgrow{from{transform:scaleY(0)}}@keyframes mvfade{from{opacity:0}}
+@keyframes mvin{from{opacity:0;transform:translateY(18px) scale(.95)}}@keyframes mvfloat{to{transform:translateY(-7px)}}
+@keyframes mvbreathe{50%{transform:scale(1.07)}}@keyframes mvring{from{transform:scale(.62);opacity:.8}to{transform:scale(1.2);opacity:0}}
+@keyframes mvdrift{to{transform:translate(5%,-4%) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.mvs::before,.mvs .sbody *{animation:none!important}}
+:root[data-still] .mvs::before,:root[data-still] .mvs .sbody *{animation:none!important}
+:root[data-fx="0"] .mvbub .b{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,32,42,.72)}:root:is([data-fx="1"],[data-fx="0"]) .mvs::before{animation:none}

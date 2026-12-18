@@ -379,9 +379,9 @@ function openStory(start,custom){
     frame.classList.remove('swap'); void frame.offsetWidth; frame.classList.add('swap'); showSlide(i); };
   const showSlide=n=>{ const s=list[si]; if(n<0){ if(si>0) return showStory(si-1,-1); n=0; } if(n>=s.slides.length) return showStory(si+1,1);
     i=n; el=0; t0=performance.now(); const sl=s.slides[i];
-    frame.className='sframe '+sl.bg+(frame.classList.contains('swap')?' swap':'');
+    frame.className='sframe '+sl.bg+(frame.classList.contains('swap')?' swap':''); frame.style.removeProperty('--a'); frame.style.removeProperty('--b'); if(sl.ab){ frame.style.setProperty('--a',sl.ab[0]); frame.style.setProperty('--b',sl.ab[1]); }
     [...bars.children].forEach((b,j)=>{b.firstChild.style.width=j<i?'100%':'0%';});
-    body.replaceChildren(...[h('p',{class:'skick'},sl.k), sl.orb?h('div',{class:'orb'},h('i',{})):null, h('p',{class:'stext'},sl.txt), sl.sub?h('p',{class:'ssub'},sl.sub):null,
+    body.replaceChildren(...[h('p',{class:'skick'},sl.k), sl.orb?h('div',{class:'orb'},h('i',{})):null, sl.viz?sl.viz():null, sl.txt?h('p',{class:'stext'},sl.txt):null, sl.sub?h('p',{class:'ssub'},sl.sub):null,
       sl.btn?h('button',{class:'sbtn press',onclick:e=>{e.stopPropagation();sl.btn[1]();}},sl.btn[0]):null].filter(Boolean)); };
   const tick=now=>{ if(!SV)return; const sl=list[si].slides[i]; const dur=sl.dur||6000; const p=paused?el:el+(now-t0);
     const bar=bars.children[i]; if(bar) bar.firstChild.style.width=Math.min(100,p/dur*100)+'%'; if(!paused&&p>=dur) showSlide(i+1); if(SV) SV.raf=raf=requestAnimationFrame(tick); };
@@ -1133,19 +1133,36 @@ function talkGame(g){
 
 /* ============ monthly recap story ============ */
 function wrapStory(y,m){
-  const pre=`${y}-${pad(m+1)}-`; const ks=logged().filter(k=>k.startsWith(pre)); if(!ks.length) return null;
-  const name=new Date(y,m,1).toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'});
-  const mc={}; ks.forEach(k=>{const md=S.days[k].mood; if(md) mc[md]=(mc[md]||0)+1;}); const top=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
-  const goods=ks.flatMap(k=>S.days[k].good.filter(Boolean).map(g=>[k,g])); const lk=likes();
-  const best=goods.find(([k])=>lk.has(k))||goods[0];
+  // the monthly story: an animated recap made only from the days logged in that month (pictures in js/month.js)
+  const pre=`${y}-${pad(m+1)}-`; const ks=logged().filter(k=>k.startsWith(pre)).sort(); if(!ks.length) return null;
+  const first=new Date(y,m,1), nd=new Date(y,m+1,0).getDate(), off=(first.getDay()+6)%7, lk=likes(), mon=d=>d.toLocaleDateString(loc(),{calendar:'gregory',month:'short'}).replace('.','');
+  const name=first.toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'}), long=first.toLocaleDateString(loc(),{calendar:'gregory',month:'long'});
+  const days=Array.from({length:nd},(_,i)=>{ const D=S.days[pre+pad(i+1)]; return hasDay(D)?{mood:MOOD_KEY[D.mood]||'',good:D.good.filter(Boolean).length}:null; });
+  const mc={}; ks.forEach(k=>{const md=S.days[k].mood; if(md) mc[md]=(mc[md]||0)+1;}); const mlist=Object.entries(mc).sort((a,b)=>b[1]-a[1]); const top=mlist[0];
+  const goods=ks.flatMap(k=>S.days[k].good.filter(Boolean).map(g=>[k,g])); const best=[...goods.filter(([k])=>lk.has(k)),...goods.filter(([k])=>!lk.has(k))].filter((x,i,a)=>a.findIndex(y=>y[1].toLowerCase()===x[1].toLowerCase())===i);
   const pc={}; ks.forEach(k=>{const a=S.days[k].applied; if(a) pc[a]=(pc[a]||0)+1;}); const tp=Object.entries(pc).sort((a,b)=>b[1]-a[1])[0];
-  const slides=[{bg:'g1',k:t('wrapIntro'),txt:name},{bg:'g0',k:name,txt:t('wrapDays',ks.length),sub:t('wrapGood',goods.length)}];
-  if(top) slides.push({bg:'mood-'+MOOD_KEY[top[0]],k:t('wrapMood'),txt:tv(MOOD_T,top[0]),sub:'× '+top[1]});
-  if(best) slides.push({bg:'g5',k:t('wrapBest'),txt:'«'+best[1]+'»',sub:fmt(best[0],{day:'numeric',month:'long'})});
-  if(tp) slides.push({bg:'g3',k:t('wrapPlan'),txt:planLabel(tp[0]),sub:t('appliedDays',tp[1])});
-  const txt=[t('wrapT',name),t('wrapDays',ks.length),t('wrapGood',goods.length),top?t('wrapMood')+': '+tv(MOOD_T,top[0])+' ×'+top[1]:'',best?t('wrapBest')+': '+best[1]:'',tp?t('wrapPlan')+': '+planLabel(tp[0]):''].filter(Boolean).join('\n');
-  slides.push({bg:'g4',k:pName()+' & '+tName(),txt:t('wrapEnd'),btn:[t('wrapShare'),()=>{closeStory();shareText(t('wrapT',name),txt);}]});
-  return {id:'wrap'+y+m,title:t('wrapT',new Date(y,m,1).toLocaleDateString(loc(),{calendar:'gregory',month:'short'})),c:'g5',icn:'sparkle',slides};
+  // what often came with the good days: a topic present on at least two good days and on more good days than hard ones
+  const tg={}; ks.forEach(k=>{ const D=S.days[k], ok=GOOD_MOODS.includes(D.mood); new Set(D.tags||[]).forEach(x=>{ const o=tg[x]||(tg[x]={n:0,g:0}); o.n++; if(ok)o.g++; }); });
+  const help=Object.entries(tg).filter(([x,o])=>TAGS[x]&&o.g>=2&&o.g*2>o.n).sort((a,b)=>b[1].g-a[1].g||a[1].n-b[1].n)[0];
+  // a step forward, never a step back: shown only when this month has more good moments than the month before
+  const pm=new Date(y,m-1,1), ppre=`${pm.getFullYear()}-${pad(pm.getMonth()+1)}-`, pks=logged().filter(k=>k.startsWith(ppre));
+  const pg=pks.reduce((s,k)=>s+S.days[k].good.filter(Boolean).length,0), more=pks.length&&goods.length>pg?goods.length-pg:0;
+  const tn=Object.keys(TEEN.days).filter(k=>k.startsWith(pre)).length; // only how many days, never what the teen wrote
+  const c1=MV.col(top?MOOD_KEY[top[0]]:''), c2=MV.col(mlist[1]?MOOD_KEY[mlist[1][0]]:'calm');
+  const sl=(k,txt,o)=>Object.assign({bg:'mvs',ab:[c1,c2],k,txt},o||{});
+  const slides=[
+    sl(t('wrapIntro'),name,{viz:()=>MV.grid(days,off),sub:t('mvIntroS'),dur:6500}),
+    sl(name,t('wrapDays',ks.length),{viz:()=>MV.count(ks.length),sub:t('wrapGood',goods.length)}),
+    sl(t('mvColors'),long,{viz:()=>MV.ribbon(days,mlist.map(([md,n])=>[MOOD_KEY[md],n])),sub:t('mvColorsS'),dur:7000})];
+  if(top) slides.push(sl(t('wrapMood'),tv(MOOD_T,top[0]),{ab:[c1,c1],viz:()=>MV.orb(MOOD_KEY[top[0]]),sub:t('mvTimes',top[1])}));
+  if(best.length) slides.push(sl(t('mvMoments'),'',{viz:()=>MV.bubbles(best.slice(0,3).map(([k,g])=>[g,fmt(k,{day:'numeric',month:'long'})])),dur:8000}));
+  if(help) slides.push(sl(t('mvHelp'),tv(TAGS,help[0]),{ab:[MV.col('calm'),MV.col('hopeful')],viz:()=>MV.orb('calm'),sub:t('mvHelpN',help[1].g,help[1].n)}));
+  if(more) slides.push(sl(t('mvStep'),t('mvMore',more),{viz:()=>MV.rise(pg,goods.length,mon(pm),mon(first))}));
+  if(tn) slides.push(sl(t('mvTeenK',tName()),t('mvTeen',tName(),tn),{viz:()=>h('div',{class:'mvpair'},h('img',{src:avatar('teen'),alt:''}))}));
+  if(tp) slides.push(sl(t('wrapPlan'),planLabel(tp[0]),{sub:t('appliedDays',tp[1])}));
+  const txt=[t('wrapT',name),t('wrapDays',ks.length),t('wrapGood',goods.length),top?t('wrapMood')+': '+tv(MOOD_T,top[0])+' ×'+top[1]:'',best.length?t('wrapBest')+': '+best[0][1]:'',help?t('mvHelp')+': '+tv(TAGS,help[0])+' ('+t('mvHelpN',help[1].g,help[1].n)+')':'',more?t('mvMore',more):'',tp?t('wrapPlan')+': '+planLabel(tp[0]):''].filter(Boolean).join('\n');
+  slides.push(sl(pName()+' & '+tName(),t('wrapEnd'),{viz:()=>h('div',{class:'mvpair'},h('img',{src:avatar('parent'),alt:''}),h('img',{src:avatar('teen'),alt:''})),btn:[t('wrapShare'),()=>{closeStory();shareText(t('wrapT',name),txt);}],dur:9000}));
+  return {id:'wrap'+y+m,title:t('wrapT',mon(first)),c:'g5',icn:'sparkle',slides};
 }
 function shareText(title,txt){ sheet(title,h('div',{},h('pre',{class:'inp',style:'white-space:pre-wrap;font:inherit;min-height:0'},txt),
   h('div',{style:'display:grid;gap:8px;margin-top:12px'},h('a',{class:'btn pri full',href:wa(txt),target:'_blank',rel:'noopener'},ic('send'),t('sendWa')),h('button',{class:'btn full',onclick:()=>copyText(txt)},ic('copy'),t('copy'))))); }
@@ -1174,7 +1191,7 @@ function boot(){
   if(pinSet()&&!unlocked) showLock();
 }
 STT.init().then(()=>{}); VN.init().then(()=>{ VIEWS.forEach(v=>dirty.add(v)); if(S.onboarded&&$('#v-'+view)){ const y=window.scrollY; render(view); window.scrollTo(0,y);} });
-window.addEventListener('storage',e=>{ if(e.key===KEY){ S=fill(lsGet(KEY,null)); refreshAll(); } });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ S=fill(lsGet(KEY,null)); refreshAll(); } if(e.key===TEENK){ TEEN=Object.assign({days:{}},lsGet(TEENK,{})); if(!TEEN.days||typeof TEEN.days!=='object') TEEN.days={}; refreshAll(); } });
 boot();
 })();
 

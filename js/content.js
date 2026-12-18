@@ -323,7 +323,18 @@ Object.assign(T,{
   wrapDays:['سجّلت {0} يومًا','Vous avez noté {0} jours','You logged {0} days'], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
   wrapBest:['أجمل لحظة','Le plus beau moment','The best moment'], wrapGood:['{0} لحظة جيدة','{0} bons moments','{0} good moments'],
   wrapPlan:['الخطة الأكثر تطبيقًا','Plan le plus appliqué','Most applied plan'], wrapEnd:['خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.','Un petit pas chaque jour fait une grande différence.','One small step a day makes a big difference.'],
-  wrapBtn:['ملخص الشهر','Bilan du mois','Month recap'], wrapShare:['أرسله للمختص','Envoyer au spécialiste','Send to specialist']
+  wrapBtn:['ملخص الشهر','Bilan du mois','Month recap'], wrapShare:['أرسله للمختص','Envoyer au spécialiste','Send to specialist'],
+  mvIntroS:['كل نقطة مضيئة يوم سجّلتماه','Chaque point qui brille est un jour noté','Each glowing dot is a day you logged'],
+  mvColors:['ألوان الشهر','Les couleurs du mois','The colours of the month'],
+  mvColorsS:['كل خط يوم، ويطول مع اللحظات الجيدة','Chaque trait est un jour, plus haut avec les bons moments','Each line is a day, taller with good moments'],
+  mvTimes:['حضر {0} مرة هذا الشهر','{0} fois ce mois-ci','{0} times this month'],
+  mvMoments:['لحظات تستحق أن تبقى','Des moments à garder','Moments worth keeping'],
+  mvHelp:['الأيام الطيبة جاءت غالبًا مع','Les bons jours venaient souvent avec','Good days often came with'],
+  mvHelpN:['أيام طيبة: {0} من {1}','{0} bons jours sur {1}','{0} good days out of {1}'],
+  mvStep:['خطوة إلى الأمام','Un pas en avant','A step forward'],
+  mvMore:['لحظات جيدة أكثر من الشهر الماضي: +{0}','{0} bons moments de plus que le mois dernier','{0} more good moments than last month'],
+  mvTeenK:['صوت {0}','La voix de {0}','{0}’s voice'],
+  mvTeen:['أيام شارك فيها {0} مزاجه: {1}','{0} a partagé son humeur {1} jours','{0} shared a mood on {1} days']
 });
 const NEEDS={'أن نتكلم':['أن نتكلم','Qu’on parle','To talk'],'وقتًا وحدي':['وقتًا وحدي','Du temps seul','Time alone'],'أن نخرج معًا':['أن نخرج معًا','Sortir ensemble','To go out together'],'مساعدة في الدراسة':['مساعدة في الدراسة','De l’aide pour l’école','Help with school'],'عناق':['عناق','Un câlin','A hug'],'لا شيء الآن':['لا شيء الآن','Rien pour l’instant','Nothing right now']};
 const TALK=[

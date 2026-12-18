@@ -24,7 +24,7 @@ How to test without a server: the work folder outside the repository has `bundle
 
 ### C. Parent and teen
 - [x] C1. Year sky: a living picture of the year made of the mood colours.
-- [ ] C2. Monthly story: an animated summary built only from what was logged.
+- [x] C2. Monthly story: an animated summary built only from what was logged.
 - [ ] C3. Richer teen space: daily mood with the orb, private notes that stay private, small wins.
 - [x] C4. More situations, ready phrases and challenges, in the three languages, respectful and practical.
 
@@ -53,6 +53,8 @@ How to test without a server: the work folder outside the repository has `bundle
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-18 11:20, C2: the month recap became an animated monthly story (js/month.js, styles at the end of css/living.css): a sky of the month's days in mood colours, a counting number, a ribbon of days, the main mood as an orb, up to three good moments as floating bubbles, what often came with the good days, a step forward (only shown when this month has more good moments than the last), how many days the teen shared a mood (never what was written), and a share text. The app also reloads the teen's days when another tab changes them. Still with reduced motion or the calm choice. Tested with invented data in the packed page: all slides in Arabic dark at 375 px and French at 1280 px (dark and light), share text, no console errors, private teen text never shown. Not tested: English screens, real frame rate on a phone, a month with a single day.
 
 - 2026-12-16 13:32, C4: four new situations (friends and pressure, late nights, money, lying or hiding) with three phrases each, a third phrase for the six older ones, 14 new daily challenges. Tested: a script checked that every situation, challenge, question, card and label exists in the three languages; the new situations open in the hard moment sheet. Not tested: each new phrase looked at on screen. The wording would gain from a reading by the specialist.
 - 2026-12-16 13:31, C1: the year sky (js/sky.js) in the calendar, Year view: one star a day in the colour of its mood, bigger with more good moments, with rays on special days, a tap shows the day. It stands still in calm mode. Tested with 250 invented days: Arabic dark at 375 px, Arabic light at 1280 px, French in calm mode, tap and opening a day, an empty year. Not tested: frame rate on a phone.
