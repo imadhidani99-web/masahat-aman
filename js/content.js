@@ -1217,3 +1217,29 @@ Object.assign(T,{
   gnEnd:['تصبحان على خير، {0} و{1}. نلتقي غدًا.','Bonne nuit, {0} et {1}. À demain.','Goodnight, {0} and {1}. See you tomorrow.'],
   gnTip:['لم يُحفظ شيء. غدًا صفحة جديدة.','Rien n’a été gardé. Demain est une nouvelle page.','Nothing was saved. Tomorrow is a new page.']
 });
+/* ---------------- hold and let go (I31): tighten one part of the body while holding the orb, then let go together ---------------- */
+const HOLD_PARTS = [
+ {c:'#45E6D0',t:{ar:'اليدان',fr:'Les mains',en:'Hands'},d:{ar:'اقبضا اليدين بقوة.',fr:'Serrez fort les poings.',en:'Make two tight fists.'}},
+ {c:'#FFCB57',t:{ar:'الكتفان',fr:'Les épaules',en:'Shoulders'},d:{ar:'ارفعا الكتفين نحو الأذنين.',fr:'Montez les épaules vers les oreilles.',en:'Lift your shoulders up to your ears.'}},
+ {c:'#FF8FD8',t:{ar:'الوجه',fr:'Le visage',en:'Face'},d:{ar:'اعصرا الوجه كأنكما أكلتما ليمونة.',fr:'Plissez le visage comme si vous mangiez un citron.',en:'Scrunch your face as if you ate a lemon.'}},
+ {c:'#8FA8FF',t:{ar:'البطن',fr:'Le ventre',en:'Tummy'},d:{ar:'شدّا عضلات البطن.',fr:'Serrez le ventre.',en:'Make your tummy tight.'}},
+ {c:'#FF9A8B',t:{ar:'القدمان',fr:'Les pieds',en:'Feet'},d:{ar:'اثنيا أصابع القدمين بقوة.',fr:'Recroquevillez fort les orteils.',en:'Curl your toes tight.'}}
+];
+GAMES.push(
+ {id:'hold',cat:'calm',c:'g1',ic:'pulse',who:'together',mins:3,t:{ar:'شُدّ ثم أرخِ',fr:'Serrer, puis relâcher',en:'Hold and let go'},d:{ar:'تشدّان جزءًا من الجسم معًا ثم ترخيانه، خمس مرات، ويتبعكما ضوء الكرة.',fr:'Vous serrez une partie du corps ensemble, puis vous relâchez, cinq fois, avec la boule de lumière.',en:'Tighten one part of the body together, then let go, five times, with the orb of light.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.unshift('hold'); PATH.splice(PATH.indexOf('goodnight'), 0, 'hold');
+Object.assign(T,{
+  hdHow:['اجلسا جنبًا إلى جنب. في كل مرة: شدّا الجزء المذكور وواحد منكما يضغط على الكرة خمس ثوانٍ. ثم أرخيا معًا ولاحظا الفرق.','Asseyez-vous côte à côte. À chaque fois : serrez la partie du corps indiquée, et l’un de vous garde le doigt sur la boule cinq secondes. Puis relâchez ensemble et sentez la différence.','Sit side by side. Each time: tighten the part named, and one of you keeps a finger on the orb for five seconds. Then let go together and notice the difference.'],
+  hdGo:['لنبدأ','On commence','Let’s start'],
+  hdN:['{0} من {1}','{0} sur {1}','{0} of {1}'],
+  hdPress:['اضغط على الكرة وأبقِ إصبعك','Appuyez sur la boule et gardez le doigt','Press the orb and keep your finger on it'],
+  hdHold:['شُدّا… {0}','Serrez… {0}','Hold it… {0}'],
+  hdLet:['والآن أرخيا! ارفع إصبعك.','Et maintenant, relâchez ! Levez le doigt.','Now let go! Lift your finger.'],
+  hdSoon:['أبقِ قليلًا بعد','Encore un peu','A little longer'],
+  hdFeel:['لاحظا كيف صار هذا الجزء الآن. قولاها بكلمة.','Sentez cette partie du corps maintenant. Dites-le en un mot.','Notice how it feels now. Say it in one word.'],
+  hdOrb:['كرة الضوء: اضغط وأبقِ إصبعك','Boule de lumière : appuyez et gardez le doigt','Orb of light: press and keep holding'],
+  hdKey:['أو اضغط مسافة وأبقها','ou gardez la barre d’espace appuyée','or keep the space bar pressed'],
+  hdEnd:['خمس مرات شدّ وإرخاء. أيّ جزء صار أخفّ؟','Cinq fois serrer et relâcher. Quelle partie est la plus légère ?','Five times hold and let go. Which part feels lightest?'],
+  hdTip:['يمكن أن تعودا إليها في أي وقت، حتى وحدكما.','Vous pouvez y revenir quand vous voulez, même seul·e.','You can come back to it any time, even on your own.']
+});

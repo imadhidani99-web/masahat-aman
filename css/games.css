@@ -513,3 +513,36 @@
 .gnword.hope{background:rgba(245,213,138,.12)}
 @keyframes gnrise{from{opacity:0;transform:translate(-50%,40px) scale(.7)}}
 @media (prefers-reduced-motion:reduce){.gnstars i,.gnmoon,.gnword{animation:none}.gnrow{transition:none}}
+/* hold and let go: a glowing orb that tightens while a finger holds it (a ring fills in five seconds), then opens with soft ripples */
+.hdstage{text-align:center;align-items:center}
+.hdstage .ghd{width:100%}
+.hddots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.hddots i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--fg) 16%,transparent);transition:background .4s,box-shadow .4s}
+.hddots i.cur{box-shadow:0 0 0 2px var(--hc)}
+.hddots i.on{background:var(--hc);box-shadow:0 0 12px var(--hc)}
+.hddots.big{margin-bottom:12px}.hddots.big i{width:20px;height:20px;animation:tjin .4s var(--d) both}
+.hdttl{margin:14px 0 6px;font:700 1.3rem/1.4 var(--head)}
+.hdorb{--p:0;position:relative;width:min(62vw,230px);aspect-ratio:1;margin:18px auto 10px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#fff;
+  background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--hc) 35%,#fff) 0,color-mix(in srgb,var(--hc) 80%,#fff) 20%,var(--hc) 52%,color-mix(in srgb,var(--hc) 55%,#000) 100%);
+  box-shadow:0 0 50px color-mix(in srgb,var(--hc) 45%,transparent);transition:transform .6s cubic-bezier(.3,1.4,.5,1),box-shadow .6s,filter .6s}
+.hdorb>i{position:absolute;inset:-12px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--hc) calc(var(--p)*360deg),color-mix(in srgb,var(--fg) 12%,transparent) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.hdorb b{position:relative;font:700 1.25rem/1.2 var(--head);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hdorb .art{width:96px;height:96px;margin:0}
+.hdorb.idle{animation:hdidle 4s ease-in-out infinite}
+@keyframes hdidle{50%{transform:scale(1.04)}}
+.hdorb.soon{animation:hdidle 4s ease-in-out infinite,vlno .4s ease}
+.hdorb.tight{transform:scale(.8);filter:saturate(1.4) brightness(1.08);box-shadow:0 0 80px var(--hc),inset 0 0 30px rgba(0,0,0,.25)}
+.hdorb.ready{transform:scale(.8);animation:hdready .8s ease-in-out infinite}
+@keyframes hdready{50%{box-shadow:0 0 110px var(--hc),0 0 0 10px color-mix(in srgb,var(--hc) 30%,transparent)}}
+.hdorb.free{transform:scale(1.08);filter:saturate(.85);box-shadow:0 0 60px color-mix(in srgb,var(--hc) 35%,transparent);transition-duration:1.4s;cursor:default}
+.hdorb:disabled{opacity:1}
+.hdrip{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--hc);pointer-events:none;animation:hdrip 2.2s var(--d) ease-out both}
+@keyframes hdrip{from{transform:scale(.9);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.hdinfo{min-height:2.9em;margin:8px 0 0}
+.hdkey{display:block;margin-top:2px}
+@media (hover:none){.hdkey{display:none}}
+@media (prefers-reduced-motion:reduce){.hdorb,.hdorb.idle,.hdorb.soon,.hdorb.ready{animation:none;transition:none}.hddots.big i{animation:none}}
+:root[data-still] .hdorb{animation:none!important}

@@ -943,5 +943,61 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight };
+  /* ============ hold and let go: tighten one part of the body while a finger holds the orb, then let go together ============ */
+  function hold(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), SECS = 5, N = HOLD_PARTS.length; let k, raf = 0;
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    let tmr = 0; const stop = () => { cancelAnimationFrame(raf); raf = 0; clearTimeout(tmr); };
+    const start = () => { k = 0; intro(); };
+    function intro() {
+      stop();
+      sh.body.replaceChildren(h('div', { class: 'wstage hdstage' }, h('div', { class: 'hdorb idle', style: '--hc:#45E6D0', 'aria-hidden': 'true' }, h('i', {}), K.art('hold')),
+        h('h2', { class: 'hdttl' }, tx(g.t)), h('p', { class: 'bigq' }, t('hdHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => part() }, t('hdGo'))); sh.body.scrollTop = 0;
+    }
+    function part() {
+      stop(); const P = HOLD_PARTS[k]; let t0 = 0, state = 'idle';
+      const info = h('p', { class: 'bigq hdinfo', role: 'status', 'aria-live': 'polite' }, t('hdPress'));
+      const orb = h('button', { class: 'hdorb idle', style: '--hc:' + P.c + ';--p:0', 'aria-label': t('hdOrb') }, h('i', {}), h('b', {}, tx(P.t)));
+      const dots = h('div', { class: 'hddots', 'aria-hidden': 'true' }, ...HOLD_PARTS.map((q, j) => h('i', { class: j < k ? 'on' : j === k ? 'cur' : '', style: '--hc:' + q.c })));
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / (SECS * 1000)); orb.style.setProperty('--p', p.toFixed(3));
+        const left = Math.ceil(SECS - p * SECS);
+        if (p >= 1) { ready(); raf = 0; return; }
+        if (info._n !== left) { info._n = left; info.textContent = t('hdHold', left); }
+        raf = requestAnimationFrame(tick);
+      };
+      const down = e => { if (state === 'done' || state === 'hold') return; if (e && e.pointerId != null) { try { orb.setPointerCapture(e.pointerId); } catch (_) {} }
+        state = 'hold'; t0 = performance.now(); info._n = 0; orb.classList.remove('idle', 'soon'); orb.classList.add('tight'); K.vib(); raf = requestAnimationFrame(tick); clearTimeout(tmr); tmr = setTimeout(ready, SECS * 1000); };
+      // the timer, not the frames, decides when the hold is long enough (frames can be slow or paused)
+      function ready() { if (state !== 'hold') return; state = 'ready'; orb.style.setProperty('--p', 1); orb.classList.add('ready'); info.textContent = t('hdLet'); K.vib(); }
+      const up = () => {
+        if (state === 'hold' && performance.now() - t0 >= SECS * 1000) ready();
+        if (state === 'ready') return letGo();
+        if (state !== 'hold') return; stop(); state = 'idle'; orb.classList.remove('tight'); orb.classList.add('idle', 'soon'); orb.style.setProperty('--p', 0); info.textContent = t('hdSoon');
+      };
+      function letGo() {
+        state = 'done'; stop(); orb.classList.remove('tight', 'ready'); orb.classList.add('free'); orb.disabled = true;
+        if (!still()) for (let j = 0; j < 3; j++) orb.append(h('span', { class: 'hdrip', style: '--d:' + (j * .25) + 's', 'aria-hidden': 'true' }));
+        info.textContent = t('hdFeel'); dots.children[k].className = 'on';
+        sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { k++; k < N ? part() : finish(); } }, k < N - 1 ? t('next') : t('done')));
+      }
+      orb.addEventListener('pointerdown', e => { e.preventDefault(); down(e); });
+      orb.addEventListener('pointerup', up); orb.addEventListener('pointercancel', up); orb.addEventListener('lostpointercapture', up);
+      orb.addEventListener('contextmenu', e => e.preventDefault());
+      orb.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+      orb.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
+      sh.body.replaceChildren(h('div', { class: 'wstage hdstage' }, h('div', { class: 'ghd' }, h('b', {}, t('hdN', k + 1, N)), dots),
+        h('h2', { class: 'hdttl', style: '--hc:' + P.c }, tx(P.d)), orb, info, h('small', { class: 'sec hdkey' }, t('hdKey'))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      stop();
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'hddots big', 'aria-hidden': 'true' }, ...HOLD_PARTS.map((q, j) => h('i', { class: 'on', style: '--hc:' + q.c + ';--d:' + (j * .1) + 's' }))),
+        h('p', { class: 'sec' }, HOLD_PARTS.map(q => tx(q.t)).join(' · ')), h('p', { class: 'bigq' }, t('hdEnd')), h('p', { class: 'sec' }, t('hdTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold };
 })();
