@@ -257,3 +257,26 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 :root[data-still] .twsky i{animation:none}
 /* four tabs in the teen space: the icon shows only on the open tab, so every label fits on one line at 375 px */
 .tsegs button{padding:0 4px;white-space:nowrap}.tsegs button:not([aria-selected="true"]) .i{display:none}
+
+/* a note for later: a card on the parent's home, an envelope in the teen space */
+.lnote{position:relative;overflow:hidden}
+.lnote .lnenv .art{width:58px;height:58px}
+.lnote.wait .lnenv{animation:lnbob 4s ease-in-out infinite}
+@keyframes lnbob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.lnq{display:block;margin:4px 0 12px;padding:12px 14px;border-radius:16px;font-style:italic;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge);overflow-wrap:anywhere}
+.tletter{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:24px;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--m1) 30%,var(--elev)),color-mix(in srgb,var(--m2) 22%,var(--elev)));
+  box-shadow:inset 0 0 0 1px var(--edge),0 0 34px color-mix(in srgb,var(--m1) 35%,transparent);animation:lnin .7s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes lnin{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+.tletter .tlenv .art{width:52px;height:52px;margin:0;animation:lnbob 3.4s ease-in-out infinite}
+.tletter .tlt{flex:1;display:grid;gap:2px;min-width:0}.tletter .tlt small{color:var(--sec)}
+.tletter .btn{flex:none}
+.tletter.open{display:grid;gap:8px;text-align:center;padding:20px 18px;animation:lnopen .6s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes lnopen{from{transform:rotateX(70deg);opacity:.3}}
+.tletter .tlp{margin:4px 0;font:600 1.15rem/1.6 var(--head);color:var(--fg);overflow-wrap:anywhere;outline:none}
+.tletter .tlpriv{color:var(--sec);font-size:.8rem}
+.tletter .tlb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.tletter .tlb .btn{white-space:nowrap;font-size:.95rem;padding-inline:10px;min-height:46px}
+.tkept{margin-top:22px}.tkept h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 10px}
+.tnote.lnk{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m1) 50%,transparent)}
+@media (prefers-reduced-motion:reduce){.lnote.wait .lnenv,.tletter,.tletter .tlenv .art,.tletter.open{animation:none}}

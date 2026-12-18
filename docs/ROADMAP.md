@@ -55,7 +55,7 @@ E4 research again, 18 December (run 4, GitHub, ideas only, own code):
 - [x] I7. A worry that melts away, in the teen space: write a worry, watch the words break into stars and drift off; nothing is saved (idea from CHUUHYESEUNG/WorryBox, no licence: idea only).
 - [x] I8. Our constellation: parent and teen take turns joining stars into a shape of a shared memory, then name it (idea from KhaledHarthi/stellar-dots, no licence: idea only).
 - [x] I9. 5-4-3-2-1 senses: a short calming game that walks through five things you see, four you hear, and so on, with the orb (idea from skodoli/calm-toolkit, no licence file: idea only). Plain words, no health claims.
-- [ ] I10. A note for later: the parent writes a short kind note that the teen finds the next time they open the teen space (stays on this phone, the teen can keep or let it go).
+- [x] I10. A note for later: the parent writes a short kind note that the teen finds the next time they open the teen space (stays on this phone, the teen can keep or let it go).
 
 ## Needs the owner
 
@@ -64,10 +64,14 @@ E4 research again, 18 December (run 4, GitHub, ideas only, own code):
 - The new sentences about feelings and lying were written without a professional. Can the specialist read them?
 - The teen's private notebook is left out of the backup file, so it is lost if the family moves to a new phone. This keeps it private from anyone who opens the file. Keep it so, or add it to the backup?
 - Anyone who opens the teen space on the phone can read the private notebook (the screen says so). Should the teen get an optional code of their own for the notebook?
+- The note for later and the notes the teen keeps follow the same rule as the notebook: not in the backup file. Keep it so?
+- The local test server could not be started in the automatic runs (it needs a person's approval each time), so runs test in a packed single-file page. If you want real-server tests in these runs, approve the "masahat" server once.
 
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-18 (run 5), I10: a note for later. The parent's home has a new card "A note for later" (letterPost in js/app.js): write a short note (280 letters, three kind ready phrases), then the card shows it is waiting and can take it back. The next time the teen space opens, an envelope sits at the top (letterCard in openTeen): Open it, then Keep it (it goes to My notes under "Notes you kept", with delete) or Let it go (the text is deleted). The parent only sees "found your note", never the choice. Stored in TEEN.letter and TEEN.kept; not in the backup file, and a backup import keeps this phone's ones. Texts ln* and LETTER_IDEAS in js/content.js (French made gender-neutral), styles at the end of css/living.css. Tested in the packed page: Arabic dark at 375 px (leave a note with a ready phrase, envelope opened with a real tap, Keep, kept list, parent card says found, storage checked) and English light at 1280 px (own note, Let it go, nothing kept, parent card says found); a wrapping Keep button was fixed; no overflow, no script errors. Not tested: French screens, Take back by hand, a backup export and import with these fields.
 
 - 2026-12-18 (run 5), I9: new game senses (Five senses, js/games.js, SENSES and sn* texts in js/content.js, styles at the end of css/games.css, picture Fluent Emoji Leaf fluttering in wind, MIT): five short steps, 5 things you see, 4 you touch, 3 you hear, 2 you smell (or remember), 1 you taste (or like); each step has its own colour and line icon on a slowly breathing orb with dots around it; parent and teen take turns saying one thing out loud and tapping the orb, a dot lights with a ripple, then "take one slow breath together" and Next. No health claims, no score other than the usual points. It is the first stage of chapter 8 (Our sky, before Our constellation; both are new in this run, so no finished chapter reopens). Tested in the packed page: Arabic dark at 375 px with a real click and played to the end (dots 5/4/3/2/1, turns alternate, end screen), English light at 1280 px (screenshot, then the unlit dots were made clearer); no overflow, no script errors. Not tested: French screens, reduced motion, a real phone.
 

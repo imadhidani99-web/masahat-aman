@@ -450,6 +450,23 @@ function challengePost(){
   return h('section',{class:'clay butter chal'},h('div',{class:'ch'},h('div',{},h('h2',{},t('challenge')),h('p',{},tx(ch))),art('trophy')),
     h('button',{class:'btn',onclick:()=>openComposer(todayKey(),3,tx(ch))},t('acceptCh')));
 }
+/* a note for later: the parent leaves one kind note in TEEN.letter; the teen finds it in the teen space and keeps it (TEEN.kept) or lets it go.
+   The parent only sees that it was found, never the choice. It stays on this phone: the backup file does not carry it. */
+function letterPost(){
+  const L=TEEN.letter, wait=!!(L&&L.txt&&!L.seen);
+  const cta=wait?h('button',{class:'btn',onclick:()=>{ TEEN.letter=null; saveTeen(); render('home'); }},t('lnBack'))
+    :h('button',{class:'btn',onclick:openLetter},ic('edit'),t('lnNew'));
+  return h('section',{class:'clay lnote'+(wait?' wait':'')},h('div',{class:'ch'},h('div',{},h('h2',{},t('lnT')),
+      h('p',{},wait?t('lnWait',tName()):L&&L.seen?t('lnFound',tName()):t('lnS',tName()))),h('span',{class:'lnenv','aria-hidden':'true'},art('memo'))),
+    wait?h('q',{class:'lnq'},L.txt):null,cta);
+}
+function openLetter(){
+  let api; const ta=h('textarea',{class:'inp',style:'min-height:110px',maxlength:'280',placeholder:t('lnPh'),'aria-label':t('lnT')});
+  const go=h('button',{class:'btn pri full',style:'margin-top:12px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;}
+    TEEN.letter={txt:v,day:todayKey(),seen:false}; saveTeen(); vib(); toast(t('saved')); api.close(); render('home'); }},ic('send'),t('lnLeave'));
+  api=sheet(t('lnT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('lnS',tName())),ta,
+    h('div',{class:'tideas',style:'margin-top:10px'},...LETTER_IDEAS.map(x=>h('button',{class:'opt press',onclick:()=>{ta.value=tx(x);ta.focus();}},tx(x)))),go));
+}
 function homeStats(){
   const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
   const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
@@ -460,7 +477,7 @@ function vHome(){
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost());
+  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),letterPost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);
@@ -671,7 +688,7 @@ function openSettings(){
   const segs=(cur,items,on)=>h('div',{class:'segs'},...items.map(([v,l])=>h('button',{'aria-pressed':String(cur===v),onclick:e=>{on(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}},l)));
   const bio=h('textarea',{class:'inp',style:'min-height:70px',maxlength:'150'}); bio.value=lsGet(BIOK,'')||''; bio.addEventListener('change',()=>{lsSet(BIOK,bio.value.trim());refreshAll();});
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
-  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const app=o.app||o; if(!app.days) throw 0; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); }catch(e){ toast(t('badFile')); } }; r.readAsText(f); });
+  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const app=o.app||o; if(!app.days) throw 0; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); }catch(e){ toast(t('badFile')); } }; r.readAsText(f); });
   const bundle=()=>JSON.stringify({app:S,likes:[...likes()],play:PLAY,teen:teenShared(),bio:lsGet(BIOK,''),exportedAt:new Date().toISOString()});
   const lockSw=h('button',{class:'sw',role:'switch','aria-checked':String(pinSet()),'aria-label':t('lockT'),onclick:()=>{ if(pinSet()){ try{localStorage.removeItem(PINK);}catch(e){} lockSw.setAttribute('aria-checked','false'); toast(t('pinOff')); } else setupPin(ok=>lockSw.setAttribute('aria-checked',String(!!ok))); }});
   let rc=false; const resetB=h('button',{class:'btn full',style:'color:var(--red)',onclick:()=>{ if(!rc){rc=true;resetB.textContent=t('resetQ');return;} try{[KEY,LIKEK,SEENK,PLAYK,BIOK,'masahat_v3_pin','masahat_v3_teen','masahat_v3_teenmode'].forEach(k=>localStorage.removeItem(k));}catch(e){} S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; api.close(); boot(); }},t('reset'));
@@ -1078,7 +1095,7 @@ function badgesRow(){ return h('div',{class:'badges'},...badgeList().map(([l,i,o
 const TEENK='masahat_v3_teen', TMODEK='masahat_v3_teenmode';
 // days: the daily check-in, seen by the parent (a private message shows only as "private");
 // notes: the teen's own notebook, never shown in a parent screen, a report or the backup file; wins: small wins, shown to the parent only when the teen chooses
-const loadTeen=()=>{ const o=Object.assign({days:{}},lsGet(TEENK,{})); if(!o.days||typeof o.days!=='object') o.days={}; if(!Array.isArray(o.notes)) o.notes=[]; if(!Array.isArray(o.wins)) o.wins=[]; return o; };
+const loadTeen=()=>{ const o=Object.assign({days:{}},lsGet(TEENK,{})); if(!o.days||typeof o.days!=='object') o.days={}; if(!Array.isArray(o.notes)) o.notes=[]; if(!Array.isArray(o.wins)) o.wins=[]; if(!Array.isArray(o.kept)) o.kept=[]; if(!o.letter||typeof o.letter!=='object') o.letter=null; return o; };
 let TEEN=loadTeen();
 const saveTeen=()=>lsSet(TEENK,TEEN);
 const teenShared=()=>({days:TEEN.days,wins:TEEN.wins.filter(w=>w.share)}); // what may leave the teen space
@@ -1126,7 +1143,27 @@ function openTeen(){
         h('p',{},n.txt))):[h('p',{class:'tempty'},t('tNoNotes'))]));
     pl();
     return [h('div',{class:'tlock'},ic('lock'),h('p',{},t('tNotesPriv'))),ta,h('div',{class:'vrow',style:'margin-top:8px'},micFor(ta)),
-      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;} TEEN.notes.push({id:uid('n'),day:todayKey(),txt:v}); saveTeen(); ta.value=''; vib(); toast(t('saved')); pl(); }},ic('lock'),t('tKeep')),list];
+      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;} TEEN.notes.push({id:uid('n'),day:todayKey(),txt:v}); saveTeen(); ta.value=''; vib(); toast(t('saved')); pl(); }},ic('lock'),t('tKeep')),list,keptList()];
+  }
+  // notes from the parent that the teen chose to keep
+  function keptList(){
+    if(!TEEN.kept.length) return null; const box=h('div',{class:'tkept'});
+    const pk=()=>{ if(!TEEN.kept.length){ box.remove(); return; } box.replaceChildren(h('h3',{},ic('heart'),t('lnKept')),...TEEN.kept.slice().reverse().map(n=>h('article',{class:'tnote lnk'},
+      h('div',{class:'tnh'},h('small',{},t('lnFrom',pName())+' · '+rel(n.day)),sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.kept=TEEN.kept.filter(x=>x.id!==n.id);saveTeen();pk();})),
+      h('p',{},n.txt)))); };
+    pk(); return box;
+  }
+  // a note the parent left: an envelope at the top of the teen space; the teen keeps it or lets it go, the parent only learns it was found
+  function letterCard(){
+    const L=TEEN.letter; if(!L||!L.txt||L.seen) return null; let open=false; const box=h('div',{class:'tletter'});
+    const done=keep=>{ if(keep){ TEEN.kept.push({id:uid('k'),day:L.day,txt:L.txt}); TEEN.kept=TEEN.kept.slice(-30); }
+      TEEN.letter={day:L.day,seen:true}; saveTeen(); dirty.add('home'); vib(); if(keep) toast(t('saved')); paint(); };
+    const pb=()=>{ box.classList.toggle('open',open); box.replaceChildren(...(open
+      ?[h('small',{},t('lnFor',pName())),h('p',{class:'tlp'},L.txt),h('small',{class:'tlpriv'},t('lnPriv',pName())),
+        h('div',{class:'tlb'},h('button',{class:'btn brand',onclick:()=>done(true)},ic('heart'),t('lnKeep')),h('button',{class:'btn',onclick:()=>done(false)},t('lnLet')))]
+      :[h('span',{class:'tlenv','aria-hidden':'true'},art('memo')),h('div',{class:'tlt'},h('b',{},t('lnFor',pName())),h('small',{},rel(L.day))),
+        h('button',{class:'btn brand',onclick:()=>{ open=true; vib(); pb(); const p=box.querySelector('.tlp'); p&&p.focus&&p.setAttribute('tabindex','-1'); p&&p.focus({preventScroll:true}); }},t('lnOpen'))])); };
+    pb(); return box;
   }
   // small wins: a jar that fills with light; no goal, no count of days in a row
   function wins(){
@@ -1167,7 +1204,7 @@ function openTeen(){
   }
   const paint=()=>{
     const k=todayKey(); const cur=TEEN.days[k];
-    body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():tt==='letgo'?letgo():today(k,cur))));
+    body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),letterCard(),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():tt==='letgo'?letgo():today(k,cur))));
   };
   document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));
