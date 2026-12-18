@@ -491,7 +491,7 @@ const CHAPTERS = [
  {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}},
  {sky:'aurora',games:['sides'],t:{ar:'الجانب الآخر',fr:'L’autre côté',en:'The other side'},s:{ar:'صار البيت مضيئًا. وفي المرآة يظهر ما لا نراه من مكاننا: الجانب الآخر من كل قصة.',fr:'La maison est éclairée. Dans le miroir apparaît ce qu’on ne voit pas de sa place : l’autre côté de chaque histoire.',en:'The house is lit. In the mirror you see what you cannot see from where you stand: the other side of every story.'},n:{ar:'سماء الشفق القطبي',fr:'Ciel des aurores',en:'Aurora sky'}},
  {sky:'prism',games:['wheel'],t:{ar:'ألوان البيت',fr:'Les couleurs de la maison',en:'The colours of home'},s:{ar:'في الضوء تظهر الألوان. لكل شعور لون، ولكل لون أسماء كثيرة.',fr:'Dans la lumière, les couleurs apparaissent. Chaque émotion a sa couleur, et chaque couleur a plusieurs noms.',en:'In the light, colours appear. Each feeling has a colour, and each colour has many names.'},n:{ar:'سماء قوس قزح',fr:'Ciel arc-en-ciel',en:'Rainbow sky'}},
- {sky:'cosmos',games:['stars'],t:{ar:'سماؤنا',fr:'Notre ciel',en:'Our sky'},s:{ar:'في آخر الليل يهدأ البيت وتظهر فوقه النجوم. ارسما منها ذكرى جميلة عشتماها معًا.',fr:'Tard le soir, la maison se calme et les étoiles apparaissent. Dessinez avec elles un beau souvenir partagé.',en:'Late at night the house grows quiet and the stars come out. Use them to draw a good memory you share.'},n:{ar:'سماء النجوم',fr:'Ciel étoilé',en:'Starry sky'}}
+ {sky:'cosmos',games:['senses','stars'],t:{ar:'سماؤنا',fr:'Notre ciel',en:'Our sky'},s:{ar:'في آخر الليل يهدأ البيت وتظهر فوقه النجوم. ارسما منها ذكرى جميلة عشتماها معًا.',fr:'Tard le soir, la maison se calme et les étoiles apparaissent. Dessinez avec elles un beau souvenir partagé.',en:'Late at night the house grows quiet and the stars come out. Use them to draw a good memory you share.'},n:{ar:'سماء النجوم',fr:'Ciel étoilé',en:'Starry sky'}}
 ];
 /** Order of the stages on the game path. */
 const PATH = CHAPTERS.flatMap(c => c.games);
@@ -692,6 +692,25 @@ Object.assign(T,{
   cnEnd:['هذه ذكرى في سمائكما الآن.','Ce souvenir est maintenant dans votre ciel.','This memory is in your sky now.'],
   cnTip:['احكيا القصة لبعضكما: أي تفصيل يتذكره كل واحد؟','Racontez-vous l’histoire : de quel détail chacun se souvient-il ?','Tell each other the story: which detail does each of you remember?'],
   cnPast:['كوكبات سابقة','Vos constellations d’avant','Your earlier constellations']
+});
+/* ---------------- five senses (I9): a short game to come back to the moment, said out loud in turn. Idea from calm-toolkit, own code. ---------------- */
+const SENSES = [
+ {t:{ar:'خمسة أشياء تريانها',fr:'Cinq choses que vous voyez',en:'Five things you can see'},h:{ar:'لون، ضوء، شكل صغير…',fr:'Une couleur, une lumière, une petite forme…',en:'A colour, a light, a small shape…'}},
+ {t:{ar:'أربعة أشياء تلمسانها',fr:'Quatre choses que vous touchez',en:'Four things you can touch'},h:{ar:'الكرسي، ملابسك، الهواء على يدك…',fr:'La chaise, vos vêtements, l’air sur la main…',en:'The chair, your clothes, the air on your hand…'}},
+ {t:{ar:'ثلاثة أصوات تسمعانها',fr:'Trois sons que vous entendez',en:'Three sounds you can hear'},h:{ar:'صوت بعيد، صوت قريب، صوت نَفَسك',fr:'Un son lointain, un son proche, votre souffle',en:'A far sound, a near sound, your own breath'}},
+ {t:{ar:'رائحتان تشمّانهما',fr:'Deux odeurs que vous sentez',en:'Two things you can smell'},h:{ar:'إن لم تجدا شيئًا، فتذكّرا رائحة تحبانها',fr:'Si rien ne vient, pensez à une odeur que vous aimez',en:'If nothing comes, think of a smell you like'}},
+ {t:{ar:'طعم واحد',fr:'Un goût',en:'One thing you can taste'},h:{ar:'أو طعمًا تحبانه',fr:'Ou un goût que vous aimez',en:'Or a taste you like'}}
+];
+GAMES.push(
+ {id:'senses',cat:'calm',c:'g1',ic:'sparkle',who:'together',mins:3,t:{ar:'خمس حواس',fr:'Cinq sens',en:'Five senses'},d:{ar:'لعبة قصيرة تعيدكما إلى اللحظة: ما تريانه وتلمسانه وتسمعانه.',fr:'Un jeu court pour revenir à l’instant : ce que vous voyez, touchez, entendez.',en:'A short game to come back to the moment: what you see, touch and hear.'}}
+);
+Object.assign(T,{
+  snN:['حاسة {0} من {1}','Sens {0} sur {1}','Sense {0} of {1}'],
+  snTap:['{0}، قل واحدًا بصوت عالٍ، ثم المس الدائرة','{0}, dites-en une à voix haute, puis touchez le cercle','{0}, say one out loud, then tap the circle'],
+  snOrb:['قلتُ واحدًا','J’en ai dit une','I said one'],
+  snGood:['أحسنتما. خذا نفَسًا بطيئًا معًا.','Bien. Prenez une respiration lente ensemble.','Nice. Take one slow breath together.'],
+  snEnd:['ها أنتما هنا، معًا، في هذه اللحظة.','Vous voilà ici, ensemble, dans cet instant.','Here you are, together, in this moment.'],
+  snTip:['تصلح هذه اللعبة في أي مكان: قبل امتحان، أو بعد خلاف، أو قبل النوم.','Ce jeu marche partout : avant un examen, après une dispute, avant de dormir.','This works anywhere: before a test, after an argument, before sleep.']
 });
 /* ---------------- let a worry go (I7), in the teen space: nothing is saved ---------------- */
 Object.assign(T,{

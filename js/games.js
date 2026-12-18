@@ -394,5 +394,43 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars };
+  /* ============ five senses: 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste, said out loud in turn ============ */
+  const SN_IC = ['M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z',
+    'M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0',
+    'M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4',
+    'M12 7a3 3 0 1 1 3 3 3 3 0 1 1-3 3 3 3 0 1 1-3-3 3 3 0 1 1 3-3zM12 13v8M12 18c-2 0-4-1-5-3',
+    'M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z'];
+  const SN_HUE = ['#55C8FF', '#4FF0B0', '#B0A2FF', '#FFB37A', '#FF8FD8'];
+  function senses(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g); let si, k;
+    const start = () => { si = 0; k = 0; sense(); };
+    function sense() {
+      const S = SENSES[si], N = 5 - si, hue = SN_HUE[si]; let lit = 0;
+      const dots = Array.from({ length: N }, (_, i) => { const a = (i / N) * 2 * Math.PI + (N % 2 ? 0 : Math.PI / N); return h('i', { class: 'sndot', style: `left:${50 + 46 * Math.sin(a)}%;top:${50 - 46 * Math.cos(a)}%;--d:${i * .07}s` }); });
+      const num = h('b', {}, String(N)), icon = s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: SN_IC[si] }));
+      const orb = h('button', { class: 'snorb', 'aria-label': t('snOrb') }, icon, num);
+      const ring = h('div', { class: 'snring' }, ...dots, orb);
+      const pic = h('img', { alt: '' }), msg = h('p', { role: 'status' });
+      const next = h('button', { class: 'btn pri full', disabled: true, onclick: () => { si++; si < SENSES.length ? sense() : finish(); } }, si === SENSES.length - 1 ? t('done') : t('next'));
+      const who = () => { const r = k % 2 ? 'teen' : 'parent'; pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]); return r; };
+      const paint = () => { if (lit < N) { msg.textContent = t('snTap', K.name(who())); } else { msg.textContent = t('snGood'); pic.hidden = true; } num.textContent = String(N - lit); };
+      orb.addEventListener('click', () => {
+        if (lit >= N) return; dots[lit].classList.add('on'); lit++; k++; K.vib();
+        const rip = h('span', { class: 'snrip', 'aria-hidden': 'true' }); ring.append(rip); setTimeout(() => rip.remove(), 900);
+        if (lit === N) { orb.disabled = true; ring.classList.add('full'); next.disabled = false; next.focus({ preventScroll: true }); }
+        paint();
+      });
+      sh.body.replaceChildren(h('div', { class: 'wstage snstage', style: `--sh:${hue}` },
+        h('div', { class: 'ghd' }, h('b', {}, t('snN', si + 1, SENSES.length)), h('h2', { class: 'snt' }, tx(S.t)), h('p', { class: 'sec' }, tx(S.h))),
+        ring, h('div', { class: 'whos' }, pic, msg)));
+      sh.foot.replaceChildren(next); sh.body.scrollTop = 0; paint();
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'snend', 'aria-hidden': 'true' }, ...SN_HUE.map((c, i) => h('i', { style: `--sh:${c};--d:${i * .12}s` }))),
+        h('p', { class: 'bigq' }, t('snEnd')), h('p', { class: 'sec' }, t('snTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses };
 })();
