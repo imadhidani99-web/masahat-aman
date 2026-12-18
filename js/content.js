@@ -883,3 +883,25 @@ TALK.push([
  {ar:'هل تفضّل أن نختار معًا فيلم الليلة أم وجبة الغد؟',fr:'Tu préfères qu’on choisisse ensemble le film de ce soir ou le repas de demain ?',en:'Would you rather we choose tonight’s film or tomorrow’s meal together?'}
 ]);
 Object.assign(T,{ lv7:['هل تفضّل؟','Tu préfères ?','Would you rather?'] });
+/* ---------------- a ten-minute family meeting (I17): three steps once a week. Idea from atehsena/family (MIT), own code. ---------------- */
+const MEET_FUN = [
+ {ar:'نزهة يوم الأحد',fr:'Une balade dimanche',en:'A walk on Sunday'},
+ {ar:'ليلة فيلم في البيت',fr:'Une soirée film à la maison',en:'A film night at home'},
+ {ar:'نطبخ وصفة جديدة معًا',fr:'Cuisiner une nouvelle recette ensemble',en:'Cook a new recipe together'},
+ {ar:'لعبة على الطاولة بعد العشاء',fr:'Un jeu de société après le dîner',en:'A board game after dinner'}
+];
+Object.assign(T,{
+  mtT:['اجتماع العائلة','La réunion de famille','Family meeting'],
+  mtS:['عشر دقائق مرة في الأسبوع: شيء جميل، شيء نصلحه، وخطة للمتعة.','Dix minutes par semaine : un bon moment, une chose à régler, un projet pour s’amuser.','Ten minutes once a week: a good thing, one thing to fix, and a plan for fun.'],
+  mtDoneS:['خطتكم لهذا الأسبوع:','Votre plan pour cette semaine :','Your plan for this week:'],
+  mtGo:['ابدأوا الاجتماع','Commencer la réunion','Start the meeting'], mtAgain:['عدّلوا الخطة','Modifier le plan','Change the plan'],
+  mtRule:['يتكلم واحد في كل مرة، ولا لوم.','Un seul parle à la fois, et pas de reproches.','One person speaks at a time, and no blame.'],
+  mtQ1:['شيء جميل هذا الأسبوع','Un bon moment cette semaine','A good thing this week'], mtQ1s:['يقول كل واحد شيئًا واحدًا.','Chacun en dit un.','Each of you says one.'],
+  mtQ2:['شيء نصلحه معًا','Une chose à régler ensemble','One thing to fix together'], mtQ2s:['اختاروا شيئًا صغيرًا واحدًا، لا مشكلة كبيرة.','Choisissez une petite chose, pas un grand problème.','Pick one small thing, not a big problem.'],
+  mtQ3:['خطة للمتعة','Un projet pour s’amuser','A plan for fun'], mtQ3s:['شيء بسيط تفعلونه معًا هذا الأسبوع.','Une chose simple à faire ensemble cette semaine.','Something simple to do together this week.'],
+  mtGoodPh:['مثلًا: العشاء يوم الأربعاء','Par exemple : le dîner de mercredi','For example: Wednesday’s dinner'], mtGoodL:['الشيء الجميل عند {0}','Le bon moment de {0}','{0}’s good thing'],
+  mtFixPh:['مثلًا: الصباح قبل المدرسة متعب','Par exemple : les matins avant l’école','For example: the mornings before school'], mtFixL:['نصلح','À régler','To fix'],
+  mtHowQ:['كيف؟ خطوة صغيرة واحدة','Comment ? Un petit pas','How? One small step'], mtHowPh:['مثلًا: نحضّر الحقيبة في الليل','Par exemple : préparer le sac le soir','For example: pack the bag the night before'],
+  mtFunPh:['ماذا ستفعلون؟','Qu’allez-vous faire ?','What will you do?'], mtFunL:['للمتعة','Pour s’amuser','For fun'],
+  mtSave:['احفظوا الخطة','Enregistrer le plan','Save the plan'], mtBack:['رجوع','Retour','Back']
+});

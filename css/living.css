@@ -316,3 +316,25 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 .kdnote{margin:10px 0 0}
 .kdlist{display:grid;gap:8px}
 @media (prefers-reduced-motion:reduce){.kind.both .kdglow,.kc.did .kdone{animation:none}}
+
+/* the family meeting: a card with three small glowing dots, then the plan as two rows */
+.meet{position:relative;overflow:hidden}
+.mtorb{position:relative;width:58px;height:58px;flex:none}
+.mtorb i{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 60%);box-shadow:0 0 16px var(--c);animation:mtfloat 5s ease-in-out infinite}
+.mtorb i:nth-child(1){--c:var(--m1);left:4px;top:8px}.mtorb i:nth-child(2){--c:var(--m2);right:4px;top:4px;animation-delay:-1.6s}.mtorb i:nth-child(3){--c:#FFC65C;left:18px;bottom:2px;animation-delay:-3.2s}
+@keyframes mtfloat{50%{transform:translateY(-5px)}}
+.mtplan{display:grid;gap:8px;margin:10px 0 12px}
+.mtrow{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge)}
+.mtrow small{display:block;color:var(--sec);font-size:.8rem}.mtrow b{overflow-wrap:anywhere}
+.mtic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--m1),var(--m2));box-shadow:0 0 14px color-mix(in srgb,var(--m1) 50%,transparent)}
+.mtic svg{width:20px;height:20px}
+.mtsteps{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.mtsteps i{width:30px;height:6px;border-radius:9px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge);transition:background .3s}
+.mtsteps i.on{background:var(--m1);box-shadow:0 0 10px var(--m1)}.mtsteps i.did{background:color-mix(in srgb,var(--m1) 55%,var(--chip))}
+.mtq{margin:0;text-align:center;font:700 1.2rem/1.35 var(--head)}.mtsub{text-align:center;margin:4px 0 12px}
+.mtrule{margin:0 0 12px;padding:10px 14px;border-radius:14px;text-align:center;font-weight:600;background:color-mix(in srgb,var(--m1) 14%,var(--chip))}
+.mtwho{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.mtwho img{width:30px;height:30px;border-radius:50%}
+.mtin{min-height:64px}
+.mtideas{margin-top:10px;display:grid;gap:8px}
+.mtfoot{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.mtorb i{animation:none}}

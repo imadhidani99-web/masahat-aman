@@ -490,6 +490,39 @@ function pickKind(r){
   api=sheet(t('kdT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('kdPickS',r==='teen'?tName():pName(),to)),
     h('div',{class:'tideas kdlist'},...KIND_ACTS[r].map((x,i)=>h('button',{class:'opt press',onclick:()=>{ PLAY.kind[r]={i,done:false}; savePlay(); vib(); api.close(); render('home'); }},tx(x))))));
 }
+/* a ten-minute family meeting: three short steps once a week; the plan stays on the home until the next week (PLAY.meet, the last 8 in PLAY.meets) */
+function meetPost(){
+  const M=PLAY.meet&&PLAY.meet.wk===weekKey()?PLAY.meet:null, box=h('section',{class:'clay meet'+(M?' has':'')});
+  const row=(icon,label,txt)=>txt?h('div',{class:'mtrow'},h('span',{class:'mtic','aria-hidden':'true'},ic(icon)),h('div',{},h('small',{},label),h('b',{},txt))):null;
+  box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('mtT')),h('p',{},M?t('mtDoneS'):t('mtS'))),h('span',{class:'mtorb','aria-hidden':'true'},h('i'),h('i'),h('i'))));
+  if(M){ box.append(h('div',{class:'mtplan'},row('refresh',t('mtFixL'),M.fix+(M.how?' · '+M.how:'')),row('sparkle',t('mtFunL'),M.fun)),
+    h('button',{class:'btn',onclick:openMeet},ic('edit'),t('mtAgain'))); }
+  else box.append(h('button',{class:'btn pri',onclick:openMeet},t('mtGo')));
+  return box;
+}
+function openMeet(){
+  let api, st=0; const P0=PLAY.meet&&PLAY.meet.wk===weekKey()?PLAY.meet:null;
+  const D=P0?{good:[...P0.good],fix:P0.fix,how:P0.how,fun:P0.fun}:{good:['',''],fix:'',how:'',fun:''}, body=h('div',{class:'mtflow'}), foot=h('div',{class:'mtfoot'});
+  const field=(val,ph,label,set)=>{ const ta=h('textarea',{class:'inp mtin',maxlength:'140',rows:'2',placeholder:ph,'aria-label':label}); ta.value=val; ta.addEventListener('input',()=>{ set(ta.value); go.disabled=!ok(); }); return ta; };
+  const who=r=>{ const im=h('img',{alt:''}); im.src=avatar(r); return h('div',{class:'mtwho'},im,h('b',{},r==='teen'?tName():pName())); };
+  const ok=()=>st===0?D.good.some(x=>x.trim()):st===1?!!D.fix.trim():!!D.fun.trim();
+  const go=h('button',{class:'btn pri full'});
+  const steps=[
+    ()=>[h('p',{class:'mtrule'},t('mtRule')),who('parent'),field(D.good[0],t('mtGoodPh'),t('mtGoodL',pName()),v=>D.good[0]=v),who('teen'),field(D.good[1],t('mtGoodPh'),t('mtGoodL',tName()),v=>D.good[1]=v)],
+    ()=>[field(D.fix,t('mtFixPh'),t('mtFixL'),v=>D.fix=v),h('p',{class:'sec mtsub'},t('mtHowQ')),field(D.how,t('mtHowPh'),t('mtHowQ'),v=>D.how=v)],
+    ()=>[field(D.fun,t('mtFunPh'),t('mtFunL'),v=>D.fun=v),h('div',{class:'tideas mtideas'},...MEET_FUN.map(x=>h('button',{class:'opt press',onclick:()=>{ D.fun=tx(x); paint(); }},tx(x))))]
+  ];
+  const paint=()=>{
+    body.replaceChildren(h('div',{class:'mtsteps','aria-hidden':'true'},...[0,1,2].map(i=>h('i',{class:i<st?'did':i===st?'on':''}))),
+      h('h3',{class:'mtq'},t('mtQ'+(st+1))),h('p',{class:'sec mtsub'},t('mtQ'+(st+1)+'s')),...steps[st]());
+    go.textContent=st<2?t('next'):t('mtSave'); go.disabled=!ok();
+    foot.replaceChildren(st?h('div',{style:'display:grid;grid-template-columns:auto 1fr;gap:8px'},h('button',{class:'btn',onclick:()=>{st--;paint();}},t('mtBack')),go):go);
+  };
+  go.onclick=()=>{ if(!ok()) return; if(st<2){ st++; paint(); return; }
+    const rec={wk:weekKey(),d:todayKey(),good:D.good.map(x=>x.trim()),fix:D.fix.trim(),how:D.how.trim(),fun:D.fun.trim()};
+    PLAY.meet=rec; PLAY.meets=[...(PLAY.meets||[]).filter(m=>m.wk!==rec.wk),rec].slice(-8); savePlay(); vib(); celebrate(); api.close(); render('home'); };
+  paint(); api=sheet(t('mtT'),h('div',{},body,foot));
+}
 function homeStats(){
   const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
   const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
@@ -500,7 +533,7 @@ function vHome(){
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),letterPost());
+  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),meetPost(),letterPost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);
