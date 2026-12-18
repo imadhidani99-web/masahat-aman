@@ -80,6 +80,7 @@ E4 research again, 18 December (run 6, GitHub, ideas only, own code):
 - Anyone who opens the teen space on the phone can read the private notebook (the screen says so). Should the teen get an optional code of their own for the notebook?
 - The note for later and the notes the teen keeps follow the same rule as the notebook: not in the backup file. Keep it so?
 - The local test server could not be started in the automatic runs (it needs a person's approval each time), so runs test in a packed single-file page. If you want real-server tests in these runs, approve the "masahat" server once.
+- The parent home now has more cards (situation, challenge, kindness this week, family meeting, note for later). Keep them all on the home, or move some (for example the family meeting) to the profile so the home stays short?
 
 ## Log
 
