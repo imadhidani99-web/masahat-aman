@@ -852,5 +852,51 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice };
+  /* ============ how well do you know me: one answers four light questions in secret, the other guesses; then swap ============ */
+  function know(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), Q4 = 4; let half, deck, got, total;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { half = 0; got = 0; total = 0; deck = K.shuffle(KNOW_Q.map((_, i) => i)); pass(); };
+    const self = () => half ? 'parent' : 'teen';
+    const q = (i, who) => tx(KNOW_Q[i].q).replace('{0}', K.name(who));
+    function pass() {
+      const me = self();
+      sh.body.replaceChildren(h('div', { class: 'wstage wpass knstage' }, face(me), h('h2', {}, t('knLook', K.name(me), K.name(other(me)))), h('p', { class: 'sec' }, t('knHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => answer([], 0) }, t('knReady'))); sh.body.scrollTop = 0;
+    }
+    function answer(ans, j) {
+      const me = self(), qs = deck.slice(half * Q4, half * Q4 + Q4);
+      if (j >= Q4) {
+        sh.body.replaceChildren(h('div', { class: 'wstage wpass knstage' }, face(other(me)), h('h2', {}, t('knPass', K.name(other(me))))));
+        sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => guess(qs, ans, 0) }, t('knReady'))); sh.body.scrollTop = 0; return;
+      }
+      const i = qs[j];
+      sh.body.replaceChildren(h('div', { class: 'wstage knstage' }, h('div', { class: 'ghd' }, h('b', {}, t('knQ', j + 1, Q4)), h('div', { class: 'whos' }, face(me), h('p', {}, t('knSelf')))),
+        h('h2', { class: 'knq' }, q(i, me)),
+        h('div', { class: 'knopts' }, ...KNOW_Q[i].o.map((o, k) => h('button', { class: 'knopt press', style: '--d:' + (k * .06) + 's;--kc:var(--c' + (k + 1) + ')', onclick: () => { K.vib(); answer([...ans, k], j + 1); } }, tx(o))))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function guess(qs, ans, j) {
+      const me = self(), gs = other(me), i = qs[j], msg = h('p', { class: 'bigq knmsg', role: 'status' });
+      const last = j === Q4 - 1, next = h('button', { class: 'btn pri full', disabled: true, onclick: () => { if (!last) return guess(qs, ans, j + 1); if (!half) { half = 1; pass(); } else finish(); } },
+        last ? (half ? t('done') : t('cnPass', K.name(gs))) : t('next'));
+      const row = h('div', { class: 'knopts' }, ...KNOW_Q[i].o.map((o, k) => { const b = h('button', { class: 'knopt press', style: '--d:' + (k * .06) + 's;--kc:var(--c' + (k + 1) + ')' }, tx(o)); b._k = k; return b; }));
+      row.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const ok = b._k === ans[j]; total++; if (ok) { got++; K.vib(); }
+        row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x._k === ans[j]) x.classList.add('right'); });
+        if (!ok) b.classList.add('soft');
+        msg.textContent = ok ? t('knYes', K.name(me)) : t('knNo', K.name(me), tx(KNOW_Q[i].o[ans[j]])); next.disabled = false;
+      });
+      sh.body.replaceChildren(h('div', { class: 'wstage knstage' }, h('div', { class: 'ghd' }, h('b', {}, t('knQ', j + 1, Q4)), h('div', { class: 'whos' }, face(gs), h('p', {}, t('knGuess', K.name(gs), K.name(me))))),
+        h('h2', { class: 'knq' }, q(i, me)), row, msg));
+      sh.foot.replaceChildren(next); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'knscore', 'aria-hidden': 'true' }, ...Array.from({ length: total }, (_, k) => h('i', { class: k < got ? 'on' : '', style: '--d:' + (k * .08) + 's' }))),
+        h('p', { class: 'bigq' }, got === total ? t('knAll') : t('knEnd', got, total, total - got)), h('p', { class: 'sec' }, t('knTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know };
 })();

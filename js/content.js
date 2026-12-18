@@ -1153,3 +1153,34 @@ Object.assign(T,{
   blDelQ:['متأكد؟','Sûr ?','Sure?'],
   tlList:['فعلناها: {0}','Nous l’avons fait : {0}','We did it: {0}']
 });
+/* ---------------- how well do you know me? (I29): one answers in secret, the other guesses; a wrong guess is something new to learn. Own idea. ---------------- */
+const KNOW_Q = [
+ {q:{ar:'أي أكل يحبه {0} أكثر؟',fr:'Quelle cuisine {0} préfère-t-il·elle ?',en:'Which food does {0} like most?'},o:[{ar:'الحلو',fr:'Le sucré',en:'Sweet'},{ar:'المالح',fr:'Le salé',en:'Salty'},{ar:'الحار',fr:'L’épicé',en:'Spicy'},{ar:'أكل البيت',fr:'La cuisine de la maison',en:'Home cooking'}]},
+ {q:{ar:'في يوم صعب، ما الذي يساعد {0} أكثر؟',fr:'Un jour difficile, qu’est-ce qui aide le plus {0} ?',en:'On a hard day, what helps {0} most?'},o:[{ar:'وقت وحده قليلًا',fr:'Un peu de temps seul·e',en:'A little time alone'},{ar:'أن يتكلم',fr:'Parler',en:'Talking'},{ar:'الموسيقى',fr:'La musique',en:'Music'},{ar:'المشي',fr:'Marcher',en:'A walk'}]},
+ {q:{ar:'أجمل شيء في عطلة نهاية الأسبوع عند {0}؟',fr:'Le meilleur du week-end pour {0} ?',en:'The best part of the weekend for {0}?'},o:[{ar:'النوم متأخرًا',fr:'Dormir tard',en:'Sleeping late'},{ar:'الخروج',fr:'Sortir',en:'Going out'},{ar:'الأصدقاء',fr:'Les amis',en:'Friends'},{ar:'وقت العائلة',fr:'Le temps en famille',en:'Family time'}]},
+ {q:{ar:'لو كان عند {0} مساء حر، ماذا يفعل؟',fr:'Avec un après-midi libre, que fait {0} ?',en:'With a free afternoon, what does {0} do?'},o:[{ar:'يلعب',fr:'Jouer',en:'Play a game'},{ar:'يقرأ',fr:'Lire',en:'Read'},{ar:'رياضة',fr:'Du sport',en:'Sport'},{ar:'يرى الأصدقاء',fr:'Voir des amis',en:'See friends'}]},
+ {q:{ar:'ما الذي يُضحك {0} أكثر؟',fr:'Qu’est-ce qui fait le plus rire {0} ?',en:'What makes {0} laugh most?'},o:[{ar:'مقاطع مضحكة',fr:'Des vidéos drôles',en:'Funny videos'},{ar:'نكت البيت',fr:'Les blagues à la maison',en:'Jokes at home'},{ar:'الأصدقاء',fr:'Les amis',en:'Friends'},{ar:'الأخطاء الطريفة',fr:'Les petites gaffes',en:'Silly mistakes'}]},
+ {q:{ar:'أي مكان يحلم {0} بزيارته؟',fr:'Quel lieu {0} rêve-t-il·elle de visiter ?',en:'Which place does {0} dream of visiting?'},o:[{ar:'البحر',fr:'La mer',en:'The sea'},{ar:'الجبال',fr:'La montagne',en:'The mountains'},{ar:'مدينة كبيرة',fr:'Une grande ville',en:'A big city'},{ar:'الصحراء',fr:'Le désert',en:'The desert'}]},
+ {q:{ar:'أي قوة خارقة يختار {0}؟',fr:'Quel super-pouvoir {0} choisirait ?',en:'Which superpower would {0} choose?'},o:[{ar:'الطيران',fr:'Voler',en:'Flying'},{ar:'الاختفاء',fr:'Être invisible',en:'Being invisible'},{ar:'قراءة الأفكار',fr:'Lire les pensées',en:'Reading minds'},{ar:'إيقاف الوقت',fr:'Arrêter le temps',en:'Stopping time'}]},
+ {q:{ar:'متى يكون {0} في أحسن حال؟',fr:'Quand {0} est-il·elle au mieux ?',en:'When is {0} at their best?'},o:[{ar:'الصباح الباكر',fr:'Tôt le matin',en:'Early morning'},{ar:'بعد الظهر',fr:'L’après-midi',en:'Afternoon'},{ar:'المساء',fr:'Le soir',en:'Evening'},{ar:'آخر الليل',fr:'Tard le soir',en:'Late at night'}]},
+ {q:{ar:'حين يغضب {0}، ماذا يحتاج أولًا؟',fr:'Quand {0} est en colère, de quoi a-t-il·elle besoin d’abord ?',en:'When {0} is angry, what do they need first?'},o:[{ar:'مساحة',fr:'De l’espace',en:'Space'},{ar:'حضن',fr:'Un câlin',en:'A hug'},{ar:'من يسمعه',fr:'Quelqu’un qui écoute',en:'Someone to listen'},{ar:'وقت ليهدأ',fr:'Du temps pour se calmer',en:'Time to calm down'}]},
+ {q:{ar:'أجمل هدية عند {0}؟',fr:'Le plus beau cadeau pour {0} ?',en:'The best gift for {0}?'},o:[{ar:'شيء مصنوع باليد',fr:'Un objet fait main',en:'Something handmade'},{ar:'وقت معًا',fr:'Du temps ensemble',en:'Time together'},{ar:'مفاجأة',fr:'Une surprise',en:'A surprise'},{ar:'شيء مفيد',fr:'Quelque chose d’utile',en:'Something useful'}]}
+];
+GAMES.push(
+ {id:'know',cat:'talk',c:'g5',ic:'smile',who:'together',mins:6,t:{ar:'هل تعرفني؟',fr:'Est-ce que tu me connais ?',en:'How well do you know me?'},d:{ar:'يجيب واحد سرًّا عن أسئلة خفيفة عن نفسه، والآخر يخمّن. ثم تتبادلان.',fr:'L’un répond en secret à des questions légères sur lui-même, l’autre devine. Puis on échange.',en:'One answers light questions about themselves in secret, the other guesses. Then swap.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('know'); PATH.push('know');
+Object.assign(T,{
+  knLook:['{0} يجيب سرًّا الآن. {1}، لا تنظر.','{0} répond en secret. {1}, ne regardez pas.','{0} answers in secret now. {1}, do not look.'],
+  knHow:['أربعة أسئلة خفيفة. أجب عن نفسك بصدق، ثم أعطِ الهاتف.','Quatre questions légères. Répondez sincèrement pour vous, puis passez le téléphone.','Four light questions. Answer truly about yourself, then pass the phone.'],
+  knReady:['أنا جاهز','Je suis prêt·e','I am ready'],
+  knSelf:['جوابك أنت','Votre réponse à vous','Your own answer'],
+  knPass:['أعطِ الهاتف لـ{0} ليخمّن','Passez le téléphone à {0} pour deviner','Pass the phone to {0} to guess'],
+  knGuess:['{0}، خمّن جواب {1}','{0}, devinez la réponse de {1}','{0}, guess {1}’s answer'],
+  knYes:['تعرف {0} جيدًا!','Vous connaissez bien {0} !','You know {0} well!'],
+  knNo:['شيء جديد تعرفه: جواب {0} كان «{1}». اسأله لماذا.','Quelque chose de nouveau : {0} avait répondu « {1} ». Demandez pourquoi.','Something new to learn: {0} said “{1}”. Ask why.'],
+  knQ:['سؤال {0} من {1}','Question {0} sur {1}','Question {0} of {1}'],
+  knEnd:['خمّنتما {0} من {1}، وتعلّمتما {2} أشياء جديدة عن بعضكما.','Vous avez deviné {0} sur {1}, et appris {2} choses nouvelles l’un sur l’autre.','You guessed {0} of {1}, and learned {2} new things about each other.'],
+  knAll:['خمّنتما كل شيء! اسأل كل واحد الآخر سؤالًا من عنده.','Tout deviné ! Chacun pose maintenant une question de son choix.','You guessed everything! Now each asks one question of their own.'],
+  knTip:['الناس يتغيرون. أعيدا اللعبة بعد شهر.','On change. Rejouez dans un mois.','People change. Play again in a month.']
+});
