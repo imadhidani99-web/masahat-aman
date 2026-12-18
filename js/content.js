@@ -487,7 +487,8 @@ const CHAPTERS = [
  {sky:'dawn',games:['emo','therm','echo'],t:{ar:'أسماء المشاعر',fr:'Le nom des émotions',en:'Names for feelings'},s:{ar:'وجدتما المصباح. لا يضيء إلا إذا سمّى كل واحد ما يشعر به.',fr:'La lampe est là. Elle ne s’allume que si chacun nomme ce qu’il ressent.',en:'You found the lamp. It only lights when each of you names a feeling.'},n:{ar:'سماء الفجر',fr:'Ciel d’aube',en:'Dawn sky'}},
  {sky:'night',games:['tri','dist','reframe','under'],t:{ar:'ظلال على الجدار',fr:'Des ombres au mur',en:'Shadows on the wall'},s:{ar:'على الجدار ظلال كبيرة. اقتربا بالمصباح وانظرا ما هي حقًا.',fr:'Au mur, de grandes ombres. Approchez la lampe pour voir ce qu’elles sont.',en:'There are big shadows on the wall. Bring the lamp closer and see what they are.'},n:{ar:'سماء الليل',fr:'Ciel de nuit',en:'Night sky'}},
  {sky:'garden',games:['wave','talk'],t:{ar:'ضوءان في غرفة واحدة',fr:'Deux lumières, une pièce',en:'Two lights, one room'},s:{ar:'صار في يد كل واحد ضوء. اجلسا قريبًا وتكلّما.',fr:'Chacun a maintenant sa lumière. Asseyez-vous et parlez.',en:'Now each of you holds a light. Sit close and talk.'},n:{ar:'سماء الحديقة',fr:'Ciel de jardin',en:'Garden sky'}},
- {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}}
+ {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}},
+ {sky:'aurora',games:['sides'],t:{ar:'الجانب الآخر',fr:'L’autre côté',en:'The other side'},s:{ar:'صار البيت مضيئًا. وفي المرآة يظهر ما لا نراه من مكاننا: الجانب الآخر من كل قصة.',fr:'La maison est éclairée. Dans le miroir apparaît ce qu’on ne voit pas de sa place : l’autre côté de chaque histoire.',en:'The house is lit. In the mirror you see what you cannot see from where you stand: the other side of every story.'},n:{ar:'سماء الشفق القطبي',fr:'Ciel des aurores',en:'Aurora sky'}}
 ];
 /** Order of the stages on the game path. */
 const PATH = CHAPTERS.flatMap(c => c.games);
@@ -603,3 +604,43 @@ const TEEN_WINS = [
  {ar:'أخذت استراحة حين احتجتها',fr:'J’ai fait une pause quand il fallait',en:'I took a break when I needed it'},
  {ar:'قلت ما أشعر به',fr:'J’ai dit ce que je ressens',en:'I said how I feel'}
 ];
+
+/* ---------------- two sides of the story (I3): a scene seen by the parent, then the teen's side. Invented scenes, no right or wrong. ---------------- */
+const SIDES = [
+ {p:{ar:'دخل ابني إلى البيت وذهب مباشرة إلى غرفته دون أن يسلّم.',fr:'Mon fils est rentré et il est allé droit dans sa chambre sans dire bonjour.',en:'My son came home and went straight to his room without saying hello.'},
+  o:[{ar:'لا يهتمّ بنا.',fr:'Il se moque de nous.',en:'He doesn’t care about us.'},{ar:'كان يومه صعبًا واحتاج لحظة وحده.',fr:'Sa journée a été dure, il avait besoin d’un moment seul.',en:'He had a hard day and needed a moment alone.'},{ar:'يخفي شيئًا.',fr:'Il cache quelque chose.',en:'He’s hiding something.'}],a:1,
+  t:{ar:'«الحافلة كانت مزدحمة، وصديق تجاهلني. احتجت عشر دقائق من الهدوء قبل أن أتكلم.»',fr:'« Le bus était bondé et un ami m’a ignoré. J’avais besoin de dix minutes de calme avant de parler. »',en:'“The bus was packed and a friend ignored me. I needed ten quiet minutes before talking.”'},
+  n:{ar:'الصمت كثيرًا ما يكون استراحة، لا رفضًا.',fr:'Le silence est souvent une pause, pas un rejet.',en:'Silence is often a pause, not a rejection.'}},
+ {p:{ar:'سألت ابنتي عن الامتحان فقالت «عادي» وغيّرت الموضوع.',fr:'J’ai demandé à ma fille comment s’était passé l’examen, elle a dit « ça va » et a changé de sujet.',en:'I asked my daughter about the test; she said “fine” and changed the subject.'},
+  o:[{ar:'لا تريد أن تكلّمني أبدًا.',fr:'Elle ne veut jamais me parler.',en:'She never wants to talk to me.'},{ar:'لم تذهب إلى الامتحان.',fr:'Elle n’est pas allée à l’examen.',en:'She skipped the test.'},{ar:'تظن أنه لم يكن جيدًا وتخاف أن أحزن.',fr:'Elle pense que ça s’est mal passé et a peur de me décevoir.',en:'She thinks it went badly and is afraid I’ll be let down.'}],a:2,
+  t:{ar:'«أظن أنني أخطأت كثيرًا. خفت أن أرى الحزن في وجهك.»',fr:'« Je crois que j’ai fait beaucoup d’erreurs. J’avais peur de voir la déception sur ton visage. »',en:'“I think I made a lot of mistakes. I was scared to see disappointment on your face.”'},
+  n:{ar:'السؤال الهادئ يترك مكانًا للأخبار الصعبة.',fr:'Une question calme laisse de la place aux mauvaises nouvelles.',en:'A calm question leaves room for bad news.'}},
+ {p:{ar:'ابني على هاتفه مرة أخرى أثناء العشاء.',fr:'Mon fils est encore sur son téléphone pendant le dîner.',en:'My son is on his phone at dinner again.'},
+  o:[{ar:'صديق كان يمرّ بشيء صعب وكان يردّ عليه.',fr:'Un ami traversait un moment difficile et il lui répondait.',en:'A friend was going through something and he was answering.'},{ar:'يجدنا مملّين.',fr:'Il nous trouve ennuyeux.',en:'He finds us boring.'},{ar:'يريد أن يستفزّني.',fr:'Il veut me provoquer.',en:'He wants to provoke me.'}],a:0,
+  t:{ar:'«صديقي كان حزينًا ولم أرد أن أتركه وحده. كان عليّ أن أقول لكم.»',fr:'« Mon ami était triste et je ne voulais pas le laisser seul. J’aurais dû vous le dire. »',en:'“My friend was sad and I didn’t want to leave him alone. I should have told you.”'},
+  n:{ar:'اسأل ماذا يحدث قبل أن تطلب التوقف.',fr:'Demandez ce qui se passe avant de demander d’arrêter.',en:'Ask what is going on before asking them to stop.'}},
+ {p:{ar:'غضبت ابنتي لأنني دخلت غرفتها دون أن أطرق الباب.',fr:'Ma fille s’est fâchée parce que je suis entré·e dans sa chambre sans frapper.',en:'My daughter got angry because I walked into her room without knocking.'},
+  o:[{ar:'عندها ما تخفيه.',fr:'Elle a quelque chose à cacher.',en:'She has something to hide.'},{ar:'تحتاج مكانًا خاصًا بها، مثل الكبار.',fr:'Elle a besoin d’un espace à elle, comme les adultes.',en:'She needs a space of her own, like adults do.'},{ar:'لا تقدّر ما نفعله لها.',fr:'Elle n’apprécie pas ce qu’on fait pour elle.',en:'She doesn’t value what we do for her.'}],a:1,
+  t:{ar:'«غرفتي هي المكان الوحيد الذي هو لي. حين تطرق الباب أشعر أنك تثق بي.»',fr:'« Ma chambre est le seul endroit à moi. Quand tu frappes, je sens que tu me fais confiance. »',en:'“My room is the only place that’s mine. When you knock, I feel you trust me.”'},
+  n:{ar:'الخصوصية حاجة في هذا العمر، لا علامة مشكلة.',fr:'L’intimité est un besoin à cet âge, pas un signe de problème.',en:'Privacy is a need at this age, not a sign of trouble.'}},
+ {p:{ar:'قال ابني «أنت لا تفهمني أبدًا» وأغلق الباب بقوة.',fr:'Mon fils a dit « tu ne me comprends jamais » et a claqué la porte.',en:'My son said “you never understand me” and slammed the door.'},
+  o:[{ar:'يريد أن يجرحني.',fr:'Il veut me blesser.',en:'He wants to hurt me.'},{ar:'يظن حقًا أنني لا أفهمه في أي شيء.',fr:'Il pense vraiment que je ne le comprends jamais.',en:'He truly thinks I never understand him.'},{ar:'لم يشعر بأنه مسموع، فخرجت الكلمات أكبر مما يقصد.',fr:'Il ne s’est pas senti écouté et les mots sont sortis plus forts que prévu.',en:'He didn’t feel heard and the words came out bigger than he meant.'}],a:2,
+  t:{ar:'«كنت متضايقًا، وخرجت الكلمات أكبر مما أردت. أريد فقط أن تسمعني حتى النهاية.»',fr:'« J’étais blessé et les mots sont sortis plus forts que je voulais. Je veux juste que tu m’écoutes jusqu’au bout. »',en:'“I was hurt and the words came out bigger than I wanted. I just want you to hear me to the end.”'},
+  n:{ar:'الكلمات الكبيرة تحمل غالبًا طلبًا صغيرًا وحقيقيًا.',fr:'Les grands mots cachent souvent une petite demande bien réelle.',en:'Big words often carry a small, real request.'}},
+ {p:{ar:'قالت ابنتي إنها لا تريد الذهاب إلى الزيارة العائلية.',fr:'Ma fille a dit qu’elle ne voulait pas venir à la visite de famille.',en:'My daughter said she doesn’t want to come to the family visit.'},
+  o:[{ar:'شيء هناك يضايقها ولا تعرف كيف تقوله.',fr:'Quelque chose là-bas la gêne et elle ne sait pas comment le dire.',en:'Something there bothers her and she doesn’t know how to say it.'},{ar:'لا تحب العائلة.',fr:'Elle n’aime pas la famille.',en:'She doesn’t love the family.'},{ar:'كسولة.',fr:'Elle est paresseuse.',en:'She is lazy.'}],a:0,
+  t:{ar:'«أبناء عمّي يسخرون من نقطي كل مرة. لا أعرف كيف أقول هذا.»',fr:'« Mes cousins se moquent de mes notes à chaque fois. Je ne sais pas comment le dire. »',en:'“My cousins make fun of my grades every time. I don’t know how to say it.”'},
+  n:{ar:'وراء «لا» قد يكون سبب يستحق سؤالًا لطيفًا.',fr:'Derrière un « non », il peut y avoir une raison qui mérite une question douce.',en:'Behind a “no” there may be a reason worth a gentle question.'}}
+];
+GAMES.push(
+ {id:'sides',cat:'think',c:'g4',ic:'refresh',who:'together',mins:4,t:{ar:'وجها القصة',fr:'Les deux côtés',en:'Two sides of the story'},d:{ar:'مشهد رآه الوالد، ثم اقلب البطاقة لترى الجانب الآخر.',fr:'Une scène vue par le parent, puis retournez la carte pour voir l’autre côté.',en:'A scene the parent saw, then flip the card to see the other side.'}}
+);
+Object.assign(T,{
+  sdSaw:['ما رأيتُه','Ce que j’ai vu','What I saw'], sdOther:['الجانب الآخر','L’autre côté','The other side'],
+  sdQ:['ما الذي كان يحدث في الجانب الآخر، في رأيك؟','À votre avis, que se passait-il de l’autre côté ?','What do you think was happening on the other side?'],
+  sdClose:['قريب جدًا من الجانب الآخر.','Très proche de l’autre côté.','Very close to the other side.'],
+  sdMaybe:['فكرة نفكر فيها كثيرًا. وهذا ما كان في الجانب الآخر:','Une idée qui vient souvent. Voici l’autre côté :','A thought that often comes first. Here is the other side:'],
+  sdN:['مشهد {0} من {1}','Scène {0} sur {1}','Scene {0} of {1}'], sdFlip:['اقلب البطاقة','Retourner la carte','Flip the card'],
+  sdTip:['اقرآها بصوت عالٍ. هل يبدو الجانب الآخر صحيحًا؟ يستطيع الابن أن يقول.','Lisez à voix haute. L’autre côté sonne-t-il vrai ? L’ado peut le dire.','Read it aloud. Does the other side sound true? The teen can say.'],
+  sdEnd:['لكل قصة وجهان. أي مشهد يشبه ما يحدث عندكم؟','Chaque histoire a deux côtés. Quelle scène ressemble à chez vous ?','Every story has two sides. Which scene looks like your home?']
+});

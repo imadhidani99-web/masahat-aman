@@ -83,7 +83,7 @@
 @media (prefers-reduced-motion:reduce){.mring,.mfin,.win.tip::after{animation:none}.eorb.on .art{animation:none;background:var(--nc)}}
 
 /* chapters on the path: each one carries the two colours of its sky */
-.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}
+.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}.sk-aurora{--s1:#7CF5D6;--s2:#B46BFF}
 .chap{margin-top:22px}.chap .pathb{margin-top:0}
 .chead{position:relative;overflow:hidden;display:grid;justify-items:start;gap:4px;padding:20px 22px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 24%,transparent),color-mix(in srgb,var(--s2) 20%,transparent)),var(--elev);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s1) 45%,transparent)}
 .chead::before{content:"";position:absolute;width:190px;height:190px;inset-block-start:-84px;inset-inline-end:-56px;border-radius:50%;background:radial-gradient(circle at 38% 34%,var(--s1),var(--s2) 70%);opacity:.3;filter:blur(3px)}.chap.full .chead::before{opacity:.75}
@@ -144,3 +144,18 @@
 .tpacks em{font-style:normal;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--fg)}
 .tpacks button::after{content:"";position:absolute;inset-inline-start:12px;bottom:4px;height:2px;border-radius:2px;width:calc((100% - 24px) * var(--seen,0));background:var(--m1);opacity:.75;transition:width .5s ease}
 @media (prefers-reduced-motion:reduce){.tpacks button::after{transition:none}}
+
+/* two sides of the story: a card that turns over to show the other side */
+.sdcard{perspective:1100px;margin:6px 0 16px}
+.sdin{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.4,1)}
+.sdcard.flip .sdin{transform:rotateY(180deg)}
+.sdface{grid-area:1/1;min-height:190px;border-radius:28px;padding:22px 20px;color:#fff;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 20px 44px rgba(0,20,28,.3)}
+.sdfront{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.22),transparent 45%),linear-gradient(150deg,#B34A6C,#4E1C47)}
+.sdback{background:radial-gradient(circle at 15% 0%,rgba(255,255,255,.25),transparent 45%),linear-gradient(150deg,#16A98F,#4B3BC4);transform:rotateY(180deg)}
+.sdface small{font-weight:700;opacity:.85;font-size:.8rem}
+.sdface p{margin:0;font-size:1.12rem;font-weight:600;line-height:1.55}
+.sdback .sdmsg{font-size:.84rem;font-weight:500;opacity:.92}
+.sdback .sdnote{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:.92rem;font-weight:500}
+.sdq{font-weight:700;margin:0 0 10px}
+.sdopts button.sdpick{box-shadow:inset 0 0 0 2px var(--edge)}
+@media (prefers-reduced-motion:reduce){.sdin{transition:none}}

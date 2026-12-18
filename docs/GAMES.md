@@ -22,3 +22,8 @@ Searched on GitHub on 16 December 2026. The licence column comes from the licenc
 3. `mandala`: Shared mandala. Drawing with one or two fingers at the pace of a slow breath.
 4. `lights`: Light the house. Taking turns on a puzzle.
 5. `echo`: The echo. Repeat the other person's feelings before adding your own.
+
+## Added on 18 December
+
+- Talk card packs: idea from [SonghaiFan/frankie-cards](https://github.com/SonghaiFan/frankie-cards) (MIT). Questions and code written for this app.
+- Two sides of the story (`sides`): idea from [marvus-creator/InTheirShoes](https://github.com/marvus-creator/InTheirShoes) (no licence file, so only the general idea). Scenes and code written for this app. Picture: Fluent Emoji "Mirror" (MIT, see `img/3d/LICENSE.txt`).

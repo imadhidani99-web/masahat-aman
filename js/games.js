@@ -231,5 +231,34 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo };
+  /* ============ two sides of the story: a scene the parent saw, a guess, then the card turns over ============ */
+  function sides(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), N = 4; let deck, k;
+    const start = () => { deck = K.shuffle(SIDES).slice(0, N); k = 0; round(); };
+    function round() {
+      const sc = deck[k], order = K.shuffle(sc.o.map((_, i) => i));
+      const front = h('div', { class: 'sdface sdfront' }, h('small', {}, t('sdSaw')), h('p', {}, tx(sc.p)));
+      const msg = h('p', { class: 'sdmsg' });
+      const back = h('div', { class: 'sdface sdback', 'aria-hidden': 'true' }, h('small', {}, t('sdOther')), msg, h('p', {}, tx(sc.t)), h('p', { class: 'sdnote' }, tx(sc.n)));
+      const card = h('div', { class: 'sdcard' }, h('div', { class: 'sdin' }, front, back));
+      const live = h('p', { class: 'sr', role: 'status' });
+      const next = h('button', { class: 'btn pri full', disabled: true, onclick: () => { k++; k < N ? round() : finish(); } }, k === N - 1 ? t('done') : t('next'));
+      const opts = h('div', { class: 'ans sdopts' }, ...order.map(i => h('button', { class: 'press', onclick: e => choose(i, e.currentTarget) }, tx(sc.o[i]))));
+      function choose(i, b) {
+        if (card.classList.contains('flip')) return; const close = i === sc.a;
+        [...opts.children].forEach((x, j) => { x.disabled = true; if (order[j] === sc.a) x.classList.add('ok'); });
+        if (!close) b.classList.add('sdpick');
+        msg.textContent = t(close ? 'sdClose' : 'sdMaybe');
+        card.classList.add('flip'); back.removeAttribute('aria-hidden'); front.setAttribute('aria-hidden', 'true'); K.vib();
+        live.textContent = t('sdOther') + ': ' + tx(sc.t) + ' ' + tx(sc.n);
+        next.disabled = false; next.focus({ preventScroll: true });
+      }
+      sh.body.replaceChildren(h('p', { class: 'ghd' }, t('sdN', k + 1, N)), card, h('p', { class: 'sdq' }, t('sdQ')), opts, live);
+      sh.foot.replaceChildren(next);
+    }
+    function finish() { K.endScreen(sh, g, 30, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('sdEnd')), h('p', { class: 'sec' }, t('sdTip')))); }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides };
 })();
