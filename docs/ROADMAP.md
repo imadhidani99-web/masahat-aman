@@ -50,6 +50,13 @@ E4 research, 18 December (GitHub, ideas only unless the licence is named):
 - [x] I4. Memory orbs: the latest good moments become small glowing orbs on a shelf in the profile, tap to open the day (idea from tinapaaay/feelings-tracker, no licence: idea only).
 - [x] I5. (Closed without building: the year view already shows twelve month grids in mood colours under the sky, which is the same idea.) Year in pixels as a second year view, a plain grid of 12 rows, for parents who prefer a calm table to the sky (idea from kinduff/year-in-pixels, MIT).
 
+E4 research again, 18 December (run 4, GitHub, ideas only, own code):
+- [x] I6. Feelings wheel game: turn a wheel of the six mood colours, then pick a finer name for the feeling, say "I feel ... when ..." and the other says it back (ideas from OliTamrat/feelings-wheel and the-pudding/emotion-wheel, both MIT). Opens a seventh chapter with a rainbow sky.
+- [ ] I7. A worry that melts away, in the teen space: write a worry, watch the words break into stars and drift off; nothing is saved (idea from CHUUHYESEUNG/WorryBox, no licence: idea only).
+- [ ] I8. Our constellation: parent and teen take turns joining stars into a shape of a shared memory, then name it (idea from KhaledHarthi/stellar-dots, no licence: idea only).
+- [ ] I9. 5-4-3-2-1 senses: a short calming game that walks through five things you see, four you hear, and so on, with the orb (idea from skodoli/calm-toolkit, no licence file: idea only). Plain words, no health claims.
+- [ ] I10. A note for later: the parent writes a short kind note that the teen finds the next time they open the teen space (stays on this phone, the teen can keep or let it go).
+
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
@@ -61,6 +68,8 @@ E4 research, 18 December (GitHub, ideas only unless the licence is named):
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-18 (run 4), E4 + I6: searched GitHub again, five new ideas I6 to I10. Built I6, new game wheel (The feelings wheel, js/games.js, texts and FINER words in js/content.js, styles at the end of css/games.css, picture Fluent Emoji Artist palette, MIT): four turns, parent and teen in turn; the wheel of six mood colours turns by finger (with a flick and a snap), by tapping a colour, by two round buttons or by the arrow keys; the emojis stay upright; three finer words for the mood on top; then a glowing orb with the word, the sentence "I feel ... when ..." to say out loud, and the other taps "I heard you". It opens chapter 7, The colours of home, with a new rainbow sky (prism). sw.js lists the new picture and VERSION is now masahat-v2. Tested on the local server in the built-in browser: Arabic dark at 375 px (a real mouse drag turned the wheel one step, a tap on a word, played to the end, chapter 7 gift shown, no overflow), English light at 1280 px (screenshot), French played to the end by script (no Arabic left, a French line made gender-neutral); no script errors. Not tested: real fingers on a phone, reduced motion. The service worker did not register in the test browser ("unknown error when fetching the script") although sw.js is served with status 200; not looked into further.
 
 - 2026-12-18 13:20, B1 done: `sw.js` saves every app file at install, takes every file from the network first and the saved copy only offline, deletes old copies when VERSION changes; index.html and specialist.html register it, and index.html shows a short note in the app's language after an update. Tested on a local server run with the owner present: all files saved, the parent and specialist pages open with the server stopped, an update replaces the old copy and shows the note. Not tested: installing on a real Android or iPhone.
 - 2026-12-18 (run 3), I4: the profile has a Shelf of good moments: the ten latest good moments the parent logged, each a small glowing orb in the colour of that day's mood that floats a little, with the words and the date; a tap opens the day. It reads what is already saved (nothing new is stored; the teen's notes are not read). The float stops with reduced motion and on slower phones. Tested in the packed page with 250 invented days: Arabic dark at 375 px (10 orbs in three mood colours, tap opened the right day) and English light at 1280 px; no overflow, no console errors. Not tested: French, a profile with no good moments (the shelf is simply not shown).

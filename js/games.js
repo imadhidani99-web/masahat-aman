@@ -260,5 +260,57 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides };
+  /* ============ the feelings wheel: turn the wheel to a mood, pick a finer name, say it, the other says it back ============ */
+  function wheel(K, g) {
+    const { h, t, tx } = K, TURNS = 4, N = MOODS.length, STEP = 360 / N; let words, turn;
+    const sh = K.shell(g), roleOf = k => k % 2 ? 'teen' : 'parent';
+    const P = (a, R) => (R * Math.cos(a * Math.PI / 180)).toFixed(2) + ' ' + (R * Math.sin(a * Math.PI / 180)).toFixed(2);
+    const start = () => { words = []; turn = 0; spin(); };
+    function spin() {
+      const r = roleOf(turn), dir = rtl() ? -1 : 1; let rot = (Math.random() * N | 0) * STEP, shown = -1;
+      const sel = () => ((Math.round(-rot * dir / STEP) % N) + N) % N;
+      const rotG = s('g', { class: 'wrot' }), secs = MOODS.map((m, i) => {
+        const c = -90 + dir * i * STEP, p = s('path', { class: 'wsec', d: `M${P(c - 29.4, 97)} A97 97 0 0 1 ${P(c + 29.4, 97)} L${P(c + 29.4, 37)} A37 37 0 0 0 ${P(c - 29.4, 37)}Z`, style: `--nc:var(--c${i + 1})` });
+        const [x, y] = P(c, 70).split(' ').map(Number), im = s('image', { class: 'wimg', href: 'img/3d/' + MOOD_KEY[m] + '.png', x: x - 17, y: y - 17, width: 34, height: 34 });
+        p._i = im._i = i; rotG.append(s('g', {}, p, im)); return p;
+      });
+      const svg = s('svg', { viewBox: '-110 -110 220 220', 'aria-hidden': 'true' }, rotG, s('path', { class: 'wpin', d: 'M-8 -109 L8 -109 L0 -95 Z' }));
+      const cart = h('span', {}), cname = h('b', {}), cen = h('div', { class: 'wcen' }, cart, cname);
+      const wrap = h('div', { class: 'wlwrap', tabindex: '0', role: 'slider', 'aria-label': t('wlWheel'), 'aria-valuemin': '1', 'aria-valuemax': String(N) }, svg, cen);
+      const fine = h('div', { class: 'wfine' }), pic = h('img', { alt: '' });
+      const step = d => { rot -= d * dir * STEP; paint(); };
+      const arrows = h('div', { class: 'wlarr' }, h('button', { class: 'btn', 'aria-label': t('wlPrev'), onclick: () => step(-1) }, '↺'), h('small', {}, t('wlFine')), h('button', { class: 'btn', 'aria-label': t('wlNext'), onclick: () => step(1) }, '↻'));
+      function paint() {
+        const i = sel(), m = MOODS[i]; wrap.style.setProperty('--r', rot + 'deg'); wrap.style.setProperty('--nc', `var(--c${i + 1})`); fine.style.setProperty('--nc', `var(--c${i + 1})`);
+        secs.forEach((p, j) => p.classList.toggle('on', j === i)); wrap.setAttribute('aria-valuenow', String(i + 1)); wrap.setAttribute('aria-valuetext', K.tv(MOOD_T, m));
+        if (i === shown) return; shown = i; K.vib(); cart.replaceChildren(K.art(MOOD_KEY[m])); cname.textContent = K.tv(MOOD_T, m);
+        fine.replaceChildren(...FINER[m].map(w => h('button', { class: 'press', onclick: () => say(i, w) }, tx(w))));
+      }
+      const go = i => { let to = -dir * i * STEP; to += Math.round((rot - to) / 360) * 360; rot = to; paint(); };
+      const ang = e => { const b = svg.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+      let last, moved, vel, tm, hit;
+      drag(svg, e => { last = ang(e); moved = 0; vel = 0; tm = e.timeStamp; hit = e.target._i; wrap.classList.add('drag'); },
+        e => { let d = ang(e) - last; d -= Math.round(d / 360) * 360; last += d; rot += d; moved += Math.abs(d); const dt = Math.max(e.timeStamp - tm, 1); vel = .6 * vel + .4 * d / dt; tm = e.timeStamp; wrap.style.setProperty('--r', rot + 'deg'); if (sel() !== shown) paint(); },
+        e => { wrap.classList.remove('drag'); if (moved < 4) { if (hit != null) go(hit); return; } if (e.timeStamp - tm < 90) rot += Math.max(-300, Math.min(300, vel * 260)); rot = Math.round(rot / STEP) * STEP; paint(); });
+      wrap.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); step(rtl() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') ? -k : k); } });
+      pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]);
+      sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', turn + 1, TURNS)), h('div', { class: 'whos' }, pic, h('p', { role: 'status' }, t('wlTurn', K.name(r))))), wrap, arrows, fine));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0; paint();
+    }
+    function say(i, w) {
+      const r = roleOf(turn), o = other(r), m = MOODS[i], word = tx(w); words.push({ r, m, w });
+      const pic = h('img', { alt: '' }); pic.src = K.avatar(o); pic.style.setProperty('--pc', PCOL[o]);
+      const heard = h('button', { class: 'btn pri full wheard', onclick: () => { turn++; turn < TURNS ? spin() : finish(); } }, pic, h('span', {}, t('wlHeard', K.name(o))));
+      sh.body.replaceChildren(h('div', { class: 'wstage wsayst', style: `--nc:var(--c${i + 1})` }, h('div', { class: 'wsay' }, K.art(MOOD_KEY[m])), h('h3', { class: 'wword' }, word),
+        h('p', { class: 'sec' }, t('wlSay', K.name(r))), h('p', { class: 'bigq' }, t('wlLine', word.toLowerCase())), h('p', { class: 'sec' }, t('wlEcho', K.name(o)))));
+      sh.foot.replaceChildren(heard); heard.focus({ preventScroll: true });
+    }
+    function finish() {
+      K.endScreen(sh, g, 30, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('wlEnd')),
+        h('div', { class: 'elist' }, ...words.map(x => h('div', { style: `--pc:${PCOL[x.r]}` }, K.art(MOOD_KEY[x.m]), h('b', {}, tx(x.w)), h('small', {}, K.name(x.r))))), h('p', { class: 'sec' }, t('wlTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel };
 })();

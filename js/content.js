@@ -489,7 +489,8 @@ const CHAPTERS = [
  {sky:'night',games:['tri','dist','reframe','under'],t:{ar:'ظلال على الجدار',fr:'Des ombres au mur',en:'Shadows on the wall'},s:{ar:'على الجدار ظلال كبيرة. اقتربا بالمصباح وانظرا ما هي حقًا.',fr:'Au mur, de grandes ombres. Approchez la lampe pour voir ce qu’elles sont.',en:'There are big shadows on the wall. Bring the lamp closer and see what they are.'},n:{ar:'سماء الليل',fr:'Ciel de nuit',en:'Night sky'}},
  {sky:'garden',games:['wave','talk'],t:{ar:'ضوءان في غرفة واحدة',fr:'Deux lumières, une pièce',en:'Two lights, one room'},s:{ar:'صار في يد كل واحد ضوء. اجلسا قريبًا وتكلّما.',fr:'Chacun a maintenant sa lumière. Asseyez-vous et parlez.',en:'Now each of you holds a light. Sit close and talk.'},n:{ar:'سماء الحديقة',fr:'Ciel de jardin',en:'Garden sky'}},
  {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}},
- {sky:'aurora',games:['sides'],t:{ar:'الجانب الآخر',fr:'L’autre côté',en:'The other side'},s:{ar:'صار البيت مضيئًا. وفي المرآة يظهر ما لا نراه من مكاننا: الجانب الآخر من كل قصة.',fr:'La maison est éclairée. Dans le miroir apparaît ce qu’on ne voit pas de sa place : l’autre côté de chaque histoire.',en:'The house is lit. In the mirror you see what you cannot see from where you stand: the other side of every story.'},n:{ar:'سماء الشفق القطبي',fr:'Ciel des aurores',en:'Aurora sky'}}
+ {sky:'aurora',games:['sides'],t:{ar:'الجانب الآخر',fr:'L’autre côté',en:'The other side'},s:{ar:'صار البيت مضيئًا. وفي المرآة يظهر ما لا نراه من مكاننا: الجانب الآخر من كل قصة.',fr:'La maison est éclairée. Dans le miroir apparaît ce qu’on ne voit pas de sa place : l’autre côté de chaque histoire.',en:'The house is lit. In the mirror you see what you cannot see from where you stand: the other side of every story.'},n:{ar:'سماء الشفق القطبي',fr:'Ciel des aurores',en:'Aurora sky'}},
+ {sky:'prism',games:['wheel'],t:{ar:'ألوان البيت',fr:'Les couleurs de la maison',en:'The colours of home'},s:{ar:'في الضوء تظهر الألوان. لكل شعور لون، ولكل لون أسماء كثيرة.',fr:'Dans la lumière, les couleurs apparaissent. Chaque émotion a sa couleur, et chaque couleur a plusieurs noms.',en:'In the light, colours appear. Each feeling has a colour, and each colour has many names.'},n:{ar:'سماء قوس قزح',fr:'Ciel arc-en-ciel',en:'Rainbow sky'}}
 ];
 /** Order of the stages on the game path. */
 const PATH = CHAPTERS.flatMap(c => c.games);
@@ -644,4 +645,29 @@ Object.assign(T,{
   sdN:['مشهد {0} من {1}','Scène {0} sur {1}','Scene {0} of {1}'], sdFlip:['اقلب البطاقة','Retourner la carte','Flip the card'],
   sdTip:['اقرآها بصوت عالٍ. هل يبدو الجانب الآخر صحيحًا؟ يستطيع الابن أن يقول.','Lisez à voix haute. L’autre côté sonne-t-il vrai ? L’ado peut le dire.','Read it aloud. Does the other side sound true? The teen can say.'],
   sdEnd:['لكل قصة وجهان. أي مشهد يشبه ما يحدث عندكم؟','Chaque histoire a deux côtés. Quelle scène ressemble à chez vous ?','Every story has two sides. Which scene looks like your home?']
+});
+
+/* ---------------- the feelings wheel (I6): turn the wheel to a mood, then name it more precisely. Idea from feelings-wheel projects (MIT), own code. ---------------- */
+/** Three finer words for each mood of MOODS. */
+const FINER = {
+ 'هادئ':[{ar:'مرتاح',fr:'Apaisé·e',en:'At ease'},{ar:'مطمئن',fr:'En sécurité',en:'Safe'},{ar:'راضٍ',fr:'Content·e',en:'Content'}],
+ 'متفائل':[{ar:'متحمس',fr:'Enthousiaste',en:'Excited'},{ar:'فخور',fr:'Fier·ère',en:'Proud'},{ar:'ممتن',fr:'Reconnaissant·e',en:'Grateful'}],
+ 'متعب':[{ar:'مستنزف',fr:'À plat',en:'Drained'},{ar:'ملول',fr:'Lassé·e',en:'Bored'},{ar:'مثقل',fr:'Débordé·e',en:'Overloaded'}],
+ 'قلق':[{ar:'متوتر',fr:'Nerveux·se',en:'Nervous'},{ar:'متردد',fr:'Hésitant·e',en:'Unsure'},{ar:'خائف',fr:'Effrayé·e',en:'Scared'}],
+ 'غاضب':[{ar:'محبط',fr:'Frustré·e',en:'Frustrated'},{ar:'منزعج',fr:'Agacé·e',en:'Annoyed'},{ar:'مظلوم',fr:'Traité·e injustement',en:'Treated unfairly'}],
+ 'حزين':[{ar:'وحيد',fr:'Seul·e',en:'Lonely'},{ar:'خائب الأمل',fr:'Déçu·e',en:'Disappointed'},{ar:'مشتاق لأحد',fr:'En manque de quelqu’un',en:'Longing'}]
+};
+GAMES.push(
+ {id:'wheel',cat:'feel',c:'g5',ic:'sparkle',who:'together',mins:5,t:{ar:'عجلة المشاعر',fr:'La roue des émotions',en:'The feelings wheel'},d:{ar:'أدر العجلة إلى شعورك، ثم اختر له اسمًا أدق.',fr:'Tournez la roue vers votre émotion, puis donnez-lui un nom plus précis.',en:'Turn the wheel to your feeling, then give it a more precise name.'}}
+);
+Object.assign(T,{
+  wlTurn:['{0}، أدر العجلة إلى أقرب شعور لك اليوم','{0}, tournez la roue vers l’émotion la plus proche aujourd’hui','{0}, turn the wheel to the feeling closest to you today'],
+  wlFine:['أي اسم أدق؟','Quel nom plus précis ?','Which name fits better?'], wlWheel:['عجلة المشاعر','Roue des émotions','Feelings wheel'],
+  wlPrev:['الشعور السابق','Émotion précédente','Previous feeling'], wlNext:['الشعور التالي','Émotion suivante','Next feeling'],
+  wlSay:['{0}، أكمل الجملة بصوت عالٍ:','{0}, finissez la phrase à voix haute :','{0}, finish the sentence out loud:'],
+  wlLine:['«أشعر أنني {0} عندما…»','« Je me sens {0} quand… »','“I feel {0} when…”'],
+  wlEcho:['ثم يعيد {0} ما سمعه بكلماته، دون نصيحة ولا حكم.','Puis {0} reformule ce qui vient d’être dit, sans conseil ni jugement.','Then {0} says back what they heard in their own words, with no advice and no judgement.'],
+  wlHeard:['{0}: سمعتك','{0} : je t’ai entendu·e','{0}: I heard you'], wlN:['دور {0} من {1}','Tour {0} sur {1}','Turn {0} of {1}'],
+  wlEnd:['أي كلمة جديدة ستستعملونها هذا الأسبوع؟','Quel nouveau mot allez-vous utiliser cette semaine ?','Which new word will you use this week?'],
+  wlTip:['كلما كانت الكلمة أدق، صار الفهم أسهل.','Plus le mot est précis, plus on se comprend.','The more precise the word, the easier it is to understand each other.']
 });

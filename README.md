@@ -27,6 +27,7 @@
 - احتفال نهاية اللعبة: [canvas-confetti](https://github.com/catdad/canvas-confetti) (رخصة ISC، النص في `js/vendor/confetti-LICENSE.txt`).
 - الحركة والضوء (`css/living.css` و`js/living.js`): مستوحاة من [Magic UI](https://github.com/magicuidesign/magicui) (رخصة MIT)، ومكتوبة من جديد بلا نسخ للكود.
 - أفكار الألعاب الجديدة (`js/games.js`): [longwave](https://github.com/cynicaloptimist/longwave) و[constellation-sketcher](https://github.com/svank/constellation-sketcher) و[mandala-maker](https://github.com/evoluteur/mandala-maker) و[lightsout](https://github.com/sepandhaghighi/lightsout) (رخصة MIT). أخذنا الفكرة فقط وكتبنا الكود من جديد. القائمة الكاملة في `docs/GAMES.md`.
+- فكرة لعبة «عجلة المشاعر»: [feelings-wheel](https://github.com/OliTamrat/feelings-wheel) و[emotion-wheel](https://github.com/the-pudding/emotion-wheel) (رخصة MIT). الفكرة فقط، والكود مكتوب من جديد.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق
