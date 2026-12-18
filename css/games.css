@@ -135,3 +135,12 @@
 .ysky{display:block;width:100%;aspect-ratio:1;border-radius:50%;font-family:var(--font);background:radial-gradient(circle,#123B4A,#0A222D 46%,#06151D 78%);box-shadow:inset 0 0 0 1.5px rgba(170,235,240,.2),0 24px 60px rgba(0,20,28,.35);cursor:pointer}
 .yskym{position:absolute;inset:34%;display:grid;place-content:center;color:#EAF8F9;pointer-events:none}.yskym b{font:700 2.5rem/1 var(--head)}.yskym small{color:#B5D3DA;margin-top:6px}
 .yskyt{position:absolute;inset-inline:8%;bottom:-14px;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:24px;text-align:start;background:var(--solid);box-shadow:inset 0 0 0 1px var(--edge),0 16px 40px rgba(0,20,28,.4)}.yskyt[hidden]{display:none}.yskyt span{flex:1}.yskyt>span.i{flex:none}.yskyt .art{width:40px;height:40px}.yskyt small{display:block;color:var(--sec)}
+
+/* talk card packs: a row of packs that scrolls sideways; the line under each shows how much of the pack was seen */
+.tpacks{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;gap:6px;overscroll-behavior-x:contain}
+.tpacks::-webkit-scrollbar{display:none}
+.tpacks button{flex:0 0 auto;position:relative;display:flex;align-items:center;gap:7px;padding:0 14px;scroll-snap-align:center;white-space:nowrap}
+.tpacks .tdot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px var(--p)}
+.tpacks em{font-style:normal;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--fg)}
+.tpacks button::after{content:"";position:absolute;inset-inline-start:12px;bottom:4px;height:2px;border-radius:2px;width:calc((100% - 24px) * var(--seen,0));background:var(--m1);opacity:.75;transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){.tpacks button::after{transition:none}}

@@ -1150,17 +1150,25 @@ function exitTeen(){ if(pinSet()){ unlocked=false; showLock(); } else closeTeen(
 
 /* ============ conversation cards ============ */
 function talkGame(g){
-  const sh=gameShell(g); let lv=0, i=0, seenN=0; let order=TALK.map(l=>shuffle(l));
-  const tabs=h('div',{class:'segs',style:'margin-bottom:14px'});
+  /* packs of cards; each pack remembers which cards were seen (PLAY.talkSeen), so new cards come first. No goal, no count of days. */
+  const sh=gameShell(g), C=['g3','g1','g2','g0','g4','g5']; let lv=0, i=0, seenN=0;
+  const seen=PLAY.talkSeen=PLAY.talkSeen||{}, S=n=>seen[n]=seen[n]||[];
+  const deck=n=>{ const s=S(n), all=TALK[n].map((_,k)=>k); return [...shuffle(all.filter(k=>!s.includes(k))),...shuffle(all.filter(k=>s.includes(k)))]; };
+  const order=TALK.map((_,n)=>deck(n));
+  const tabs=h('div',{class:'segs tpacks',role:'group','aria-label':t('talkT')});
   const stage=h('div',{class:'tstage'}); const info=h('p',{class:'sec',style:'text-align:center;font-size:.8rem;margin:10px 0 0'});
   const nextB=h('button',{class:'btn pri full'},t('next'));
-  const show=dir=>{ const L=order[lv]; const q=L[i%L.length]; const card=h('div',{class:'tcard '+['g3','g1','g2'][lv]+(dir?' in':'')},h('small',{},t(['lv1','lv2','lv3'][lv])),h('p',{},tx(q)),ic('chat','',1.6));
+  const show=dir=>{ const L=order[lv], k=L[i%L.length], q=TALK[lv][k], s=S(lv), fresh=!s.includes(k); if(fresh){ s.push(k); savePlay(); }
+    const card=h('div',{class:'tcard '+C[lv%C.length]+(dir?' in':'')},h('small',{},t('lv'+(lv+1))),h('p',{},tx(q)),ic('chat','',1.6));
     let x0=null; card.addEventListener('pointerdown',e=>{x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none';});
     card.addEventListener('pointermove',e=>{ if(x0==null)return; const dx=e.clientX-x0; card.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`; });
     const up=e=>{ if(x0==null)return; const dx=e.clientX-x0; x0=null; card.style.transition=''; if(Math.abs(dx)>80){ card.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`; setTimeout(next,180);} else card.style.transform=''; };
     card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
-    stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+t('swipeHint');
-    tabs.replaceChildren(...[0,1,2].map(n=>h('button',{'aria-pressed':String(lv===n),onclick:()=>{lv=n;i=0;show(1);}},t(['lv1','lv2','lv3'][n])))); };
+    stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+(!fresh&&s.length===L.length?t('seenAll'):t('swipeHint'));
+    tabs.replaceChildren(...TALK.map((_,n)=>{ const left=TALK[n].length-S(n).length;
+      return h('button',{'aria-pressed':String(lv===n),style:'--seen:'+(S(n).length/TALK[n].length).toFixed(3),onclick:()=>{lv=n;i=0;order[n]=deck(n);show(1);}},
+        h('i',{class:'tdot '+C[n%C.length],'aria-hidden':'true'}),h('span',{},t('lv'+(n+1))),left?h('em',{},t('newN',left)):null); }));
+    const cur=tabs.children[lv]; if(cur&&tabs.isConnected) cur.scrollIntoView({inline:'center',block:'nearest'}); };
   const next=()=>{ i++; seenN++; vib(); if(seenN===5){ const gift=closing('talk'); if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); if(gift) sheet(null,chapterGift(gift)); else toast('+25 '+t('points')); } show(1); };
   nextB.onclick=next;
   sh.body.replaceChildren(tabs,stage,info); sh.foot.replaceChildren(nextB); show(0);

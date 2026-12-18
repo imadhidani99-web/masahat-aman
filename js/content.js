@@ -321,7 +321,8 @@ Object.assign(T,{
   switchTeen:['سلّم الهاتف لـ{0}','Passer le téléphone à {0}','Hand the phone to {0}'],
   catTalk:['الحوار','Dialogue','Talk'],
   talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'], talkD:['أسئلة تفتح حديثًا حقيقيًا على مائدة العشاء.','Des questions pour de vraies conversations à table.','Questions that open real talk at dinner.'],
-  lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'],
+  lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'], lv4:['المدرسة','École','School'], lv5:['المستقبل','Avenir','Future'], lv6:['ماذا لو؟','Et si… ?','What if?'],
+  newN:['{0} جديدة','{0} nouvelles','{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
   swipeHint:['اسحب للبطاقة التالية','Glissez pour la carte suivante','Swipe for the next card'], cardN:['بطاقة {0} من {1}','Carte {0} sur {1}','Card {0} of {1}'],
   wrapT:['ملخص {0}','Bilan de {0}','{0} recap'], wrapIntro:['شهرك في مساحة أمان','Votre mois dans Masahat Aman','Your month in Masahat Aman'],
   wrapDays:['سجّلت {0} يومًا','Vous avez noté {0} jours','You logged {0} days'], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
@@ -359,7 +360,25 @@ const TALK=[
   {ar:'متى تشعر أنني أسمعك حقًا؟',fr:'Quand sens-tu que je t’écoute vraiment ?',en:'When do you feel I really listen to you?'},
   {ar:'ما القاعدة في البيت التي تراها غير عادلة؟ لنناقشها بهدوء.',fr:'Quelle règle de la maison trouves-tu injuste ? Parlons-en calmement.',en:'Which house rule feels unfair to you? Let’s discuss it calmly.'},
   {ar:'كيف تحب أن أشجّعك عندما تمرّ بيوم صعب؟',fr:'Comment aimes-tu que je t’encourage les jours difficiles ?',en:'How do you like me to encourage you on hard days?'},
-  {ar:'ما الشيء الذي تتمنى أن نفعله معًا أكثر؟',fr:'Qu’aimerais-tu qu’on fasse plus souvent ensemble ?',en:'What do you wish we did together more often?'}]
+  {ar:'ما الشيء الذي تتمنى أن نفعله معًا أكثر؟',fr:'Qu’aimerais-tu qu’on fasse plus souvent ensemble ?',en:'What do you wish we did together more often?'}],
+ [{ar:'ما المادة التي يمرّ فيها الوقت بسرعة؟',fr:'Quelle matière fait passer le temps vite ?',en:'Which subject makes time fly?'},
+  {ar:'من الأستاذ الذي تحب طريقته في الشرح؟ لماذا؟',fr:'Quel prof explique d’une façon que tu aimes ? Pourquoi ?',en:'Which teacher explains in a way you like? Why?'},
+  {ar:'ما أصعب لحظة في يوم دراسي عادي؟',fr:'Quel est le moment le plus dur d’une journée de cours ordinaire ?',en:'What’s the hardest moment of a normal school day?'},
+  {ar:'قبل امتحان صعب، ما الذي يساعدك أكثر مني؟',fr:'Avant un examen difficile, qu’est-ce qui t’aide le plus de ma part ?',en:'Before a hard exam, what helps you most from me?'},
+  {ar:'ما الشيء الذي تعلّمته هذا الأسبوع وأعجبك؟',fr:'Qu’as-tu appris cette semaine qui t’a plu ?',en:'What did you learn this week that you liked?'},
+  {ar:'هل في القسم شخص يبدو وحيدًا؟ ما الذي قد يساعده؟',fr:'Y a-t-il quelqu’un dans ta classe qui semble seul ? Qu’est-ce qui pourrait l’aider ?',en:'Is there someone in your class who seems alone? What could help them?'}],
+ [{ar:'كيف تتخيّل نفسك بعد عشر سنوات؟',fr:'Comment t’imagines-tu dans dix ans ?',en:'How do you picture yourself in ten years?'},
+  {ar:'ما العمل الذي يبدو لك ممتعًا، حتى لو كان غريبًا؟',fr:'Quel métier te semble passionnant, même s’il est étrange ?',en:'Which job seems exciting to you, even if it’s unusual?'},
+  {ar:'ما الشيء الذي تريد أن تتقنه قبل أن تكبر؟',fr:'Qu’aimerais-tu savoir bien faire avant d’être adulte ?',en:'What would you like to be good at before you grow up?'},
+  {ar:'لو عشت سنة في بلد آخر، أين تذهب؟',fr:'Si tu vivais un an dans un autre pays, où irais-tu ?',en:'If you lived for a year in another country, where would you go?'},
+  {ar:'بأي صفة تحب أن يعرفك الناس؟',fr:'Pour quelle qualité aimerais-tu qu’on te connaisse ?',en:'What quality would you like people to know you for?'},
+  {ar:'ما الذي يخيفك قليلًا في المستقبل، وما الذي يفرحك؟',fr:'Qu’est-ce qui te fait un peu peur dans l’avenir, et qu’est-ce qui te réjouit ?',en:'What scares you a little about the future, and what makes you glad?'}],
+ [{ar:'لو استطعت أن تتكلم مع حيوان واحد، أيّه تختار؟',fr:'Si tu pouvais parler à un seul animal, lequel choisirais-tu ?',en:'If you could talk to one animal, which would you pick?'},
+  {ar:'لو كانت لك قوة خارقة ليوم واحد، ماذا تفعل بها؟',fr:'Si tu avais un super-pouvoir pour un jour, tu en ferais quoi ?',en:'If you had a superpower for one day, what would you do with it?'},
+  {ar:'لو تبادلنا الأدوار يومًا كاملًا، ما أول قرار تأخذه؟',fr:'Si on échangeait nos rôles pour une journée, quelle serait ta première décision ?',en:'If we swapped roles for a whole day, what would your first decision be?'},
+  {ar:'لو صمّمت تطبيقًا يحتاجه كل المراهقين، ماذا يفعل؟',fr:'Si tu créais une appli dont tous les ados ont besoin, que ferait-elle ?',en:'If you designed an app every teen needs, what would it do?'},
+  {ar:'لو كتبنا كتابًا عن عائلتنا، ما عنوانه؟',fr:'Si on écrivait un livre sur notre famille, quel serait son titre ?',en:'If we wrote a book about our family, what would its title be?'},
+  {ar:'لو استطعت أن تعيش في أي زمن، أيّ زمن تختار؟',fr:'Si tu pouvais vivre à n’importe quelle époque, laquelle choisirais-tu ?',en:'If you could live in any time, which would you choose?'}]
 ];
 GAMES.push({id:'talk',cat:'talk',c:'g2',ic:'chat',who:'together',mins:10,wide:true,t:{ar:'بطاقات الحوار',fr:'Cartes de dialogue',en:'Conversation cards'},d:{ar:'أسئلة تفتح حديثًا حقيقيًا على مائدة العشاء.',fr:'Des questions pour de vraies conversations à table.',en:'Questions that open real talk at dinner.'}});
 Object.assign(T,{ spSpace:['مساحة المختص','Espace du spécialiste','Specialist space'] });
