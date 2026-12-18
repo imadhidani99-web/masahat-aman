@@ -977,22 +977,29 @@ function psGame(g){
   paint();
 }
 function boxGame(g){
-  const sh=gameShell(g); let timer=0, rounds=4;
+  /* two rhythms (I15): the square, 4 in, 4 hold, 4 out, 4 hold; or a softer one, 4 in and 6 out. Each phase: word, seconds, orb big, where the trace ends (of 4). */
+  const RHY={box:[['inhale',4,1,1],['hold',4,1,2],['exhale',4,0,3],['hold',4,0,4]],soft:[['inhale',4,1,2],['exhale',6,0,4]]};
+  const sh=gameShell(g); let timer=0, rounds=4, rh=RHY[PLAY.boxR]?PLAY.boxR:'box';
   const stop=()=>clearInterval(timer), c0=sh.api.onClose; sh.api.onClose=()=>{ stop(); c0(); };
   function ready(){
     stop(); const word=h('b',{},''), num=h('span',{},''), lab=h('div',{class:'bl',role:'status'},word), orb=h('i',{class:'borb'});
     const box=h('div',{class:'bx2'},h('span',{class:'btrack','aria-hidden':'true',html:'<svg viewBox="0 0 100 100"><rect class="a" x="3" y="3" width="94" height="94" rx="20"/><rect class="b" pathLength="4" x="3" y="3" width="94" height="94" rx="20"/></svg>'}),orb,num);
-    const seg=h('div',{class:'segs'},...[2,3,4].map(n=>h('button',{'aria-pressed':String(n===rounds),onclick:e=>{ rounds=n; [...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); }},t('bx'+n))));
-    const dots=h('div',{class:'edots'}); word.textContent=t('boxS').split(/[،,]/)[0];
+    const pick=(vals,cur,lab,set)=>{ const row=h('div',{class:'segs'},...vals.map(v=>h('button',{'aria-pressed':String(v===cur()),onclick:e=>{ set(v); [...row.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); }},lab(v)))); return row; };
+    const seg=pick([2,3,4],()=>rounds,n=>t('bx'+n),n=>{rounds=n;});
+    const rseg=pick(['box','soft'],()=>rh,r=>t(r==='box'?'bxSq':'bxSoft'),r=>{rh=r;PLAY.boxR=r;savePlay();word.textContent=intro();});
+    const opts=h('div',{class:'bxopts'},rseg,seg);
+    const intro=()=>rh==='box'?t('boxS').split(/[،,]/)[0]:t('bxSoftL'), dots=h('div',{class:'edots'}); word.textContent=intro();
     const start=h('button',{class:'btn pri full',onclick:()=>{
-      start.disabled=true; seg.replaceWith(dots); dots.replaceChildren(...Array.from({length:rounds},()=>h('i',{}))); const trace=box.querySelector('.b'); let s=0;
-      const tick=()=>{ if(s>=rounds*16){ stop(); endScreen(sh,g,20,ready); return; }
-        const side=Math.floor(s/4)%4; num.textContent=4-s%4;
-        if(s%4===0){ word.textContent=t(['inhale','hold','exhale','hold'][side]); orb.className='borb '+(side===0||side===1?'big':''); if(side===0){ trace.style.transition='none'; trace.style.strokeDashoffset=4; void trace.getBoundingClientRect(); }
-          trace.style.transition='stroke-dashoffset 4s linear'; trace.style.strokeDashoffset=3-side; [...dots.children].forEach((d,j)=>d.classList.toggle('on',j<=Math.floor(s/16))); vib(); }
+      start.disabled=true; opts.replaceWith(dots); dots.replaceChildren(...Array.from({length:rounds},()=>h('i',{}))); const trace=box.querySelector('.b'); let s=0;
+      const P=RHY[rh], per=P.reduce((a,p)=>a+p[1],0);
+      const tick=()=>{ if(s>=rounds*per){ stop(); endScreen(sh,g,20,ready); return; }
+        const r=s%per; let i=0, st=0; while(r>=st+P[i][1]){ st+=P[i][1]; i++; } const [w,len,big,to]=P[i]; num.textContent=len-(r-st);
+        if(r===st){ word.textContent=t(w); orb.className='borb '+(big?'big':''); orb.style.transitionDuration=len+'s';
+          if(i===0){ trace.style.transition='none'; trace.style.strokeDashoffset=4; void trace.getBoundingClientRect(); }
+          trace.style.transition=`stroke-dashoffset ${len}s linear`; trace.style.strokeDashoffset=4-to; [...dots.children].forEach((d,j)=>d.classList.toggle('on',j<=Math.floor(s/per))); vib(); }
         s++; };
       tick(); timer=setInterval(tick,1000); }},t('begin'));
-    sh.body.replaceChildren(h('div',{class:'wstage'},lab,box,seg)); sh.foot.replaceChildren(start);
+    sh.body.replaceChildren(h('div',{class:'wstage'},lab,box,opts)); sh.foot.replaceChildren(start);
   }
   ready();
 }

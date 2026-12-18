@@ -30,6 +30,8 @@
 - فكرة لعبة «عجلة المشاعر»: [feelings-wheel](https://github.com/OliTamrat/feelings-wheel) و[emotion-wheel](https://github.com/the-pudding/emotion-wheel) (رخصة MIT). الفكرة فقط، والكود مكتوب من جديد.
 - فكرة لعبة «كوكبتنا»: [stellar-dots](https://github.com/KhaledHarthi/stellar-dots) (بلا رخصة: أخذنا الفكرة العامة فقط، والكود والرسم من عندنا). صورة المجرة من Fluent Emoji (MIT).
 - فكرة لعبة «خمس حواس»: [calm-toolkit](https://github.com/skodoli/calm-toolkit) (بلا ملف رخصة: الفكرة فقط، والكود من عندنا). صورة الورقة من Fluent Emoji (MIT).
+- فكرة «ذكرى» على رفّ اللحظات (هزّ الهاتف): [gratitude-jar](https://github.com/raghavendrashivam474/gratitude-jar) (بلا رخصة: الفكرة فقط).
+- فكرة الإيقاع الهادئ في «تنفّس المربّع»: [breathe-relaxer](https://github.com/zerosoul/breathe-relaxer) (بلا رخصة: الفكرة فقط).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

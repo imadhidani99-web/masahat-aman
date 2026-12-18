@@ -257,3 +257,4 @@
 .snend{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
 .snend i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sh) 60%);box-shadow:0 0 16px var(--sh);animation:snpop .6s var(--d) cubic-bezier(.2,1.5,.4,1) both}
 @media (prefers-reduced-motion:reduce){.snring::before,.snorb,.sndot.on,.snrip,.snend i{animation:none}.snrip{display:none}}
+.bxopts{display:grid;gap:8px;width:100%}

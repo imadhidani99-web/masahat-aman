@@ -62,7 +62,7 @@ E4 research again, 18 December (run 5, GitHub, ideas only, own code):
 - [ ] I12. A thank-you jar for two: parent and teen each drop a short thanks for the other; the paper notes fall and pile up with simple physics (idea from chitrakulkarni2830/gratitude-jar, no licence: idea only; it uses matter-js, we write a small own version).
 - [ ] I13. Kindness for the week: each picks one small kind act for the other from a short list, the card stays on the home until it is done (idea from monum/wheel-of-kindness, no licence: idea only). No score, no pressure.
 - [ ] I14. Kind words the family writes: a small deck of encouraging lines that each can add to and draw from (idea from Jorres/stress-relief, MIT; idea only).
-- [ ] I15. A softer breathing choice in box breathing: also offer a slower "in 4, out 6" rhythm, the same as the drawing game (idea from zerosoul/breathe-relaxer, no licence: idea only). Plain words, no health claims.
+- [x] I15. A softer breathing choice in box breathing: also offer a slower "in 4, out 6" rhythm, the same as the drawing game (idea from zerosoul/breathe-relaxer, no licence: idea only). Plain words, no health claims.
 
 ## Needs the owner
 
@@ -77,6 +77,8 @@ E4 research again, 18 December (run 5, GitHub, ideas only, own code):
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-18 (run 5), I15: box breathing has a second rhythm. Above the rounds there is now a choice: Square 4·4·4·4 (as before) or Soft 4·6 (in for 4 seconds, out for 6, no holding); the choice is remembered (PLAY.boxR) and the top line says the chosen rhythm. The orb grows and shrinks at the pace of each phase and the line around the square follows it. boxGame in js/app.js now reads a small table of phases, texts bxSq, bxSoft, bxSoftL in js/content.js. Tested in the packed page at 375 px: Soft with 2 rounds timed second by second in Arabic (4 in, 6 out, twice, then the end screen), Square still 4 in then 4 hold then 4 out, the choice kept on Play again; French screen (the long label wrapped, so the buttons got short labels; no Arabic left); no script errors. Not tested: English, light mode, calm mode (there the orb change stays at 4 seconds).
 
 - 2026-12-18 (run 5), E4 + I11: searched GitHub again (gratitude jars, kindness, mood trackers, breathing apps), five new ideas I11 to I15. Built I11: the shelf of good moments has a "A memory" button; it, or shaking the phone three times quickly while the profile is open and nothing else is on top, drops one good moment from any logged day into a sheet: a glowing orb in that day's mood colour falls in, then the date, the words, "What does each of you remember about it?", Open the day, Another one (never the same one twice in a row). On iPhone the first button tap asks for motion access; if refused, the button still works. The hint "or shake the phone" shows only on touch screens. Nothing new is stored. Code drawMemory, askMotion and a devicemotion listener in js/app.js, texts shk* in js/content.js, styles at the end of css/living.css. Tested in the packed page with 250 invented days, Arabic dark at 375 px: button, Another one, and a simulated shake (a calm motion did nothing, three strong ones opened it); screenshot; the long Arabic label made the shelf title wrap, so it became shorter. No overflow, no script errors. Not tested: a real phone shake, iPhone permission, French and English screens, light mode.
 

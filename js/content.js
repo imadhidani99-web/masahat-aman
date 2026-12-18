@@ -743,3 +743,5 @@ Object.assign(T,{
   shkT:['تذكّرا هذه اللحظة','Souvenez-vous de ce moment','Remember this moment'], shkAsk:['ماذا يتذكر كل واحد منكما عنها؟','De quoi chacun se souvient-il ?','What does each of you remember about it?'],
   shkMore:['لحظة أخرى','Un autre','Another one'], shkOpen:['افتح اليوم','Ouvrir le jour','Open the day']
 });
+/* ---------------- box breathing, a second rhythm (I15) ---------------- */
+Object.assign(T,{ bxSq:['مربّع 4·4·4·4','Carré 4·4·4·4','Square 4·4·4·4'], bxSoft:['هادئ 4·6','Doux 4·6','Soft 4·6'], bxSoftL:['شهيق 4 ثوانٍ، زفير 6','Inspire 4 s, expire 6 s','In for 4, out for 6'] });
