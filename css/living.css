@@ -280,3 +280,17 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 .tkept{margin-top:22px}.tkept h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 10px}
 .tnote.lnk{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m1) 50%,transparent)}
 @media (prefers-reduced-motion:reduce){.lnote.wait .lnenv,.tletter,.tletter .tlenv .art,.tletter.open{animation:none}}
+
+/* shake for a memory: a button beside the shelf title, and a card where one good moment falls in */
+.shelfh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 16px 8px}.shelfh .secttl{margin:0}
+.shkb{flex:none;gap:6px}
+.shkh{margin:-4px 16px 4px;font-size:.78rem;color:var(--sec)}
+.mdraw{display:grid;justify-items:center;text-align:center;gap:6px;padding:6px 0 4px}
+.mdorb{width:96px;height:96px;border-radius:50%;margin-bottom:6px;
+  background:radial-gradient(circle at 32% 28%,#fff 0,color-mix(in srgb,var(--nc,var(--m1)) 65%,#fff) 16%,var(--nc,var(--m1)) 55%,color-mix(in srgb,var(--nc,var(--m1)) 45%,#000) 100%);
+  box-shadow:0 0 50px color-mix(in srgb,var(--nc,var(--m1)) 60%,transparent);animation:mdfall .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes mdfall{0%{transform:translateY(-120px) scale(.5);opacity:0}60%{opacity:1}}
+.mdraw small{color:var(--sec);font-weight:600}
+.mdtxt{margin:0;font:700 1.35rem/1.45 var(--head);color:var(--fg);overflow-wrap:anywhere;animation:wpop .6s .35s cubic-bezier(.2,1.3,.4,1) both}
+.mdb{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.mdorb,.mdtxt{animation:none}}

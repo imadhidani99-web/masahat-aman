@@ -737,3 +737,9 @@ Object.assign(T,{
   lnPriv:['{0} يعرف فقط أنك وجدتها، لا ما اخترت.','{0} saura seulement que tu l’as trouvé, pas ton choix.','{0} will only know you found it, not what you chose.'],
   lnKept:['رسائل احتفظتَ بها','Mots gardés','Notes you kept'], lnFrom:['من {0}','De {0}','From {0}']
 });
+/* ---------------- shake for a memory (I11): one good moment at random, from the shelf ---------------- */
+Object.assign(T,{
+  shkB:['ذكرى','Un souvenir','A memory'], shkHint:['أو هُزّا الهاتف لتسقط لحظة جميلة.','Ou secouez le téléphone pour en faire tomber un.','Or shake the phone and one falls out.'],
+  shkT:['تذكّرا هذه اللحظة','Souvenez-vous de ce moment','Remember this moment'], shkAsk:['ماذا يتذكر كل واحد منكما عنها؟','De quoi chacun se souvient-il ?','What does each of you remember about it?'],
+  shkMore:['لحظة أخرى','Un autre','Another one'], shkOpen:['افتح اليوم','Ouvrir le jour','Open the day']
+});

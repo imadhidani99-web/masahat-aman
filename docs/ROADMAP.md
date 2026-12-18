@@ -57,6 +57,13 @@ E4 research again, 18 December (run 4, GitHub, ideas only, own code):
 - [x] I9. 5-4-3-2-1 senses: a short calming game that walks through five things you see, four you hear, and so on, with the orb (idea from skodoli/calm-toolkit, no licence file: idea only). Plain words, no health claims.
 - [x] I10. A note for later: the parent writes a short kind note that the teen finds the next time they open the teen space (stays on this phone, the teen can keep or let it go).
 
+E4 research again, 18 December (run 5, GitHub, ideas only, own code):
+- [x] I11. Shake for a memory: on the shelf of good moments, shake the phone (or tap a button) and one good moment from the past falls out as a glowing card, to remember it together (idea from raghavendrashivam474/gratitude-jar, no licence: idea only).
+- [ ] I12. A thank-you jar for two: parent and teen each drop a short thanks for the other; the paper notes fall and pile up with simple physics (idea from chitrakulkarni2830/gratitude-jar, no licence: idea only; it uses matter-js, we write a small own version).
+- [ ] I13. Kindness for the week: each picks one small kind act for the other from a short list, the card stays on the home until it is done (idea from monum/wheel-of-kindness, no licence: idea only). No score, no pressure.
+- [ ] I14. Kind words the family writes: a small deck of encouraging lines that each can add to and draw from (idea from Jorres/stress-relief, MIT; idea only).
+- [ ] I15. A softer breathing choice in box breathing: also offer a slower "in 4, out 6" rhythm, the same as the drawing game (idea from zerosoul/breathe-relaxer, no licence: idea only). Plain words, no health claims.
+
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
@@ -70,6 +77,8 @@ E4 research again, 18 December (run 4, GitHub, ideas only, own code):
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-18 (run 5), E4 + I11: searched GitHub again (gratitude jars, kindness, mood trackers, breathing apps), five new ideas I11 to I15. Built I11: the shelf of good moments has a "A memory" button; it, or shaking the phone three times quickly while the profile is open and nothing else is on top, drops one good moment from any logged day into a sheet: a glowing orb in that day's mood colour falls in, then the date, the words, "What does each of you remember about it?", Open the day, Another one (never the same one twice in a row). On iPhone the first button tap asks for motion access; if refused, the button still works. The hint "or shake the phone" shows only on touch screens. Nothing new is stored. Code drawMemory, askMotion and a devicemotion listener in js/app.js, texts shk* in js/content.js, styles at the end of css/living.css. Tested in the packed page with 250 invented days, Arabic dark at 375 px: button, Another one, and a simulated shake (a calm motion did nothing, three strong ones opened it); screenshot; the long Arabic label made the shelf title wrap, so it became shorter. No overflow, no script errors. Not tested: a real phone shake, iPhone permission, French and English screens, light mode.
 
 - 2026-12-18 (run 5), I10: a note for later. The parent's home has a new card "A note for later" (letterPost in js/app.js): write a short note (280 letters, three kind ready phrases), then the card shows it is waiting and can take it back. The next time the teen space opens, an envelope sits at the top (letterCard in openTeen): Open it, then Keep it (it goes to My notes under "Notes you kept", with delete) or Let it go (the text is deleted). The parent only sees "found your note", never the choice. Stored in TEEN.letter and TEEN.kept; not in the backup file, and a backup import keeps this phone's ones. Texts ln* and LETTER_IDEAS in js/content.js (French made gender-neutral), styles at the end of css/living.css. Tested in the packed page: Arabic dark at 375 px (leave a note with a ready phrase, envelope opened with a real tap, Keep, kept list, parent card says found, storage checked) and English light at 1280 px (own note, Let it go, nothing kept, parent card says found); a wrapping Keep button was fixed; no overflow, no script errors. Not tested: French screens, Take back by hand, a backup export and import with these fields.
 

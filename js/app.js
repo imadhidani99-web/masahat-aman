@@ -635,10 +635,31 @@ let pTab='grid';
 function shelf(L){
   const items=[]; for(const k of L){ for(const g of S.days[k].good.filter(Boolean)){ if(items.length<10) items.push([k,g]); } if(items.length>=10) break; }
   if(!items.length) return null;
-  return h('section',{class:'shelf','aria-label':t('shelfT')},h('h3',{class:'secttl'},t('shelfT')),
+  const shake=('DeviceMotionEvent' in window)&&matchMedia('(pointer: coarse)').matches;
+  return h('section',{class:'shelf','aria-label':t('shelfT')},h('div',{class:'shelfh'},h('h3',{class:'secttl'},t('shelfT')),
+      h('button',{class:'btn sm shkb',onclick:()=>{ askMotion(); drawMemory(); }},ic('sparkle'),t('shkB'))),
+    shake?h('p',{class:'shkh'},t('shkHint')):null,
     h('div',{class:'orbs'},...items.map(([k,g],i)=>h('button',{class:'morb press n-'+(MOOD_KEY[S.days[k].mood]||'none'),style:'--i:'+i,onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})+': '+g},
       h('i',{'aria-hidden':'true'}),h('span',{},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
 }
+/** Shake for a memory (I11): one good moment from any logged day falls out of the shelf. Shaking the phone on the profile does the same. */
+let lastMemory='';
+function drawMemory(){
+  const all=[]; for(const k of logged()) for(const g of S.days[k].good.filter(Boolean)) all.push([k,g]);
+  if(!all.length||stack.length||teenOpen) return; let pickd=all[Math.floor(Math.random()*all.length)];
+  if(all.length>1) while(pickd[0]+pickd[1]===lastMemory) pickd=all[Math.floor(Math.random()*all.length)];
+  const [k,g]=pickd; lastMemory=k+g; vib(); let api;
+  api=sheet(t('shkT'),h('div',{class:'mdraw n-'+(MOOD_KEY[S.days[k].mood]||'none')},h('i',{class:'mdorb','aria-hidden':'true'}),
+    h('small',{},rel(k)),h('p',{class:'mdtxt'},g),h('p',{class:'sec'},t('shkAsk')),
+    h('div',{class:'mdb'},h('button',{class:'btn',onclick:()=>{ api.close(); openDay(k); }},t('shkOpen')),h('button',{class:'btn pri',onclick:()=>{ api.close(); setTimeout(drawMemory,360); }},ic('sparkle'),t('shkMore')))));
+}
+/** iPhones ask once before they share motion; other phones send it at once. */
+let motionAsked=false;
+function askMotion(){ if(motionAsked) return; motionAsked=true; try{ const D=window.DeviceMotionEvent; if(D&&typeof D.requestPermission==='function') D.requestPermission().catch(()=>{}); }catch(e){} }
+{ let hits=[], quiet=0;
+  addEventListener('devicemotion',e=>{ if(view!=='profile'||stack.length||teenOpen) return; const a=e.accelerationIncludingGravity||e.acceleration; if(!a) return;
+    const f=Math.hypot(a.x||0,a.y||0,a.z||0), now=e.timeStamp; if(f<22||now<quiet) return; hits=hits.filter(x=>now-x<700); hits.push(now);
+    if(hits.length>=3){ hits=[]; quiet=now+1500; drawMemory(); } }); }
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
