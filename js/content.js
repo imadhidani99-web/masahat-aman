@@ -957,4 +957,24 @@ Object.assign(T,{
   miRead:['قرأتم {0} من {1}','Lus : {0} sur {1}','Read: {0} of {1}'],
   miEnd:['الوجه يتكلم قبل الكلمات. وإذا لم تفهمه، اسأل بلطف.','Le visage parle avant les mots. Si vous ne comprenez pas, demandez doucement.','Faces speak before words. If you are not sure, ask gently.'],
   miTip:['هذا الأسبوع، قل ما تراه: «تبدو متعبًا، هل أنا محق؟»','Cette semaine, dites ce que vous voyez : « Tu as l’air fatigué, c’est ça ? »','This week, say what you see: “You look tired, am I right?”']
+});/* ---------------- two truths and a wish (I25): say three things about your week, two true and one wish; the other finds the wish. Own idea. ---------------- */
+GAMES.push(
+ {id:'wish',cat:'talk',c:'g1',ic:'star',who:'together',mins:5,t:{ar:'حقيقتان وأمنية',fr:'Deux vérités et un vœu',en:'Two truths and a wish'},d:{ar:'قل ثلاثة أشياء عن أسبوعك: اثنان حقيقيان وواحد أمنية. هل يعرف الآخر الأمنية؟',fr:'Dites trois choses sur votre semaine : deux vraies et un vœu. L’autre trouve-t-il le vœu ?',en:'Say three things about your week: two true, one a wish. Can the other find the wish?'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('wish'); PATH.push('wish');
+Object.assign(T,{
+  wsSecret:['{0}، اختر سرًا: أي رقم سيكون أمنيتك؟','{0}, choisissez en secret : quel numéro sera votre vœu ?','{0}, choose in secret: which number will be your wish?'],
+  wsLook:['{0}، لا تنظر الآن.','{0}, ne regardez pas.','{0}, don’t look now.'],
+  wsIdea:['مثلًا: «نمت جيدًا»، «ساعدت صديقًا»، «سافرت إلى البحر» (أمنية).','Par exemple : « J’ai bien dormi », « J’ai aidé un ami », « Je suis allé·e à la mer » (vœu).','For example: “I slept well”, “I helped a friend”, “I went to the sea” (wish).'],
+  wsSay:['{0}، قل الأشياء الثلاثة بصوت عالٍ، بالترتيب.','{0}, dites les trois choses à voix haute, dans l’ordre.','{0}, say the three things out loud, in order.'],
+  wsSaid:['قلتها كلها','J’ai tout dit','I said all three'],
+  wsPick:['{0}، أيها الأمنية؟','{0}, lequel est le vœu ?','{0}, which one is the wish?'],
+  wsN:['الشيء {0}','Chose {0}','Thing {0}'],
+  wsYes:['وجدت الأمنية!','Vous avez trouvé le vœu !','You found the wish!'],
+  wsNo:['لا، الأمنية كانت الرقم {0}.','Non, le vœu était le numéro {0}.','No, the wish was number {0}.'],
+  wsTalk:['تكلما: كيف نقرّب هذه الأمنية قليلًا هذا الشهر؟','Parlez-en : comment rapprocher un peu ce vœu ce mois-ci ?','Talk: how could we bring this wish a little closer this month?'],
+  wsSwap:['الآن دور {0}','Au tour de {0}','Now it is {0}’s turn'],
+  wsFound:['أمنيات وجدتموها: {0} من {1}','Vœux trouvés : {0} sur {1}','Wishes found: {0} of {1}'],
+  wsEnd:['الأمنيات تقول لنا ماذا يهم الآخر. اسمعها جيدًا.','Les vœux nous disent ce qui compte pour l’autre. Écoutez-les bien.','Wishes tell us what matters to the other. Listen to them well.'],
+  wsTip:['اكتبا أمنية واحدة على ورقة وعلّقاها في المطبخ.','Écrivez un vœu sur un papier et accrochez-le dans la cuisine.','Write one wish on paper and put it up in the kitchen.']
 });

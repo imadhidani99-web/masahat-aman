@@ -718,5 +718,45 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime };
+  /* ============ two truths and a wish: the teller hides a wish among three things, the other finds it ============ */
+  function wish(K, g) {
+    const { h, t } = K, sh = K.shell(g), ROUNDS = 4; let r, found;
+    const roleOf = n => n % 2 ? 'teen' : 'parent';
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { r = 0; found = 0; secret(); };
+    const orbs = (cls, on) => h('div', { class: 'wsorbs ' + (cls || '') }, ...[0, 1, 2].map(i => { const b = h('button', { class: 'wsorb press', style: `--d:${i * .5}s`, 'aria-label': t('wsN', i + 1), onclick: () => on && on(i, b) }, h('b', {}, String(i + 1))); b._i = i; return b; }));
+    function secret() {
+      const tl = roleOf(r), gs = other(tl); let pick = -1;
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => say(pick) }, t('next'));
+      const row = orbs('', (i, b) => { pick = i; row.querySelectorAll('.wsorb').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); x.classList.toggle('wished', x === b); }); go.disabled = false; K.vib(); });
+      row.querySelectorAll('.wsorb').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      sh.body.replaceChildren(h('div', { class: 'wstage wsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS)), h('div', { class: 'whos' }, face(tl), h('p', {}, t('wsSecret', K.name(tl))))),
+        h('p', { class: 'wslook' }, t('wsLook', K.name(gs))), row, h('p', { class: 'sec' }, t('wsIdea'))));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function say(w) {
+      const tl = roleOf(r);
+      sh.body.replaceChildren(h('div', { class: 'wstage wsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS))), face(tl), h('p', { class: 'bigq' }, t('wsSay', K.name(tl))), orbs('wssay')));
+      sh.body.querySelectorAll('.wsorb').forEach(b => { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); });
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => guess(w) }, t('wsSaid'))); sh.body.scrollTop = 0;
+    }
+    function guess(w) {
+      const tl = roleOf(r), gs = other(tl), msg = h('p', { class: 'bigq', role: 'status' }), talk = h('p', { class: 'sec' });
+      const next = h('button', { class: 'btn pri full', disabled: true, onclick: () => { r++; r < ROUNDS ? secret() : finish(); } }, r === ROUNDS - 1 ? t('done') : t('wsSwap', K.name(gs)));
+      const row = orbs('', (i, b) => {
+        row.querySelectorAll('.wsorb').forEach(x => { x.disabled = true; if (x._i === w) { x.classList.add('wish'); x.replaceChildren(h('img', { alt: '', src: 'img/3d/wish.png' }), h('b', {}, String(w + 1))); } else x.classList.add('truth'); });
+        if (i === w) { found++; K.vib(); msg.textContent = t('wsYes'); } else { b.classList.add('soft'); msg.textContent = t('wsNo', w + 1); }
+        talk.textContent = t('wsTalk'); next.disabled = false;
+      });
+      sh.body.replaceChildren(h('div', { class: 'wstage wsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS)), h('div', { class: 'whos' }, face(gs), h('p', {}, t('wsPick', K.name(gs))))), row, msg, talk));
+      sh.foot.replaceChildren(next); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'wsorbs wsend', 'aria-hidden': 'true' }, ...Array.from({ length: ROUNDS }, (_, i) => h('i', { class: 'wsorb' + (i < found ? ' wish' : ''), style: `--d:${i * .15}s` }, i < found ? h('img', { alt: '', src: 'img/3d/wish.png' }) : ''))),
+        h('p', { class: 'sec' }, t('wsFound', found, ROUNDS)), h('p', { class: 'bigq' }, t('wsEnd')), h('p', { class: 'sec' }, t('wsTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish };
 })();

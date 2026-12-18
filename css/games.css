@@ -391,3 +391,22 @@
 .miopt.soft{opacity:.8;box-shadow:inset 0 0 0 2px var(--sec)}
 .miafter .whos{margin-top:4px}
 @media (prefers-reduced-motion:reduce){.micard,.micard .miart img,.miring .mimask img,.miopt{animation:none}.miopt{transition:none}}
+/* two truths and a wish: three numbered orbs; the wish becomes a shooting star, the truths go quiet */
+.wsstage{text-align:center}.wsstage>img{width:96px;height:96px;margin:10px auto 4px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--pc),0 0 30px color-mix(in srgb,var(--pc) 45%,transparent)}
+.wslook{display:inline-block;margin:12px 0 0;padding:6px 14px;border-radius:99px;background:var(--chip);color:var(--sec);font-weight:600}
+.wsorbs{display:flex;justify-content:center;gap:clamp(12px,5vw,26px);margin:22px 0 14px}
+.wsorb{position:relative;display:grid;place-items:center;width:84px;height:84px;padding:0;border:0;border-radius:50%;font:700 1.6rem var(--head);color:var(--fg);cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,#fff 55%,var(--m1)) 0 5%,color-mix(in srgb,var(--m1) 38%,var(--elev)) 32%,var(--elev) 82%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m1) 55%,transparent),inset 0 -10px 22px color-mix(in srgb,var(--m1) 20%,transparent),0 10px 28px color-mix(in srgb,var(--m1) 22%,transparent);transition:transform .3s,box-shadow .3s,opacity .3s}
+.wsorb[aria-pressed="true"],.wsorb.wished{transform:scale(1.1);box-shadow:inset 0 0 0 2.5px var(--m1),0 0 34px color-mix(in srgb,var(--m1) 60%,transparent)}
+.wssay .wsorb{cursor:default;animation:wsglow 1.5s var(--d) ease-in-out infinite alternate}
+@keyframes wsglow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.06);box-shadow:inset 0 0 0 2px var(--m1),0 0 30px color-mix(in srgb,var(--m1) 55%,transparent)}}
+.wsorb.truth{opacity:.5;transform:scale(.9)}.wsorb.soft{box-shadow:inset 0 0 0 2px var(--sec)}
+.wsorb:disabled{cursor:default}
+.wsorb.wish{opacity:1;transform:scale(1.15);background:radial-gradient(circle,color-mix(in srgb,#FFD36B 45%,var(--elev)),var(--elev) 75%);box-shadow:inset 0 0 0 2.5px #FFD36B,0 0 44px color-mix(in srgb,#FFD36B 60%,transparent);animation:wsfall .7s cubic-bezier(.2,1.3,.4,1) both}
+.wsorb.wish img{position:absolute;width:70%;height:auto;inset-block-start:6%;inset-inline-start:15%}
+.wsorb.wish b{position:absolute;bottom:4px;font-size:.9rem;color:var(--fg)}
+@keyframes wsfall{from{transform:translate(30px,-40px) scale(.6) rotate(-20deg);opacity:0}}
+.wsend{gap:10px}.wsend .wsorb{width:56px;height:56px;cursor:default;animation:tjin .5s var(--d) both}.wsend .wsorb:not(.wish){opacity:.6}
+.wsend .wsorb.wish img{inset:15%;width:70%}
+@media (max-width:360px){.wsorb{width:72px;height:72px}}
+@media (prefers-reduced-motion:reduce){.wssay .wsorb,.wsorb.wish,.wsend .wsorb{animation:none}.wsorb{transition:none}}
