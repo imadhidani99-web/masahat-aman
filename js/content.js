@@ -905,3 +905,8 @@ Object.assign(T,{
   mtFunPh:['ماذا ستفعلون؟','Qu’allez-vous faire ?','What will you do?'], mtFunL:['للمتعة','Pour s’amuser','For fun'],
   mtSave:['احفظوا الخطة','Enregistrer le plan','Save the plan'], mtBack:['رجوع','Retour','Back']
 });
+/* ---------------- the teen's mood garden (I18): one flower for each check-in this month. Idea from Mood-Garden, own code. ---------------- */
+Object.assign(T,{
+  tgT:['حديقتك هذا الشهر','Ton jardin ce mois-ci','Your garden this month'], tgN:['{0} زهرة','{0} fleurs','{0} flowers'],
+  tgS:['كل مرة تشارك فيها مزاجك تنبت زهرة بلونه. لا بأس بالأيام الفارغة.','Chaque fois que tu partages ton humeur, une fleur pousse de sa couleur. Les jours vides, ce n’est pas grave.','Each time you share your mood, a flower grows in its colour. Empty days are fine.']
+});

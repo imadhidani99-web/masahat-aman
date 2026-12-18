@@ -36,6 +36,7 @@
 - فكرة «كلمات طيبة»: [stress-relief](https://github.com/Jorres/stress-relief) (رخصة MIT). الفكرة فقط، والكود والجمل من عندنا. صورة القلب اللامع من Fluent Emoji (MIT).
 - فكرة لعبة «هل سمعتني؟»: [Active_Listening_Game](https://github.com/Gregmnow/Active_Listening_Game) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة الأذن من Fluent Emoji (MIT).
 - فكرة «اجتماع العائلة»: [family](https://github.com/atehsena/family) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
+- فكرة «حديقة المزاج» في مساحة الابن: [Mood-Garden](https://github.com/colmwoods/Mood-Garden) (بلا رخصة: الفكرة فقط، والكود والرسم من عندنا).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

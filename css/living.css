@@ -338,3 +338,18 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 .mtideas{margin-top:10px;display:grid;gap:8px}
 .mtfoot{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.mtorb i{animation:none}}
+
+/* the teen's mood garden: small flowers in mood colours that sway a little */
+.tgarden{margin-top:16px;padding:14px 14px 10px;border-radius:22px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--m1) 12%,transparent)),var(--chip);box-shadow:inset 0 0 0 1px var(--edge)}
+.tgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tgh small{color:var(--sec)}
+.gbed{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 0;min-height:70px;margin-top:6px}
+.gplant{display:block;width:29px;height:62px;padding:0 1px 3px;border-bottom:2px solid color-mix(in srgb,#5CC98A 45%,transparent)}
+.gplant svg{transform-origin:50% 100%;animation:gsway 5s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+.gplant svg{display:block;width:100%;height:100%;overflow:visible}
+.gstem{fill:none;stroke:#5CC98A;stroke-width:1.8;stroke-linecap:round}.gleaf{fill:#5CC98A;opacity:.85}
+.gflower{filter:drop-shadow(0 0 4px var(--c))}.gheart{fill:#FFF3C4}
+.gplant:last-child .gflower{animation:gbloom .9s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes gsway{50%{transform:rotate(3deg)}}
+@keyframes gbloom{from{transform:scale(.2);opacity:0}}
+.tgarden .note{margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.gplant svg,.gplant:last-child .gflower{animation:none}}
