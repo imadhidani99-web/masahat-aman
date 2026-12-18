@@ -1024,5 +1024,27 @@ Object.assign(T,{
   stSave:['احفظ النجمة','Garder l’étoile','Keep the star'],
   stSaw:['{0} رأى هذا عند {1}:','{0} l’a vu chez {1} :','{0} saw this in {1}:'],
   stTap:['المس نجمة لترى مثالها.','Touchez une étoile pour voir son exemple.','Tap a star to see its example.'],
-  stNone:['لا نجوم بعد. ابدآ بقوة صغيرة رأيتماها اليوم.','Pas encore d’étoiles. Commencez par une petite force vue aujourd’hui.','No stars yet. Start with a small strength you saw today.']
+  stNone:['لا نجوم بعد. ابدآ بقوة صغيرة رأيتماها اليوم.','Pas encore d’étoiles. Commencez par une petite force vue aujourd’hui.','No stars yet. Start with a small strength you saw today.'],
+  stDel:['احذف هذا المثال','Effacer cet exemple','Delete this example'],
+  stDelQ:['متأكد؟ المس مرة أخرى','Sûr ? Touchez encore','Sure? Tap again']
+});
+/* ---------------- our year, a timeline (I24): milestones from what is already saved. Idea from family-timeline projects (no licence: idea only), own code. ---------------- */
+Object.assign(T,{
+  tlT:['سنتنا خطوة بخطوة','Notre année, pas à pas','Our year, step by step'],
+  tlS:['{0} محطة في طريقكما منذ {1}.','{0} étapes sur votre chemin depuis {1}.','{0} moments on your way since {1}.'],
+  tlOpenB:['افتح الخط الزمني','Ouvrir la frise','Open the timeline'],
+  tlHow:['كل محطة مأخوذة مما حفظتماه. المس يومًا لتفتحه.','Chaque étape vient de ce que vous avez gardé. Touchez un jour pour l’ouvrir.','Each moment comes from what you saved. Tap a day to open it.'],
+  tlNote:['دفتر المراهق الخاص لا يظهر هنا أبدًا.','Le carnet privé de l’ado n’apparaît jamais ici.','The teen’s private notebook never shows here.'],
+  tlFirst:['أول يوم في دفترنا','Notre premier jour dans le journal','Our first day in the journal'],
+  tlDays:['اليوم رقم {0} في دفترنا','Le {0}e jour dans notre journal','Day {0} in our journal'],
+  tlCh:['أنهينا الفصل {0}: {1}','Chapitre {0} terminé : {1}','Chapter {0} finished: {1}'],
+  tlCons:['سمّينا كوكبة: {0}','Nous avons nommé une constellation : {0}','We named a constellation: {0}'],
+  tlMeet:['جلسة عائلية','Réunion de famille','Family meeting'],
+  tlFun:['خطة للمتعة: {0}','Un plan pour s’amuser : {0}','A plan for fun: {0}'],
+  tlThanks:['كلمات شكر في الجرة ذلك الشهر: {0}','Mercis dans le bocal ce mois-là : {0}','Thank-you notes in the jar that month: {0}'],
+  tlSeal:['ختمنا رسالتين عبر الزمن','Nous avons scellé deux lettres','We sealed two letters in time'],
+  tlOpen:['فتحنا رسالتينا معًا','Nous avons ouvert nos lettres ensemble','We opened our letters together'],
+  tlUntil:['تُفتح يوم {0}','À ouvrir le {0}','To open on {0}'],
+  tlSt:['أول مرة رأينا {0}','La première fois que nous avons vu : {0}','The first time we saw: {0}'],
+  tlDay:['افتح اليوم','Ouvrir le jour','Open the day']
 });

@@ -21,7 +21,11 @@ function fill(o){
 let S=fill(lsGet(KEY,null));
 const save=()=>{ if(!lsSet(KEY,S)) toast('⚠'); };
 let PLAY=Object.assign({points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]},lsGet(PLAYK,{}));
-const savePlay=()=>lsSet(PLAYK,PLAY);
+/** Our year (I24): the day each chapter was finished, in PLAY.chd {sky: day}. Chapters finished before this was added get 0 (no date, not on the timeline). */
+function stampCh(){ if(typeof CHAPTERS==='undefined') return; const first=!PLAY.chd||typeof PLAY.chd!=='object'; if(first) PLAY.chd={};
+  for(const c of CHAPTERS) if(!(c.sky in PLAY.chd)&&c.games.every(id=>PLAY.done&&PLAY.done[id])) PLAY.chd[c.sky]=first?0:todayKey(); }
+if(!PLAY.chd) stampCh();
+const savePlay=()=>{ stampCh(); return lsSet(PLAYK,PLAY); };
 const rawPick=(k,ok,d)=>{const r=(lsRaw(k)||'').replace(/"/g,'');return ok.includes(r)?r:d;};
 const lsSetRaw=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 let LANG=rawPick(LANGK,['ar','fr','en'],'ar');
@@ -770,7 +774,8 @@ function strengthsCard(){
   const stars=STRENGTHS.map((S,i)=>{ const c=n(i), last=[...A].reverse().find(x=>x.s===i);
     return h('button',{class:'ststar press'+(c?' on':''),style:`--x:${ST_POS[i][0]}%;--y:${ST_POS[i][1]}%;--sc:${S.c};--z:${Math.min(1+c*.18,1.9)};--i:${i}`,'aria-label':tx(S.t)+(c?' ×'+c:''),
       onclick:()=>{ vib(); if(!last){ say.textContent=tx(S.t)+' — '+t('stNone'); return; } const by=last.r==='teen'?tName():pName(), to=last.r==='teen'?pName():tName();
-        say.replaceChildren(h('small',{},t('stSaw',by,to)),h('b',{},h('i',{class:'stdot',style:'--sc:'+S.c,'aria-hidden':'true'}),tx(S.t)+': '),last.x); }},
+        let arm=false; const del=h('button',{class:'link stdel',onclick:()=>{ if(!arm){ arm=true; del.textContent=t('stDelQ'); return; } PLAY.strengths=(PLAY.strengths||[]).filter(x=>x!==last); savePlay(); render('profile'); }},t('stDel'));
+        say.replaceChildren(h('small',{},t('stSaw',by,to)),h('b',{},h('i',{class:'stdot',style:'--sc:'+S.c,'aria-hidden':'true'}),tx(S.t)+': '),last.x,del); }},
       h('i',{'aria-hidden':'true'}),h('span',{},tx(S.t))); });
   box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('stT')),h('p',{},t('stS')))),h('div',{class:'stsky'},svg,...stars),say,
     h('button',{class:'btn',onclick:addStrength},ic('plus'),t('stAdd')));
@@ -789,6 +794,42 @@ function addStrength(){
   paint(); body.append(h('p',{class:'kwh'},t('stWho')),seg,q,chips,h('p',{class:'kwh'},t('stEx')),ta,go);
   api=sheet(t('stAdd'),body);
 }
+/** Our year, a timeline (I24): milestones taken only from what is already saved. Nothing new is stored but the chapter days (PLAY.chd).
+    The teen's own space (check-ins, notes, wins) is not read. Each item: {d: day, k: a day to open, c: colour class, ic: icon, t: title, x: more}. */
+const isKey=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k);
+function yearMoments(){
+  const M=[], add=o=>{ if(isKey(o.d)) M.push(o); }, mood=k=>'n-'+(MOOD_KEY[S.days[k].mood]||'none'), L=logged().slice().reverse();
+  if(L.length) add({d:L[0],k:L[0],c:mood(L[0]),ic:'sparkle',t:t('tlFirst'),x:S.days[L[0]].situation||''});
+  for(const n of [10,30,50,100,200,300,365,500]) if(L.length>=n) add({d:L[n-1],k:L[n-1],c:mood(L[n-1]),ic:'cal',t:t('tlDays',n)});
+  for(const [sk,d] of Object.entries(PLAY.chd||{})){ const i=CHAPTERS.findIndex(c=>c.sky===sk); if(i>=0&&d) add({d,c:'sk-'+sk+' tlsky',ic:'trophy',t:t('tlCh',i+1,tx(CHAPTERS[i].t)),x:t('chWon',tx(CHAPTERS[i].n))}); }
+  for(const c of PLAY.cons||[]) add({d:c.d,c:'tl-cons',ic:'star',t:t('tlCons',String(c.n||'').slice(0,40))});
+  for(const m of PLAY.meets||[]) add({d:m.d,c:'tl-meet',ic:'chat',t:t('tlMeet'),x:m.fun?t('tlFun',m.fun):''});
+  const th={}; for(const n of PLAY.thanks||[]) if(isKey(n.d)){ const mo=n.d.slice(0,7); th[mo]=th[mo]||{n:0,d:n.d}; th[mo].n++; if(n.d>th[mo].d) th[mo].d=n.d; }
+  for(const v of Object.values(th)) add({d:v.d,c:'tl-thanks',ic:'heart',t:t('tlThanks',v.n)});
+  for(const c of PLAY.caps||[]){ add({d:c.made,c:'tl-cap',ic:'edit',t:t('tlSeal')}); add({d:c.open,c:'tl-cap',ic:'sparkle',t:t('tlOpen')}); }
+  if(PLAY.cap) add({d:PLAY.cap.made,c:'tl-cap',ic:'edit',t:t('tlSeal'),x:t('tlUntil',fmt(PLAY.cap.open,{day:'numeric',month:'long',year:'numeric'}))});
+  const seen=new Set(); for(const s of PLAY.strengths||[]){ if(seen.has(s.s)||!STRENGTHS[s.s]) continue; seen.add(s.s); add({d:s.d,c:'tl-st',sc:STRENGTHS[s.s].c,ic:'star',t:t('tlSt',tx(STRENGTHS[s.s].t))}); }
+  return M.filter(m=>m.d<=todayKey()).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+}
+function timelineCard(){
+  const M=yearMoments(); if(!M.length) return null; const last=M.slice(-9);
+  return h('section',{class:'clay tline'},h('div',{class:'ch'},h('div',{},h('h2',{},t('tlT')),h('p',{},t('tlS',M.length,fmt(M[0].d,{month:'long',year:'numeric'}))))),
+    h('div',{class:'tlmini','aria-hidden':'true'},h('i',{class:'tlbeam'}),...last.map((m,i)=>h('span',{class:'tldot '+m.c,style:'--i:'+i+(m.sc?';--sc:'+m.sc:'')}))),
+    h('button',{class:'btn',onclick:openTimeline},ic('sparkle'),t('tlOpenB')));
+}
+function openTimeline(){
+  const M=yearMoments().reverse(), groups=[]; let api;
+  for(const m of M){ const mo=m.d.slice(0,7); if(!groups.length||groups[groups.length-1].mo!==mo) groups.push({mo,items:[]}); groups[groups.length-1].items.push(m); }
+  let n=0; const item=m=>{ const i=n++, st='--i:'+Math.min(i,14)+(m.sc?';--sc:'+m.sc:''), head=[h('span',{class:'tlnode','aria-hidden':'true'},ic(m.ic)),h('span',{class:'tltx'},h('small',{},fmt(m.d,{day:'numeric',month:'long'})),h('b',{},m.t))];
+    if(m.k) return h('li',{class:'tlitem '+m.c,style:st},h('button',{class:'tlbtn press',onclick:()=>openDay(m.k)},...head,m.x?h('span',{class:'tlx'},m.x):null,h('span',{class:'tlgo'},t('tlDay'))));
+    if(!m.x) return h('li',{class:'tlitem '+m.c,style:st},h('div',{class:'tlbtn'},...head));
+    const more=h('span',{class:'tlx',hidden:true},m.x);
+    return h('li',{class:'tlitem '+m.c,style:st},h('button',{class:'tlbtn press','aria-expanded':'false',onclick:e=>{ const o=more.hidden; more.hidden=!o; e.currentTarget.setAttribute('aria-expanded',String(o)); }},...head,more)); };
+  const body=h('div',{class:'tlfull'},h('p',{class:'sec'},t('tlHow')),
+    ...groups.map(g=>h('section',{class:'tlmonth'},h('h3',{},parseKey(g.mo+'-01').toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'})),h('ol',{},...g.items.map(item)))),
+    h('p',{class:'note'},t('tlNote')));
+  api=sheet(t('tlT'),body);
+}
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
@@ -803,7 +844,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
-    shelf(L),strengthsCard(),capsule(),
+    timelineCard(),shelf(L),strengthsCard(),capsule(),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),
