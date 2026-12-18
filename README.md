@@ -28,6 +28,7 @@
 - الحركة والضوء (`css/living.css` و`js/living.js`): مستوحاة من [Magic UI](https://github.com/magicuidesign/magicui) (رخصة MIT)، ومكتوبة من جديد بلا نسخ للكود.
 - أفكار الألعاب الجديدة (`js/games.js`): [longwave](https://github.com/cynicaloptimist/longwave) و[constellation-sketcher](https://github.com/svank/constellation-sketcher) و[mandala-maker](https://github.com/evoluteur/mandala-maker) و[lightsout](https://github.com/sepandhaghighi/lightsout) (رخصة MIT). أخذنا الفكرة فقط وكتبنا الكود من جديد. القائمة الكاملة في `docs/GAMES.md`.
 - فكرة لعبة «عجلة المشاعر»: [feelings-wheel](https://github.com/OliTamrat/feelings-wheel) و[emotion-wheel](https://github.com/the-pudding/emotion-wheel) (رخصة MIT). الفكرة فقط، والكود مكتوب من جديد.
+- فكرة لعبة «كوكبتنا»: [stellar-dots](https://github.com/KhaledHarthi/stellar-dots) (بلا رخصة: أخذنا الفكرة العامة فقط، والكود والرسم من عندنا). صورة المجرة من Fluent Emoji (MIT).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

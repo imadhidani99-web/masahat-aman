@@ -312,5 +312,87 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel };
+  /* ============ our constellation: in turn, join stars into the shape of a shared memory, then name it ============ */
+  /** A small picture of a constellation: stars [[x,y]] in a 100 x 130 sky, lines [[a,b,role]]. */
+  function consSvg(st, ln, cls) {
+    const svg = s('svg', { class: 'cnsky ' + (cls || ''), viewBox: '0 0 100 130', 'aria-hidden': 'true' });
+    ln.forEach(([a, b, r], i) => svg.append(s('line', { class: 'cnl', x1: st[a][0], y1: st[a][1], x2: st[b][0], y2: st[b][1], pathLength: '1', style: `--pc:${PCOL[r]};--i:${i}` })));
+    st.forEach(([x, y], i) => { if (ln.some(l => l[0] === i || l[1] === i)) svg.append(s('circle', { class: 'cnst on', cx: x, cy: y, r: 1.9, style: `--i:${i % 7}` })); });
+    return svg;
+  }
+  function stars(K, g) {
+    const { h, t, tx } = K, TURNS = 4, MAXL = 3, NS_ = 15; let st, ln, turn, dust;
+    const sh = K.shell(g), roleOf = k => k % 2 ? 'teen' : 'parent';
+    const sky = () => { // stars spread over the sky, never too close to each other
+      const p = []; let n = 0;
+      while (p.length < NS_ && n++ < 4000) { const q = [8 + Math.random() * 84, 10 + Math.random() * 110]; if (p.every(o => Math.hypot(o[0] - q[0], o[1] - q[1]) > 17 - n / 400)) p.push(q.map(v => +v.toFixed(1))); }
+      return p;
+    };
+    const start = () => { st = sky(); ln = []; turn = 0; dust = Array.from({ length: 46 }, () => [Math.random() * 100, Math.random() * 130, .2 + Math.random() * .45]); intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage cnintro' }, h('div', { class: 'cnmoon' }, K.art('stars')), h('h2', {}, t('cnT')), h('p', { class: 'bigq' }, t('cnThink')),
+        h('div', { class: 'cnideas' }, ...CONS_IDEAS.map(x => h('span', {}, tx(x)))), h('p', { class: 'sec' }, t('cnHow', MAXL))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: draw }, t('cnHave')));
+    }
+    const has = (a, b) => ln.some(l => (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a));
+    function draw() {
+      const r = roleOf(turn), mine = () => ln.filter(l => l.t === turn).length; let sel = null, fresh = null;
+      const svg = s('svg', { class: 'cnsky cnplay', viewBox: '0 0 100 130', role: 'group', 'aria-label': t('cnSky') });
+      const dustG = s('g', { 'aria-hidden': 'true' }, ...dust.map(([x, y, rr], i) => s('circle', { class: 'cndust', cx: x, cy: y, r: rr, style: `--i:${i % 9}` })));
+      const linesG = s('g', {}), live = s('line', { class: 'cnlive', x1: 0, y1: 0, x2: 0, y2: 0 });
+      const dots = st.map(([x, y], i) => {
+        const gg = s('g', { class: 'cnstar', tabindex: '0', role: 'button', 'aria-label': t('cnStar', i + 1), style: `--i:${i % 7}` },
+          s('circle', { class: 'cnhit', cx: x, cy: y, r: 6 }), s('circle', { class: 'cnglow', cx: x, cy: y, r: 4.2 }), s('circle', { class: 'cnst', cx: x, cy: y, r: 1.9 }));
+        gg._i = i; gg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } }); return gg;
+      });
+      svg.append(dustG, linesG, live, ...dots);
+      const pic = h('img', { alt: '' }); pic.src = K.avatar(r); pic.style.setProperty('--pc', PCOL[r]);
+      const msg = h('p', { role: 'status' }), left = h('div', { class: 'cnleft', 'aria-hidden': 'true' });
+      const undo = h('button', { class: 'btn', onclick: () => { const k = ln.map(l => l.t).lastIndexOf(turn); if (k > -1) { const l = ln.splice(k, 1)[0]; sel = l[0]; } paint(); } }, t('mdUndo'));
+      const pass = h('button', { class: 'btn pri full', onclick: () => { turn++; turn < TURNS ? draw() : name(); } });
+      function paint() {
+        const n = mine(); linesG.replaceChildren(...ln.map(l => s('line', { class: 'cnl' + (l === fresh ? ' now' : ''), x1: st[l[0]][0], y1: st[l[0]][1], x2: st[l[1]][0], y2: st[l[1]][1], pathLength: '1', style: `--pc:${PCOL[l[2]]}` })));
+        dots.forEach((d, i) => { d.classList.toggle('sel', i === sel); d.classList.toggle('on', ln.some(l => l[0] === i || l[1] === i)); d.setAttribute('aria-pressed', String(i === sel)); });
+        left.replaceChildren(...Array.from({ length: MAXL }, (_, k) => h('i', { class: k < n ? 'used' : '' })));
+        msg.textContent = n >= MAXL ? t('cnFull', K.name(other(r))) : sel != null ? t('cnNext') : t('cnTurn', K.name(r), MAXL - n);
+        undo.disabled = !n; pass.disabled = !n; live.classList.remove('show'); fresh = null;
+        pass.textContent = turn === TURNS - 1 ? t('cnToName') : t('cnPass', K.name(other(r)));
+      }
+      function tap(i) {
+        if (sel === i) { sel = null; return paint(); }
+        if (sel == null || mine() >= MAXL) { sel = mine() >= MAXL ? null : i; return paint(); }
+        if (!has(sel, i)) { const l = [sel, i, r]; l.t = turn; ln.push(l); fresh = l; K.vib(); }
+        sel = mine() >= MAXL ? null : i; paint();
+      }
+      // a finger can also drag a line from one star to another
+      const at = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 130]; };
+      const near = e => { const [x, y] = at(e); let best = null, bd = 9; st.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } }); return best; };
+      let from = null, moved = false;
+      drag(svg, e => { from = near(e); moved = false; if (from == null || mine() >= MAXL) { from = null; return false; } e.preventDefault(); },
+        e => { const [x, y] = at(e); moved = true; live.setAttribute('x1', st[from][0]); live.setAttribute('y1', st[from][1]); live.setAttribute('x2', x); live.setAttribute('y2', y); live.style.setProperty('--pc', PCOL[r]); live.classList.add('show'); },
+        e => { live.classList.remove('show'); const to = near(e); if (!moved || to === from || to == null) { if (from != null) tap(from); return; } sel = from; tap(to); });
+      sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', turn + 1, TURNS)), h('div', { class: 'whos' }, pic, msg)), h('div', { class: 'cnwrap' }, svg), left));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:auto 1fr;gap:8px' }, undo, pass)); sh.body.scrollTop = 0; paint();
+    }
+    function name() {
+      const inp = h('input', { class: 'cnname', maxlength: '40', placeholder: t('cnPh'), 'aria-label': t('cnNameQ') });
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => finish(inp.value.trim()) }, t('cnLight'));
+      inp.addEventListener('input', () => { go.disabled = !inp.value.trim(); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) finish(inp.value.trim()); });
+      const sug = h('div', { class: 'cnideas cnsug' }, ...CONS_NAMES.map(x => h('button', { class: 'press', onclick: () => { inp.value = tx(x); go.disabled = false; inp.focus(); } }, tx(x))));
+      sh.body.replaceChildren(h('div', { class: 'wstage' }, h('div', { class: 'cnwrap small' }, consSvg(st, ln)), h('h3', { class: 'cnq' }, t('cnNameQ')), inp, sug));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function finish(nm) {
+      const used = [...new Set(ln.flatMap(l => [l[0], l[1]]))], map = new Map(used.map((v, i) => [v, i]));
+      const rec = { d: new Date().toISOString().slice(0, 10), n: nm.slice(0, 40), s: used.map(i => st[i]), l: ln.map(l => [map.get(l[0]), map.get(l[1]), l[2]]) };
+      const P = K.play(), past = (P.cons || []).slice(-5).reverse(); P.cons = [...(P.cons || []), rec].slice(-12); K.savePlay();
+      K.endScreen(sh, g, 25, start, h('div', { class: 'endx' }, h('div', { class: 'cnwrap cnfin' }, consSvg(rec.s, rec.l, 'lit'), h('b', { class: 'cnttl' }, rec.n)),
+        h('p', { class: 'bigq' }, t('cnEnd')), h('p', { class: 'sec' }, t('cnTip')),
+        past.length ? h('div', {}, h('p', { class: 'sec' }, t('cnPast')), h('div', { class: 'cnpast' }, ...past.map(c => h('div', {}, consSvg(c.s, c.l), h('small', {}, c.n))))) : null));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars };
 })();

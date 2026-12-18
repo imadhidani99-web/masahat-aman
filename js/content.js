@@ -490,7 +490,8 @@ const CHAPTERS = [
  {sky:'garden',games:['wave','talk'],t:{ar:'ضوءان في غرفة واحدة',fr:'Deux lumières, une pièce',en:'Two lights, one room'},s:{ar:'صار في يد كل واحد ضوء. اجلسا قريبًا وتكلّما.',fr:'Chacun a maintenant sa lumière. Asseyez-vous et parlez.',en:'Now each of you holds a light. Sit close and talk.'},n:{ar:'سماء الحديقة',fr:'Ciel de jardin',en:'Garden sky'}},
  {sky:'feast',games:['lights','ps','chart'],t:{ar:'بيت مضيء',fr:'Une maison éclairée',en:'A house full of light'},s:{ar:'بقي أن يصل الضوء إلى كل غرفة، وأن تحافظا عليه كل يوم.',fr:'Il reste à éclairer chaque pièce, et à garder la lumière chaque jour.',en:'All that is left is to light every room, and keep it lit each day.'},n:{ar:'سماء العيد',fr:'Ciel de fête',en:'Feast sky'}},
  {sky:'aurora',games:['sides'],t:{ar:'الجانب الآخر',fr:'L’autre côté',en:'The other side'},s:{ar:'صار البيت مضيئًا. وفي المرآة يظهر ما لا نراه من مكاننا: الجانب الآخر من كل قصة.',fr:'La maison est éclairée. Dans le miroir apparaît ce qu’on ne voit pas de sa place : l’autre côté de chaque histoire.',en:'The house is lit. In the mirror you see what you cannot see from where you stand: the other side of every story.'},n:{ar:'سماء الشفق القطبي',fr:'Ciel des aurores',en:'Aurora sky'}},
- {sky:'prism',games:['wheel'],t:{ar:'ألوان البيت',fr:'Les couleurs de la maison',en:'The colours of home'},s:{ar:'في الضوء تظهر الألوان. لكل شعور لون، ولكل لون أسماء كثيرة.',fr:'Dans la lumière, les couleurs apparaissent. Chaque émotion a sa couleur, et chaque couleur a plusieurs noms.',en:'In the light, colours appear. Each feeling has a colour, and each colour has many names.'},n:{ar:'سماء قوس قزح',fr:'Ciel arc-en-ciel',en:'Rainbow sky'}}
+ {sky:'prism',games:['wheel'],t:{ar:'ألوان البيت',fr:'Les couleurs de la maison',en:'The colours of home'},s:{ar:'في الضوء تظهر الألوان. لكل شعور لون، ولكل لون أسماء كثيرة.',fr:'Dans la lumière, les couleurs apparaissent. Chaque émotion a sa couleur, et chaque couleur a plusieurs noms.',en:'In the light, colours appear. Each feeling has a colour, and each colour has many names.'},n:{ar:'سماء قوس قزح',fr:'Ciel arc-en-ciel',en:'Rainbow sky'}},
+ {sky:'cosmos',games:['stars'],t:{ar:'سماؤنا',fr:'Notre ciel',en:'Our sky'},s:{ar:'في آخر الليل يهدأ البيت وتظهر فوقه النجوم. ارسما منها ذكرى جميلة عشتماها معًا.',fr:'Tard le soir, la maison se calme et les étoiles apparaissent. Dessinez avec elles un beau souvenir partagé.',en:'Late at night the house grows quiet and the stars come out. Use them to draw a good memory you share.'},n:{ar:'سماء النجوم',fr:'Ciel étoilé',en:'Starry sky'}}
 ];
 /** Order of the stages on the game path. */
 const PATH = CHAPTERS.flatMap(c => c.games);
@@ -670,6 +671,27 @@ Object.assign(T,{
   wlHeard:['{0}: سمعتك','{0} : je t’ai entendu·e','{0}: I heard you'], wlN:['دور {0} من {1}','Tour {0} sur {1}','Turn {0} of {1}'],
   wlEnd:['أي كلمة جديدة ستستعملونها هذا الأسبوع؟','Quel nouveau mot allez-vous utiliser cette semaine ?','Which new word will you use this week?'],
   wlTip:['كلما كانت الكلمة أدق، صار الفهم أسهل.','Plus le mot est précis, plus on se comprend.','The more precise the word, the easier it is to understand each other.']
+});
+/* ---------------- our constellation (I8): join stars in turn into a shared memory, then name it. Idea from stellar-dots, own code. ---------------- */
+const CONS_IDEAS = [{ar:'رحلة',fr:'Un voyage',en:'A trip'},{ar:'وجبة',fr:'Un repas',en:'A meal'},{ar:'ضحكة كبيرة',fr:'Un fou rire',en:'A big laugh'},{ar:'يوم في البيت',fr:'Un jour à la maison',en:'A day at home'},{ar:'نزهة',fr:'Une balade',en:'A walk'},{ar:'فرحة',fr:'Une fête',en:'A celebration'}];
+const CONS_NAMES = [{ar:'نزهة البحر',fr:'La balade à la mer',en:'The sea walk'},{ar:'ضحكة العشاء',fr:'Le rire du dîner',en:'The dinner laugh'},{ar:'يوم المطر',fr:'Le jour de pluie',en:'The rainy day'},{ar:'الطريق الطويل',fr:'La longue route',en:'The long road'}];
+GAMES.push(
+ {id:'stars',cat:'calm',c:'g2',ic:'sparkle',who:'together',mins:5,t:{ar:'كوكبتنا',fr:'Notre constellation',en:'Our constellation'},d:{ar:'صِلا النجوم بالتناوب لترسما ذكرى جميلة، ثم سمّياها.',fr:'Reliez les étoiles chacun votre tour pour dessiner un beau souvenir, puis nommez-le.',en:'Take turns joining stars into a good memory you share, then name it.'}}
+);
+Object.assign(T,{
+  cnT:['كوكبتنا','Notre constellation','Our constellation'],
+  cnThink:['فكّرا معًا في لحظة جميلة عشتماها. ستكون شكل كوكبتكما.','Pensez ensemble à un beau moment vécu tous les deux. Ce sera la forme de votre constellation.','Think together of a good moment you lived. It will be the shape of your constellation.'],
+  cnHow:['يصل كل واحد بدوره حتى {0} خطوط بين النجوم: المس نجمة ثم أخرى، أو اسحب بإصبعك.','Chacun à son tour relie jusqu’à {0} traits entre les étoiles : touchez une étoile puis une autre, ou glissez le doigt.','Each of you in turn joins up to {0} lines between stars: tap one star then another, or slide your finger.'],
+  cnHave:['وجدنا ذكرى','On a un souvenir','We have one'], cnSky:['سماء النجوم','Le ciel étoilé','The starry sky'], cnStar:['نجمة {0}','Étoile {0}','Star {0}'],
+  cnTurn:['{0}، صِل النجوم. بقي {1}','{0}, reliez les étoiles. Encore {1}','{0}, join the stars. {1} left'],
+  cnNext:['والآن المس النجمة التالية','Touchez maintenant l’étoile suivante','Now tap the next star'],
+  cnFull:['خطوطك جاهزة. أعطِ الهاتف لـ{0}','Vos traits sont prêts. Passez le téléphone à {0}','Your lines are ready. Pass the phone to {0}'],
+  cnPass:['دور {0}','Au tour de {0}','{0}’s turn'], cnToName:['سمّيا الكوكبة','Nommer la constellation','Name the constellation'],
+  cnNameQ:['ما اسم كوكبتكما؟','Quel nom pour votre constellation ?','What will you call your constellation?'], cnPh:['اسم الذكرى','Le nom du souvenir','The name of the memory'],
+  cnLight:['أضيئا الكوكبة','Allumer la constellation','Light it up'],
+  cnEnd:['هذه ذكرى في سمائكما الآن.','Ce souvenir est maintenant dans votre ciel.','This memory is in your sky now.'],
+  cnTip:['احكيا القصة لبعضكما: أي تفصيل يتذكره كل واحد؟','Racontez-vous l’histoire : de quel détail chacun se souvient-il ?','Tell each other the story: which detail does each of you remember?'],
+  cnPast:['كوكبات سابقة','Vos constellations d’avant','Your earlier constellations']
 });
 /* ---------------- let a worry go (I7), in the teen space: nothing is saved ---------------- */
 Object.assign(T,{

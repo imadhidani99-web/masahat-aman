@@ -868,7 +868,7 @@ function openGame(id){
   if(PLAYS[id]) return PLAYS[id](KIT,g);
 }
 /** What the games in js/games.js may use. shell(g,leave) runs leave() when the game closes. */
-const KIT={h,t,tx,tv,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
+const KIT={h,t,tx,tv,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,play:()=>PLAY,savePlay,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
 function thermGame(g){
   const sh=gameShell(g); const st={emo:null,before:5,cope:null,after:5}; let stp=0;
   const therm=v=>h('div',{class:'therm'},...Array.from({length:11},(_,i)=>h('i',{style:`height:${12+i*8}%;background:${i<=v?(i<4?'#2E9E6B':i<7?'#E6A23A':'#D9502F'):'var(--chip)'}`})));
