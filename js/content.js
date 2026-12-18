@@ -775,3 +775,31 @@ Object.assign(T,{
 });
 /* ---------------- box breathing, a second rhythm (I15) ---------------- */
 Object.assign(T,{ bxSq:['مربّع 4·4·4·4','Carré 4·4·4·4','Square 4·4·4·4'], bxSoft:['هادئ 4·6','Doux 4·6','Soft 4·6'], bxSoftL:['شهيق 4 ثوانٍ، زفير 6','Inspire 4 s, expire 6 s','In for 4, out for 6'] });
+/* ---------------- kindness for the week (I13): one small kind act each, for the other. Idea from wheel-of-kindness, own code. No score, no streak. ---------------- */
+const KIND_ACTS = {
+ parent:[
+  {ar:'حضّر له وجبته الخفيفة المفضلة',fr:'Préparer son goûter préféré',en:'Make their favourite snack'},
+  {ar:'اسأله عن شيء يحبه واستمع فقط',fr:'Lui demander ce qu’il aime, et juste écouter',en:'Ask about something they love, and just listen'},
+  {ar:'قم بمهمة من مهامه في البيت ليوم واحد',fr:'Faire une de ses tâches à la maison pour un jour',en:'Take over one of their chores for a day'},
+  {ar:'اترك له كلمة طيبة',fr:'Lui laisser un mot gentil',en:'Leave them a kind note'},
+  {ar:'نزهة قصيرة معًا، هو يختار المكان',fr:'Une petite balade ensemble, il choisit où',en:'A short walk together, they choose where'},
+  {ar:'قل له شيئًا محددًا تقدّره فيه',fr:'Lui dire une chose précise que vous appréciez chez lui',en:'Tell them one specific thing you appreciate about them'}
+ ],
+ teen:[
+  {ar:'حضّر له شايًا أو قهوة',fr:'Lui préparer un thé ou un café',en:'Make them a tea or a coffee'},
+  {ar:'ساعد في مهمة في البيت دون أن يُطلب منك',fr:'Aider à une tâche à la maison sans qu’on te le demande',en:'Help with a task at home without being asked'},
+  {ar:'احكِ له شيئًا جميلًا من يومك',fr:'Lui raconter une bonne chose de ta journée',en:'Tell them one good thing from your day'},
+  {ar:'اجلسا معًا عشر دقائق بلا هاتف',fr:'Rester ensemble dix minutes sans téléphone',en:'Sit together for ten minutes, no phones'},
+  {ar:'اشكره على شيء فعله لك',fr:'Le remercier pour une chose qu’il a faite pour toi',en:'Thank them for something they did for you'},
+  {ar:'شاركه أغنية أو فيديو تحبه',fr:'Partager avec lui une chanson ou une vidéo que tu aimes',en:'Share a song or a video you like with them'}
+ ]
+};
+Object.assign(T,{
+  kdT:['لطف هذا الأسبوع','La gentillesse de la semaine','Kindness this week'],
+  kdS:['يختار كل واحد لفتة صغيرة للآخر.','Chacun choisit un petit geste pour l’autre.','Each of you picks one small kind act for the other.'],
+  kdBoth:['قام كل واحد بلفتته. شكرًا لكما.','Chacun a fait son geste. Merci à vous deux.','You both did your kind act. Thank you both.'],
+  kdPick:['اختر لفتة لـ{0}','Choisir un geste pour {0}','Pick a kind act for {0}'],
+  kdPickS:['{0}، ماذا ستفعل لـ{1} هذا الأسبوع؟ شيء صغير يكفي.','{0}, que ferez-vous pour {1} cette semaine ? Un petit geste suffit.','{0}, what will you do for {1} this week? Something small is enough.'],
+  kdFor:['{0} لـ{1}','{0} pour {1}','{0} for {1}'], kdDone:['تمّ','Fait','Done'], kdChg:['غيّر','Changer','Change'], kdChange:['اختر لفتة أخرى','Choisir un autre geste','Pick another one'],
+  kdNote:['بلا عجلة. مع كل أسبوع جديد تبدأ بطاقات جديدة.','Sans pression. Chaque nouvelle semaine apporte de nouvelles cartes.','No rush. Each new week brings new cards.']
+});

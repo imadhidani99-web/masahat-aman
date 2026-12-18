@@ -467,6 +467,29 @@ function openLetter(){
   api=sheet(t('lnT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('lnS',tName())),ta,
     h('div',{class:'tideas',style:'margin-top:10px'},...LETTER_IDEAS.map(x=>h('button',{class:'opt press',onclick:()=>{ta.value=tx(x);ta.focus();}},tx(x)))),go));
 }
+/* kindness for the week: each picks one small kind act for the other (PLAY.kind). No score and no streak: a new week simply starts with empty cards. */
+const weekKey=()=>{ const d=parseKey(todayKey()); d.setDate(d.getDate()-(d.getDay()+6)%7); return keyOf(d); };
+function kindPost(){
+  const wk=weekKey(); if(!PLAY.kind||PLAY.kind.wk!==wk){ PLAY.kind={wk}; }
+  const K_=PLAY.kind, box=h('section',{class:'clay kind'});
+  const card=r=>{ const o=r==='teen'?'parent':'teen', p=K_[r], nm=r==='teen'?tName():pName(), to=o==='teen'?tName():pName();
+    const pic=h('img',{alt:'',class:'kav'}); pic.src=avatar(r);
+    if(!p) return h('button',{class:'kc empty press',onclick:()=>pickKind(r)},pic,h('span',{},h('b',{},nm),h('small',{},t('kdPick',to))),ic('plus'));
+    const done=h('button',{class:'kdone press','aria-pressed':String(!!p.done),'aria-label':t('kdDone'),onclick:()=>{ p.done=!p.done; savePlay(); if(p.done){ vib(); celebrate(); } paint(); }},ic('check'));
+    return h('div',{class:'kc'+(p.done?' did':'')},pic,h('span',{},h('small',{},t('kdFor',nm,to)),h('b',{},tx(KIND_ACTS[r][p.i]||KIND_ACTS[r][0])),
+      p.done?null:h('button',{class:'kchg press','aria-label':t('kdChange'),onclick:()=>pickKind(r)},ic('refresh'),t('kdChg'))),done);
+  };
+  const paint=()=>{ const both=K_.parent&&K_.teen&&K_.parent.done&&K_.teen.done;
+    box.classList.toggle('both',!!both);
+    box.replaceChildren(h('div',{class:'ch'},h('div',{},h('h2',{},t('kdT')),h('p',{},both?t('kdBoth'):t('kdS'))),h('span',{class:'kdglow','aria-hidden':'true'},art('gem'))),
+      h('div',{class:'kcards'},card('parent'),card('teen')),h('p',{class:'note kdnote'},t('kdNote'))); };
+  paint(); return box;
+}
+function pickKind(r){
+  let api; const o=r==='teen'?'parent':'teen', to=o==='teen'?tName():pName();
+  api=sheet(t('kdT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('kdPickS',r==='teen'?tName():pName(),to)),
+    h('div',{class:'tideas kdlist'},...KIND_ACTS[r].map((x,i)=>h('button',{class:'opt press',onclick:()=>{ PLAY.kind[r]={i,done:false}; savePlay(); vib(); api.close(); render('home'); }},tx(x))))));
+}
 function homeStats(){
   const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
   const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
@@ -477,7 +500,7 @@ function vHome(){
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),letterPost());
+  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),letterPost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);
