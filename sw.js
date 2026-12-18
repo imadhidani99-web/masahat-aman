@@ -1,6 +1,5 @@
 /* مساحة أمان: offline support.
-   Pages: network first, then the saved copy, so a new version shows as soon as there is a connection.
-   Other files: the saved copy at once, refreshed in the background for the next visit.
+   Every file: network first, then the saved copy when offline.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
 const VERSION = 'masahat-v1';
 const FILES = [
@@ -34,22 +33,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true })
-      .then(r => r || caches.match('./index.html'))));
-    return;
-  }
-
-  e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(saved => {
-    const fresh = fetch(req).then(res => {
-      if (res.ok) c.put(req, res.clone());
-      return res;
-    }).catch(() => saved);
-    if (saved) { e.waitUntil(fresh); return saved; }
-    return fresh;
-  })));
+  // Network first for every file, so a new page never runs with old scripts; the saved copy is used only offline.
+  e.respondWith(fetch(req).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: true })
+    .then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
 });
