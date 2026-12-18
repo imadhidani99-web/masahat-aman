@@ -15,5 +15,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
 <script src="js/living.js"></script>
 <script src="js/specialist.js"></script>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+</script>
 </body>
 </html>

@@ -17,8 +17,8 @@ How to test without a server: the work folder outside the repository has `bundle
 - [x] A7. Raise the nine existing games to the same level: motion, sound-free feedback, varied questions, better endings.
 
 ### B. Phone
-- [ ] B1. Installable app that works offline (manifest, service worker with a clear update path, icons).
-  - Done on 18 December: `manifest.webmanifest`, icons 192, 512 and maskable 512, linked from index.html. Left: the service worker. A draft (network first for every file, saved copy only offline, raise VERSION to drop old copies, a short "updated" toast) waits outside the repository in the work folder `pwa/sw.js` with its registration lines in `pwa/index.html`. Do not push it before it is tested on a real server: the preview server still needs a person to allow it (see Needs the owner). `.gitignore` blocks `*.json`, so the manifest keeps the `.webmanifest` name.
+- [x] B1. Installable app that works offline (manifest, service worker with a clear update path, icons).
+  - Done on 18 December. When you add a file the app loads, add it to FILES in `sw.js`. To make every phone drop its old copies, raise VERSION there.
 - [x] B2. Lighter effects on slow phones: measure frame rate, then reduce the orb resolution and the sky motion by itself. Add an on/off choice in Settings.
 - [x] B3. Accessibility: contrast, touch targets, keyboard, screen reader labels, reduced motion, large text.
 
@@ -54,8 +54,6 @@ E4 research, 18 December (GitHub, ideas only unless the licence is named):
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
 
-- Service worker (B1): the browser inside the Claude app refuses every service worker, even a one-line one, on a local server that it can otherwise open, so offline use cannot be tested here. To finish B1, the draft could be tested once on a phone from a test copy, or the owner can accept pushing it untested. Which do you prefer?
-- Starting the preview server needs a click on Allow, and nobody is there during a scheduled run. Open a session once, let it start the `masahat` server and choose to always allow it. Then B1 (offline) can be built and tested, and real saving can be checked.
 - The new sentences about feelings and lying were written without a professional. Can the specialist read them?
 - The teen's private notebook is left out of the backup file, so it is lost if the family moves to a new phone. This keeps it private from anyone who opens the file. Keep it so, or add it to the backup?
 - Anyone who opens the teen space on the phone can read the private notebook (the screen says so). Should the teen get an optional code of their own for the notebook?
@@ -64,6 +62,7 @@ E4 research, 18 December (GitHub, ideas only unless the licence is named):
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-18 13:20, B1 done: `sw.js` saves every app file at install, takes every file from the network first and the saved copy only offline, deletes old copies when VERSION changes; index.html and specialist.html register it, and index.html shows a short note in the app's language after an update. Tested on a local server run with the owner present: all files saved, the parent and specialist pages open with the server stopped, an update replaces the old copy and shows the note. Not tested: installing on a real Android or iPhone.
 - 2026-12-18 (run 3), I4: the profile has a Shelf of good moments: the ten latest good moments the parent logged, each a small glowing orb in the colour of that day's mood that floats a little, with the words and the date; a tap opens the day. It reads what is already saved (nothing new is stored; the teen's notes are not read). The float stops with reduced motion and on slower phones. Tested in the packed page with 250 invented days: Arabic dark at 375 px (10 orbs in three mood colours, tap opened the right day) and English light at 1280 px; no overflow, no console errors. Not tested: French, a profile with no good moments (the shelf is simply not shown).
 - 2026-12-18 (run 3), small fix: the path count said "1 étapes sur 15"; it now reads "Stages done: 1 of 15" in the three languages, right for any number. I5 closed: the year view already has the month grids. Tested: the text is a plain label on the games path and the end screen; looked at in French on the end screen before the change only.
 - 2026-12-18 (run 3), I3: new game sides (Two sides of the story, js/games.js, styles at the end of css/games.css): six invented scenes, four per game; the parent's side is on the front of a card, the player picks what was happening on the other side from three ideas, then the card turns over in 3D to show the teen's words and one short lesson. No wrong answer: the closest idea is shown in green, a different pick only gets a soft outline. It opens a sixth chapter, The other side, with a new aurora sky, so chapters already finished stay finished. Picture: Fluent Emoji Mirror (MIT). Tested in the packed page: Arabic dark at 375 px (flip, screen-reader text, a class clash with .pick found and fixed), French light at 375 px played to its end (chapter 6 gift, aurora sky chosen and saved), English dark at 1280 px on the path; no overflow, no console errors. Not tested: English play-through, real fingers, the scenes read by the specialist.

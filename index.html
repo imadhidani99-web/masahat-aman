@@ -29,5 +29,17 @@
 <script src="js/sky.js"></script>
 <script src="js/month.js"></script>
 <script src="js/app.js"></script>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had) return;
+    const el=document.getElementById('toast'), l=document.documentElement.lang;
+    el.firstChild.textContent={fr:"L'application a été mise à jour",en:'The app was updated'}[l]||'تم تحديث التطبيق';
+    el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),3200);
+  });
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+}
+</script>
 </body>
 </html>
