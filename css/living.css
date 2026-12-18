@@ -237,3 +237,23 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 @keyframes mbob{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.morb i{animation:none}}
 :root[data-fx="0"] .morb i,:root[data-fx="1"] .morb i{animation:none}
+
+/* teen space, let a worry go: the words fly up into a small night sky and become stars */
+.twcard{position:relative;padding:16px;border-radius:24px;background:var(--elev);box-shadow:inset 0 0 0 1px var(--edge)}
+.twsky{position:relative;height:130px;margin:-16px -16px 14px;border-radius:24px 24px 0 0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--m1) 35%,transparent),transparent 65%),linear-gradient(180deg,#0B1030,#1B1F4A 70%,#2A2560)}
+.twsky i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px color-mix(in srgb,var(--m1) 70%,#fff);animation:twtw 3.2s ease-in-out infinite}
+.twsky i:nth-child(3n){animation-delay:-1.1s;width:3px;height:3px;margin:-1.5px}.twsky i:nth-child(3n+1){animation-delay:-2.2s}
+.twsky i.new{animation:twin .7s cubic-bezier(.2,1.4,.4,1),twtw 3.2s ease-in-out .7s infinite}
+@keyframes twtw{50%{opacity:.45;transform:scale(.7)}}
+@keyframes twin{from{transform:scale(3);opacity:0}}
+.twt{display:block;font:600 1.1rem/1.3 var(--head)}.twsub{margin:4px 0 12px;color:var(--sec);font-size:.88rem}
+.twfly{position:absolute;pointer-events:none;color:var(--fg);box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere}
+.twfly span{display:inline-block;animation:twfly 1.3s cubic-bezier(.5,0,.3,1) both}
+@keyframes twfly{0%{transform:none;opacity:1}35%{transform:translateY(-14px) rotate(calc(var(--rt) / 4));opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(.12);opacity:0;color:#fff;text-shadow:0 0 14px #fff}}
+.twmsg{margin:12px 0 0;min-height:1.4em;text-align:center;font-weight:600;color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.twsky i,.twsky i.new{animation:none}.twfly span{animation:twfade .2s both}@keyframes twfade{to{opacity:0}}}
+:root[data-still] .twsky i{animation:none}
+/* four tabs in the teen space: the icon shows only on the open tab, so every label fits on one line at 375 px */
+.tsegs button{padding:0 4px;white-space:nowrap}.tsegs button:not([aria-selected="true"]) .i{display:none}

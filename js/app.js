@@ -1094,7 +1094,7 @@ function openTeen(){
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
   const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true'},
     h('div',{class:'thead'},h('button',{class:'press','aria-label':t('avT'),onclick:e=>{const i=e.currentTarget.firstChild;openAvatar('teen',()=>{i.src=avatar('teen');},true);}},h('img',{src:avatar('teen'),alt:''})),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
-  const tabs=[['today','tToday','smile'],['notes','tNotes','lock'],['wins','tWins','star']];
+  const tabs=[['today','tToday','smile'],['notes','tNotes','lock'],['wins','tWins','star'],['letgo','twTab','wind']];
   const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;editing=false;paint();body.scrollTop=0;}},ic(i),t(l))));
   // the orb at the top takes the colour of the teen's mood of the day
   const hero=(cur,mk)=>{ LIVE.mood(mk||''); return h('div',{class:'thero'},h('div',{class:'torb'},LIVE.orb()),h('div',{class:'ttxt'},h('p',{},t('tHi',tName())),h('b',{},cur&&cur.mood?tv(MOOD_T,cur.mood):t('tq1')))); };
@@ -1147,9 +1147,27 @@ function openTeen(){
       h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('tWinShare',pName())),sw),
       h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:add},ic('star'),t('tWinAdd')),list];
   }
+  // let a worry go: the words fly up into a small night sky and stay there as stars until the space closes; nothing is saved
+  const wstars=[];
+  function letgo(){
+    const ta=h('textarea',{class:'inp',style:'min-height:96px',placeholder:t('twPh'),maxlength:'280','aria-label':t('twT')});
+    const sky=h('div',{class:'twsky','aria-hidden':'true'},...wstars.map(p=>h('i',{style:`left:${p[0]}%;top:${p[1]}%`})));
+    const msg=h('p',{class:'twmsg',role:'status'}), card=h('div',{class:'twcard'});
+    const go=()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;}
+      const c=card.getBoundingClientRect(), r=ta.getBoundingClientRect(), s=sky.getBoundingClientRect(), cs=getComputedStyle(ta), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fly=h('div',{class:'twfly',style:`left:${r.left-c.left}px;top:${r.top-c.top}px;width:${r.width}px;padding:${cs.padding};font:${cs.font};line-height:${cs.lineHeight}`});
+      const words=v.split(/\s+/).slice(0,40); fly.append(...words.map(w=>h('span',{},w+' '))); card.append(fly); const ph=ta.placeholder; ta.placeholder=''; ta.value=''; msg.textContent=''; vib();
+      [...fly.children].forEach((sp,i)=>{ const b=sp.getBoundingClientRect(), x=8+Math.random()*84, y=10+Math.random()*75; wstars.push([x,y]);
+        sp.style.setProperty('--dx',(s.left+s.width*x/100-b.left-b.width/2)+'px'); sp.style.setProperty('--dy',(s.top+s.height*y/100-b.top-b.height/2)+'px');
+        sp.style.setProperty('--rt',(Math.random()*80-40)+'deg'); sp.style.animationDelay=(still?0:i*70)+'ms';
+        setTimeout(()=>sky.append(h('i',{class:'new',style:`left:${x}%;top:${y}%`})),still?0:i*70+1300); });
+      setTimeout(()=>{ fly.remove(); ta.placeholder=ph; msg.textContent=t('twGone'); },still?50:words.length*70+1500); };
+    card.append(sky,h('b',{class:'twt'},t('twT')),h('p',{class:'twsub'},t('twS')),ta,h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:go},ic('wind'),t('twGo')),msg);
+    return [card];
+  }
   const paint=()=>{
     const k=todayKey(); const cur=TEEN.days[k];
-    body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():today(k,cur))));
+    body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():tt==='letgo'?letgo():today(k,cur))));
   };
   document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));

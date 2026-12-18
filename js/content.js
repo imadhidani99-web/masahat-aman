@@ -302,7 +302,7 @@ Object.assign(T,{
   priv:['خاص: لن يرى والداي هذه الرسالة','Privé : mes parents ne verront pas ce message','Private: my parents won’t see this message'],
   tSend:['أرسل','Envoyer','Send'], tSent:['شكرًا! سجّلنا مزاجك اليوم.','Merci ! Ton humeur est notée.','Thanks! Your mood is saved.'],
   tAgain:['عدّل تسجيل اليوم','Modifier aujourd’hui','Edit today’s check-in'], tGames:['ألعاب لك','Jeux pour toi','Games for you'],
-  tToday:['اليوم','Aujourd’hui','Today'], tNotes:['دفتري','Mon carnet','My notes'], tWins:['انتصاراتي','Mes victoires','My wins'],
+  tToday:['اليوم','Aujourd’hui','Today'], tNotes:['دفتري','Carnet','My notes'], tWins:['انتصاراتي','Victoires','My wins'],
   tDaysN:['أيام سجّلت فيها مزاجك: {0}','Jours où tu as noté ton humeur : {0}','Days you shared your mood: {0}'],
   tSure:['متأكد؟','Sûr ?','Sure?'],
   tNotesPriv:['هذا الدفتر لك وحدك: لا يظهر في شاشات والديك ولا في التقارير ولا في ملخص الشهر ولا في ملف النسخة الاحتياطية. يبقى على هذا الهاتف فقط، فمن يفتح مساحتك هنا يستطيع قراءته.','Ce carnet est à toi : il n’apparaît ni dans les écrans de tes parents, ni dans les bilans, ni dans le fichier de sauvegarde. Il reste sur ce téléphone, donc quelqu’un qui ouvre ton espace ici peut le lire.','This notebook is yours: it never shows in your parents’ screens, the reports, the month recap or the backup file. It stays on this phone only, so someone who opens your space here can read it.'],
@@ -670,4 +670,11 @@ Object.assign(T,{
   wlHeard:['{0}: سمعتك','{0} : je t’ai entendu·e','{0}: I heard you'], wlN:['دور {0} من {1}','Tour {0} sur {1}','Turn {0} of {1}'],
   wlEnd:['أي كلمة جديدة ستستعملونها هذا الأسبوع؟','Quel nouveau mot allez-vous utiliser cette semaine ?','Which new word will you use this week?'],
   wlTip:['كلما كانت الكلمة أدق، صار الفهم أسهل.','Plus le mot est précis, plus on se comprend.','The more precise the word, the easier it is to understand each other.']
+});
+/* ---------------- let a worry go (I7), in the teen space: nothing is saved ---------------- */
+Object.assign(T,{
+  twTab:['أطلِق','Lâcher','Let go'], twT:['دع همًّا يرحل','Laisser partir un souci','Let a worry go'],
+  twS:['اكتب ما يقلقك، ثم دعه يطير. لا يُحفظ في أي مكان.','Écris ce qui te tracasse, puis laisse-le s’envoler. Rien n’est gardé.','Write what worries you, then let it fly away. It is not saved anywhere.'],
+  twPh:['ما الذي يشغل بالك؟','Qu’est-ce qui te tracasse ?','What is on your mind?'], twGo:['دعه يرحل','Laisser partir','Let it go'],
+  twGone:['رحل. خذ نفسًا هادئًا. وإن بقي ثقيلًا، كلّم شخصًا تثق به.','Parti. Prends une respiration calme. Si c’est encore lourd, parles-en à quelqu’un de confiance.','Gone. Take a slow breath. If it still feels heavy, talk to someone you trust.']
 });
