@@ -999,5 +999,50 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold };
+  /* ============ inner weather: each picks the weather inside today and a forecast for tomorrow; two little skies side by side ============ */
+  const CLOUD = 'M18 44h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3 11 11 0 0 0-3 23z';
+  const WX_SVG = { // static drawings, our own; the classes animate them in games.css
+    sun: '<g class="wxrays">' + Array.from({ length: 8 }, (_, i) => `<path d="M32 6v7" transform="rotate(${i * 45} 32 32)"/>`).join('') + '</g><circle class="wxsun" cx="32" cy="32" r="12"/>',
+    cloud: `<path class="wxcl wxcl2" d="${CLOUD}" transform="translate(10 -8) scale(.7)"/><path class="wxcl" d="${CLOUD}"/>`,
+    rain: `<path class="wxcl" d="${CLOUD}" transform="translate(0 -8)"/><g class="wxdrops"><path d="M22 44l-3 8"/><path d="M33 44l-3 8"/><path d="M44 44l-3 8"/></g>`,
+    storm: `<path class="wxcl wxdark" d="${CLOUD}" transform="translate(0 -8)"/><path class="wxbolt" d="M34 38l-7 11h7l-4 10 11-14h-7l4-7z"/>`,
+    fog: '<g class="wxfog"><path d="M10 24h34"/><path d="M18 33h36"/><path d="M8 42h40"/><path d="M20 51h30"/></g>',
+    bow: '<g class="wxbow"><path d="M8 46a24 24 0 0 1 48 0" style="--k:#FF7A7A"/><path d="M14 46a18 18 0 0 1 36 0" style="--k:#FFC94D"/><path d="M20 46a12 12 0 0 1 24 0" style="--k:#7FE08A"/><path d="M26 46a6 6 0 0 1 12 0" style="--k:#6FA8FF"/></g>'
+  };
+  function weather(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), WHO = ['parent', 'teen']; let pick;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const pic = id => { const s = h('span', { class: 'wxpic wx-' + id, 'aria-hidden': 'true' }); s.innerHTML = '<svg viewBox="0 0 64 64">' + WX_SVG[id] + '</svg>'; return s; };
+    const W = id => WEATHER.find(w => w.id === id);
+    const start = () => { pick = { parent: [], teen: [] }; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage wxstage' }, h('div', { class: 'wxhero' }, ...['sun', 'rain', 'bow'].map(pic)), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('wxHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => choose(0, 0) }, t('wxGo'))); sh.body.scrollTop = 0;
+    }
+    function choose(p, k) { // p: player index, k: 0 today, 1 tomorrow
+      const who = WHO[p], go = h('button', { class: 'btn pri full', disabled: true }, k ? (p ? t('next') : t('wxPass', K.name(WHO[1]))) : t('next'));
+      const grid = h('div', { class: 'wxgrid', role: 'radiogroup', 'aria-label': t(k ? 'wxNext' : 'wxNow', K.name(who)) }, ...WEATHER.map((w, i) => {
+        const b = h('button', { class: 'wxopt press', role: 'radio', 'aria-checked': String(pick[who][k] === w.id), style: '--wc:' + w.c + ';--d:' + (i * .05) + 's' }, pic(w.id), h('b', {}, tx(w.t)), h('small', {}, tx(w.d)));
+        b.onclick = () => { pick[who][k] = w.id; grid.querySelectorAll('.wxopt').forEach(x => x.setAttribute('aria-checked', String(x === b))); go.disabled = false; K.vib(); };
+        return b; }));
+      go.disabled = !pick[who][k];
+      go.onclick = () => k ? (p ? show() : choose(1, 0)) : choose(p, 1);
+      sh.body.replaceChildren(h('div', { class: 'wstage wxstage' }, h('div', { class: 'ghd' }, h('b', {}, k ? t('wxTmw') : t('wxToday')), h('div', { class: 'whos' }, face(who), h('p', {}, t(k ? 'wxNext' : 'wxNow', K.name(who))))),
+        k ? h('p', { class: 'sec wxwas' }, t('wxToday') + ': ', h('b', {}, tx(W(pick[who][0]).t))) : null, grid));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function show() {
+      const sky = (who, j) => { const [a, b] = pick[who], A = W(a), B = W(b);
+        return h('article', { class: 'wxsky', style: `--wa:${A.c};--wb:${B.c};--pc:${PCOL[who]};--d:${j * .2}s` },
+          h('header', {}, face(who), h('b', {}, K.name(who))),
+          h('div', { class: 'wxpair' }, h('div', {}, pic(a), h('small', {}, t('wxToday')), h('b', {}, tx(A.t))), h('i', { class: 'wxarrow', 'aria-hidden': 'true' }), h('div', {}, pic(b), h('small', {}, t('wxTmw')), h('b', {}, tx(B.t)))),
+          h('p', {}, a === b ? t('wxSame', K.name(who), tx(A.t)) : t('wxAsk', K.name(who), tx(A.t), tx(B.t)))); };
+      const out = h('div', { class: 'endx' }, h('div', { class: 'wxskies' }, sky('parent', 0), sky('teen', 1)), h('p', { class: 'bigq' }, t('wxEnd')), h('p', { class: 'sec' }, t('wxNote')));
+      pick = null; // nothing is kept
+      K.endScreen(sh, g, 20, start, out);
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather };
 })();

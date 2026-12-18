@@ -47,6 +47,7 @@
 - لعبة «هل تعرفني؟»: فكرة وكود من عندنا. صورة الوجه المفكّر من Fluent Emoji (MIT).
 - لعبة «كلمة قبل النوم»: فكرة وكود من عندنا. صورة الهلال من Fluent Emoji (MIT).
 - فكرة لعبة «شُدّ ثم أرخِ»: [PeaceQuest](https://github.com/marvus-creator/PeaceQuest) (بلا رخصة: الفكرة العامة فقط، والكود من عندنا). صورة اليدين من Fluent Emoji (MIT).
+- لعبة «الطقس في داخلي»: فكرة وكود ورسوم الطقس الخطية من عندنا. صورة الشمس والغيمة من Fluent Emoji (MIT).
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).

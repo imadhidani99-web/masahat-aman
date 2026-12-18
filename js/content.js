@@ -1243,3 +1243,28 @@ Object.assign(T,{
   hdEnd:['خمس مرات شدّ وإرخاء. أيّ جزء صار أخفّ؟','Cinq fois serrer et relâcher. Quelle partie est la plus légère ?','Five times hold and let go. Which part feels lightest?'],
   hdTip:['يمكن أن تعودا إليها في أي وقت، حتى وحدكما.','Vous pouvez y revenir quand vous voulez, même seul·e.','You can come back to it any time, even on your own.']
 });
+/* ---------------- inner weather (I32): each says how they are inside as a weather, and gives a forecast for tomorrow; nothing saved ---------------- */
+const WEATHER = [
+ {id:'sun',c:'#FFC94D',t:{ar:'شمس',fr:'Soleil',en:'Sun'},d:{ar:'خفيف ودافئ',fr:'Léger et chaud',en:'Light and warm'}},
+ {id:'cloud',c:'#A9B8D6',t:{ar:'غيوم',fr:'Nuages',en:'Clouds'},d:{ar:'رمادي قليلًا',fr:'Un peu gris',en:'A bit grey'}},
+ {id:'rain',c:'#6FA8FF',t:{ar:'مطر',fr:'Pluie',en:'Rain'},d:{ar:'حزين أو ثقيل',fr:'Triste ou lourd',en:'Sad or heavy'}},
+ {id:'storm',c:'#B08BFF',t:{ar:'عاصفة',fr:'Orage',en:'Storm'},d:{ar:'غاضب أو مضطرب',fr:'En colère ou agité',en:'Angry or stirred up'}},
+ {id:'fog',c:'#9FD9D0',t:{ar:'ضباب',fr:'Brouillard',en:'Fog'},d:{ar:'غير واضح، مختلط',fr:'Pas clair, mélangé',en:'Unclear, mixed'}},
+ {id:'bow',c:'#FF8FB8',t:{ar:'قوس قزح',fr:'Arc-en-ciel',en:'Rainbow'},d:{ar:'يتحسن بعد وقت صعب',fr:'Ça va mieux après un moment dur',en:'Getting better after a hard time'}}
+];
+GAMES.push(
+ {id:'weather',cat:'feel',c:'g2',ic:'wind',who:'together',mins:3,t:{ar:'الطقس في داخلي',fr:'La météo du dedans',en:'Inner weather'},d:{ar:'يقول كل واحد كيف هو من الداخل كأنه طقس، ويتوقع طقس الغد.',fr:'Chacun dit comment il va à l’intérieur, comme une météo, et donne la prévision de demain.',en:'Each says how they are inside as a weather, and gives a forecast for tomorrow.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.splice(1, 0, 'weather'); PATH.splice(PATH.indexOf('goodnight'), 0, 'weather');
+Object.assign(T,{
+  wxHow:['لكل واحد طقس في داخله. اختر الطقس الذي يشبهك اليوم، ثم توقّع طقس الغد. لا طقس سيئ: كل طقس يمرّ.','Chacun a une météo à l’intérieur. Choisissez celle qui vous ressemble aujourd’hui, puis la prévision de demain. Pas de mauvais temps : chaque temps passe.','Everyone has a weather inside. Pick the one that is like you today, then the forecast for tomorrow. There is no bad weather: every weather passes.'],
+  wxGo:['لنبدأ','On commence','Let’s start'],
+  wxNow:['{0}، ما الطقس في داخلك اليوم؟','{0}, quel temps fait-il en vous aujourd’hui ?','{0}, what is the weather inside you today?'],
+  wxNext:['{0}، وما توقعك لطقس الغد؟','{0}, et la prévision pour demain ?','{0}, and the forecast for tomorrow?'],
+  wxToday:['اليوم','Aujourd’hui','Today'], wxTmw:['غدًا','Demain','Tomorrow'],
+  wxPass:['أعطِ الهاتف لـ{0}','Passez le téléphone à {0}','Pass the phone to {0}'],
+  wxAsk:['اسأل {0}: لماذا «{1}» اليوم؟ ولماذا «{2}» غدًا؟ وكيف أساعدك؟','Demandez à {0} : pourquoi « {1} » aujourd’hui ? Pourquoi « {2} » demain ? Comment je peux t’aider ?','Ask {0}: why “{1}” today? Why “{2}” tomorrow? How can I help?'],
+  wxSame:['اسأل {0}: لماذا «{1}» اليوم وغدًا؟ وكيف أساعدك؟','Demandez à {0} : pourquoi « {1} » aujourd’hui et demain ? Comment je peux t’aider ?','Ask {0}: why “{1}” today and tomorrow? How can I help?'],
+  wxEnd:['الطقس يتغير، وهذا طبيعي. يمكنكما أن تسألا عن الطقس كل مساء.','La météo change, c’est normal. Vous pouvez vous la demander chaque soir.','Weather changes, and that is normal. You can ask about it every evening.'],
+  wxNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

@@ -546,3 +546,48 @@
 @media (hover:none){.hdkey{display:none}}
 @media (prefers-reduced-motion:reduce){.hdorb,.hdorb.idle,.hdorb.soon,.hdorb.ready{animation:none;transition:none}.hddots.big i{animation:none}}
 :root[data-still] .hdorb{animation:none!important}
+/* inner weather: six living weather drawings, then two small skies side by side (today, then tomorrow) */
+.wxstage{text-align:center}
+.wxhero{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.wxhero .wxpic{width:78px;height:78px}
+.wxhero .wxpic:nth-child(2){transform:translateY(-12px)}
+.wxstage h2{margin:4px 0 10px;font:700 1.45rem/1.3 var(--head)}
+.wxpic{display:inline-block;width:56px;height:56px}
+.wxpic svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wxsun{fill:#FFC94D;filter:drop-shadow(0 0 8px #FFC94D)}
+.wxrays{stroke:#FFC94D;stroke-width:3.5;transform-origin:32px 32px;animation:wxspin 14s linear infinite}
+@keyframes wxspin{to{transform:rotate(1turn)}}
+.wxcl{fill:#DDE6F7;stroke:none;animation:wxdrift 5s ease-in-out infinite}.wxcl2{fill:#B6C4DE;animation-delay:-2s}
+.wxdark{fill:#8C86B8}
+@keyframes wxdrift{50%{translate:3px 0}}
+.wxdrops{stroke:#6FA8FF;stroke-width:3}
+.wxdrops path{animation:wxfall 1.1s linear infinite}.wxdrops path:nth-child(2){animation-delay:-.4s}.wxdrops path:nth-child(3){animation-delay:-.75s}
+@keyframes wxfall{from{translate:0 -4px;opacity:0}30%{opacity:1}to{translate:-2px 8px;opacity:0}}
+.wxbolt{fill:#FFD65A;animation:wxflash 2.6s ease-in-out infinite}
+@keyframes wxflash{0%,60%,100%{opacity:.35}64%,72%{opacity:1;filter:drop-shadow(0 0 8px #FFD65A)}68%{opacity:.5}}
+.wxfog{stroke:#9FD9D0;stroke-width:4}
+.wxfog path{animation:wxslide 4s ease-in-out infinite}.wxfog path:nth-child(even){animation-direction:reverse}
+@keyframes wxslide{50%{translate:5px 0}}
+.wxbow path{stroke:var(--k);stroke-width:4;stroke-dasharray:80;stroke-dashoffset:80;animation:wxdraw 1.4s ease-out forwards}
+.wxbow path:nth-child(2){animation-delay:.15s}.wxbow path:nth-child(3){animation-delay:.3s}.wxbow path:nth-child(4){animation-delay:.45s}
+@keyframes wxdraw{to{stroke-dashoffset:0}}
+:root:not([data-mode="dark"]) .wxcl{fill:#B8C6E0}:root:not([data-mode="dark"]) .wxcl2{fill:#97A8C8}
+.wxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.wxopt{display:grid;justify-items:center;gap:2px;min-height:124px;padding:12px 6px;border:0;border-radius:22px;font:inherit;color:var(--fg);cursor:pointer;
+  background:color-mix(in srgb,var(--wc) 10%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .4s var(--d) both;transition:transform .3s,box-shadow .3s}
+.wxopt b{font:700 1rem/1.2 var(--head)}.wxopt small{font-size:.78rem;line-height:1.25;color:var(--sub,inherit);opacity:.85}
+.wxopt[aria-checked="true"]{transform:scale(1.04);background:color-mix(in srgb,var(--wc) 24%,var(--elev));box-shadow:inset 0 0 0 2.5px var(--wc),0 0 28px color-mix(in srgb,var(--wc) 45%,transparent)}
+.wxwas{margin:8px 0 0}
+.wxskies{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media (max-width:420px){.wxskies{grid-template-columns:1fr}}
+.wxsky{padding:14px;border-radius:24px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--wa) 30%,var(--elev)),color-mix(in srgb,var(--wb) 30%,var(--elev)));
+  box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .5s var(--d) both}
+.wxsky header{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.wxsky header img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.wxpair{display:flex;align-items:center;justify-content:center;gap:8px}
+.wxpair>div{display:grid;justify-items:center}.wxpair small{opacity:.8}.wxpair .wxpic{width:62px;height:62px}
+.wxarrow{width:22px;height:2px;background:var(--fg);opacity:.5;position:relative}
+.wxarrow::after{content:"";position:absolute;inset-inline-end:-1px;top:-4px;width:8px;height:8px;border-top:2px solid var(--fg);border-inline-end:2px solid var(--fg);transform:rotate(45deg)}
+[dir="rtl"] .wxarrow::after{transform:rotate(-45deg)}
+.wxsky p{margin:10px 0 0;font-size:.92rem;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.wxpic *,.wxopt,.wxsky{animation:none!important}.wxbow path{stroke-dashoffset:0}}
+:root[data-still] .wxbow path{stroke-dashoffset:0}
