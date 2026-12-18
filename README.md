@@ -40,6 +40,7 @@
 - فكرة لعبة «تقبّل المديح»: [compliment-game](https://github.com/mingle-alt/compliment-game) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة الوجه المبتسم من Fluent Emoji (MIT).
 - فكرة لعبة «أرني شعورك»: [EmotionCharades](https://github.com/jcbritton23/EmotionCharades) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا. صورة الأقنعة من Fluent Emoji (MIT).
 - لعبة «حقيقتان وأمنية»: فكرة وكود من عندنا. صورة النجمة اللامعة من Fluent Emoji (MIT).
+- فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

@@ -977,4 +977,29 @@ Object.assign(T,{
   wsFound:['أمنيات وجدتموها: {0} من {1}','Vœux trouvés : {0} sur {1}','Wishes found: {0} of {1}'],
   wsEnd:['الأمنيات تقول لنا ماذا يهم الآخر. اسمعها جيدًا.','Les vœux nous disent ce qui compte pour l’autre. Écoutez-les bien.','Wishes tell us what matters to the other. Listen to them well.'],
   wsTip:['اكتبا أمنية واحدة على ورقة وعلّقاها في المطبخ.','Écrivez un vœu sur un papier et accrochez-le dans la cuisine.','Write one wish on paper and put it up in the kitchen.']
+});/* ---------------- a letter in time (I22): two letters sealed until a chosen day, then opened together. Idea from time-capsule-letter projects, own code. ---------------- */
+Object.assign(T,{
+  tcT:['رسالة عبر الزمن','Une lettre dans le temps','A letter in time'],
+  tcS:['يكتب كل واحد رسالة قصيرة للآخر. تبقى مغلقة حتى اليوم الذي تختارانه، ثم تفتحانها معًا.','Chacun écrit une courte lettre à l’autre. Elle reste fermée jusqu’au jour choisi, puis vous l’ouvrez ensemble.','Each of you writes a short letter to the other. It stays sealed until the day you choose, then you open it together.'],
+  tcNew:['اكتبا الرسالتين','Écrire les lettres','Write the letters'],
+  tcWhen:['متى تفتحانها؟','Quand l’ouvrir ?','When will you open it?'],
+  tcM1:['بعد شهر','Dans 1 mois','In 1 month'], tcM3:['بعد 3 أشهر','Dans 3 mois','In 3 months'], tcM6:['بعد 6 أشهر','Dans 6 mois','In 6 months'],
+  tcNote:['تبقى الرسالتان على هذا الهاتف فقط، ولا يعرضهما التطبيق قبل اليوم المختار.','Les lettres restent sur ce téléphone, et l’app ne les montre pas avant le jour choisi.','The letters stay on this phone, and the app does not show them before the chosen day.'],
+  tcWrite:['رسالة {0}','La lettre de {0}','{0}’s letter'],
+  tcLook:['{0}، لا تنظر الآن.','{0}, ne regardez pas.','{0}, don’t look now.'],
+  tcPh:['ماذا تتمنى للآخر؟ ماذا تحب فيه اليوم؟','Que souhaitez-vous à l’autre ? Qu’aimez-vous chez lui aujourd’hui ?','What do you wish for the other? What do you love about them today?'],
+  tcIdeas:['أفكار: شيء تفخر به، شيء تتمناه لكما، ذكرى جميلة من هذه الأيام.','Idées : une fierté, un vœu pour vous deux, un beau souvenir de ces jours.','Ideas: something you are proud of, a wish for you both, a good memory from these days.'],
+  tcPass:['أعطِ الهاتف إلى {0}','Passer le téléphone à {0}','Pass the phone to {0}'],
+  tcSeal:['أغلقا الرسالتين','Sceller les lettres','Seal the letters'],
+  tcDone:['أُغلقت الرسالتان.','Lettres scellées.','Letters sealed.'],
+  tcSealed:['مغلقة حتى {0}.','Scellée jusqu’au {0}.','Sealed until {0}.'],
+  tcDays:['يومًا باقية','jours restants','days to go'],
+  tcCancel:['إلغاء الرسالتين','Annuler les lettres','Cancel the letters'], tcSure:['متأكد؟ ستُحذفان','Sûr ? Elles seront effacées','Sure? They will be deleted'],
+  tcReady:['حان اليوم! اجلسا معًا وافتحاها.','C’est le jour ! Asseyez-vous ensemble et ouvrez-la.','The day has come! Sit together and open it.'],
+  tcOpen:['افتحاها معًا','L’ouvrir ensemble','Open it together'],
+  tcFrom:['كُتبت يوم {0}','Écrite le {0}','Written on {0}'],
+  tcNext:['رسالة {0}','La lettre de {0}','{0}’s letter'],
+  tcKeep:['احفظاها','La garder','Keep it'],
+  tcTalk:['ما الذي تغيّر منذ ذلك اليوم؟','Qu’est-ce qui a changé depuis ?','What has changed since that day?'],
+  tcOld:['رسائل فُتحت ({0})','Lettres ouvertes ({0})','Opened letters ({0})']
 });

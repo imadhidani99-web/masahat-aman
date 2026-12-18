@@ -716,6 +716,48 @@ function askMotion(){ if(motionAsked) return; motionAsked=true; try{ const D=win
   addEventListener('devicemotion',e=>{ if(view!=='profile'||stack.length||teenOpen) return; const a=e.accelerationIncludingGravity||e.acceleration; if(!a) return;
     const f=Math.hypot(a.x||0,a.y||0,a.z||0), now=e.timeStamp; if(f<22||now<quiet) return; hits=hits.filter(x=>now-x<700); hits.push(now);
     if(hits.length>=3){ hits=[]; quiet=now+1500; drawMemory(); } }); }
+/** A letter in time (I22): parent and teen each write a letter, sealed in PLAY.cap until the chosen day, then opened together.
+    The app never shows the words before that day. Opened letters are kept in PLAY.caps (the last 6). */
+const daysTo=k=>Math.round((parseKey(k)-parseKey(todayKey()))/864e5);
+function capsule(){
+  const C=PLAY.cap, box=h('section',{class:'clay capsule'+(C?(daysTo(C.open)<=0?' ready':' sealed'):'')});
+  const orb=h('span',{class:'cporb','aria-hidden':'true'},h('i'),h('i'),art('memo'));
+  if(!C){ box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('tcT')),h('p',{},t('tcS'))),orb),h('button',{class:'btn pri',onclick:writeCapsule},ic('edit'),t('tcNew'))); }
+  else if(daysTo(C.open)>0){ let arm=false; const n=daysTo(C.open);
+    const cancel=h('button',{class:'btn sm tccancel',onclick:()=>{ if(!arm){ arm=true; cancel.textContent=t('tcSure'); return; } PLAY.cap=null; savePlay(); render('profile'); }},t('tcCancel'));
+    box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('tcT')),h('p',{},t('tcSealed',fmt(C.open,{day:'numeric',month:'long',year:'numeric'})))),orb),
+      h('div',{class:'tcwait'},h('b',{},String(n)),h('span',{},t('tcDays'))),h('p',{class:'note'},t('tcNote')),cancel); }
+  else box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('tcT')),h('p',{},t('tcReady'))),orb),h('button',{class:'btn pri',onclick:openCapsule},ic('sparkle'),t('tcOpen')));
+  const old=(PLAY.caps||[]).slice().reverse();
+  if(old.length) box.append(h('details',{class:'tcold'},h('summary',{},t('tcOld',old.length)),...old.map(c=>h('div',{class:'tcone'},h('small',{},fmt(c.made,{month:'short',year:'numeric'})+' → '+fmt(c.open,{month:'short',year:'numeric'})),
+    h('p',{},h('b',{},pName()+': '),c.p),h('p',{},h('b',{},tName()+': '),c.t)))));
+  return box;
+}
+function writeCapsule(){
+  let api, st=0, m=3; const D={p:'',t:''}, body=h('div',{class:'tcflow'}), go=h('button',{class:'btn pri full'});
+  const who=r=>{ const im=h('img',{alt:''}); im.src=avatar(r); return h('div',{class:'mtwho'},im,h('b',{},r==='teen'?tName():pName())); };
+  const paint=()=>{
+    if(st===0){ body.replaceChildren(h('p',{class:'sec'},t('tcWhen')),h('div',{class:'segs tcm',role:'group','aria-label':t('tcWhen')},...[1,3,6].map(n=>h('button',{class:'press','aria-pressed':String(m===n),onclick:e=>{ m=n; e.currentTarget.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); }},t('tcM'+n)))),
+        h('p',{class:'note'},t('tcNote'))); go.textContent=t('next'); go.disabled=false; return; }
+    const r=st===1?'parent':'teen', o=st===1?'teen':'parent', ta=h('textarea',{class:'inp',style:'min-height:130px',maxlength:'400',placeholder:t('tcPh'),'aria-label':t('tcWrite',r==='teen'?tName():pName())});
+    ta.value=D[r==='teen'?'t':'p']; ta.addEventListener('input',()=>{ D[r==='teen'?'t':'p']=ta.value; go.disabled=!ta.value.trim(); });
+    body.replaceChildren(who(r),h('p',{class:'tclook'},t('tcLook',o==='teen'?tName():pName())),ta,h('p',{class:'sec'},t('tcIdeas')));
+    go.textContent=st===1?t('tcPass',tName()):t('tcSeal'); go.disabled=!ta.value.trim(); setTimeout(()=>ta.focus({preventScroll:true}),50);
+  };
+  go.onclick=()=>{ if(st<2){ st++; paint(); return; } const d=parseKey(todayKey()); d.setMonth(d.getMonth()+m);
+    PLAY.cap={made:todayKey(),open:keyOf(d),p:D.p.trim().slice(0,400),t:D.t.trim().slice(0,400)}; savePlay(); vib(); celebrate(); api.close(); toast(t('tcDone')); render('profile'); };
+  paint(); api=sheet(t('tcT'),h('div',{},body,go));
+}
+function openCapsule(){
+  const C=PLAY.cap; if(!C) return; let api, k=0;
+  const body=h('div',{class:'tcread'}), go=h('button',{class:'btn pri full'});
+  const paint=()=>{ const r=k?'teen':'parent', im=h('img',{alt:''}); im.src=avatar(r);
+    body.replaceChildren(h('small',{class:'sec'},t('tcFrom',fmt(C.made,{day:'numeric',month:'long',year:'numeric'}))),
+      h('div',{class:'tcpaper',style:'--pc:var('+(k?'--pt':'--pp')+')'},h('div',{class:'mtwho'},im,h('b',{},r==='teen'?tName():pName())),h('p',{},k?C.t:C.p)));
+    go.textContent=k?t('tcKeep'):t('tcNext',tName()); };
+  go.onclick=()=>{ if(!k){ k=1; vib(); paint(); return; } PLAY.caps=[...(PLAY.caps||[]),C].slice(-6); PLAY.cap=null; savePlay(); celebrate(); api.close(); render('profile'); };
+  paint(); vib(); api=sheet(t('tcT'),h('div',{},body,h('p',{class:'sec',style:'text-align:center'},t('tcTalk')),go));
+}
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
@@ -730,7 +772,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
-    shelf(L),
+    shelf(L),capsule(),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),

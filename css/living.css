@@ -353,3 +353,35 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 @keyframes gbloom{from{transform:scale(.2);opacity:0}}
 .tgarden .note{margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.gplant svg,.gplant:last-child .gflower{animation:none}}
+
+/* a letter in time: a capsule orb with two rings; sealed it counts the days, ready it pulses; letters open on paper in the writer's colour */
+.capsule{position:relative;overflow:hidden;margin:14px 16px 6px}
+.capsule .ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.capsule h2{margin:0 0 4px}.capsule .ch p{margin:0;color:var(--sec)}
+.cporb{position:relative;flex-shrink:0;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#fff 40%,var(--m1)) 0 4%,color-mix(in srgb,var(--m1) 30%,var(--elev)) 35%,var(--elev) 80%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m1) 45%,transparent),0 0 30px color-mix(in srgb,var(--m1) 25%,transparent)}
+.cporb .art{width:40px;height:40px;position:relative}
+.cporb i{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--m2) 55%,transparent);border-inline-end-color:transparent;animation:tcspin 9s linear infinite}
+.cporb i+i{inset:-13px;border-color:color-mix(in srgb,var(--m1) 40%,transparent);border-block-start-color:transparent;animation-duration:14s;animation-direction:reverse}
+@keyframes tcspin{to{transform:rotate(1turn)}}
+.capsule.sealed .cporb::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--m1) 12%,transparent) 6px 7px)}
+.capsule.ready{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#FFD36B 60%,transparent),0 0 40px color-mix(in srgb,#FFD36B 25%,transparent)}
+.capsule.ready .cporb{animation:tcpulse 2.2s ease-in-out infinite;background:radial-gradient(circle,color-mix(in srgb,#FFD36B 45%,var(--elev)),var(--elev) 78%)}
+@keyframes tcpulse{50%{transform:scale(1.07);box-shadow:inset 0 0 0 2px #FFD36B,0 0 46px color-mix(in srgb,#FFD36B 55%,transparent)}}
+.capsule>.btn{margin-top:12px}
+.tcwait{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
+.tcwait b{font:700 2.4rem/1 var(--head);background:linear-gradient(90deg,var(--m1),var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcwait span{color:var(--sec);font-weight:600}
+.tccancel{margin-top:6px;background:transparent;box-shadow:none;color:var(--sec);text-decoration:underline;padding-inline:0}
+.tcold{margin-top:12px;border-top:1px solid var(--edge);padding-top:8px}
+.tcold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sec)}
+.tcone{padding:10px 0;border-bottom:1px solid var(--edge)}.tcone:last-child{border:0}.tcone small{color:var(--sec)}.tcone p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tcm{margin:6px 0 12px}
+.tclook{display:inline-block;margin:10px 0;padding:6px 14px;border-radius:99px;background:var(--chip);color:var(--sec);font-weight:600}
+.tcflow .mtwho{margin-top:4px}
+.tcread{display:grid;gap:10px;text-align:center}
+.tcpaper{text-align:start;padding:18px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 18%,var(--elev)),var(--elev));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 45%,transparent),0 16px 40px color-mix(in srgb,var(--pc) 20%,transparent);animation:tcunfold .7s cubic-bezier(.2,1.2,.4,1) both;transform-origin:top}
+.tcpaper p{margin:10px 0 0;font:600 1.1rem/1.6 var(--head);white-space:pre-wrap;overflow-wrap:anywhere}
+@keyframes tcunfold{from{transform:perspective(800px) rotateX(-70deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cporb i,.capsule.ready .cporb,.tcpaper{animation:none}}
+:root:is([data-still],[data-fx="1"],[data-fx="0"]) :is(.cporb i,.capsule.ready .cporb){animation:none}
