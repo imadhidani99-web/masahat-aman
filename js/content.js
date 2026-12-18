@@ -393,7 +393,7 @@ Object.assign(T,{
 /* ---------------- game path, mood insights, avatars ---------------- */
 const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
 Object.assign(T,{
-  pathT:['الطريق','Parcours','Path'], pathN:['{0} من {1} مراحل','{0} étapes sur {1}','{0} of {1} stages'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
+  pathT:['الطريق','Parcours','Path'], pathN:['المراحل المنجزة: {0} من {1}','Étapes faites : {0} sur {1}','Stages done: {0} of {1}'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
   pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
   pathHint:['كل المراحل مفتوحة. يمكنكم البدء من أي واحدة.','Toutes les étapes sont ouvertes.','Every stage is open. Start anywhere.'],
   stageDone:['أكملتم المرحلة!','Étape terminée !','Stage complete!'], nextStage:['المرحلة التالية','Étape suivante','Next stage'],
