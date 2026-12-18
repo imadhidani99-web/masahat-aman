@@ -412,7 +412,7 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 .stdel{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:8px;padding:0 6px;font-size:.82rem;color:var(--sec);text-decoration:underline}
 .tldot,.tlitem{--tc:var(--m1,#8F80D6)}
 .tldot[class*="n-"],.tlitem[class*="n-"]{--tc:var(--nc,var(--m1,#8F80D6))}
-.tlsky{--tc:var(--s1)}.tl-cons{--tc:#B0A2FF}.tl-meet{--tc:#4FD6A0}.tl-thanks{--tc:#FF8FB8}.tl-cap{--tc:#FFD36B}.tl-st{--tc:var(--sc)}
+.tlsky{--tc:var(--s1)}.tl-cons{--tc:#B0A2FF}.tl-meet{--tc:#4FD6A0}.tl-thanks{--tc:#FF8FB8}.tl-cap{--tc:#FFD36B}.tl-st{--tc:var(--sc)}.tl-vals{--tc:#FF9A8B}
 .tline{position:relative;overflow:hidden;margin:14px 16px 6px}
 .tline h2{margin:0 0 4px}.tline .ch p{margin:0;color:var(--sec)}
 .tlmini{position:relative;display:flex;align-items:center;justify-content:space-between;height:54px;margin:12px 4px 10px;padding:0 6px}

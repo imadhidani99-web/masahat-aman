@@ -809,6 +809,7 @@ function yearMoments(){
   for(const c of PLAY.caps||[]){ add({d:c.made,c:'tl-cap',ic:'edit',t:t('tlSeal')}); add({d:c.open,c:'tl-cap',ic:'sparkle',t:t('tlOpen')}); }
   if(PLAY.cap) add({d:PLAY.cap.made,c:'tl-cap',ic:'edit',t:t('tlSeal'),x:t('tlUntil',fmt(PLAY.cap.open,{day:'numeric',month:'long',year:'numeric'}))});
   const seen=new Set(); for(const s of PLAY.strengths||[]){ if(seen.has(s.s)||!STRENGTHS[s.s]) continue; seen.add(s.s); add({d:s.d,c:'tl-st',sc:STRENGTHS[s.s].c,ic:'star',t:t('tlSt',tx(STRENGTHS[s.s].t))}); }
+  for(const v of PLAY.vals||[]) if(Array.isArray(v.b)&&typeof VALUES!=='undefined') add({d:v.d,c:'tl-vals',ic:'heart',t:t('tlVals',v.b.filter(i=>VALUES[i]).map(i=>tx(VALUES[i].t)).join(LANG==='ar'?'، ':', '))});
   return M.filter(m=>m.d<=todayKey()).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 }
 function timelineCard(){

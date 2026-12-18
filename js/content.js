@@ -1048,3 +1048,43 @@ Object.assign(T,{
   tlSt:['أول مرة رأينا {0}','La première fois que nous avons vu : {0}','The first time we saw: {0}'],
   tlDay:['افتح اليوم','Ouvrir le jour','Open the day']
 });
+/* ---------------- what matters to us (I26): a values card sort for two, in secret, then side by side. Idea from values-card-sort projects (no licence: idea only), own code. ---------------- */
+const VALUES = [
+ {c:'#55C8FF',t:{ar:'الاحترام',fr:'Le respect',en:'Respect'},d:{ar:'أن نتكلم ونسمع بلطف، حتى حين نختلف.',fr:'Parler et écouter avec égard, même en désaccord.',en:'Speaking and listening kindly, even when we disagree.'}},
+ {c:'#FF8FD8',t:{ar:'المرح',fr:'S’amuser',en:'Fun'},d:{ar:'أن نضحك ونلعب معًا.',fr:'Rire et jouer ensemble.',en:'Laughing and playing together.'}},
+ {c:'#7CF5D6',t:{ar:'الصدق',fr:'L’honnêteté',en:'Honesty'},d:{ar:'أن نقول الحقيقة، ولو كانت صعبة.',fr:'Dire la vérité, même quand c’est dur.',en:'Telling the truth, even when it is hard.'}},
+ {c:'#FFD36B',t:{ar:'التعلّم',fr:'Apprendre',en:'Learning'},d:{ar:'أن نكتشف أشياء جديدة كل يوم.',fr:'Découvrir de nouvelles choses chaque jour.',en:'Finding out new things every day.'}},
+ {c:'#FF8A5C',t:{ar:'وقت معًا',fr:'Du temps ensemble',en:'Time together'},d:{ar:'أن نجلس معًا بلا شاشات.',fr:'Être ensemble, sans écrans.',en:'Being together, with no screens.'}},
+ {c:'#B0A2FF',t:{ar:'الحرية',fr:'La liberté',en:'Freedom'},d:{ar:'أن أختار بنفسي وأتعلم من اختياراتي.',fr:'Choisir moi-même et apprendre de mes choix.',en:'Choosing for myself and learning from my choices.'}},
+ {c:'#4FF0B0',t:{ar:'الإيمان والمعنى',fr:'La foi et le sens',en:'Faith and meaning'},d:{ar:'ما يعطي حياتنا معنى.',fr:'Ce qui donne du sens à notre vie.',en:'What gives our life meaning.'}},
+ {c:'#FFB65C',t:{ar:'مساعدة الآخرين',fr:'Aider les autres',en:'Helping others'},d:{ar:'أن نمدّ يدنا لمن يحتاج.',fr:'Tendre la main à qui en a besoin.',en:'Giving a hand to those who need it.'}}
+];
+GAMES.push(
+ {id:'values',cat:'talk',c:'g2',ic:'star',who:'together',mins:7,t:{ar:'ما يهمّنا',fr:'Ce qui compte pour nous',en:'What matters to us'},d:{ar:'يرتّب كل واحد ثماني قيم سرًّا، ثم تقارنان وتتكلمان.',fr:'Chacun trie huit valeurs en secret, puis vous comparez et parlez.',en:'Each sorts eight values in secret, then you compare and talk.'}}
+);
+CHAPTERS.push(
+ {sky:'dusk',games:['values'],t:{ar:'بوصلة البيت',fr:'La boussole de la maison',en:'The compass of home'},s:{ar:'لكل بيت بوصلة: أشياء تهمّه أكثر من غيرها. لنعرف بوصلتنا معًا.',fr:'Chaque maison a sa boussole : ce qui compte le plus. Trouvons la nôtre ensemble.',en:'Every home has a compass: what matters most. Let us find ours together.'},n:{ar:'سماء الغروب',fr:'Ciel du soir',en:'Dusk sky'}}
+);
+PATH.push('values');
+Object.assign(T,{
+  vlHow:['سيرتّب كل واحد منكما ثماني قيم وحده، دون أن يرى الآخر. ثم تريان النتيجة معًا. لا جواب صحيح ولا خاطئ.','Chacun va trier huit valeurs seul, sans que l’autre voie. Puis vous regardez ensemble. Pas de bonne ou de mauvaise réponse.','Each of you will sort eight values alone, without the other seeing. Then you look together. There is no right or wrong answer.'],
+  vlLook:['{0} يرتّب الآن. {1}، لا تنظر إلى الشاشة.','{0} trie maintenant. {1}, ne regardez pas l’écran.','{0} sorts now. {1}, do not look at the screen.'],
+  vlGo:['أنا جاهز','Je suis prêt·e','I am ready'],
+  vlQ:['{0}، كم يهمّك هذا؟','{0}, à quel point est-ce important pour vous ?','{0}, how much does this matter to you?'],
+  vl3:['مهم جدًا','Très important','Very important'],
+  vl2:['مهم','Important','Important'],
+  vl1:['أقل أهمية لي','Moins pour moi','Less for me'],
+  vlFull:['ثلاث قيم فقط في «مهم جدًا». اختر غيرها.','Trois valeurs au plus dans « Très important ». Choisissez autre chose.','Only three values in “Very important”. Choose another.'],
+  vlAgain:['من جديد','Recommencer','Start again'],
+  vlPass:['أعطِ الهاتف لـ{0}','Passez le téléphone à {0}','Pass the phone to {0}'],
+  vlShow:['اعرضا النتيجة','Voir le résultat','Show the result'],
+  vlCmp:['ما يهمّنا','Ce qui compte pour nous','What matters to us'],
+  vlBoth:['مهم جدًا لكما معًا','Très important pour vous deux','Very important to both of you'],
+  vlDiff:['تكلّما عن هذه','Parlez de celle-ci','Talk about this one'],
+  vlAsk:['{0}، اسأل {1}: لماذا يهمّك «{2}» إلى هذا الحد؟ واسمع للنهاية.','{0}, demandez à {1} : pourquoi « {2} » compte autant pour toi ? Écoutez jusqu’au bout.','{0}, ask {1}: why does “{2}” matter so much to you? Listen to the end.'],
+  vlSame:['تريان الأشياء بالطريقة نفسها تقريبًا. احكيا قصة عن قيمة تحبانها.','Vous voyez les choses presque pareil. Racontez une histoire sur une valeur que vous aimez.','You see things almost the same way. Tell a story about a value you both love.'],
+  vlNone:['لا قيمة «مهمة جدًا» لكما معًا بعد، وهذا عادي. ليشرح كل واحد اختياره الأول.','Aucune valeur « très importante » pour vous deux, et c’est normal. Chacun explique son premier choix.','No value is very important to both of you yet, and that is fine. Each explains their first choice.'],
+  vlEnd:['يمكن لقيم مختلفة أن تعيش في بيت واحد. الطريق هو أن نسمع.','Des valeurs différentes peuvent vivre sous un même toit. Le chemin, c’est l’écoute.','Different values can live in one house. The way is to listen.'],
+  vlTip:['اكتبا قيمكما المشتركة على ورقة وضعاها على الثلاجة.','Écrivez vos valeurs communes sur un papier, sur le frigo.','Write your shared values on a paper and put it on the fridge.'],
+  tlVals:['وجدنا ما يهمّنا: {0}','Nous avons trouvé ce qui compte : {0}','We found what matters to us: {0}']
+});

@@ -758,5 +758,61 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish };
+  /* ============ what matters to us: each sorts eight values in secret, then both see them side by side ============ */
+  function values(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), MAXV = 3, all = VALUES.map((_, i) => i); let L;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { L = {}; pass('parent'); };
+    function pass(r) {
+      sh.body.replaceChildren(h('div', { class: 'wstage wpass vlstage' }, face(r), h('h2', {}, t('vlLook', K.name(r), K.name(other(r)))), r === 'parent' ? h('p', { class: 'sec' }, t('vlHow')) : null));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => sort(r) }, t('vlGo'))); sh.body.scrollTop = 0;
+    }
+    function sort(r) {
+      const order = K.shuffle(all), lv = all.map(() => 0); let j = 0;
+      const card = h('div', { class: 'vlcard' }), msg = h('p', { class: 'vlmsg', role: 'status' });
+      const tops = () => lv.filter(x => x === 3).length;
+      const bowls = [3, 2, 1].map(n => { const chips = h('span', { class: 'vlchips' }); const b = h('button', { class: 'vlbowl press b' + n, onclick: () => put(n, b) }, h('b', {}, t('vl' + n)), chips); b._chips = chips; return b; });
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => { L[r] = lv; r === 'parent' ? pass('teen') : compare(); } }, r === 'parent' ? t('vlPass', K.name('teen')) : t('vlShow'));
+      const paint = () => {
+        bowls[0].classList.toggle('full', tops() >= MAXV);
+        if (j >= order.length) { card.style.removeProperty('--vc'); card.replaceChildren(h('div', { class: 'vlcardin end' }, K.art('values'))); bowls.forEach(b => { b.disabled = true; }); go.disabled = false; go.focus({ preventScroll: true }); return; }
+        const v = VALUES[order[j]]; card.style.setProperty('--vc', v.c);
+        card.replaceChildren(h('div', { class: 'vlcardin' }, h('small', {}, (j + 1) + ' / ' + order.length), h('b', {}, tx(v.t)), h('p', {}, tx(v.d))));
+      };
+      const put = (n, b) => {
+        if (j >= order.length) return;
+        if (n === 3 && tops() >= MAXV) { msg.textContent = t('vlFull'); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
+        const i = order[j]; lv[i] = n; msg.textContent = ''; K.vib(); j++;
+        b._chips.append(h('i', { class: 'vlchip', style: '--vc:' + VALUES[i].c }, tx(VALUES[i].t)));
+        paint();
+      };
+      sh.body.replaceChildren(h('div', { class: 'wstage vlstage' }, h('div', { class: 'ghd' }, h('div', { class: 'whos' }, face(r), h('p', {}, t('vlQ', K.name(r))))),
+        card, msg, h('div', { class: 'vlbowls' }, ...bowls), h('button', { class: 'link vlagain', onclick: () => sort(r) }, t('vlAgain'))));
+      sh.foot.replaceChildren(go); paint(); sh.body.scrollTop = 0;
+    }
+    function compare() {
+      const P = L.parent, Tn = L.teen;
+      const both = all.filter(i => P[i] === 3 && Tn[i] === 3), gaps = all.filter(i => Math.abs(P[i] - Tn[i]) === 2);
+      const rows = all.slice().sort((a, b) => (P[b] + Tn[b]) - (P[a] + Tn[a]));
+      const lvl = (n, r) => h('span', { class: 'vllv', style: '--pc:' + PCOL[r], role: 'img', 'aria-label': K.name(r) + ': ' + t('vl' + n) }, ...[1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' })));
+      const mini = r => { const im = face(r); im.className = 'vlface'; return h('span', { class: 'vlwho' }, im, h('small', {}, K.name(r))); };
+      let talk;
+      if (gaps.length) { const i = gaps[0], ask = P[i] < Tn[i] ? 'parent' : 'teen'; talk = t('vlAsk', K.name(ask), K.name(other(ask)), tx(VALUES[i].t)); }
+      else talk = both.length ? t('vlSame') : t('vlNone');
+      if (both.length) { const pl = K.play(); pl.vals = [...(pl.vals || []), { d: K.todayKey(), b: both }].slice(-6); K.savePlay(); }
+      sh.body.replaceChildren(h('div', { class: 'wstage vlstage vlcmp' }, h('div', { class: 'ghd' }, h('h2', {}, t('vlCmp'))), h('p', { class: 'vltalk' }, talk),
+        h('div', { class: 'vlhead' }, h('span'), mini('parent'), mini('teen')),
+        h('ol', { class: 'vlrows' }, ...rows.map((i, k) => h('li', { class: 'vlrow' + (both.includes(i) ? ' both' : '') + (gaps.includes(i) ? ' gap' : ''), style: `--vc:${VALUES[i].c};--d:${k * .07}s` },
+          h('span', { class: 'vlname' }, h('i', { 'aria-hidden': 'true' }), tx(VALUES[i].t)), lvl(P[i], 'parent'), lvl(Tn[i], 'teen'),
+          both.includes(i) ? h('small', {}, t('vlBoth')) : gaps.includes(i) ? h('small', {}, t('vlDiff')) : null)))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => finish(both) }, t('done'))); sh.body.scrollTop = 0; K.vib();
+    }
+    function finish(both) {
+      K.endScreen(sh, g, 25, start, h('div', { class: 'endx' }, both.length ? h('div', { class: 'cnideas' }, ...both.map(i => h('span', {}, tx(VALUES[i].t)))) : null,
+        h('p', { class: 'bigq' }, t('vlEnd')), h('p', { class: 'sec' }, t('vlTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values };
 })();
