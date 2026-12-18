@@ -83,6 +83,7 @@ E4 research again, 18 December (run 8, GitHub, ideas only, own code):
 - [x] I28. Our list for this year: a shared list of small things to do together (a walk, cook a dish, visit a place), with ready ideas; a done item glows and shows on the timeline (idea from several family-bucket-list repositories, no licence: idea only). No count to reach.
 - [x] I29. How well do you know me? One answers five light questions about themselves in secret (a favourite food, what helps on a bad day...), the other guesses; then swap; a wrong guess is a chance to learn, not a loss (own idea).
 - [ ] I30. A goodnight word: a one-minute card for the end of the day: one word each for today and one small hope for tomorrow; nothing is saved (own idea).
+  - Not started. It does not fit the chapter 12 theme; it may need a small chapter 13 (Before sleep) or a place in the teen space.
 
 ## Needs the owner
 
@@ -95,6 +96,8 @@ E4 research again, 18 December (run 8, GitHub, ideas only, own code):
 - The local test server could not be started in the automatic runs (it needs a person's approval each time), so runs test in a packed single-file page. If you want real-server tests in these runs, approve the "masahat" server once.
 - The sealed letters of "A letter in time" are shared letters, so they are in the backup file like the thank-you notes: someone who opens that file could read them before the day. Keep it so, or leave them out of the backup (then they are lost on a new phone)?
 - The parent home now has more cards (situation, challenge, kindness this week, family meeting, note for later). Keep them all on the home, or move some (for example the family meeting) to the profile so the home stays short?
+- The profile is getting long: timeline, our list, shelf of good moments, strengths, letter in time, then the days. Keep this order, or fold some into tabs?
+- Chapter 12 now has three new games (values, story dice, how well do you know me). Keep them in one chapter, or split them?
 
 ## Log
 
