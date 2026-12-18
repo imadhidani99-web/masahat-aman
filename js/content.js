@@ -910,3 +910,26 @@ Object.assign(T,{
   tgT:['حديقتك هذا الشهر','Ton jardin ce mois-ci','Your garden this month'], tgN:['{0} زهرة','{0} fleurs','{0} flowers'],
   tgS:['كل مرة تشارك فيها مزاجك تنبت زهرة بلونه. لا بأس بالأيام الفارغة.','Chaque fois que tu partages ton humeur, une fleur pousse de sa couleur. Les jours vides, ce n’est pas grave.','Each time you share your mood, a flower grows in its colour. Empty days are fine.']
 });
+/* ---------------- take the compliment (I19): give a specific compliment, answer only "thank you". Idea from compliment-game, own code. ---------------- */
+const COMPL_CATS = [
+ {c:'#FFB65C',t:{ar:'المجهود',fr:'L’effort',en:'Effort'},ex:{ar:'أعجبني كيف واصلت يا {0} حتى عندما كان الأمر صعبًا.',fr:'J’ai aimé comment tu as continué, {0}, même quand c’était dur.',en:'I liked how you kept going, {0}, even when it was hard.'}},
+ {c:'#4FF0B0',t:{ar:'اللطف',fr:'La gentillesse',en:'Kindness'},ex:{ar:'لاحظتُ يا {0} كيف ساعدت دون أن يطلب منك أحد.',fr:'J’ai remarqué, {0}, que tu as aidé sans qu’on te le demande.',en:'I noticed, {0}, that you helped without being asked.'}},
+ {c:'#FF8FD8',t:{ar:'روح المرح',fr:'L’humour',en:'Humour'},ex:{ar:'ضحكتك يا {0} تجعل البيت أخف.',fr:'Ton rire, {0}, rend la maison plus légère.',en:'Your laugh, {0}, makes the house feel lighter.'}},
+ {c:'#55C8FF',t:{ar:'الأفكار',fr:'Les idées',en:'Ideas'},ex:{ar:'فكرتك يا {0} كانت ذكية حقًا.',fr:'Ton idée, {0}, était vraiment futée.',en:'Your idea, {0}, was really clever.'}},
+ {c:'#B0A2FF',t:{ar:'الصبر',fr:'La patience',en:'Patience'},ex:{ar:'شكرًا يا {0} لأنك صبرت عليّ اليوم.',fr:'Merci, {0}, d’avoir été patient avec moi aujourd’hui.',en:'Thank you, {0}, for being patient with me today.'}}
+];
+const COMPL_FEEL = [{ar:'دافئ',fr:'Chaud au cœur',en:'Warm'},{ar:'خجول قليلًا',fr:'Un peu gêné',en:'A bit shy'},{ar:'فرحان',fr:'Content',en:'Happy'},{ar:'غريب',fr:'Bizarre',en:'Strange'},{ar:'فخور',fr:'Fier',en:'Proud'}];
+GAMES.push(
+ {id:'compl',cat:'feel',c:'g4',ic:'smile',who:'together',mins:4,t:{ar:'تقبّل المديح',fr:'Recevoir un compliment',en:'Take the compliment'},d:{ar:'يمدح واحد الآخر بشيء محدد، والآخر يقول فقط: شكرًا.',fr:'L’un fait un compliment précis, l’autre dit seulement : merci.',en:'One gives a specific compliment, the other only says: thank you.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('compl'); PATH.push('compl');
+Object.assign(T,{
+  cpGive:['{0}، امدح {1} بشيء محدد','{0}, faites un compliment précis à {1}','{0}, give {1} a specific compliment'],
+  cpLike:['مثلًا، قل بكلماتك:','Par exemple, avec vos mots :','For example, in your own words:'],
+  cpReal:['اختر نوعًا، ثم قل شيئًا حقيقيًا رأيته.','Choisissez un thème, puis dites une chose vraie que vous avez vue.','Pick a kind, then say something true that you saw.'],
+  cpSaid:['قلتُ المديح','J’ai fait le compliment','I said it'], cpThanks:['شكرًا','Merci','Thank you'],
+  cpOnly:['{0}، قل فقط: شكرًا. بلا «لا، ليس صحيحًا».','{0}, dites seulement : merci. Sans « non, pas vraiment ».','{0}, only say: thank you. No “no, not really”.'],
+  cpHow:['كيف شعرت؟','Qu’avez-vous ressenti ?','How did it feel?'],
+  cpEnd:['أن تقبل كلمة طيبة مهارة أيضًا.','Accepter un mot gentil, c’est aussi une compétence.','Taking a kind word is a skill too.'],
+  cpTip:['جرّبا مديحًا محددًا واحدًا كل يوم هذا الأسبوع.','Essayez un compliment précis par jour cette semaine.','Try one specific compliment a day this week.']
+});

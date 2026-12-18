@@ -354,3 +354,19 @@
 .lsheart.on{background:linear-gradient(135deg,var(--pt),var(--m1));filter:drop-shadow(0 0 10px var(--pt));animation:snpop .55s cubic-bezier(.2,1.5,.4,1)}
 .lshearts.big{gap:8px;flex-wrap:wrap}.lshearts.big .lsheart{width:28px;height:28px;animation-delay:var(--d)}
 @media (prefers-reduced-motion:reduce){.lstopic,.lsring.on .lsface,.lsheart.on{animation:none}.lsarc{transition:none}}
+
+/* take the compliment: category chips, an example card in the chip's colour, a big glowing thank you */
+.cpstage{text-align:center}
+.cpcats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 10px}
+.cpcat{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:99px;border:0;font:inherit;font-weight:700;color:var(--fg);background:var(--chip);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cc) 50%,transparent);cursor:pointer}
+.cpcat i{width:10px;height:10px;border-radius:50%;background:var(--cc);box-shadow:0 0 10px var(--cc)}
+.cpcat[aria-pressed="true"]{background:color-mix(in srgb,var(--cc) 24%,var(--chip));box-shadow:inset 0 0 0 2px var(--cc),0 0 20px color-mix(in srgb,var(--cc) 35%,transparent)}
+.cpcard:empty{display:none}
+.cpcard{margin:6px 0 12px;padding:16px 18px;border-radius:22px;text-align:start;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 22%,var(--elev)),var(--elev));box-shadow:inset 0 0 0 1px var(--edge),0 14px 30px color-mix(in srgb,var(--cc) 20%,transparent)}
+.cpcard.in{animation:tjin .45s cubic-bezier(.2,1.3,.4,1)}
+.cpcard small{color:var(--sec);font-weight:600}.cpcard p{margin:6px 0 0;font:700 1.15rem/1.45 var(--head)}
+.cpthanks{display:grid;justify-items:center;gap:10px;margin:14px 0 6px}
+.cpthanks img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 4px var(--pc),0 0 46px color-mix(in srgb,var(--pc) 50%,transparent)}
+.cpthanks b{font:700 2rem/1.2 var(--head);background:linear-gradient(90deg,var(--m1),var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:wpop .7s cubic-bezier(.2,1.3,.4,1) both}
+.cpfeel button[aria-pressed="true"]{background:color-mix(in srgb,var(--m1) 24%,var(--chip));box-shadow:inset 0 0 0 2px var(--m1)}
+@media (prefers-reduced-motion:reduce){.cpcard.in,.cpthanks b{animation:none}}

@@ -634,5 +634,33 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen };
+  /* ============ take the compliment: one gives a specific compliment, the other only says thank you, then names how it felt ============ */
+  function compl(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), TURNS = 4; let k, felt;
+    const roleOf = n => n % 2 ? 'teen' : 'parent';
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { k = 0; felt = []; give(); };
+    function give() {
+      const gv = roleOf(k), rc = other(gv), cats = K.shuffle(COMPL_CATS).slice(0, 3);
+      const card = h('div', { class: 'cpcard' }), go = h('button', { class: 'btn pri full', disabled: true, onclick: () => take(gv, rc) }, t('cpSaid'));
+      const pick = c => { card.replaceChildren(h('small', {}, t('cpLike')), h('p', {}, tx(c.ex).replace('{0}', K.name(rc)))); card.style.setProperty('--cc', c.c); card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); go.disabled = false; row.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b._c === c))); };
+      const row = h('div', { class: 'cpcats' }, ...cats.map(c => { const b = h('button', { class: 'cpcat press', style: `--cc:${c.c}`, 'aria-pressed': 'false', onclick: () => pick(c) }, h('i', { 'aria-hidden': 'true' }), tx(c.t)); b._c = c; return b; }));
+      sh.body.replaceChildren(h('div', { class: 'wstage cpstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS)), h('div', { class: 'whos' }, face(gv), h('p', {}, t('cpGive', K.name(gv), K.name(rc))))),
+        row, card, h('p', { class: 'sec' }, t('cpReal'))));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function take(gv, rc) {
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => { k++; k < TURNS ? give() : finish(); } }, k === TURNS - 1 ? t('done') : t('cnPass', K.name(rc)));
+      const feels = h('div', { class: 'cnideas cnsug cpfeel' }, ...COMPL_FEEL.map(f => h('button', { class: 'press', 'aria-pressed': 'false', onclick: e => { feels.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); felt[k] = tx(f); go.disabled = false; K.vib(); } }, tx(f))));
+      sh.body.replaceChildren(h('div', { class: 'wstage cpstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', k + 1, TURNS))),
+        h('div', { class: 'cpthanks' }, face(rc), h('b', {}, t('cpThanks'))), h('p', { class: 'bigq' }, t('cpOnly', K.name(rc))), h('p', { class: 'sec' }, t('cpHow')), feels));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'cnideas' }, ...felt.filter(Boolean).map(f => h('span', {}, f))), h('p', { class: 'bigq' }, t('cpEnd')), h('p', { class: 'sec' }, t('cpTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl };
 })();
