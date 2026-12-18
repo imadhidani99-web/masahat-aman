@@ -756,9 +756,9 @@ GAMES.push(
  {id:'jar',cat:'talk',c:'g4',ic:'heart',who:'together',mins:3,t:{ar:'جرّة الشكر',fr:'Le bocal des mercis',en:'The thank-you jar'},d:{ar:'يكتب كل واحد شكرًا صغيرًا للآخر ويُسقطه في الجرّة.',fr:'Chacun écrit un petit merci pour l’autre et le glisse dans le bocal.',en:'Each of you writes a small thanks for the other and drops it in the jar.'}}
 );
 CHAPTERS.push(
- {sky:'honey',games:['jar'],t:{ar:'كلمة شكر',fr:'Un merci',en:'A word of thanks'},s:{ar:'قبل النوم، يترك كل واحد كلمة شكر للآخر. تمتلئ الجرّة شيئًا فشيئًا.',fr:'Avant de dormir, chacun laisse un merci à l’autre. Le bocal se remplit peu à peu.',en:'Before sleep, each of you leaves a thank-you for the other. The jar fills up little by little.'},n:{ar:'سماء العسل',fr:'Ciel de miel',en:'Honey sky'}}
+ {sky:'honey',games:['jar','words'],t:{ar:'كلمة شكر',fr:'Un merci',en:'A word of thanks'},s:{ar:'قبل النوم، يترك كل واحد كلمة شكر للآخر. تمتلئ الجرّة شيئًا فشيئًا.',fr:'Avant de dormir, chacun laisse un merci à l’autre. Le bocal se remplit peu à peu.',en:'Before sleep, each of you leaves a thank-you for the other. The jar fills up little by little.'},n:{ar:'سماء العسل',fr:'Ciel de miel',en:'Honey sky'}}
 );
-PATH.push('jar');
+PATH.push('jar','words');
 Object.assign(T,{
   tjT:['جرّة الشكر','Le bocal des mercis','The thank-you jar'], tjJar:['الجرّة','Le bocal','The jar'],
   tjS:['شكر صغير يكفي: كلمة، ضحكة، مساعدة.','Un petit merci suffit : un mot, un rire, un coup de main.','A small thanks is enough: a word, a laugh, a helping hand.'],
@@ -802,4 +802,32 @@ Object.assign(T,{
   kdPickS:['{0}، ماذا ستفعل لـ{1} هذا الأسبوع؟ شيء صغير يكفي.','{0}, que ferez-vous pour {1} cette semaine ? Un petit geste suffit.','{0}, what will you do for {1} this week? Something small is enough.'],
   kdFor:['{0} لـ{1}','{0} pour {1}','{0} for {1}'], kdDone:['تمّ','Fait','Done'], kdChg:['غيّر','Changer','Change'], kdChange:['اختر لفتة أخرى','Choisir un autre geste','Pick another one'],
   kdNote:['بلا عجلة. مع كل أسبوع جديد تبدأ بطاقات جديدة.','Sans pression. Chaque nouvelle semaine apporte de nouvelles cartes.','No rush. Each new week brings new cards.']
+});
+/* ---------------- kind words (I14): a deck of encouraging lines the family adds to. Idea from stress-relief (MIT), own code and own lines. ---------------- */
+const KIND_WORDS = [
+ {ar:'لا تحتاج أن تكون كاملًا لكي تُحَب.',fr:'Pas besoin d’être parfait pour être aimé.',en:'You do not have to be perfect to be loved.'},
+ {ar:'يوم صعب لا يعني حياة سيئة.',fr:'Une journée difficile n’est pas une mauvaise vie.',en:'A hard day is not a bad life.'},
+ {ar:'الخطوات الصغيرة تُحسب أيضًا.',fr:'Les petits pas comptent aussi.',en:'Small steps still count.'},
+ {ar:'أنا سعيد لأنك في حياتي.',fr:'Je suis content que tu sois dans ma vie.',en:'I am glad you are in my life.'},
+ {ar:'طلب المساعدة قوة.',fr:'Demander de l’aide, c’est une force.',en:'Asking for help is a strength.'},
+ {ar:'الأخطاء تعلّمنا.',fr:'Les erreurs nous apprennent.',en:'Mistakes help us learn.'},
+ {ar:'تنفّس. هذه اللحظة ستمرّ.',fr:'Respire. Ce moment va passer.',en:'Breathe. This moment will pass.'},
+ {ar:'أنت أكبر من علامة واحدة.',fr:'Tu vaux plus qu’une note.',en:'You are more than one grade.'},
+ {ar:'مشاعرك مفهومة.',fr:'Ce que tu ressens a du sens.',en:'Your feelings make sense.'},
+ {ar:'نحن فريق واحد.',fr:'On est une équipe.',en:'We are a team.'},
+ {ar:'غدًا صفحة جديدة.',fr:'Demain est une nouvelle page.',en:'Tomorrow is a new page.'},
+ {ar:'أنا أثق بك.',fr:'J’ai confiance en toi.',en:'I believe in you.'}
+];
+GAMES.push(
+ {id:'words',cat:'feel',c:'g5',ic:'heart',who:'together',mins:1,t:{ar:'كلمات طيبة',fr:'Mots doux',en:'Kind words'},d:{ar:'اسحب كلمة تشجيع، أو أضف كلماتك للعائلة.',fr:'Tirez un mot d’encouragement, ou ajoutez les vôtres.',en:'Draw a word of encouragement, or add your own for the family.'}}
+);
+Object.assign(T,{
+  kwT:['كلمات طيبة','Mots doux','Kind words'], kwS:['المس البطاقة لتسحب كلمة. اقرآها بصوت عالٍ.','Touchez la carte pour tirer un mot. Lisez-le à voix haute.','Tap the card to draw a word. Read it out loud.'],
+  kwDraw:['اسحب كلمة','Tirer un mot','Draw a word'], kwMore:['كلمة أخرى','Un autre mot','Another word'],
+  kwOurs:['من مساحة أمان','De Masahat Aman','From Masahat Aman'], kwBy:['كتبها {0}','Écrit par {0}','Written by {0}'],
+  kwMine:['كلماتكم ({0})','Vos mots ({0})','Your words ({0})'], kwNone:['لم تضيفوا كلمات بعد. أضيفوا أول كلمة.','Pas encore de mots à vous. Ajoutez le premier.','No words of your own yet. Add the first one.'],
+  kwAdd:['أضف كلمة','Ajouter un mot','Add a word'], kwAddS:['جملة قصيرة تشجّع، تقولها لمن تحب.','Une phrase courte qui encourage, comme à quelqu’un qu’on aime.','A short line that encourages, as you would say to someone you love.'],
+  kwPh:['مثلًا: أنت أشجع مما تظن','Par exemple : tu es plus courageux que tu ne le crois','For example: you are braver than you think'],
+  kwWho:['من يكتب؟','Qui écrit ?','Who is writing?'], kwSave:['أضفها إلى البطاقات','Ajouter au paquet','Add to the deck'],
+  kwSeen:['كل من يستعمل هذا الهاتف يمكنه قراءة هذه الكلمات.','Tous ceux qui utilisent ce téléphone peuvent lire ces mots.','Anyone who uses this phone can read these words.']
 });

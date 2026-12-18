@@ -299,3 +299,32 @@
 .tjideas{margin-top:10px}
 .tjshk{min-width:96px}
 @media (prefers-reduced-motion:reduce){.tjar.wob,.tjcard{animation:none}}
+
+/* kind words: a stack of glass cards; the top card turns over in 3D to show a line */
+.kwstage{text-align:center}
+.kwdeck{position:relative;width:min(100%,300px);aspect-ratio:4/3;margin:10px auto 6px;perspective:900px}
+.kwunder{position:absolute;inset:0;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--m1) 30%,var(--elev)),color-mix(in srgb,var(--m2) 30%,var(--elev)));box-shadow:inset 0 0 0 1px var(--edge);transform:rotate(-5deg) translateY(8px);opacity:.55}
+.kwunder.two{transform:rotate(4deg) translateY(4px);opacity:.75}
+.kwcard{position:absolute;inset:0;padding:0;border:0;border-radius:24px;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
+.kwcard.flip{transform:rotateY(180deg)}
+.kwface{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:20px;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.kwfront{color:#fff;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.45),transparent 45%),linear-gradient(150deg,var(--m1),var(--m2));box-shadow:0 18px 40px color-mix(in srgb,var(--m2) 35%,transparent),inset 0 0 0 1px rgba(255,255,255,.35)}
+.kwfront b{font:700 1.25rem/1.3 var(--head);text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.kwsp{width:46px;height:46px;background:#fff;filter:drop-shadow(0 0 12px #fff);animation:kwtw 3s ease-in-out infinite;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes kwtw{50%{transform:scale(.8) rotate(20deg);opacity:.75}}
+.kwback{transform:rotateY(180deg);color:var(--fg);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--m1) 28%,transparent),transparent 70%),linear-gradient(var(--elev),var(--elev)),var(--bg);box-shadow:0 18px 40px rgba(10,10,30,.25),inset 0 0 0 1.5px color-mix(in srgb,var(--m1) 50%,var(--edge))}
+.kwback p{margin:0;font:700 1.3rem/1.45 var(--head);overflow-wrap:anywhere}
+.kwback small{color:var(--sec);font-weight:600}
+.kwh{margin:22px 0 8px;font-weight:700;text-align:start}
+.kwlist{display:grid;gap:8px;text-align:start}
+.kwmine{position:relative;display:grid;grid-template-columns:1fr 44px;gap:2px 8px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge),inset 3px 0 0 var(--pc)}
+:root[dir="rtl"] .kwmine{box-shadow:inset 0 0 0 1px var(--edge),inset -3px 0 0 var(--pc)}
+.kwmine p{margin:0;font-weight:600;overflow-wrap:anywhere}.kwmine small{grid-column:1;color:var(--sec)}
+.kwdel{grid-row:1/3;grid-column:2;display:grid;place-items:center;min-width:44px;height:44px;border-radius:14px;border:0;padding:0 6px;color:var(--fg);background:transparent;cursor:pointer}
+.kwdel svg{width:18px;height:18px}.kwdel.arm{color:#fff;background:var(--red)}.kwdel span{font-size:.75rem;font-weight:700}
+.kwwho{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kwwho button{height:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px}
+.kwwho img{width:32px;height:32px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.kwcard{transition:none}.kwsp{animation:none}}

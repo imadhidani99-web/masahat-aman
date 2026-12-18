@@ -539,5 +539,46 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar };
+  /* ============ kind words: a deck of encouraging lines; the family adds its own, anyone draws one ============
+     Lines are kept in PLAY.words (shared, last 50). No end screen and no score: it is a deck to come back to. */
+  function words(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), P = K.play(); let last = -1, who = 'parent', drawn = 0;
+    P.words = Array.isArray(P.words) ? P.words : [];
+    const deck = () => [...KIND_WORDS.map(x => ({ x: tx(x) })), ...P.words];
+    function main(open) {
+      const all = deck(), cardIn = h('div', { class: 'kwface kwback' }), front = h('div', { class: 'kwface kwfront' }, h('i', { class: 'kwsp', 'aria-hidden': 'true' }), h('b', {}, t('kwDraw')));
+      const card = h('button', { class: 'kwcard press', 'aria-label': t('kwDraw') }, front, cardIn), live = h('p', { class: 'sr', 'aria-live': 'polite' });
+      let busy = false;
+      const draw = () => { // a card already turned goes back face down first, then turns again with the new line
+        if (busy) return; let i = Math.floor(Math.random() * all.length); if (all.length > 1 && i === last) i = (i + 1) % all.length; last = i; const w = all[i];
+        const show = () => { cardIn.replaceChildren(h('p', {}, w.x), h('small', {}, w.r ? t('kwBy', K.name(w.r)) : t('kwOurs'))); card.classList.add('flip'); busy = false; };
+        const wasUp = card.classList.contains('flip'); busy = true; card.classList.remove('flip');
+        if (wasUp && !LIVE.still) setTimeout(show, 420); else show();
+        card.setAttribute('aria-label', t('kwMore')); live.textContent = w.x; K.vib(); if (++drawn === 3) K.softWin('words', 15);
+      };
+      card.addEventListener('click', draw);
+      const mine = P.words.slice().reverse().map(w => h('div', { class: 'kwmine', style: `--pc:${PCOL[w.r]}` }, h('p', {}, w.x), h('small', {}, t('kwBy', K.name(w.r))),
+        h('button', { class: 'kwdel press', 'aria-label': t('del') }, K.ic('trash'))));
+      mine.forEach((el, k) => { const b = el.querySelector('.kwdel'); let arm = false; b.onclick = () => { if (!arm) { arm = true; b.classList.add('arm'); b.setAttribute('aria-label', t('tSure')); b.append(h('span', {}, t('tSure'))); return; } const w = P.words[P.words.length - 1 - k]; P.words = P.words.filter(x => x !== w); K.savePlay(); main(); }; });
+      sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwT')), h('p', { class: 'sec' }, t('kwS'))),
+        h('div', { class: 'kwdeck' }, h('i', { class: 'kwunder', 'aria-hidden': 'true' }), h('i', { class: 'kwunder two', 'aria-hidden': 'true' }), card), live,
+        h('h3', { class: 'kwh' }, t('kwMine', P.words.length)), mine.length ? h('div', { class: 'kwlist' }, ...mine) : h('p', { class: 'sec' }, t('kwNone'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: add }, K.ic('plus'), t('kwAdd'))); sh.body.scrollTop = 0;
+      if (open) draw();
+    }
+    function add() {
+      const ta = h('textarea', { class: 'tjin', maxlength: '100', rows: '2', placeholder: t('kwPh'), 'aria-label': t('kwAdd') });
+      const seg = h('div', { class: 'segs kwwho', role: 'group', 'aria-label': t('kwWho') });
+      const paint = () => seg.replaceChildren(...['parent', 'teen'].map(r => { const im = h('img', { alt: '' }); im.src = K.avatar(r); return h('button', { class: 'press', 'aria-pressed': String(who === r), onclick: () => { who = r; paint(); } }, im, K.name(r)); }));
+      paint();
+      const save = h('button', { class: 'btn pri full', disabled: true, onclick: () => { const v = ta.value.trim().slice(0, 100); if (!v) return; P.words = [...P.words, { r: who, x: v, d: K.todayKey() }].slice(-50); K.savePlay(); K.toast(t('saved')); main(); } }, t('kwSave'));
+      ta.addEventListener('input', () => { save.disabled = !ta.value.trim(); });
+      sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwAdd')), h('p', { class: 'sec' }, t('kwAddS'))),
+        h('p', { class: 'kwh' }, t('kwWho')), seg, ta, h('p', { class: 'note' }, t('kwSeen'))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:auto 1fr;gap:8px' }, h('button', { class: 'btn', onclick: () => main() }, t('cancel')), save)); sh.body.scrollTop = 0; ta.focus({ preventScroll: true });
+    }
+    main();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words };
 })();

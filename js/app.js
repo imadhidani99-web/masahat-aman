@@ -929,7 +929,9 @@ function openGame(id){
   if(PLAYS[id]) return PLAYS[id](KIT,g);
 }
 /** What the games in js/games.js may use. shell(g,leave) runs leave() when the game closes. */
-const KIT={h,t,tx,tv,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,todayKey,fmt,play:()=>PLAY,savePlay,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
+/** a reward without an end screen, for open decks: points, and the chapter gift if this closes a chapter */
+const softWin=(id,pts)=>{ const gift=closing(id); if(!PLAY.done[id]) celebrate(); award(id,pts); if(gift) sheet(null,chapterGift(gift)); else toast("+"+pts+" "+t("points")); };
+const KIT={h,t,tx,tv,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,todayKey,fmt,softWin,play:()=>PLAY,savePlay,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
 function thermGame(g){
   const sh=gameShell(g); const st={emo:null,before:5,cope:null,after:5}; let stp=0;
   const therm=v=>h('div',{class:'therm'},...Array.from({length:11},(_,i)=>h('i',{style:`height:${12+i*8}%;background:${i<=v?(i<4?'#2E9E6B':i<7?'#E6A23A':'#D9502F'):'var(--chip)'}`})));
@@ -1166,7 +1168,7 @@ function openTeen(){
   const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;editing=false;paint();body.scrollTop=0;}},ic(i),t(l))));
   // the orb at the top takes the colour of the teen's mood of the day
   const hero=(cur,mk)=>{ LIVE.mood(mk||''); return h('div',{class:'thero'},h('div',{class:'torb'},LIVE.orb()),h('div',{class:'ttxt'},h('p',{},t('tHi',tName())),h('b',{},cur&&cur.mood?tv(MOOD_T,cur.mood):t('tq1')))); };
-  const gamesEl=()=>{ const games=['emo','tri','reframe','box','talk'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
+  const gamesEl=()=>{ const games=['emo','tri','reframe','box','talk','words'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
     return h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},art(g.id),h('b',{},tx(g.t)))))); };
   const sure=(btn,go)=>{ let arm=false; btn.onclick=()=>{ if(!arm){ arm=true; btn.classList.add('arm'); btn.lastChild.textContent=t('tSure'); setTimeout(()=>{ if(btn.isConnected){ arm=false; btn.classList.remove('arm'); btn.lastChild.textContent=t('del'); } },3000); return; } go(); }; return btn; };
   function today(k,cur){
