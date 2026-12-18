@@ -450,3 +450,22 @@
 .vllv i.on{background:var(--pc);box-shadow:0 0 8px color-mix(in srgb,var(--pc) 60%,transparent)}
 .vlcmp{justify-content:flex-start}.vltalk{margin:0 0 14px;padding:14px 16px;border-radius:20px;font-weight:700;line-height:1.55;text-align:center;background:color-mix(in srgb,var(--m1) 14%,var(--chip));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m1) 45%,transparent);animation:vlin .5s both}
 @media (prefers-reduced-motion:reduce){.vlcardin,.vlcardin.end .art,.vlbowl.nope,.vlchip,.vlrow,.vltalk{animation:none}}
+/* story dice: three glass dice tumble, land, and glow when their picture is in the story */
+.sdstage .ghd .whos{justify-content:center}
+.sddice{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 10px;perspective:700px}
+.sddie{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:6px;padding:8px;border:0;border-radius:24px;font:inherit;color:var(--fg);cursor:pointer;transform-style:preserve-3d;
+  background:radial-gradient(circle at 30% 18%,color-mix(in srgb,var(--m1) 26%,var(--elev)),var(--elev) 72%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m1) 42%,transparent),0 16px 30px -16px color-mix(in srgb,var(--m1) 75%,transparent);transition:background .25s,box-shadow .25s}
+.sddie:disabled{cursor:default}
+.sdpic{display:grid;place-items:center}.sdpic .i{width:42px;height:42px}
+.sddie small{min-height:2.4em;font-size:.8rem;font-weight:700;line-height:1.2;text-align:center}
+.sddie.roll{animation:sdroll .5s linear infinite}
+@keyframes sdroll{50%{transform:translateY(-14px) rotateX(180deg) rotateZ(20deg)}100%{transform:rotateX(360deg)}}
+.sddie.land{animation:sdland .6s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes sdland{from{transform:translateY(-34px) rotate(-28deg) scale(.8);opacity:.4}}
+.sddie.used{background:radial-gradient(circle at 30% 18%,color-mix(in srgb,var(--m1) 48%,var(--elev)),color-mix(in srgb,var(--m1) 18%,var(--elev)) 72%);box-shadow:inset 0 0 0 2.5px var(--m1),0 0 32px color-mix(in srgb,var(--m1) 55%,transparent)}
+.sdinfo{min-height:3.2em;text-align:center;line-height:1.55}.sdinfo b{color:var(--fg)}
+.sdfoot{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.sdsets{display:grid;justify-items:center;gap:8px;margin-bottom:8px}
+.sdset{display:flex;gap:12px;padding:8px 16px;border-radius:99px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge);animation:tjin .45s var(--d) both}.sdset .i{width:24px;height:24px}
+@media (prefers-reduced-motion:reduce){.sddie.roll,.sddie.land,.sdset{animation:none}}
+:root[data-still] :is(.sddie.roll,.sddie.land){animation:none}

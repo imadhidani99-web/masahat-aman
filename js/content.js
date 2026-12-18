@@ -1088,3 +1088,40 @@ Object.assign(T,{
   vlTip:['اكتبا قيمكما المشتركة على ورقة وضعاها على الثلاجة.','Écrivez vos valeurs communes sur un papier, sur le frigo.','Write your shared values on a paper and put it on the fridge.'],
   tlVals:['وجدنا ما يهمّنا: {0}','Nous avons trouvé ce qui compte : {0}','We found what matters to us: {0}']
 });
+/* ---------------- story dice (I27): roll three dice with line pictures, then tell one story together, one sentence each. Idea from Emoji-Cubes (MIT), own code and pictures. ---------------- */
+const STORY_DICE = [
+ {ic:'home',t:{ar:'بيت',fr:'une maison',en:'a house'}},
+ {ic:'star',t:{ar:'نجمة',fr:'une étoile',en:'a star'}},
+ {ic:'book',t:{ar:'كتاب قديم',fr:'un vieux livre',en:'an old book'}},
+ {ic:'camera',t:{ar:'صورة',fr:'une photo',en:'a photo'}},
+ {ic:'bell',t:{ar:'جرس',fr:'une cloche',en:'a bell'}},
+ {ic:'globe',t:{ar:'سفر',fr:'un voyage',en:'a journey'}},
+ {ic:'puzzle',t:{ar:'لغز',fr:'une énigme',en:'a puzzle'}},
+ {ic:'flame',t:{ar:'نار مخيم',fr:'un feu de camp',en:'a campfire'}},
+ {ic:'wind',t:{ar:'ريح قوية',fr:'un grand vent',en:'a strong wind'}},
+ {ic:'trophy',t:{ar:'جائزة',fr:'un prix',en:'a prize'}},
+ {ic:'lock',t:{ar:'سرّ',fr:'un secret',en:'a secret'}},
+ {ic:'search',t:{ar:'دليل',fr:'un indice',en:'a clue'}},
+ {ic:'sparkle',t:{ar:'سحر',fr:'de la magie',en:'magic'}},
+ {ic:'refresh',t:{ar:'رجوع في الزمن',fr:'un retour dans le temps',en:'going back in time'}},
+ {ic:'send',t:{ar:'طائرة ورقية',fr:'un avion en papier',en:'a paper plane'}},
+ {ic:'heart',t:{ar:'قلب كبير',fr:'un grand cœur',en:'a big heart'}},
+ {ic:'game',t:{ar:'لعبة',fr:'un jeu',en:'a game'}},
+ {ic:'smile',t:{ar:'ضحكة',fr:'un fou rire',en:'a burst of laughter'}}
+];
+GAMES.push(
+ {id:'dice',cat:'talk',c:'g4',ic:'sparkle',who:'together',mins:5,t:{ar:'نرد الحكايات',fr:'Les dés à histoires',en:'Story dice'},d:{ar:'ارميا ثلاثة نرد، واحكيا قصة واحدة معًا، جملة لكل واحد.',fr:'Lancez trois dés et racontez une histoire ensemble, une phrase chacun.',en:'Roll three dice and tell one story together, one sentence each.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('dice'); PATH.push('dice');
+Object.assign(T,{
+  sdHow:['ارميا النرد. ثم احكيا قصة واحدة معًا، جملة لكل واحد بالتناوب، واستعملا كل الصور.','Lancez les dés. Puis racontez une histoire ensemble, une phrase chacun à tour de rôle, avec toutes les images.','Roll the dice. Then tell one story together, one sentence each in turn, using every picture.'],
+  sdN:['قصة {0} من {1}','Histoire {0} sur {1}','Story {0} of {1}'],
+  sdRoll:['ارمِ النرد','Lancer les dés','Roll the dice'],
+  sdAgain:['ارمِ من جديد','Relancer','Roll again'],
+  sdStart:['{0} يبدأ القصة. ثم بالتناوب، جملة لكل واحد.','{0} commence l’histoire. Puis chacun son tour, une phrase chacun.','{0} starts the story. Then take turns, one sentence each.'],
+  sdTap:['المسا الصورة حين تدخل القصة.','Touchez une image quand elle entre dans l’histoire.','Tap a picture when it comes into the story.'],
+  sdOne:['«كان يا ما كان…»','« Il était une fois… »','“Once upon a time…”'],
+  sdDone:['انتهت قصتنا','Notre histoire est finie','Our story is told'],
+  sdEnd:['لكل عائلة حكاياتها. صنعتما الآن {0} حكايات جديدة.','Chaque famille a ses histoires. Vous venez d’en inventer {0}.','Every family has its stories. You just made {0} new ones.'],
+  sdTip:['احكيا أجمل واحدة الليلة لشخص آخر في البيت.','Ce soir, racontez la meilleure à quelqu’un d’autre à la maison.','Tonight, tell the best one to someone else at home.']
+});

@@ -814,5 +814,43 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values };
+  /* ============ story dice: three dice with line pictures, one story told together, one sentence each ============ */
+  function dice(K, g) {
+    let spin = 0; const { h, t, tx } = K, sh = K.shell(g, () => clearInterval(spin)), N = 3, STORIES = 3; let k, sets;
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { k = 0; sets = []; round(); };
+    function round() {
+      const teller = k % 2 ? 'teen' : 'parent', used = new Set(); let faces = null;
+      const dice = [0, 1, 2].map(i => { const b = h('button', { class: 'sddie press', style: '--d:' + (i * .12) + 's', disabled: true, 'aria-pressed': 'false', 'aria-label': '?' }, h('span', { class: 'sdpic' }, K.ic('sparkle')), h('small', {}, '?'));
+        b.onclick = () => { if (!faces) return; const on = !used.has(i); on ? used.add(i) : used.delete(i); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('used', on); K.vib(); told.disabled = used.size < N; }; return b; });
+      const info = h('p', { class: 'sec sdinfo', role: 'status' }, t('sdHow'));
+      const told = h('button', { class: 'btn pri full', disabled: true, onclick: () => { sets.push(faces); k++; k < STORIES ? round() : finish(); } }, t('sdDone'));
+      const roll = () => {
+        faces = K.shuffle(STORY_DICE.map((_, i) => i)).slice(0, N); used.clear(); told.disabled = true;
+        dice.forEach(b => { b.disabled = true; b.classList.remove('used', 'land'); b.setAttribute('aria-pressed', 'false'); b.classList.add('roll'); });
+        clearInterval(spin); let n = 0; const total = still() ? 0 : 9;
+        const land = () => {
+          clearInterval(spin); spin = 0;
+          dice.forEach((b, i) => { const f = STORY_DICE[faces[i]]; b.classList.remove('roll'); void b.offsetWidth; b.classList.add('land');
+            b.replaceChildren(h('span', { class: 'sdpic' }, K.ic(f.ic)), h('small', {}, tx(f.t))); b.setAttribute('aria-label', tx(f.t)); b.disabled = false; });
+          info.replaceChildren(h('b', {}, t('sdStart', K.name(teller))), ' ', t('sdTap'));
+          sh.foot.replaceChildren(h('div', { class: 'sdfoot' }, h('button', { class: 'btn', onclick: roll }, K.ic('refresh'), t('sdAgain')), told)); K.vib();
+        };
+        if (!total) { land(); return; }
+        spin = setInterval(() => { dice.forEach(b => b.firstChild.replaceChildren(K.ic(STORY_DICE[Math.floor(Math.random() * STORY_DICE.length)].ic))); if (++n >= total) land(); }, 90);
+      };
+      sh.body.replaceChildren(h('div', { class: 'wstage sdstage' }, h('div', { class: 'ghd' }, h('b', {}, t('sdN', k + 1, STORIES)), h('div', { class: 'whos' }, face(teller), h('p', {}, t('sdOne')))),
+        h('div', { class: 'sddice' }, ...dice), info));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: roll }, K.ic('refresh'), t('sdRoll'))); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'sdsets', 'aria-hidden': 'true' }, ...sets.map((fs, j) => h('div', { class: 'sdset', style: '--d:' + (j * .15) + 's' }, ...fs.map(i => K.ic(STORY_DICE[i].ic))))),
+        h('p', { class: 'sec' }, sets.map(fs => fs.map(i => tx(STORY_DICE[i].t)).join(' · ')).join(' — ')),
+        h('p', { class: 'bigq' }, t('sdEnd', sets.length)), h('p', { class: 'sec' }, t('sdTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice };
 })();
