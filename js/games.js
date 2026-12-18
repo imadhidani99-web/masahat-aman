@@ -898,5 +898,50 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know };
+  /* ============ a goodnight word: one word each for today, one small hope for tomorrow; nothing is saved ============ */
+  function goodnight(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), WHO = ['parent', 'teen']; let words;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const dots = n => h('div', { class: 'gnstars', 'aria-hidden': 'true' }, ...Array.from({ length: n }, (_, i) => h('i', { style: `--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 100}%;--d:${(i % 7) * .4}s` })));
+    const start = () => { words = { parent: ['', ''], teen: ['', ''] }; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage gnstage gnintro' }, dots(18), h('div', { class: 'gnmoon' }, K.art('goodnight')),
+        h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('gnHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => step(0) }, t('gnGo'))); sh.body.scrollTop = 0;
+    }
+    function step(k) {
+      let act = 0; const max = k ? 40 : 24;
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => k ? finish() : step(1) }, ...(k ? [K.ic('sparkle'), t('gnSleep')] : [t('next')]));
+      const say = h('p', { class: 'sec gnsay', role: 'status' });
+      const rows = WHO.map((who, i) => {
+        const inp = h('input', { class: 'gnin', type: 'text', maxlength: String(max), enterkeyhint: i ? 'done' : 'next', placeholder: t(k ? 'gnPhH' : 'gnPhW'), 'aria-label': t(k ? 'gnAskH' : 'gnAskW', K.name(who)) });
+        inp.value = words[who][k];
+        const row = h('label', { class: 'gnrow', style: '--pc:' + PCOL[who] }, face(who), h('span', {}, h('small', {}, K.name(who)), inp));
+        inp.addEventListener('focus', () => { act = i; paint(); }); row.addEventListener('pointerdown', () => { act = i; paint(); });
+        inp.addEventListener('input', () => { words[who][k] = inp.value.trim(); check(); });
+        inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (!i) { act = 1; paint(); rows[1].inp.focus(); } else if (!go.disabled) go.click(); });
+        return { row, inp, who };
+      });
+      const paint = () => rows.forEach((r, i) => r.row.classList.toggle('on', i === act));
+      const check = () => { const ok = rows.every(r => r.inp.value.trim()); go.disabled = !ok; say.textContent = ok ? t('gnSay') : ''; };
+      const ideas = h('div', { class: 'cnsug gnideas' }, ...K.shuffle(k ? GN_HOPES : GN_WORDS).slice(0, 6).map(x => h('button', { class: 'press', onclick: () => {
+        const r = rows[act]; r.inp.value = tx(x); words[r.who][k] = tx(x); K.vib(); check();
+        const nx = rows.findIndex(q => !q.inp.value.trim()); if (nx >= 0) { act = nx; paint(); } } }, tx(x))));
+      sh.body.replaceChildren(h('div', { class: 'wstage gnstage' + (k ? ' gnlate' : '') }, dots(14),
+        h('div', { class: 'ghd' }, h('b', {}, t('gnStep', k + 1)), h('h2', {}, t(k ? 'gnHope' : 'gnToday'))),
+        h('div', { class: 'gnrows' }, ...rows.map(r => r.row)), h('small', { class: 'sec gnhint' }, t('gnIdeas')), ideas, say));
+      sh.foot.replaceChildren(go); paint(); check(); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      const all = [...WHO.map(w => [w, words[w][0]]), ...WHO.map(w => [w, words[w][1]])];
+      words = null; // nothing is kept once the night card is shown
+      K.endScreen(sh, g, 10, start, h('div', { class: 'endx' }, h('div', { class: 'gnsky', 'aria-hidden': 'true' }, dots(22), h('div', { class: 'gnmoon' }, K.art('goodnight')),
+        ...all.map(([w, x], j) => h('span', { class: 'gnword' + (j > 1 ? ' hope' : ''), style: `--pc:${PCOL[w]};--d:${(.3 + j * .35).toFixed(2)}s;--x:${[24, 70, 30, 72][j]}%;--y:${[70, 78, 34, 44][j]}%` }, x))),
+        h('ul', { class: 'sr' }, ...all.map(([w, x]) => h('li', {}, K.name(w) + ': ' + x))),
+        h('p', { class: 'bigq' }, t('gnEnd', K.name('parent'), K.name('teen'))), h('p', { class: 'sec' }, t('gnTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight };
 })();

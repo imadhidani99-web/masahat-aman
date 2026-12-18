@@ -1183,4 +1183,37 @@ Object.assign(T,{
   knEnd:['خمّنتما {0} من {1}، وتعلّمتما {2} أشياء جديدة عن بعضكما.','Vous avez deviné {0} sur {1}, et appris {2} choses nouvelles l’un sur l’autre.','You guessed {0} of {1}, and learned {2} new things about each other.'],
   knAll:['خمّنتما كل شيء! اسأل كل واحد الآخر سؤالًا من عنده.','Tout deviné ! Chacun pose maintenant une question de son choix.','You guessed everything! Now each asks one question of their own.'],
   knTip:['الناس يتغيرون. أعيدا اللعبة بعد شهر.','On change. Rejouez dans un mois.','People change. Play again in a month.']
+});/* ---------------- a goodnight word (I30): one word each for today, one small hope for tomorrow; nothing is saved ---------------- */
+const GN_WORDS = [
+ {ar:'هادئ',fr:'Calme',en:'Calm'},{ar:'مزدحم',fr:'Chargé',en:'Busy'},{ar:'ممتع',fr:'Drôle',en:'Fun'},{ar:'صعب',fr:'Difficile',en:'Hard'},
+ {ar:'طويل',fr:'Long',en:'Long'},{ar:'جميل',fr:'Beau',en:'Good'},{ar:'متعب',fr:'Fatigant',en:'Tiring'},{ar:'مفاجئ',fr:'Surprenant',en:'Surprising'},
+ {ar:'عادي',fr:'Normal',en:'Ordinary'},{ar:'مليء',fr:'Plein',en:'Full'}
+];
+const GN_HOPES = [
+ {ar:'نوم هادئ',fr:'Bien dormir',en:'A good sleep'},{ar:'صباح هادئ',fr:'Un matin calme',en:'A calm morning'},{ar:'ضحكة معًا',fr:'Rire ensemble',en:'A laugh together'},
+ {ar:'يوم جيد في المدرسة',fr:'Une bonne journée d’école',en:'A good school day'},{ar:'وقت معًا',fr:'Du temps ensemble',en:'Time together'},{ar:'شيء من الصبر',fr:'Un peu de patience',en:'A little patience'},
+ {ar:'أكلة لذيذة',fr:'Un bon repas',en:'A nice meal'},{ar:'خبر سار',fr:'Une bonne nouvelle',en:'Some good news'}
+];
+GAMES.push(
+ {id:'goodnight',cat:'talk',c:'g3',ic:'sparkle',who:'together',mins:1,t:{ar:'كلمة قبل النوم',fr:'Un mot pour la nuit',en:'A goodnight word'},d:{ar:'دقيقة في آخر اليوم: كلمة لكل واحد عن اليوم، وأمنية صغيرة للغد. لا يُحفظ شيء.',fr:'Une minute en fin de journée : un mot chacun pour aujourd’hui, un petit souhait pour demain. Rien n’est gardé.',en:'One minute at the end of the day: one word each for today, one small hope for tomorrow. Nothing is saved.'}}
+);
+CHAPTERS.push(
+ {sky:'moon',games:['goodnight'],t:{ar:'قبل النوم',fr:'Avant de dormir',en:'Before sleep'},s:{ar:'انتهى اليوم وخفّ ضوء المصباح. قبل النوم، كلمة من كل واحد، وأمنية صغيرة للغد.',fr:'La journée finit, la lampe devient douce. Avant de dormir, un mot de chacun, et un petit souhait pour demain.',en:'The day is over and the lamp grows soft. Before sleep, one word from each of you, and a small hope for tomorrow.'},n:{ar:'سماء القمر',fr:'Ciel de lune',en:'Moonlit sky'}}
+);
+PATH.push('goodnight');
+Object.assign(T,{
+  gnHow:['دقيقة واحدة. كلمة لكل واحد عن اليوم، ثم أمنية صغيرة للغد. لا يُحفظ شيء، تبقى بينكما فقط.','Une minute. Un mot chacun pour aujourd’hui, puis un petit souhait pour demain. Rien n’est gardé : ça reste entre vous.','One minute. One word each for today, then a small hope for tomorrow. Nothing is saved: it stays between you.'],
+  gnGo:['لنبدأ','On commence','Let’s start'],
+  gnToday:['اليوم في كلمة','Aujourd’hui en un mot','Today in one word'],
+  gnHope:['أمنية صغيرة للغد','Un petit souhait pour demain','A small hope for tomorrow'],
+  gnStep:['{0} من 2','{0} sur 2','{0} of 2'],
+  gnPhW:['كلمة واحدة…','Un mot…','One word…'],
+  gnPhH:['أمنية صغيرة…','Un petit souhait…','A small hope…'],
+  gnAskW:['كلمة {0} عن اليوم','Le mot de {0} pour aujourd’hui','{0}’s word for today'],
+  gnAskH:['أمنية {0} للغد','Le souhait de {0} pour demain','{0}’s hope for tomorrow'],
+  gnIdeas:['أفكار: تُكتب في الخانة المضيئة','Idées : elles vont dans la case allumée','Ideas: they go in the glowing box'],
+  gnSay:['قولا الكلمتين بصوت عالٍ قبل المتابعة.','Dites les deux mots à voix haute avant de continuer.','Say both words out loud before you go on.'],
+  gnSleep:['تصبحان على خير','Bonne nuit','Goodnight'],
+  gnEnd:['تصبحان على خير، {0} و{1}. نلتقي غدًا.','Bonne nuit, {0} et {1}. À demain.','Goodnight, {0} and {1}. See you tomorrow.'],
+  gnTip:['لم يُحفظ شيء. غدًا صفحة جديدة.','Rien n’a été gardé. Demain est une nouvelle page.','Nothing was saved. Tomorrow is a new page.']
 });
