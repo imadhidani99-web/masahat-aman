@@ -580,5 +580,59 @@ const PLAYS = (() => {
     main();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words };
+  /* ============ did you hear me? one tells for a minute, the other only listens, then says it back; the teller lights a heart ============ */
+  function listen(K, g) {
+    const { h, t, tx } = K, ROUNDS = 2, SECS = 60; let r, hearts, timer = 0;
+    const sh = K.shell(g, () => clearInterval(timer));
+    const roleOf = k => k % 2 ? 'teen' : 'parent';
+    const face = (who, cls) => { const im = h('img', { alt: '', class: cls || '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { r = 0; hearts = 0; pick(); };
+    function pick() {
+      const teller = roleOf(r), ear = other(teller);
+      const opts = K.shuffle(LISTEN_TOPICS).slice(0, 3);
+      sh.body.replaceChildren(h('div', { class: 'wstage lsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS)), h('div', { class: 'whos' }, face(teller), h('p', {}, t('lsPick', K.name(teller))))),
+        h('div', { class: 'lstopics' }, ...opts.map((x, i) => h('button', { class: 'lstopic press', style: `--d:${i * .08}s`, onclick: () => tell(tx(x)) }, h('i', { 'aria-hidden': 'true' }), tx(x)))),
+        h('p', { class: 'sec' }, t('lsRule', K.name(ear)))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function tell(topic) {
+      const teller = roleOf(r), ear = other(teller); let left = SECS;
+      const C = 2 * Math.PI * 46, arc = s('circle', { class: 'lsarc', cx: 50, cy: 50, r: 46, 'stroke-dasharray': C.toFixed(1), 'stroke-dashoffset': '0' });
+      const num = h('b', { class: 'lsnum', role: 'timer', 'aria-live': 'off' }, String(left));
+      const ring = h('div', { class: 'lsring' }, s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('circle', { class: 'lstrack', cx: 50, cy: 50, r: 46 }), arc), face(teller, 'lsface'), num);
+      const go = h('button', { class: 'btn pri full' }, t('lsStart'));
+      const stop = () => { clearInterval(timer); timer = 0; back(topic); };
+      go.onclick = () => {
+        ring.classList.add('on'); go.textContent = t('lsDone'); go.onclick = stop; K.vib();
+        timer = setInterval(() => { left--; num.textContent = String(left); arc.setAttribute('stroke-dashoffset', (C * (1 - left / SECS)).toFixed(1)); if (left === 10) ring.classList.add('end'); if (left <= 0) { K.vib(); stop(); } }, 1000);
+      };
+      sh.body.replaceChildren(h('div', { class: 'wstage lsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS)), h('h2', { class: 'lsq' }, topic)),
+        ring, h('p', { class: 'bigq lstell' }, t('lsTell', K.name(teller))), h('p', { class: 'sec' }, t('lsEar', K.name(ear)))));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function back(topic) {
+      const teller = roleOf(r), ear = other(teller); let q = 0;
+      const dots = LISTEN_BACK.map(() => h('i', { class: 'lsheart', 'aria-hidden': 'true' })), msg = h('p', { class: 'bigq', role: 'status' }), hint = h('p', { class: 'sec' });
+      const yes = h('button', { class: 'btn pri' }, K.ic('heart'), t('lsYes')), no = h('button', { class: 'btn' }, t('lsAlmost'));
+      const paint = () => { msg.textContent = t('lsSay', K.name(ear)) + ' ' + tx(LISTEN_BACK[q]).replace('{0}', K.name(teller)); hint.textContent = t('lsJudge', K.name(teller)); no.textContent = t('lsAlmost'); no.onclick = almost; };
+      const almost = () => { hint.textContent = t('lsTry', K.name(teller), K.name(ear)); no.textContent = t('lsOn'); no.onclick = () => nextQ(false); };
+      const nextQ = lit => {
+        if (lit) { dots[q].classList.add('on'); hearts++; K.vib(); }
+        q++; if (q < LISTEN_BACK.length) return paint();
+        r++; if (r < ROUNDS) { sh.body.replaceChildren(h('div', { class: 'wstage wpass' }, face(roleOf(r)), h('h2', {}, t('lsSwap', K.name(roleOf(r)))), h('p', { class: 'sec' }, t('lsSwapS')))); sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: pick }, t('next'))); return; }
+        finish();
+      };
+      yes.onclick = () => nextQ(true);
+      sh.body.replaceChildren(h('div', { class: 'wstage lsstage' }, h('div', { class: 'ghd' }, h('b', {}, t('wlN', r + 1, ROUNDS)), h('p', { class: 'sec' }, topic)),
+        h('div', { class: 'lshearts' }, ...dots), h('div', { class: 'whos' }, face(ear), msg), hint));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' }, no, yes)); sh.body.scrollTop = 0; paint();
+    }
+    function finish() {
+      K.endScreen(sh, g, 25, start, h('div', { class: 'endx' }, h('div', { class: 'lshearts big', 'aria-hidden': 'true' }, ...Array.from({ length: ROUNDS * LISTEN_BACK.length }, (_, i) => h('i', { class: 'lsheart' + (i < hearts ? ' on' : ''), style: `--d:${i * .1}s` }))),
+        h('p', { class: 'bigq' }, t('lsEnd')), h('p', { class: 'sec' }, t('lsTip'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen };
 })();

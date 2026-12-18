@@ -831,3 +831,39 @@ Object.assign(T,{
   kwWho:['من يكتب؟','Qui écrit ?','Who is writing?'], kwSave:['أضفها إلى البطاقات','Ajouter au paquet','Add to the deck'],
   kwSeen:['كل من يستعمل هذا الهاتف يمكنه قراءة هذه الكلمات.','Tous ceux qui utilisent ce téléphone peuvent lire ces mots.','Anyone who uses this phone can read these words.']
 });
+/* ---------------- did you hear me? (I16): one tells for a minute, the other listens and says it back. Idea from Active_Listening_Game, own code. ---------------- */
+const LISTEN_TOPICS = [
+ {ar:'أجمل لحظة في يومك',fr:'Le meilleur moment de ta journée',en:'The best moment of your day'},
+ {ar:'شيء أضحكك هذا الأسبوع',fr:'Une chose qui t’a fait rire cette semaine',en:'Something that made you laugh this week'},
+ {ar:'مكان تحب أن تزوره يومًا',fr:'Un endroit que tu aimerais visiter',en:'A place you would love to visit one day'},
+ {ar:'شيء تعلمته مؤخرًا',fr:'Une chose apprise récemment',en:'Something you learned recently'},
+ {ar:'هَمّ صغير كان عندك',fr:'Un petit souci que tu as eu',en:'A small worry you had'},
+ {ar:'أغنية أو فيلم تحبه، ولماذا',fr:'Une chanson ou un film que tu aimes, et pourquoi',en:'A song or film you like, and why'},
+ {ar:'شخص ساعدك، وكيف',fr:'Quelqu’un qui t’a aidé, et comment',en:'Someone who helped you, and how'},
+ {ar:'شيء تنتظره بفرح',fr:'Une chose que tu attends avec joie',en:'Something you are looking forward to'}
+];
+const LISTEN_BACK = [
+ {ar:'ماذا حدث؟',fr:'Que s’est-il passé ?',en:'What happened?'},
+ {ar:'بماذا شعر {0}؟',fr:'Qu’a ressenti {0} ?',en:'How did {0} feel?'},
+ {ar:'ما الأهم بالنسبة لـ{0}؟',fr:'Qu’est-ce qui comptait le plus pour {0} ?',en:'What mattered most to {0}?'}
+];
+GAMES.push(
+ {id:'listen',cat:'talk',c:'g0',ic:'chat',who:'together',mins:5,t:{ar:'هل سمعتني؟',fr:'Tu m’as entendu ?',en:'Did you hear me?'},d:{ar:'يحكي واحد دقيقة، ويستمع الآخر فقط، ثم يعيد ما سمعه.',fr:'L’un raconte une minute, l’autre écoute seulement, puis redit ce qu’il a entendu.',en:'One talks for a minute, the other only listens, then says back what they heard.'}}
+);
+CHAPTERS.push(
+ {sky:'lagoon',games:['listen'],t:{ar:'أذن تسمع',fr:'Une oreille qui écoute',en:'Ears that listen'},s:{ar:'في البيت المضيء، أجمل هدية أن يشعر كل واحد بأن الآخر سمعه حقًا.',fr:'Dans la maison éclairée, le plus beau cadeau est de se sentir vraiment entendu.',en:'In the bright house, the best gift is to feel truly heard.'},n:{ar:'سماء البحيرة',fr:'Ciel de lagon',en:'Lagoon sky'}}
+);
+PATH.push('listen');
+Object.assign(T,{
+  lsPick:['{0}، اختر ما ستحكيه','{0}, choisissez de quoi parler','{0}, pick what to talk about'],
+  lsRule:['{0} يستمع فقط: لا أسئلة، لا نصائح، حتى ينتهي الوقت.','{0} écoute seulement : ni questions ni conseils jusqu’à la fin.','{0} only listens: no questions, no advice, until the time is up.'],
+  lsStart:['ابدأ الدقيقة','Lancer la minute','Start the minute'], lsDone:['انتهيت','J’ai fini','I am done'],
+  lsTell:['{0} يحكي','{0} raconte','{0} is talking'], lsEar:['{0}، استمع وانظر إليه. ستعيد ما سمعت.','{0}, écoutez et regardez-le. Vous redirez ce que vous avez entendu.','{0}, listen and look at them. You will say back what you heard.'],
+  lsSay:['{0}، قل بكلماتك:','{0}, dites avec vos mots :','{0}, say in your own words:'],
+  lsJudge:['{0}، هل شعرت أنه سمعك؟','{0}, vous êtes-vous senti entendu ?','{0}, did you feel heard?'],
+  lsYes:['سمعتني','Tu m’as entendu','You heard me'], lsAlmost:['ليس تمامًا','Pas tout à fait','Not quite'], lsOn:['لننتقل','On continue','Move on'],
+  lsTry:['{0}، قلها مرة أخرى في جملة واحدة، ثم يحاول {1} من جديد.','{0}, redites-le en une phrase, puis {1} réessaie.','{0}, say it again in one sentence, then {1} tries again.'],
+  lsSwap:['الآن دور {0} ليحكي','Au tour de {0} de raconter','Now it is {0}’s turn to talk'], lsSwapS:['بدّلا الأدوار: من استمع سيحكي.','Changez de rôle : celui qui écoutait raconte.','Swap roles: the one who listened now talks.'],
+  lsEnd:['الاستماع ليس موافقة. هو أن تقول للآخر: أنت مهم.','Écouter, ce n’est pas être d’accord. C’est dire à l’autre : tu comptes.','Listening is not agreeing. It tells the other person: you matter.'],
+  lsTip:['جرّبا هذا في العشاء: دقيقة لكل واحد.','Essayez au dîner : une minute chacun.','Try it at dinner: one minute each.']
+});
