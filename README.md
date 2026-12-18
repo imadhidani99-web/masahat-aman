@@ -43,6 +43,7 @@
 - فكرة «سنتنا خطوة بخطوة»: مشاريع خطوط زمنية عائلية على GitHub (بلا رخصة: الفكرة فقط، والكود من عندنا).
 - فكرة لعبة «ما يهمّنا»: [values-card-sort](https://github.com/brianiliescu/values-card-sort) و[value-cards](https://github.com/DataZoe/value-cards) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة البوصلة من Fluent Emoji (MIT).
 - فكرة لعبة «نرد الحكايات»: [Emoji-Cubes](https://github.com/loopspace/Emoji-Cubes) (رخصة MIT). الفكرة فقط، والكود والرسوم الخطية من عندنا. صورة النرد من Fluent Emoji (MIT).
+- فكرة «قائمتنا لهذه السنة»: مشاريع قوائم عائلية على GitHub مثل family-bucket-list (بلا رخصة: الفكرة فقط، والكود والأفكار من عندنا).
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).

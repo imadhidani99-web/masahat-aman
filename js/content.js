@@ -1125,3 +1125,31 @@ Object.assign(T,{
   sdEnd:['لكل عائلة حكاياتها. صنعتما الآن {0} حكايات جديدة.','Chaque famille a ses histoires. Vous venez d’en inventer {0}.','Every family has its stories. You just made {0} new ones.'],
   sdTip:['احكيا أجمل واحدة الليلة لشخص آخر في البيت.','Ce soir, racontez la meilleure à quelqu’un d’autre à la maison.','Tonight, tell the best one to someone else at home.']
 });
+/* ---------------- our list for this year (I28): small things to do together; done ones go on the timeline. Idea from family-bucket-list projects (no licence: idea only), own code. ---------------- */
+const BL_IDEAS = [
+ {ar:'نزهة عند الغروب',fr:'Une balade au coucher du soleil',en:'A walk at sunset'},
+ {ar:'نطبخ طبقًا جديدًا معًا',fr:'Cuisiner un nouveau plat ensemble',en:'Cook a new dish together'},
+ {ar:'نزهة وأكل في الهواء الطلق',fr:'Un pique-nique',en:'A picnic'},
+ {ar:'زيارة متحف أو مكان جديد',fr:'Visiter un musée ou un lieu nouveau',en:'Visit a museum or a new place'},
+ {ar:'نتعلم لعبة ورق جديدة',fr:'Apprendre un nouveau jeu de cartes',en:'Learn a new card game'},
+ {ar:'يوم بلا هواتف',fr:'Une journée sans téléphones',en:'A day without phones'},
+ {ar:'ننظر إلى النجوم ليلًا',fr:'Regarder les étoiles la nuit',en:'Look at the stars at night'},
+ {ar:'نزرع نبتة ونعتني بها',fr:'Planter quelque chose et s’en occuper',en:'Plant something and look after it'}
+];
+Object.assign(T,{
+  blT:['قائمتنا لهذه السنة','Notre liste de l’année','Our list for this year'],
+  blS:['أشياء صغيرة نفعلها معًا. بلا عجلة وبلا نقاط.','De petites choses à faire ensemble. Sans se presser, sans score.','Small things to do together. No rush, no score.'],
+  blEmpty:['القائمة فارغة. أضيفا شيئًا صغيرًا تحبان فعله معًا.','La liste est vide. Ajoutez une petite chose que vous aimeriez faire ensemble.','The list is empty. Add one small thing you would like to do together.'],
+  blAdd:['أضف إلى قائمتنا','Ajouter à notre liste','Add to our list'],
+  blWho:['من يضيف؟','Qui l’ajoute ?','Who adds it?'],
+  blWhat:['ماذا تريدان أن تفعلا معًا؟','Que voulez-vous faire ensemble ?','What would you like to do together?'],
+  blPh:['مثلًا: نطبخ طبقًا جديدًا معًا','Par exemple : cuisiner un nouveau plat ensemble','For example: cook a new dish together'],
+  blIdeas:['أفكار','Des idées','Ideas'],
+  blSave:['أضف','Ajouter','Add it'],
+  blBy:['اقترحه {0}','Idée de {0}','{0}’s idea'],
+  blMark:['فعلناه: {0}','Fait : {0}','Done: {0}'],
+  blDone:['فعلناها معًا ({0})','Fait ensemble ({0})','Done together ({0})'],
+  blDel:['احذف','Retirer','Remove'],
+  blDelQ:['متأكد؟','Sûr ?','Sure?'],
+  tlList:['فعلناها: {0}','Nous l’avons fait : {0}','We did it: {0}']
+});

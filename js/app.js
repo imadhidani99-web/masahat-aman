@@ -810,6 +810,7 @@ function yearMoments(){
   if(PLAY.cap) add({d:PLAY.cap.made,c:'tl-cap',ic:'edit',t:t('tlSeal'),x:t('tlUntil',fmt(PLAY.cap.open,{day:'numeric',month:'long',year:'numeric'}))});
   const seen=new Set(); for(const s of PLAY.strengths||[]){ if(seen.has(s.s)||!STRENGTHS[s.s]) continue; seen.add(s.s); add({d:s.d,c:'tl-st',sc:STRENGTHS[s.s].c,ic:'star',t:t('tlSt',tx(STRENGTHS[s.s].t))}); }
   for(const v of PLAY.vals||[]) if(Array.isArray(v.b)&&typeof VALUES!=='undefined') add({d:v.d,c:'tl-vals',ic:'heart',t:t('tlVals',v.b.filter(i=>VALUES[i]).map(i=>tx(VALUES[i].t)).join(LANG==='ar'?'، ':', '))});
+  for(const b of PLAY.bucket||[]) if(b.done) add({d:b.done,c:'tl-list',ic:'check',t:t('tlList',b.x)});
   return M.filter(m=>m.d<=todayKey()).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 }
 function timelineCard(){
@@ -831,6 +832,33 @@ function openTimeline(){
     h('p',{class:'note'},t('tlNote')));
   api=sheet(t('tlT'),body);
 }
+/** Our list for this year (I28): PLAY.bucket holds {x: text, r: who added it, d: day added, done: day done or ''}, at most 30. Shared, so in the backup. */
+let blLast=null;
+function bucketCard(){
+  const B=PLAY.bucket||[], open=B.filter(b=>!b.done), done=B.filter(b=>b.done).sort((a,b)=>a.done<b.done?1:-1);
+  const keep=()=>{ const y=window.scrollY; savePlay(); render('profile'); window.scrollTo(0,y); };
+  const row=b=>{ let arm=false;
+    const del=b.done?null:h('button',{class:'bldel press','aria-label':t('blDel')+': '+b.x,onclick:()=>{ if(!arm){ arm=true; del.classList.add('arm'); del.textContent=t('blDelQ'); return; } PLAY.bucket=(PLAY.bucket||[]).filter(x=>x!==b); keep(); }},ic('x'));
+    return h('li',{class:'blrow'+(b.done?' done':'')+(b===blLast?' pop':'')},
+      h('button',{class:'blcheck press','aria-pressed':String(!!b.done),'aria-label':t('blMark',b.x),onclick:()=>{ b.done=b.done?'':todayKey(); blLast=b; vib(); if(b.done) celebrate(); keep(); }},ic('check','',3)),
+      h('span',{class:'bltx'},h('b',{},b.x),h('small',{},b.done?fmt(b.done,{day:'numeric',month:'long'}):t('blBy',b.r==='teen'?tName():pName()))),del); };
+  return h('section',{class:'clay bucket'},h('div',{class:'ch'},h('div',{},h('h2',{},t('blT')),h('p',{},t('blS')))),
+    open.length?h('ul',{class:'bllist'},...open.map(row)):h('p',{class:'sec blempty'},t('blEmpty')),
+    done.length?h('details',{class:'bldone'},h('summary',{},ic('sparkle'),t('blDone',done.length)),h('ul',{class:'bllist'},...done.map(row))):null,
+    h('button',{class:'btn',onclick:addBucket},ic('plus'),t('blAdd')));
+}
+function addBucket(){
+  let api, who='parent'; const ta=h('input',{class:'inp',maxlength:'80',placeholder:t('blPh'),'aria-label':t('blWhat')});
+  const go=h('button',{class:'btn pri full',disabled:true,onclick:()=>{ const x=ta.value.trim(); if(!x) return;
+    PLAY.bucket=[...(PLAY.bucket||[]),{x:x.slice(0,80),r:who,d:todayKey(),done:''}].slice(-30); savePlay(); vib(); api.close(); render('profile'); }},ic('plus'),t('blSave'));
+  ta.addEventListener('input',()=>{ go.disabled=!ta.value.trim(); });
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&ta.value.trim()) go.click(); });
+  const seg=h('div',{class:'segs kwwho',role:'group','aria-label':t('blWho')});
+  const paint=()=>seg.replaceChildren(...['parent','teen'].map(r=>{ const im=h('img',{alt:''}); im.src=avatar(r); return h('button',{class:'press kwwhob','aria-pressed':String(who===r),onclick:()=>{ who=r; paint(); seg.querySelector('[aria-pressed="true"]').focus(); }},im,r==='teen'?tName():pName()); }));
+  const have=new Set((PLAY.bucket||[]).map(b=>b.x));
+  const ideas=h('div',{class:'cnideas cnsug blideas'},...BL_IDEAS.filter(i=>!have.has(tx(i))).map(i=>h('button',{class:'press',onclick:()=>{ ta.value=tx(i); go.disabled=false; ta.focus(); }},tx(i))));
+  paint(); api=sheet(t('blAdd'),h('div',{class:'stflow'},h('p',{class:'kwh'},t('blWho')),seg,h('p',{class:'kwh'},t('blWhat')),ta,h('p',{class:'kwh'},t('blIdeas')),ideas,go));
+}
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
@@ -845,7 +873,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
-    timelineCard(),shelf(L),strengthsCard(),capsule(),
+    timelineCard(),bucketCard(),shelf(L),strengthsCard(),capsule(),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),
