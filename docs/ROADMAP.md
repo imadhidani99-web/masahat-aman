@@ -36,12 +36,19 @@ How to test without a server: the work folder outside the repository has `bundle
 ### E. Quality
 - [x] E1. Play every game to its end in the three languages and fix what breaks.
 - [x] E2. Full visual pass: phone 375 px, tablet, desktop, dark and light.
-- [ ] E3. Clean the code: merge style rules that override each other, remove what is unused.
-- [ ] E4. Research again on GitHub for strong open-source interfaces, write 5 new ideas below, then build the best ones.
+- [x] E3. Clean the code: merge style rules that override each other, remove what is unused.
+- [x] E4. Research again on GitHub for strong open-source interfaces, write 5 new ideas below, then build the best ones.
 
 ## New ideas
 
 (Add ideas found while working. Build them after the items above.)
+
+E4 research, 18 December (GitHub, ideas only unless the licence is named):
+- [x] I1. Theme change that opens as a circle from the finger, with the browser view transition (idea from rudrodip/theme-toggle-effect, no licence file: idea only, own code). Still for reduced motion and calm mode.
+- [ ] I2. Question packs for the talk cards (idea from SonghaiFan/frankie-cards, MIT): packs by theme (school, friends, future, fun), the parent picks one, the deck remembers what was seen.
+- [ ] I3. "In their shoes": one-minute stories told by a teenager, the parent guesses the feeling behind it, then reads what the teen in the story says (idea from marvus-creator/InTheirShoes, no licence: idea only).
+- [ ] I4. Memory orbs: a good moment can be kept as a small glowing orb in a shelf on the profile, tap to replay the day (idea from tinapaaay/feelings-tracker, no licence: idea only).
+- [ ] I5. Year in pixels as a second year view, a plain grid of 12 rows, for parents who prefer a calm table to the sky (idea from kinduff/year-in-pixels, MIT).
 
 ## Needs the owner
 
@@ -56,6 +63,8 @@ How to test without a server: the work folder outside the repository has `bundle
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 
+- 2026-12-18 (run 3), E4: searched GitHub again, five ideas under New ideas (I1 to I5). Built I1: changing the theme in Settings now opens the new colours as a circle from the tapped button (LIVE.reveal in js/living.js, rules after ::view-transition in css/living.css). Tested in the packed page at 1024 px with real clicks: the circle goes from the button to the far corner in 0.7 s, dark to light and back, the helper class is removed after, calm mode changes at once with no transition, no console errors. Not tested: a real phone, Safari (no view transitions: it changes at once), 375 px.
+- 2026-12-18 (run 3), E3: removed 53 dead CSS rules (the old feed: stories, rings, post actions, carousel, prompt; plus .glass, .hh, .sp-bar and others no code uses), 66 rules that a later rule with the same selector fully replaces (kept where the later value uses color-mix, as a fallback for older phones), 11 unused text keys, MOOD_IC and openOwnStory. Tested: the old and new packed pages side by side in two frames, every element's computed style compared in dark and light: the five tabs at 375 and 1280 px, all 14 games (quiz games with the same random seed), settings, hard moment, search, composer, plans, year sky, and the specialist home and case form; no difference except moments caught mid-transition or a different random question. Not tested: the month story and teen space in the side-by-side check, print styles.
 - 2026-12-18 (run 3), B1 part: added manifest.webmanifest (Arabic name, right to left, dark colours, standalone) and three icons, linked from index.html. Tested: the manifest parses and every icon path exists; icons looked at. Not tested: installing on a phone, offline use; the service worker is still not in the repository because the preview server could not start again (needs a person's approval).
 - 2026-12-18 11:22, E2: visual pass in the packed page with 250 invented days, Arabic: a script measured the page width on home, calendar, games and profile at 375 px (dark and light), 768 px (light) and 1280 px (dark and light); nothing wider than the screen (only the rows that scroll sideways on purpose). Looked at screenshots: home 375 px dark, games 768 px light, year sky 1280 px dark, profile 1280 px light; the new monthly story, teen space and specialist pages were looked at earlier in this run. Nothing needed fixing. Not tested: a real phone or tablet, large text, French and English at 768 px.
 - 2026-12-18 11:20, E1: played the 14 games with a script in the packed page at 375 px, in French, English and Arabic (dark): each one was answered, drawn or tapped through to its end screen; talk (an open deck that rewards after 5 cards) and the star chart (a weekly tracker) have no end screen and ran in French only. At every step the script checked for script errors, Arabic text left in French or English screens, raw text keys and sideways overflow: none found, so no code changed. Not tested: real fingers, light mode and 1280 px for the games, talk and chart in Arabic and English.

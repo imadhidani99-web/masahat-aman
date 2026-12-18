@@ -141,6 +141,9 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
   ::view-transition-old(root){animation:vout .2s ease both}::view-transition-new(root){animation:vin .4s cubic-bezier(.2,.9,.2,1) both}
 }
 ::view-transition{pointer-events:none}
+/* theme change: one picture of the whole page, opened as a circle by js/living.js reveal() */
+:root.vt-reveal *{view-transition-name:none!important}
+:root.vt-reveal::view-transition-old(root),:root.vt-reveal::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @keyframes orbit{from{opacity:0;scale:.2;left:50%;top:50%}}
 @keyframes wake{from{opacity:0;scale:.6}}
 @keyframes rise{from{opacity:.15;translate:0 44px;scale:.93}}

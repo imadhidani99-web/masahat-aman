@@ -117,6 +117,19 @@ const LIVE = (() => {
     if (!document.startViewTransition || quiet() || document.hidden) { change(); return; }
     const tr = document.startViewTransition(change); for (const p of [tr.ready, tr.finished]) p.catch(() => {});
   }
+  /** Theme change: the new colours open as a circle from the place the finger touched (keyboard: the middle). */
+  let px = innerWidth / 2, py = innerHeight / 2;
+  addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; }, { passive: true, capture: true });
+  addEventListener('keydown', () => { px = innerWidth / 2; py = innerHeight / 2; }, { capture: true });
+  function reveal(change) {
+    if (!document.startViewTransition || quiet() || document.hidden) { change(); return; }
+    const r = document.documentElement; r.classList.add('vt-reveal');
+    const R = Math.hypot(Math.max(px, innerWidth - px), Math.max(py, innerHeight - py)), at = ` at ${px}px ${py}px)`;
+    const tr = document.startViewTransition(change);
+    tr.ready.then(() => r.animate({ clipPath: ['circle(0px' + at, `circle(${R}px` + at] },
+      { duration: 700, easing: 'cubic-bezier(.3,.9,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    tr.finished.catch(() => {}).then(() => r.classList.remove('vt-reveal'));
+  }
   /** Numbers run up to their value. */
   function count(box) {
     if (quiet() || document.hidden) return;
@@ -127,5 +140,5 @@ const LIVE = (() => {
       requestAnimationFrame(step); setTimeout(() => { n.data = end; }, D + 100);
     });
   }
-  return { mood, fx, orb, page, count, start, get still() { return quiet(); } };
+  return { mood, fx, orb, page, reveal, count, start, get still() { return quiet(); } };
 })();

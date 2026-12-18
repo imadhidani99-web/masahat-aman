@@ -24,11 +24,6 @@
 .sp-note>div{flex:1}
 .sp-note small{color:var(--sec)}
 .sp-risk{background:var(--rose);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c5)}
-
-
-.sp-bar{display:grid;grid-template-columns:70px 1fr 44px;gap:10px;align-items:center;margin-top:8px;font-size:.88rem}
-.sp-bar div{height:14px;border-radius:99px;background:var(--chip);overflow:hidden}
-.sp-bar i{display:block;height:100%}
 .sp-err{color:var(--red);font-size:.84rem;font-weight:700;margin:8px 0 0}
 .sp-err:empty{display:none}
 @media(min-width:900px){.sp-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}}

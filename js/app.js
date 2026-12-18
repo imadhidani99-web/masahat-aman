@@ -119,7 +119,6 @@ const P={
  moodAngry:'<circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2"/><path d="m7.5 8 3 1.5M16.5 8l-3 1.5M9 11.5h.01M15 11.5h.01"/>',
  moodSad:'<circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2"/><path d="M9 10h.01M15 10h.01"/>'
 };
-const MOOD_IC={'هادئ':'moodCalm','متفائل':'moodHopeful','متعب':'moodTired','قلق':'moodAnxious','غاضب':'moodAngry','حزين':'moodSad'};
 const ic=(name,cls,sw)=>h('span',{class:'i '+(cls||''),'aria-hidden':'true',html:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.9}" stroke-linecap="round" stroke-linejoin="round">${P[name]||P.sparkle}</svg>`});
 
 /* ============ toast ============ */
@@ -365,9 +364,6 @@ function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.n
 function storyKey(e){ if(!SV)return; const rtl=document.documentElement.dir==='rtl';
   if(e.key==='Escape'){e.stopPropagation();closeStory();}
   if(e.key==='ArrowRight'){e.stopPropagation();SV.step(rtl?-1:1);} if(e.key==='ArrowLeft'){e.stopPropagation();SV.step(rtl?1:-1);} }
-function openOwnStory(){ const d=S.days[todayKey()]; openStory(-1,[{id:'own',title:t('yourDay'),own:true,slides:[
-  {bg:'mood-'+(MOOD_KEY[d.mood]||'none'),k:fmt(todayKey(),{weekday:'long',day:'numeric',month:'long'}),txt:d.situation||tv(MOOD_T,d.mood)||'—',sub:d.mood?tv(MOOD_T,d.mood):''},
-  ...d.good.filter(Boolean).map(g=>({bg:'g5',k:t('good'),txt:g}))]}]); }
 function openStory(start,custom){
   const list=custom||storyList(); let si=Math.max(0,start), i=0;
   const bars=h('div',{class:'sbars'}); const body=h('div',{class:'sbody'});
@@ -678,7 +674,7 @@ function openSettings(){
     h('label',{class:'fld'},h('span',{},t('spName')),inp(S.specialistName,'',v=>S.specialistName=v)),
     h('label',{class:'fld'},h('span',{},t('spNum')),inp(S.contact,'2126…',v=>S.contact=v.replace(/\D/g,'')||DEFAULT_CONTACT,{inputmode:'tel',dir:'ltr'})),
     h('div',{class:'fld'},h('span',{},t('lang')),segs(LANG,[['ar','العربية'],['fr','Français'],['en','English']],v=>{LANG=v;lsSetRaw(LANGK,v);applyLang();api.close();refreshAll();})),
-    h('div',{class:'fld'},h('span',{},t('theme')),segs(THEME,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],v=>{THEME=v;try{localStorage.setItem(THEMEK,v);}catch(e){}applyTheme();})),
+    h('div',{class:'fld'},h('span',{},t('theme')),segs(THEME,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],v=>{THEME=v;try{localStorage.setItem(THEMEK,v);}catch(e){}LIVE.reveal(applyTheme);})),
     h('div',{class:'fld'},h('span',{},t('fxT')),segs(FX,[['auto',t('auto')],['on',t('fxOn')],['off',t('fxOff')]],v=>{FX=v;lsSetRaw(FXK,v);LIVE.fx(v);}),h('p',{class:'note'},t('fxS'))),
     h('div',{class:'fld'},h('span',{},t('lockT')),h('div',{class:'toggle'},h('span',{style:'flex:1;font-weight:500;font-size:.86rem'},t('lockS')),lockSw)),
     h('div',{class:'fld'},h('span',{},t('backup')),h('div',{style:'display:grid;gap:8px'},
