@@ -1002,4 +1002,27 @@ Object.assign(T,{
   tcKeep:['احفظاها','La garder','Keep it'],
   tcTalk:['ما الذي تغيّر منذ ذلك اليوم؟','Qu’est-ce qui a changé depuis ?','What has changed since that day?'],
   tcOld:['رسائل فُتحت ({0})','Lettres ouvertes ({0})','Opened letters ({0})']
+});/* ---------------- strengths I saw (I23): each notes a strength seen in the other, with one real example. Idea from engagement-strengths-spotting (MIT), own code. ---------------- */
+const STRENGTHS = [
+ {c:'#FF8A5C',t:{ar:'الشجاعة',fr:'Le courage',en:'Courage'}},
+ {c:'#4FF0B0',t:{ar:'اللطف',fr:'La gentillesse',en:'Kindness'}},
+ {c:'#B0A2FF',t:{ar:'الصبر',fr:'La patience',en:'Patience'}},
+ {c:'#FF8FD8',t:{ar:'المرح',fr:'L’humour',en:'Humour'}},
+ {c:'#55C8FF',t:{ar:'الفضول',fr:'La curiosité',en:'Curiosity'}},
+ {c:'#FFD36B',t:{ar:'المثابرة',fr:'La persévérance',en:'Perseverance'}},
+ {c:'#7CF5D6',t:{ar:'الصدق',fr:'L’honnêteté',en:'Honesty'}},
+ {c:'#FFB65C',t:{ar:'الإبداع',fr:'La créativité',en:'Creativity'}}
+];
+Object.assign(T,{
+  stT:['نقاط قوة رأيتها','Les forces que j’ai vues','Strengths I saw'],
+  stS:['كل نجمة قوة رآها واحد منكما في الآخر. تكبر كلما رأيتماها أكثر.','Chaque étoile est une force que l’un a vue chez l’autre. Elle grandit à chaque fois.','Each star is a strength one of you saw in the other. It grows each time you see it.'],
+  stAdd:['أضف قوة رأيتها','Ajouter une force','Add a strength'],
+  stWho:['من رأى؟','Qui l’a vue ?','Who saw it?'],
+  stPick:['أي قوة رأيت عند {0}؟','Quelle force avez-vous vue chez {0} ?','Which strength did you see in {0}?'],
+  stEx:['متى رأيتها؟ مثال حقيقي في جملة واحدة.','Quand l’avez-vous vue ? Un exemple vrai, en une phrase.','When did you see it? One real example, in one sentence.'],
+  stPh:['مثلًا: حين أكمل الواجب رغم التعب','Par exemple : finir ses devoirs malgré la fatigue','For example: when they finished homework even when tired'],
+  stSave:['احفظ النجمة','Garder l’étoile','Keep the star'],
+  stSaw:['{0} رأى هذا عند {1}:','{0} l’a vu chez {1} :','{0} saw this in {1}:'],
+  stTap:['المس نجمة لترى مثالها.','Touchez une étoile pour voir son exemple.','Tap a star to see its example.'],
+  stNone:['لا نجوم بعد. ابدآ بقوة صغيرة رأيتماها اليوم.','Pas encore d’étoiles. Commencez par une petite force vue aujourd’hui.','No stars yet. Start with a small strength you saw today.']
 });
