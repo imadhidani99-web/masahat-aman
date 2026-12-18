@@ -867,3 +867,19 @@ Object.assign(T,{
   lsEnd:['الاستماع ليس موافقة. هو أن تقول للآخر: أنت مهم.','Écouter, ce n’est pas être d’accord. C’est dire à l’autre : tu comptes.','Listening is not agreeing. It tells the other person: you matter.'],
   lsTip:['جرّبا هذا في العشاء: دقيقة لكل واحد.','Essayez au dîner : une minute chacun.','Try it at dinner: one minute each.']
 });
+/* ---------------- a seventh pack of talk cards (I20): "Would you rather?", light choices that start a talk. Own questions. ---------------- */
+TALK.push([
+ {ar:'هل تفضّل أن تطير أم أن تصبح غير مرئي؟ ولماذا؟',fr:'Tu préfères voler ou être invisible ? Pourquoi ?',en:'Would you rather fly or be invisible? Why?'},
+ {ar:'هل تفضّل يومًا في البحر أم يومًا في الجبل؟',fr:'Tu préfères une journée à la mer ou à la montagne ?',en:'Would you rather spend a day at the sea or in the mountains?'},
+ {ar:'هل تفضّل أن تعيش في الماضي أم في المستقبل؟',fr:'Tu préfères vivre dans le passé ou dans le futur ?',en:'Would you rather live in the past or in the future?'},
+ {ar:'هل تفضّل أن تتكلم كل اللغات أم أن تعزف كل الآلات؟',fr:'Tu préfères parler toutes les langues ou jouer de tous les instruments ?',en:'Would you rather speak every language or play every instrument?'},
+ {ar:'هل تفضّل عشاءً مع شخص مشهور أم مع جدّك أو جدّتك وهما في عمرك؟',fr:'Tu préfères dîner avec une star ou avec ton grand-parent quand il avait ton âge ?',en:'Would you rather have dinner with a famous person or with your grandparent at your age?'},
+ {ar:'هل تفضّل أن تقرأ أفكار الناس أم أن ترى المستقبل لدقيقة؟',fr:'Tu préfères lire dans les pensées ou voir le futur une minute ?',en:'Would you rather read minds or see one minute of the future?'},
+ {ar:'هل تفضّل رحلة طويلة بالقطار أم رحلة قصيرة بالطائرة؟',fr:'Tu préfères un long voyage en train ou un court trajet en avion ?',en:'Would you rather take a long train trip or a short flight?'},
+ {ar:'هل تفضّل أن تطبخ للعائلة أم أن تنظّف بعد الأكل؟',fr:'Tu préfères cuisiner pour la famille ou ranger après le repas ?',en:'Would you rather cook for the family or clean up after dinner?'},
+ {ar:'هل تفضّل حيوانًا يتكلم أم روبوتًا يساعدك في الواجبات؟',fr:'Tu préfères un animal qui parle ou un robot qui aide aux devoirs ?',en:'Would you rather have a talking pet or a robot that helps with homework?'},
+ {ar:'هل تفضّل أن تكون أصغر بعشر سنوات أم أكبر بعشر سنوات ليوم واحد؟',fr:'Tu préfères avoir dix ans de moins ou dix ans de plus pendant un jour ?',en:'Would you rather be ten years younger or ten years older for one day?'},
+ {ar:'هل تفضّل أن تضحك كثيرًا أم أن تنام جيدًا كل ليلة؟',fr:'Tu préfères rire beaucoup ou bien dormir chaque nuit ?',en:'Would you rather laugh a lot or sleep well every night?'},
+ {ar:'هل تفضّل أن نختار معًا فيلم الليلة أم وجبة الغد؟',fr:'Tu préfères qu’on choisisse ensemble le film de ce soir ou le repas de demain ?',en:'Would you rather we choose tonight’s film or tomorrow’s meal together?'}
+]);
+Object.assign(T,{ lv7:['هل تفضّل؟','Tu préfères ?','Would you rather?'] });
