@@ -1335,3 +1335,31 @@ Object.assign(T,{
   swEnd:['أن تقف في مكان الآخر دقيقة واحدة يساعد على فهمه أكثر.','Se mettre une minute à la place de l’autre aide à mieux le comprendre.','Standing in the other’s place for one minute helps you understand them better.'],
   swNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- feelings bingo (I35): a 3 by 3 board for the week; tap a feeling when someone names it out loud; no prize, no count ---------------- */
+const BINGO = [
+ {c:'#FFCB57',t:{ar:'فرحان',fr:'Content',en:'Happy'}},{c:'#FFB65C',t:{ar:'فخور',fr:'Fier',en:'Proud'}},{c:'#4FF0B0',t:{ar:'هادئ',fr:'Calme',en:'Calm'}},
+ {c:'#7FE08A',t:{ar:'ممتنّ',fr:'Reconnaissant',en:'Grateful'}},{c:'#FF8FD8',t:{ar:'متحمّس',fr:'Excité',en:'Excited'}},{c:'#B0A2FF',t:{ar:'متعب',fr:'Fatigué',en:'Tired'}},
+ {c:'#55C8FF',t:{ar:'قلق',fr:'Inquiet',en:'Worried'}},{c:'#FF7C6C',t:{ar:'غاضب',fr:'En colère',en:'Angry'}},{c:'#86AAFF',t:{ar:'حزين',fr:'Triste',en:'Sad'}},
+ {c:'#A9B8D6',t:{ar:'ملول',fr:'Ennuyé',en:'Bored'}},{c:'#FFD65A',t:{ar:'متفاجئ',fr:'Surpris',en:'Surprised'}},{c:'#FF9A8B',t:{ar:'منزعج',fr:'Agacé',en:'Annoyed'}},
+ {c:'#FFC37A',t:{ar:'متفائل',fr:'Plein d’espoir',en:'Hopeful'}},{c:'#FF9EC0',t:{ar:'محبوب',fr:'Aimé',en:'Loved'}},{c:'#8F7BFF',t:{ar:'متوتّر',fr:'Nerveux',en:'Nervous'}},
+ {c:'#5CE1E6',t:{ar:'مرتاح',fr:'Soulagé',en:'Relieved'}},{c:'#9DB4FF',t:{ar:'وحيد',fr:'Seul',en:'Lonely'}},{c:'#7CF5D6',t:{ar:'فضولي',fr:'Curieux',en:'Curious'}}
+];
+GAMES.push(
+ {id:'bingo',cat:'feel',c:'g0',ic:'square',who:'together',mins:2,t:{ar:'بينغو المشاعر',fr:'Bingo des émotions',en:'Feelings bingo'},d:{ar:'لوحة من تسعة مشاعر لهذا الأسبوع. كلما ذكر أحدكم شعورًا منها بصوت عالٍ، المساه.',fr:'Un tableau de neuf émotions pour la semaine. Quand l’un de vous en nomme une à voix haute, touchez-la.',en:'A board of nine feelings for the week. When one of you names one out loud, tap it.'}}
+);
+CHAPTERS.push(
+ {sky:'week',games:['bingo'],t:{ar:'طوال الأسبوع',fr:'Toute la semaine',en:'All week long'},s:{ar:'المصباح لا يضيء ليلة واحدة فقط. طوال الأسبوع، نسمّي ما نشعر به، ونرى اللوحة تضيء شيئًا فشيئًا.',fr:'La lampe ne brille pas qu’un soir. Toute la semaine, on nomme ce qu’on ressent, et le tableau s’allume peu à peu.',en:'The lamp does not shine for one night only. All week, we name what we feel, and the board lights up bit by bit.'},n:{ar:'سماء الأسبوع',fr:'Ciel de la semaine',en:'Week sky'}}
+);
+PATH.push('bingo');
+Object.assign(T,{
+  bgHow:['هذه لوحة هذا الأسبوع. عندما يقول أحدكم بصوت عالٍ إنه يشعر بشيء منها، المسا الخانة. لا جائزة ولا عدّ: فقط نسمّي مشاعرنا.','Voici le tableau de la semaine. Quand l’un de vous dit à voix haute qu’il ressent une de ces émotions, touchez la case. Pas de prix, pas de compte : on nomme juste ce qu’on ressent.','This is the board for this week. When one of you says out loud that you feel one of these, tap the square. No prize and no count: we just name our feelings.'],
+  bgWeek:['لوحة أسبوع {0}','Tableau de la semaine du {0}','Board for the week of {0}'],
+  bgTap:['المس شعورًا عندما يُقال بصوت عالٍ. لمسة ثانية تمحوه.','Touchez une émotion quand elle est dite à voix haute. Un second toucher l’efface.','Tap a feeling when it is said out loud. A second tap clears it.'],
+  bgLine:['خطّ كامل! اللوحة كلها تضيء.','Une ligne entière ! Tout le tableau brille.','A full line! The whole board shines.'],
+  bgAll:['اللوحة كلها مضيئة. أسبوع غنيّ بالكلام عن المشاعر.','Tout le tableau est allumé. Une semaine riche en mots sur les émotions.','The whole board is lit. A week full of talking about feelings.'],
+  bgLater:['نعود إليها لاحقًا','On revient plus tard','Back later'],
+  bgFin:['أنهينا لهذا الأسبوع','Fini pour cette semaine','Done for this week'],
+  bgNew:['لوحة جديدة كل يوم اثنين.','Un nouveau tableau chaque lundi.','A new board every Monday.'],
+  bgEnd:['تسمية الشعور بصوت عالٍ تجعل الكلام عنه أسهل.','Nommer une émotion à voix haute aide à en parler.','Naming a feeling out loud makes it easier to talk about.'],
+  bgNote:['تبقى اللوحة على هذا الهاتف حتى نهاية الأسبوع.','Le tableau reste sur ce téléphone jusqu’à la fin de la semaine.','The board stays on this phone until the end of the week.']
+});

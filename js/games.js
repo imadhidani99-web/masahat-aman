@@ -1150,5 +1150,37 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap };
+  /* ============ feelings bingo: a 3 by 3 board for the week, kept in the play data; tap a feeling when it is said out loud ============ */
+  function bingo(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), P = K.play();
+    const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+    const pad = n => String(n).padStart(2, '0');
+    const monday = () => { const [y, m, d] = K.todayKey().split('-').map(Number), x = new Date(y, m - 1, d); x.setDate(d - (x.getDay() + 6) % 7); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
+    const ok = b => b && Array.isArray(b.cells) && b.cells.length === 9 && b.cells.every(i => Number.isInteger(i) && BINGO[i]) && Array.isArray(b.on) && b.on.length === 9;
+    function load() { const wk = monday(); if (!ok(P.bingo) || P.bingo.wk !== wk) { P.bingo = { wk, cells: K.shuffle([...BINGO.keys()]).slice(0, 9), on: Array(9).fill(0) }; K.savePlay(); } return P.bingo; }
+    const full = B => LINES.filter(l => l.every(i => B.on[i]));
+    function board() {
+      const B = load(); let lines = full(B).length;
+      const svg = s('svg', { class: 'bglines', viewBox: '0 0 3 3', 'aria-hidden': 'true' });
+      const draw = () => { svg.replaceChildren(...full(B).map(l => { const a = l[0], z = l[2], X = i => (rtl() ? 2 - i % 3 : i % 3) + .5, Y = i => Math.floor(i / 3) + .5;
+        return s('line', { x1: X(a), y1: Y(a), x2: X(z), y2: Y(z), pathLength: 1 }); })); };
+      const msg = h('p', { class: 'bgmsg', role: 'status' }, B.on.some(Boolean) ? (lines ? t('bgLine') : t('bgTap')) : t('bgTap'));
+      const grid = h('div', { class: 'bggrid' + (lines ? ' lit' : '') + (B.on.every(Boolean) ? ' all' : '') }, ...B.cells.map((fi, i) => {
+        const f = BINGO[fi], b = h('button', { class: 'bgcell press', 'aria-pressed': String(!!B.on[i]), style: '--bc:' + f.c + ';--d:' + (i * .04) + 's' }, h('span', {}, tx(f.t)));
+        b.onclick = () => { B.on[i] = B.on[i] ? 0 : 1; K.savePlay(); b.setAttribute('aria-pressed', String(!!B.on[i])); K.vib();
+          const n = full(B).length, all = B.on.every(Boolean); grid.classList.toggle('lit', n > 0); grid.classList.toggle('all', all); draw();
+          if (all) { msg.textContent = t('bgAll'); K.celebrate(); } else if (n > lines) { msg.textContent = t('bgLine'); grid.classList.remove('pop'); void grid.offsetWidth; grid.classList.add('pop'); } else msg.textContent = t(n ? 'bgLine' : 'bgTap');
+          lines = n; };
+        return b; }), svg);
+      draw();
+      sh.body.replaceChildren(h('div', { class: 'wstage bgstage' }, h('div', { class: 'bghd' }, K.art('bingo'), h('div', {}, h('h2', {}, tx(g.t)), h('small', {}, t('bgWeek', K.fmt(B.wk, { day: 'numeric', month: 'long' }))))),
+        B.on.some(Boolean) ? null : h('p', { class: 'bghow' }, t('bgHow')), grid, msg));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' }, h('button', { class: 'btn', onclick: () => sh.api.close() }, t('bgLater')), h('button', { class: 'btn pri', onclick: finish }, t('bgFin'))));
+      sh.body.scrollTop = 0;
+    }
+    function finish() { K.endScreen(sh, g, 20, board, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('bgEnd')), h('p', { class: 'sec' }, t('bgNew') + ' ' + t('bgNote')))); }
+    board();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo };
 })();
