@@ -1850,3 +1850,54 @@ Object.assign(T,{
   otd12:['قبل سنة، في مثل هذا اليوم','Il y a un an, ce jour-là','One year ago today'],
   otdAsk:['هل تتذكران هذه اللحظة معًا؟','Vous vous souvenez de ce moment ensemble ?','Do you remember this moment together?']
 });
+/* ---------------- five small steps (I59): a feeling card and five short steps; own words ---------------- */
+const SP_SCENES = [
+ {ar:'عندما رجعت نتيجة الامتحان.',fr:'Quand la note du contrôle est arrivée.',en:'When the test result came back.'},
+ {ar:'عندما لم يردّ صديق على رسالتي.',fr:'Quand un ami n’a pas répondu à mon message.',en:'When a friend did not answer my message.'},
+ {ar:'عندما تكلّم أحد عني أمام الآخرين.',fr:'Quand quelqu’un a parlé de moi devant les autres.',en:'When someone talked about me in front of others.'},
+ {ar:'عندما تغيّرت خطة نهاية الأسبوع.',fr:'Quand le plan du week-end a changé.',en:'When the weekend plan changed.'},
+ {ar:'عندما طُلب مني شيء في آخر لحظة.',fr:'Quand on m’a demandé quelque chose à la dernière minute.',en:'When I was asked to do something at the last minute.'},
+ {ar:'عندما نجح شيء تعبت عليه.',fr:'Quand une chose sur laquelle j’ai travaillé a réussi.',en:'When something I worked hard on went well.'},
+ {ar:'عندما جلسنا معًا على العشاء.',fr:'Quand on a dîné ensemble.',en:'When we sat together at dinner.'},
+ {ar:'عندما قال لي أحد كلمة طيبة.',fr:'Quand quelqu’un m’a dit un mot gentil.',en:'When someone said a kind word to me.'},
+ {ar:'عندما كان البيت صاخبًا جدًا.',fr:'Quand la maison était très bruyante.',en:'When the house was very noisy.'},
+ {ar:'عندما انتظرت طويلًا ولم يأتِ أحد.',fr:'Quand j’ai attendu longtemps et que personne n’est venu.',en:'When I waited a long time and nobody came.'}
+];
+const SP_STEPS = [
+ {ar:'أخرج أتمشى عشر دقائق',fr:'Sortir marcher dix minutes',en:'Go for a ten-minute walk'},{ar:'أكتب ما حدث في سطرين',fr:'Écrire ce qui s’est passé en deux lignes',en:'Write what happened in two lines'},
+ {ar:'أطلب مساعدة صغيرة',fr:'Demander un petit coup de main',en:'Ask for a little help'},{ar:'أتكلم مع الشخص بهدوء',fr:'En parler calmement à la personne',en:'Talk calmly with the person'},
+ {ar:'أتنفس ببطء دقيقة',fr:'Respirer lentement une minute',en:'Breathe slowly for a minute'},{ar:'أشرب ماء وأرتاح قليلًا',fr:'Boire de l’eau et me reposer un peu',en:'Drink some water and rest a little'},
+ {ar:'أقول لكم كيف أنا',fr:'Vous dire comment je vais',en:'Tell you how I am'},{ar:'أفعل شيئًا أحبه',fr:'Faire une chose que j’aime',en:'Do something I like'}
+];
+GAMES.push(
+ {id:'steps',cat:'feel',c:'g5',ic:'sparkle',who:'together',mins:6,t:{ar:'خمس خطوات صغيرة',fr:'Cinq petits pas',en:'Five small steps'},d:{ar:'اسحبا بطاقة شعور، ثم امشيا معًا خمس خطوات: ماذا حدث، الجسم، الاسم، ما احتجته، وخطوة صغيرة.',fr:'Tirez une carte émotion, puis faites cinq pas ensemble : ce qui s’est passé, le corps, le nom, le besoin, un petit pas.',en:'Draw a feeling card, then walk five steps together: what happened, the body, the name, the need, one small step.'}}
+);
+CHAPTERS.find(c => c.sky === 'prism').games.push('steps'); PATH.splice(PATH.indexOf('wheel') + 1, 0, 'steps');
+Object.assign(T,{
+  spHow:['اسحبا بطاقة فيها شعور وموقف. واحد يحكي عن مرة شعر فيها هكذا، والآخر يمشي معه خمس خطوات بالأسئلة. لا يُحفظ شيء.','Tirez une carte avec une émotion et une situation. L’un raconte une fois où il s’est senti ainsi, l’autre l’accompagne en cinq pas avec les questions. Rien n’est gardé.','Draw a card with a feeling and a moment. One tells about a time they felt like that, the other walks with them through five steps of questions. Nothing is saved.'],
+  spDraw:['اسحب بطاقة','Tirer une carte','Draw a card'],
+  spCard:['بطاقتكما','Votre carte','Your card'],
+  spCardS:['هل تذكّركما بمرة حقيقية؟ إن لم تفعل، اسحبا أخرى.','Elle vous rappelle une vraie fois ? Sinon, tirez-en une autre.','Does it remind you of a real time? If not, draw another one.'],
+  spOther:['بطاقة أخرى','Une autre','Another card'],
+  spWalk:['نمشي الخطوات','On fait les pas','Walk the steps'],
+  spOf:['الخطوة {0} من {1}','Pas {0} sur {1}','Step {0} of {1}'],
+  spStep:['الخطوة {0} من {1}','Pas {0} sur {1}','Step {0} of {1}'],
+  spS1:['ماذا','Quoi','What'],spS2:['الجسم','Corps','Body'],spS3:['الاسم','Nom','Name'],spS4:['الحاجة','Besoin','Need'],spS5:['خطوة','Un pas','Step'],
+  spQ1:['ماذا حدث؟','Que s’est-il passé ?','What happened?'],
+  spH1:['احكِ المرة باختصار، كأنك تصف فيلمًا قصيرًا.','Raconte la fois en bref, comme un petit film.','Tell the moment briefly, like a short film.'],
+  spQ2:['ماذا شعر جسمك؟','Qu’a senti ton corps ?','What did your body feel?'],
+  spH2:['مثلًا: وجه ساخن، بطن مشدود، كتفان ثقيلتان، قلب سريع، أو لا شيء.','Par exemple : visage chaud, ventre serré, épaules lourdes, cœur rapide, ou rien.','For example: a hot face, a tight tummy, heavy shoulders, a fast heart, or nothing.'],
+  spQ3:['ما اسم الشعور؟','Quel est le nom de l’émotion ?','What is the name of the feeling?'],
+  spH3:['هل اسم البطاقة صحيح؟ يمكنك اختيار اسم أدق.','Le nom de la carte est-il juste ? Tu peux en choisir un plus précis.','Is the card’s name right? You can choose a more exact one.'],
+  spQ4:['ماذا كنت تحتاج في تلك اللحظة؟','De quoi avais-tu besoin à ce moment-là ?','What did you need in that moment?'],
+  spH4:['مثلًا: أن يسمعني أحد، وقت، مساعدة، هدوء، أو أن أُفهم.','Par exemple : être écouté·e, du temps, de l’aide, du calme, être compris·e.','For example: someone to listen, time, help, quiet, or to be understood.'],
+  spQ5:['ما الخطوة الصغيرة التي تساعد إذا تكرر ذلك؟','Quel petit pas aiderait si ça revenait ?','What small step would help if it happens again?'],
+  spH5:['اختر واحدة أو قل خطوتك أنت.','Choisis-en un ou dis le tien.','Pick one or say your own.'],
+  spTells:['{0} يحكي','{0} raconte','{0} tells'],
+  spAsks:['{0} يسأل ويسمع','{0} demande et écoute','{0} asks and listens'],
+  spHeard:['سمعتك، الخطوة التالية','Je t’ai entendu·e, pas suivant','I heard you, next step'],
+  spLast:['وصلنا','On est arrivés','We made it'],
+  spPicked:['الخطوة الصغيرة','Le petit pas','The small step'],
+  spEnd:['{0}، ماذا تعلّمت عن الآخر في هذه الخطوات؟','{0}, qu’as-tu appris sur l’autre pendant ces pas ?','{0}, what did you learn about the other in these steps?'],
+  spSwap:['في المرة القادمة يحكي {0}.','La prochaine fois, c’est {0} qui raconte.','Next time {0} tells.']
+});

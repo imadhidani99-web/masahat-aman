@@ -1153,3 +1153,40 @@
 .fkend .fkroad{margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){.fkhero,.fkroad path.next,.fkpage,.fkopts.differ .fkopt{animation:none}.fkopt,.fkme{transition:none}}
 :root[data-still] .fkroad path.next,:root[data-still] .fkopts.differ .fkopt{animation:none}
+/* five small steps (I59): a feeling card and a path of five glowing stones */
+.spstage{display:grid;gap:12px;align-content:start;text-align:center}
+.sphero{background:radial-gradient(circle,color-mix(in srgb,var(--c2) 45%,transparent),transparent 68%)}
+.spath{list-style:none;margin:4px auto 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:340px;position:relative}
+.spath::before{content:"";position:absolute;top:17px;inset-inline:10%;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fg) 25%,transparent) 0 4px,transparent 4px 9px)}
+.spath li{display:grid;justify-items:center;gap:5px;position:relative;min-width:0}
+.spath i{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--fg) 10%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge);transition:background .4s,box-shadow .4s,transform .4s}
+.spath small{font-size:.68rem;font-weight:700;color:var(--sec);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spath li.lit i{background:radial-gradient(circle at 32% 28%,#fff 0,color-mix(in srgb,var(--nc,var(--c2)) 65%,#fff) 18%,var(--nc,var(--c2)) 60%);box-shadow:0 0 16px color-mix(in srgb,var(--nc,var(--c2)) 65%,transparent);animation:sppop .5s var(--d) both cubic-bezier(.3,1.6,.5,1)}
+.spath li.now i{box-shadow:inset 0 0 0 2.5px var(--nc,var(--c2)),0 0 0 6px color-mix(in srgb,var(--nc,var(--c2)) 18%,transparent);animation:spnow 1.8s ease-in-out infinite;transform:scale(1.08)}
+.spath li.now small{color:var(--fg)}
+@keyframes sppop{from{transform:scale(.4);opacity:.3}}
+@keyframes spnow{50%{box-shadow:inset 0 0 0 2.5px var(--nc,var(--c2)),0 0 0 11px color-mix(in srgb,var(--nc,var(--c2)) 8%,transparent)}}
+.spflip{perspective:900px}
+.spflip.in .spcard{animation:spflip .7s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes spflip{from{transform:rotateY(90deg) scale(.9);opacity:0}}
+.spcard{display:grid;justify-items:center;gap:6px;padding:22px 18px 20px;border-radius:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--nc) 30%,var(--elev)),var(--elev) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc) 60%,transparent),0 16px 40px color-mix(in srgb,var(--nc) 22%,transparent)}
+.sporb{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--nc) 50%,transparent),transparent 70%)}
+.sporb .art{width:64px;height:64px;margin:0}
+.spcard small{font-weight:700;color:var(--sec)}
+.spcard b{font:700 1.5rem/1.2 var(--head)}
+.spcard p{margin:4px 0 0;font-size:1rem;line-height:1.5}
+.spmini{display:grid;gap:2px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--nc) 16%,var(--elev));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nc) 45%,transparent)}
+.spmini b{font:700 1rem/1.3 var(--head)}.spmini span{font-size:.85rem;color:var(--sec)}
+.spq{padding:18px 16px;border-radius:24px;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge);display:grid;gap:6px}
+.spq.in{animation:impin .45s ease}
+.spq small{font-weight:700;color:var(--sec)}.spq h3{margin:0;font:700 1.3rem/1.35 var(--head)}.spq p{margin:0}
+.spnames,.spideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:0}
+.cnsug button[aria-pressed="true"]{background:color-mix(in srgb,var(--nc,var(--c2)) 35%,var(--chip));box-shadow:inset 0 0 0 2px var(--nc,var(--c2))}
+.sproles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sproles span{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;font-size:.84rem;font-weight:600;text-align:start;background:color-mix(in srgb,var(--fg) 5%,transparent);opacity:.75}
+.sproles span.on{opacity:1;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.sproles img{width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.spend{display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){.spath i{transition:none}.spath li.lit i,.spath li.now i,.spflip.in .spcard,.spq.in{animation:none}}
+:root[data-still] :is(.spath li.lit i,.spath li.now i,.spflip.in .spcard,.spq.in){animation:none}
+.sphero .art{filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 16px color-mix(in srgb,var(--c2) 70%,transparent))}

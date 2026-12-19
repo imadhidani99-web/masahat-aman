@@ -71,6 +71,8 @@
 - فكرة «الأسئلة المفضلة» في بطاقات الحوار: [icebreakers](https://github.com/edgar-durand/icebreakers) (بلا رخصة) و[ConversationStarters](https://github.com/AnsonLai/ConversationStarters) (رخصة MIT). الفكرة فقط، والكود من عندنا.
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
+- بطاقة «في مثل هذا اليوم»: فكرة الذكريات من [glimmer](https://github.com/nathanc0730-svg/glimmer) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
+- لعبة «خمس خطوات صغيرة»: فكرة الخطوات الخمس من [sel-emotion-cards-game](https://github.com/kiteyoung0520/sel-emotion-cards-game) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة آثار الأقدام من Fluent Emoji (MIT).
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

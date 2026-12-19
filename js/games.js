@@ -1949,5 +1949,53 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror, duo, fork };
+  /* ============ five small steps: draw a feeling card, then walk five stones together: what happened, the body, the name, the need, one small step ============ */
+  function steps(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), N = 5;
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    let card, teller, k, picked;
+    const draw = () => { const m = MOODS[Math.random() * MOODS.length | 0], f = FINER[m]; return { m, w: f[Math.random() * f.length | 0], s: SP_SCENES[Math.random() * SP_SCENES.length | 0] }; };
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    /* the path: five stones, the lit ones glow in the colour of the feeling */
+    const path = at => h('ol', { class: 'spath', 'aria-label': at < 0 ? t('spS1') + ', ' + t('spS2') + ', ' + t('spS3') + ', ' + t('spS4') + ', ' + t('spS5') : t('spOf', Math.min(at + 1, N), N) }, ...Array.from({ length: N }, (_, i) =>
+      h('li', { class: i < at ? 'lit' : i === at ? 'now' : '', style: '--d:' + (i * .08).toFixed(2) + 's' }, h('i', { 'aria-hidden': 'true' }), h('small', {}, t('spS' + (i + 1))))));
+    const cardEl = () => h('div', { class: 'spcard n-' + MOOD_KEY[card.m] }, h('span', { class: 'sporb', 'aria-hidden': 'true' }, K.art(MOOD_KEY[card.m])),
+      h('small', {}, K.tv(MOOD_T, card.m)), h('b', {}, tx(card.w)), h('p', {}, tx(card.s)));
+    const start = () => { card = draw(); intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage spstage' }, h('div', { class: 'fkhero sphero' }, K.art('steps')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('spHow')), path(-1)));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: deal }, K.ic('sparkle'), t('spDraw'))); sh.body.scrollTop = 0;
+    }
+    function deal() {
+      const flip = h('div', { class: 'spflip' + (still() ? '' : ' in') }, cardEl());
+      sh.body.replaceChildren(h('div', { class: 'wstage spstage' }, h('small', { class: 'poround' }, t('spCard')), flip, h('p', { class: 'sec' }, t('spCardS'))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' },
+        h('button', { class: 'btn', onclick: () => { card = draw(); deal(); } }, K.ic('refresh'), t('spOther')),
+        h('button', { class: 'btn pri', onclick: () => whoStarts(K, sh, r => { teller = r; k = 0; picked = null; stone(); }) }, t('spWalk'))));
+      sh.body.scrollTop = 0;
+    }
+    function stone() {
+      const lis = other(teller), go = h('button', { class: 'btn pri full', onclick: () => { K.vib(); k++; k < N ? stone() : finish(); } }, t(k < N - 1 ? 'spHeard' : 'spLast'));
+      const extra = k === 2 ? h('div', { class: 'cnsug spnames' }, ...[...FINER[card.m], ...FINER[MOODS[(MOODS.indexOf(card.m) + 3) % MOODS.length]]].map(w =>
+          h('button', { class: 'press', 'aria-pressed': String(w === card.w), onclick: e => { card.w = w; e.currentTarget.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); K.vib(); } }, tx(w))))
+        : k === 4 ? h('div', { class: 'cnsug spideas' }, ...K.shuffle(SP_STEPS).slice(0, 4).map(x =>
+          h('button', { class: 'press', 'aria-pressed': 'false', onclick: e => { picked = x; e.currentTarget.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); K.vib(); } }, tx(x))))
+        : null;
+      sh.body.replaceChildren(h('div', { class: 'wstage spstage n-' + MOOD_KEY[card.m] }, path(k),
+        h('div', { class: 'spmini' }, h('b', {}, tx(card.w)), h('span', {}, tx(card.s))),
+        h('div', { class: 'spq' + (still() ? '' : ' in') }, h('small', {}, t('spStep', k + 1, N)), h('h3', {}, t('spQ' + (k + 1))), h('p', { class: 'sec' }, t('spH' + (k + 1)))),
+        extra,
+        h('div', { class: 'sproles' }, h('span', { class: 'on' }, face(teller), t('spTells', K.name(teller))), h('span', {}, face(lis), t('spAsks', K.name(lis))))));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      const end = h('div', { class: 'endx spend n-' + MOOD_KEY[card.m] }, path(N), h('div', { class: 'spmini' }, h('b', {}, tx(card.w)), h('span', {}, tx(card.s))),
+        picked ? h('div', { class: 'duq' }, h('b', {}, t('spPicked')), h('p', { class: 'bigq' }, tx(picked))) : null,
+        h('p', { class: 'bigq' }, t('spEnd', K.name(other(teller)))), h('p', { class: 'sec' }, t('spSwap', K.name(other(teller)))));
+      picked = null; // nothing is kept
+      K.endScreen(sh, g, 20, start, end);
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror, duo, fork, steps };
 })();
