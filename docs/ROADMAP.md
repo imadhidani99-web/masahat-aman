@@ -91,6 +91,13 @@ E4 research again, 19 December (run 9, GitHub, ideas only, own code):
 - [x] I34. Role swap: a card shows an everyday scene (homework, phone at dinner, going out); the parent plays the teen and the teen plays the parent for one minute, then each says what was surprising (own idea).
 - [x] I35. Feelings bingo for the week: a 3 by 3 board of feelings; when someone names one of them out loud during the week, tap it; a full line lights the board, with no prize and no count (idea from woosuri25-a11y/emotion-bingo, no licence: idea only).
 
+E4 research again, 19 December (run 10, GitHub, ideas only, own code):
+- [ ] I36. Fortunately, unfortunately: a story told in turns, each sentence starts in turn with "Fortunately…" or "Unfortunately…"; the story draws a line that goes up and down like hills and always ends on a "fortunately" (idea from the parlour games in matthew-peter/family-conversation-games, no licence: idea only). Shows that a bad turn can be followed by a good one.
+- [ ] I37. Feelings memory: a memory game for two with pairs of cards (a feeling word and its colour picture); when a pair is found, the one who found it says when they last felt it (idea from pcosv/WWDC-2019-LittleMonsterEmotionsGame, no licence: idea only).
+- [ ] I38. Only questions: for one minute, parent and teen talk using only questions; a gentle buzz when someone forgets; then they look at which open questions worked best (idea from the "Only Questions" parlour game in matthew-peter/family-conversation-games, no licence: idea only).
+- [ ] I39. Who starts? A glowing frame that bounces between the two avatars and stops on the one who starts, for the turn games (idea from bryanonetwothree/family-game-night, MIT; idea only, own code).
+- [ ] I40. Yes, and…: plan a pretend family day together; each new sentence must start with "Yes, and…" and build on the last one, never "no" (own idea, from a common theatre game).
+
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
