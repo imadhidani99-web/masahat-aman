@@ -1282,9 +1282,9 @@ function chartGame(g){
     const n=stars(); const goal=PLAY.goal||15;
     const custom=h('input',{class:'inp',placeholder:t('behPh'),maxlength:'60'});
     const addCustom=()=>{const v=custom.value.trim(); if(!v||PLAY.beh.length>=3)return; PLAY.beh.push({id:'b'+Date.now(),l:v}); savePlay(); paint();};
-    const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},h('th',{}),...ks.map(k=>h('th',{},parseKey(k).toLocaleDateString(loc(),{weekday:'narrow'}))))),
-      h('tbody',{},...PLAY.beh.map(b=>h('tr',{},h('td',{},b.l,' ',h('button',{class:'link',style:'width:auto;height:auto;background:none;color:var(--sec);display:inline;font-size:.7rem',onclick:()=>{PLAY.beh=PLAY.beh.filter(x=>x!==b);savePlay();paint();}},'×')),
-        ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+' '+k,onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))))):null;
+    const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},...ks.map(k=>h('th',{},parseKey(k).toLocaleDateString(loc(),{weekday:'narrow'}))))),
+      h('tbody',{},...PLAY.beh.flatMap(b=>[h('tr',{class:'bname'},h('td',{colspan:'7'},h('div',{class:'bnrow'},h('span',{},b.l),h('button',{class:'bdel press','aria-label':t('del')+' · '+b.l,onclick:e=>{const x=e.currentTarget; if(!x.classList.contains('ask')){x.classList.add('ask');x.textContent=t('del');return;} PLAY.beh=PLAY.beh.filter(y=>y!==b);savePlay();paint();}},'×')))),h('tr',{},
+        ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+' '+k,onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
     const reward=h('input',{class:'inp',placeholder:t('rewardPh'),maxlength:'80'}); reward.value=PLAY.reward||''; reward.addEventListener('change',()=>{PLAY.reward=reward.value.trim();savePlay();});
     const goalIn=h('input',{type:'range',min:'5',max:'21',value:String(goal),class:'slider'}); goalIn.addEventListener('change',()=>{PLAY.goal=+goalIn.value;savePlay();paint();});
     sh.body.replaceChildren(

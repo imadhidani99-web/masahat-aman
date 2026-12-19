@@ -267,8 +267,13 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 .therm i{flex:1;border-radius:6px 6px 2px 2px;background:var(--chip);transition:background .2s,height .2s}
 .bgrid{width:100%;border-collapse:separate;border-spacing:3px;font-size:.8rem}
 .bgrid th{font-weight:600;color:var(--sec);font-size:.72rem;padding:2px}
-.bgrid td:first-child{font-weight:600;text-align:start;padding-inline-end:4px;max-width:110px}
-.bgrid button{width:34px;height:34px;border-radius:10px;background:var(--chip);display:grid;place-items:center;margin:auto;color:#fff}
+.bgrid{table-layout:fixed}
+.bgrid .bname td{padding:8px 2px 0}
+.bgrid .bnrow{font-weight:600;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bgrid .bname span{min-width:0;overflow-wrap:anywhere}
+.bgrid .bdel{width:auto;min-width:44px;height:44px;padding:0 10px;margin:0;background:none;color:var(--sec);font-size:1.05rem;border-radius:12px;flex:none}
+.bgrid .bdel.ask{background:color-mix(in srgb,#D9502F 18%,transparent);color:#D9502F;font-size:.8rem;font-weight:700}
+.bgrid button{width:100%;max-width:46px;height:44px;border-radius:10px;background:var(--chip);display:grid;place-items:center;margin:auto;color:#fff}
 .bgrid button[aria-pressed="true"]{background:var(--gold)}
 .bgrid button .i{width:18px;height:18px}
 .bx{width:180px;height:180px;margin:20px auto;position:relative}

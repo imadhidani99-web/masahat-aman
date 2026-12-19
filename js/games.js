@@ -357,7 +357,7 @@ const PLAYS = (() => {
       const linesG = s('g', {}), live = s('line', { class: 'cnlive', x1: 0, y1: 0, x2: 0, y2: 0 });
       const dots = st.map(([x, y], i) => {
         const gg = s('g', { class: 'cnstar', tabindex: '0', role: 'button', 'aria-label': t('cnStar', i + 1), style: `--i:${i % 7}` },
-          s('circle', { class: 'cnhit', cx: x, cy: y, r: 6 }), s('circle', { class: 'cnglow', cx: x, cy: y, r: 4.2 }), s('circle', { class: 'cnst', cx: x, cy: y, r: 1.9 }));
+          s('circle', { class: 'cnhit', cx: x, cy: y, r: 7.4 }), s('circle', { class: 'cnglow', cx: x, cy: y, r: 4.2 }), s('circle', { class: 'cnst', cx: x, cy: y, r: 1.9 }));
         gg._i = i; gg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } }); return gg;
       });
       svg.append(dustG, linesG, live, ...dots);
