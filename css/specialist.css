@@ -89,3 +89,7 @@
   #print .sp-chartw{max-width:120mm;margin:4mm 0}#print .sp-chart .ln,#print .sp-chart .pt,#print .sp-chart .area{animation:none;stroke-dashoffset:0}
   #print .sp-chart text{fill:#333}#print .sp-chart .vl{fill:#000}#print .sp-chart .grid{stroke:#DDD}#print .sp-chart .target{stroke:#666}#print .sp-chart .pt{stroke:#fff}
 }
+
+/* light mode: a deeper red, 4.5:1 or more on the tinted buttons (F29) */
+:root:not([data-mode="dark"]){--red:#A32A22}
+.sp-risk .btn.sm{background:color-mix(in srgb,var(--elev) 85%,transparent)}
