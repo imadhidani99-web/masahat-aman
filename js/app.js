@@ -241,7 +241,9 @@ function shield(){
 }
 function lock(){document.body.style.overflow=stack.length?'hidden':'';shield();}
 /** Moves the focus into a new layer and gives back a function that returns it where it was. */
-function holdFocus(node){ const was=document.activeElement; node.tabIndex=-1; node.focus({preventScroll:true}); return ()=>{ if(was&&was.isConnected&&!was.closest('[inert]')) was.focus({preventScroll:true}); }; }
+/* focus goes back after the closing sheet's onClose has run; if the opener was redrawn (the games path after a win), focus its visible twin, else the current tab */
+const twin=w=>{ const c=w.classList&&w.classList[0], x=w.textContent; return [...document.querySelectorAll(w.tagName+(c?'.'+c:''))].find(e=>e.isConnected&&e.getClientRects().length&&!e.closest('[inert]')&&e.textContent===x)||document.querySelector('#tabs [aria-current="page"]'); };
+function holdFocus(node){ const was=document.activeElement; node.tabIndex=-1; node.focus({preventScroll:true}); return ()=>setTimeout(()=>{ const w=was&&!was.isConnected&&was!==document.body?twin(was):was; if(w&&w.isConnected&&!w.closest('[inert]')) w.focus({preventScroll:true}); }); }
 function sheet(title,body,opts={}){
   const sb=h('div',{class:'sb'},body);
   const sh=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title||''},h('div',{class:'grab'}),title?h('div',{class:'sh'},title):null,sb);
