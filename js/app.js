@@ -1031,6 +1031,29 @@ function gamePath(){
     ...CHAPTERS.map(chap));
 }
 
+/* ============ pick a game for us (I51): choose what would help now and how long, then the app picks one game ============ */
+let pickWant='talk', pickShort=false, pickLast='';
+function pickCard(){
+  const WANT={calm:['calm'],talk:['talk','feel'],fun:['act']};
+  const out=h('div',{class:'pkout',role:'status','aria-live':'polite'});
+  const seg=(items,cur,set)=>h('div',{class:'pkseg',role:'group'},...items.map(([v,l])=>h('button',{class:'chip press','aria-pressed':String(cur()===v),onclick:e=>{ set(v); [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); }},t(l))));
+  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-still');
+  const pick=()=>{
+    let list=GAMES.filter(g=>WANT[pickWant].includes(g.cat)&&(!pickShort||g.mins<=5)&&g.who!=='parent');
+    if(!list.length) list=GAMES.filter(g=>WANT[pickWant].includes(g.cat));
+    const pool=list.flatMap(g=>g.id===pickLast&&list.length>1?[]:PLAY.done[g.id]?[g]:[g,g]);
+    const g=pool[Math.floor(Math.random()*pool.length)]; pickLast=g.id;
+    const show=x=>out.replaceChildren(h('div',{class:'pkres '+x.c},h('span',{class:'pkart'},art(x.id)),h('div',{},h('b',{},tx(x.t)),h('small',{},tx(x.d)),h('div',{class:'meta'},h('span',{},t(x.who==='together'?'together':x.who==='parent'?'forParent':'forTeen')),h('span',{},x.mins+' '+t('min'))))));
+    const land=()=>{ show(g); out.firstChild.classList.add('won'); out.append(h('div',{class:'pkacts'},h('button',{class:'btn pri',onclick:()=>openGame(g.id)},t('pkPlay')),h('button',{class:'btn',onclick:pick},t('pkOther')))); vib(); };
+    if(still()) return land();
+    let k=0; const spin=()=>{ if(!out.isConnected) return; if(k>=9) return land(); show(list[(k*5+Math.floor(Math.random()*list.length))%list.length]); out.firstChild.classList.add('spin'); k++; setTimeout(spin,60*Math.pow(1.22,k)); }; spin();
+  };
+  return h('section',{class:'gpick'},
+    h('div',{class:'pkhead'},ic('sparkle'),h('div',{},h('b',{},t('pkT')),h('small',{},t('pkS')))),
+    seg([['calm','pkCalm'],['talk','pkTalk'],['fun','pkFun']],()=>pickWant,v=>pickWant=v),
+    seg([[false,'pkAny'],[true,'pkShort']],()=>pickShort,v=>pickShort=v),
+    h('button',{class:'btn pri full pkgo',onclick:pick},ic('sparkle'),t('pkGo')), out);
+}
 /* ============ games ============ */
 let gCat='all';
 function vGames(){
@@ -1045,6 +1068,7 @@ function vGames(){
     h('div',{class:'ghero'},art('game'),h('div',{},h('b',{},t('gamesT')),h('small',{},t('gamesS'))),h('div',{class:'pts'},h('b',{},PLAY.points),h('small',{},t('points')))),
     badgesRow(),
     h('div',{class:'chipsrow'},...cats.map(([c,l])=>h('button',{class:'chip press','aria-pressed':String(gCat===c),onclick:()=>{gCat=c;render('games');}},t(l)))),
+    gCat==='all'?pickCard():null,
     gCat==='all'?gamePath():null,
     ...sections.map(([l,gs])=>[h('div',{class:'gsec'},t(l)),h('div',{class:'ggrid'},...gs.map(card))]),
     h('div',{class:'cbt'},h('b',{},t('cbtT')),t('cbtD')));

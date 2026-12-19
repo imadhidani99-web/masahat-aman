@@ -476,3 +476,20 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 .tfavtab .i{display:inline-grid;width:16px;height:16px}.tfavtab .i svg{width:100%;height:100%;fill:#FFD65A;stroke:#C98A00}
 .tfavempty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-weight:600;line-height:1.5;border-radius:24px;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge)}
 @media (prefers-reduced-motion:reduce){.tfav.pop{animation:none}}
+/* ---------- pick a game for us (I51) ---------- */
+.gpick{position:relative;overflow:hidden;display:grid;gap:10px;max-width:428px;margin:8px auto 4px;width:calc(100% - 32px);box-sizing:border-box;padding:16px 18px;border-radius:26px;background:var(--elev);box-shadow:var(--clay),inset 0 0 0 1.5px var(--edge)}
+.gpick::before{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.28),transparent 70%);pointer-events:none}
+.pkhead{display:flex;align-items:center;gap:12px}.pkhead>svg{width:30px;height:30px;padding:6px;flex-shrink:0;border-radius:12px;color:#fff;background:linear-gradient(135deg,#FFB45A,#FF6F91);box-shadow:0 6px 18px rgba(255,120,120,.35)}
+.pkhead div{display:grid}.pkhead b{font:700 1.15rem/1.3 var(--head)}.pkhead small{color:var(--sec)}
+.pkseg{display:flex;flex-wrap:wrap;gap:6px}.pkseg .chip{flex:1 1 auto;justify-content:center;min-height:44px}
+.pkgo{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pkout:empty{display:none}
+.pkres{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--p,var(--chip));color:var(--ink);box-shadow:var(--clay)}
+.pkres .pkart{flex-shrink:0;width:64px;height:64px;display:grid;place-items:center}.pkres .art{width:60px;height:60px;margin:0}
+.pkres>div{display:grid;gap:2px;min-width:0}.pkres b{font:700 1.05rem/1.3 var(--head)}.pkres small{font-size:.86rem;opacity:.85}
+.pkres .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.pkres .meta span{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink)}
+.pkres.spin .pkart{animation:pkspin .2s ease-out}.pkres.won{animation:pkwon .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pkspin{from{transform:translateY(-10px) scale(.9);opacity:.4}}
+@keyframes pkwon{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:none}}
+.pkacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.pkres.spin .pkart,.pkres.won{animation:none}}

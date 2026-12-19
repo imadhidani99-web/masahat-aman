@@ -1739,3 +1739,11 @@ Object.assign(T,{
   mrEnd:['أن نتبع بعضنا يحتاج انتباهًا وصبرًا، في اللعب وفي الحديث. ماذا كان أصعب: أن تقود أم أن تتبع؟','Se suivre demande attention et patience, au jeu comme dans la discussion. Le plus dur : guider ou suivre ?','Following each other takes attention and patience, in play and in talking. What was harder: leading or following?'],
   mrNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- pick a game for us (I51) ---------------- */
+Object.assign(T,{
+  pkT:['اختر لنا لعبة','Choisis-nous un jeu','Pick a game for us'],
+  pkS:['قولا ما تحتاجانه الآن، والتطبيق يختار.','Dites ce qu’il vous faut maintenant, l’appli choisit.','Say what you need right now, and the app picks.'],
+  pkCalm:['نهدأ','Se calmer','Calm down'], pkTalk:['نتكلم','Parler','Talk'], pkFun:['نضحك ونلعب','Rire et jouer','Have fun'],
+  pkAny:['أي مدة','Peu importe','Any length'], pkShort:['5 دقائق أو أقل','5 min ou moins','5 min or less'],
+  pkGo:['اختر لنا','Choisis pour nous','Pick for us'], pkPlay:['لنلعب','On joue','Play'], pkOther:['لعبة أخرى','Un autre','Another one']
+});
