@@ -1662,5 +1662,42 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats };
+
+  /* ============ rose, bud, thorn: an evening check-in; a small plant grows a rose, thorns and a bud as both answer; nothing is saved ============ */
+  function rose(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), STEPS = ['rose', 'thorn', 'bud'], COL = { rose: '#FF6F91', thorn: '#9BD36A', bud: '#FFC56B' };
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); return im; };
+    const plant = k => s('svg', { class: 'rbplant', viewBox: '0 0 160 220', 'data-k': String(k), 'aria-hidden': 'true' },
+      s('ellipse', { class: 'rbpot', cx: '80', cy: '206', rx: '46', ry: '9' }),
+      s('path', { class: 'rbstem', d: 'M80 204C78 170 86 140 80 108 76 86 82 66 80 52', pathLength: '1' }),
+      s('path', { class: 'rbleaf', d: 'M80 150c-18-2-30-12-34-24 16-2 30 6 34 24z' }), s('path', { class: 'rbleaf r', d: 'M81 128c16-4 28-14 30-26-16 0-28 8-30 26z' }),
+      s('g', { class: 'rbthorns' }, s('path', { d: 'M79 176l-9-4 9-3z' }), s('path', { d: 'M82 160l9-3-9-4z' }), s('path', { d: 'M78 118l-9-4 9-3z' }), s('path', { d: 'M82 96l9-3-9-4z' })),
+      s('g', { class: 'rbrose' }, ...[0, 72, 144, 216, 288].map(a => s('ellipse', { cx: '80', cy: '34', rx: '13', ry: '20', transform: `rotate(${a} 80 46)` })), s('circle', { class: 'rbcore', cx: '80', cy: '46', r: '10' })),
+      s('g', { class: 'rbbud' }, s('path', { class: 'rbbudleaf', d: 'M80 120c12-8 26-8 34-2-8 8-20 9-34 2z' }), s('path', { class: 'rbbudhead', d: 'M114 120c9-12 7-30-6-40-11 12-11 28 6 40z' }), s('path', { class: 'rbbudleaf', d: 'M114 120c-8-4-12-12-10-20 6 4 10 12 10 20z' })));
+    const start = () => intro();
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage rbstage rbintro' }, h('div', { class: 'rbhero' }, K.art('rose')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('rbHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => step(0) }, t('rbGo'))); sh.body.scrollTop = 0;
+    }
+    function step(k) {
+      const key = STEPS[k], said = { parent: false, teen: false };
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => k < 2 ? step(k + 1) : finish() }, t(k < 2 ? 'next' : 'rbSee'));
+      const info = h('p', { class: 'sec rbinfo', role: 'status' }, t('rbTap'));
+      const who = w => { const b = h('button', { class: 'rbwho press', 'aria-pressed': 'false', style: '--pc:' + PCOL[w] }, face(w), h('span', {}, K.name(w)), K.ic('check'));
+        b.onclick = () => { said[w] = !said[w]; b.setAttribute('aria-pressed', String(said[w])); if (said[w]) K.vib(); const ok = said.parent && said.teen; go.disabled = !ok; info.textContent = ok ? t('rbGrow') : t('rbTap'); view.dataset.k = String(ok ? k + 1 : k); };
+        return b; };
+      const view = plant(k);
+      sh.body.replaceChildren(h('div', { class: 'wstage rbstage', style: '--rc:' + COL[key] },
+        h('div', { class: 'ghd' }, h('b', {}, t('rbStep', k + 1)), h('h2', {}, t('rb_' + key))), h('p', { class: 'bigq rbq' }, t('rbQ_' + key)),
+        h('div', { class: 'rbgarden' }, view), h('div', { class: 'rbwhos' }, who('parent'), who('teen')),
+        h('small', { class: 'sec rbhelp' }, t('rbHelp_' + key)), info));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 15, start, h('div', { class: 'endx' }, h('div', { class: 'rbgarden rbdone' }, plant(3)),
+        h('p', { class: 'bigq' }, t('rbEnd')), h('p', { class: 'sec' }, t('rbNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose };
 })();

@@ -992,3 +992,38 @@
 .hcdots{display:flex;gap:4px}.hcdots img,.hcdots i{width:26px;height:26px;border-radius:50%;object-fit:cover}
 .hcdots i{box-shadow:inset 0 0 0 1.5px var(--edge)}
 @media (prefers-reduced-motion:reduce){.hchero,.hcorb.tick b,.hcorb.won,.hcring.low{animation:none}}
+/* ---------- rose, bud, thorn (I49) ---------- */
+.rbintro{text-align:center}.rbintro h2{margin:4px 0 10px;font:700 1.5rem/1.3 var(--head)}
+.rbhero{width:132px;aspect-ratio:1;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,111,145,.36),transparent 68%);animation:gnfloat 6s ease-in-out infinite}
+.rbhero .art{width:88px;height:88px;margin:0;filter:drop-shadow(0 0 16px rgba(255,111,145,.5))}
+.rbstage .ghd{text-align:center}.rbstage .ghd b{color:var(--rc)}.rbstage .ghd h2{margin:4px 0 6px;font:700 1.4rem/1.3 var(--head)}
+.rbq{text-align:center;margin:0 0 10px}
+:root:not([data-mode="dark"]) .rbstage .ghd b{color:color-mix(in srgb,var(--rc) 45%,#2A0E1C)}
+:root:not([data-mode="dark"]) .rbthorns path{fill:#5E9E3A}
+.rbgarden{position:relative;width:100%;max-width:420px;height:200px;margin:0 auto 12px;border-radius:28px;display:grid;place-items:end center;overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 30%,color-mix(in srgb,var(--rc,#FF6F91) 22%,transparent),transparent 70%),linear-gradient(180deg,rgba(20,24,60,.35),rgba(10,40,40,.25));box-shadow:inset 0 0 0 1.5px var(--edge)}
+:root:not([data-mode="dark"]) .rbgarden{background:radial-gradient(70% 60% at 50% 30%,color-mix(in srgb,var(--rc,#FF6F91) 22%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(200,240,220,.5))}
+.rbplant{height:190px;width:auto;overflow:visible}
+.rbpot{fill:rgba(0,0,0,.25)}
+.rbstem{fill:none;stroke:#5DBB63;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:rbstem 1.2s ease-out}
+@keyframes rbstem{from{stroke-dashoffset:1}}
+.rbleaf{fill:#6FCF73;transform-origin:80px 150px;animation:rbpop .8s .5s cubic-bezier(.3,1.5,.5,1) backwards}.rbleaf.r{transform-origin:81px 128px}
+.rbthorns path{fill:#A9E07A;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rbrose ellipse{fill:#FF6F91;opacity:.92}.rbrose .rbcore{fill:#C93A68}
+.rbrose{transform-origin:80px 46px;transform:scale(0) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 0 10px rgba(255,111,145,.6))}
+.rbbud{transform-origin:80px 118px;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.rbbudleaf{fill:#6FCF73}.rbbudhead{fill:#FFC56B;filter:drop-shadow(0 0 8px rgba(255,197,107,.7))}
+.rbplant:is([data-k="1"],[data-k="2"],[data-k="3"]) .rbrose{transform:none}
+.rbplant:is([data-k="2"],[data-k="3"]) .rbthorns path{transform:none}
+.rbplant[data-k="3"] .rbbud{transform:none}
+@keyframes rbpop{from{transform:scale(0)}}
+.rbwhos{display:flex;gap:8px}
+.rbwho{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 10px;border-radius:18px;background:var(--elev);color:var(--fg);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow .3s,transform .3s}
+.rbwho img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.rbwho span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbwho svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--pc);color:#fff;flex-shrink:0;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.rbwho[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--pc),0 0 20px color-mix(in srgb,var(--pc) 35%,transparent)}.rbwho[aria-pressed="true"] svg{transform:scale(1)}
+.rbhelp{display:block;margin-top:12px;text-align:center}
+.rbinfo{min-height:1.5em;margin-top:8px;text-align:center}
+.rbdone{--rc:#FFC56B;height:230px}.rbdone .rbplant{height:220px}
+@media (prefers-reduced-motion:reduce){.rbhero,.rbstem,.rbleaf{animation:none}.rbrose,.rbbud,.rbthorns path{transition:none}}

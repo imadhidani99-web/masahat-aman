@@ -1663,3 +1663,25 @@ Object.assign(T,{
   hcEnd0:['هذا الحرف كان صعبًا! جرّبا حرفًا آخر.','Cette lettre était difficile ! Essayez-en une autre.','That letter was a hard one! Try another.'],
   hcNote:['لا يُحفظ شيء. «العب مرة أخرى» يسحب حرفًا جديدًا.','Rien n’est gardé. « Rejouer » tire une nouvelle lettre.','Nothing is saved. “Play again” draws a new letter.']
 });
+/* ---------------- rose, bud, thorn (I49): an evening check-in for two; a small plant grows as both answer; nothing is saved ---------------- */
+GAMES.push(
+ {id:'rose',cat:'talk',c:'g5',ic:'heart',who:'together',mins:5,t:{ar:'وردة وشوكة وبرعم',fr:'Rose, épine, bourgeon',en:'Rose, thorn, bud'},d:{ar:'في آخر اليوم: شيء جميل، شيء صعب، وشيء ننتظره. وتنمو نبتة صغيرة مع كل جواب.',fr:'En fin de journée : une chose belle, une chose difficile, et une chose qu’on attend. Une petite plante pousse à chaque réponse.',en:'At the end of the day: one good thing, one hard thing, and one thing to look forward to. A small plant grows with each answer.'}}
+);
+CHAPTERS.find(c => c.sky === 'moon').games.push('rose'); { const ch = CHAPTERS.find(c => c.sky === 'moon').games; PATH.splice(PATH.indexOf(ch[ch.length - 2]) + 1, 0, 'rose'); }
+Object.assign(T,{
+  rbHow:['لعبة قصيرة لآخر اليوم. كل واحد يقول بصوت عالٍ ثلاثة أشياء: وردة (شيء جميل حدث اليوم)، شوكة (شيء كان صعبًا)، وبرعم (شيء ينتظره). الآخر يسمع فقط، بلا نصائح ولا حكم. ومع كل جواب تنمو نبتتكما.','Un petit jeu pour la fin de la journée. Chacun dit à voix haute trois choses : une rose (une belle chose aujourd’hui), une épine (une chose difficile) et un bourgeon (une chose qu’il attend). L’autre écoute seulement, sans conseil ni jugement. À chaque réponse, votre plante pousse.','A short game for the end of the day. Each of you says three things out loud: a rose (something good today), a thorn (something hard) and a bud (something you look forward to). The other only listens, with no advice and no judging. With each answer, your plant grows.'],
+  rbGo:['لنبدأ','On commence','Start'],
+  rbStep:['الخطوة {0} من 3','Étape {0} sur 3','Step {0} of 3'],
+  rb_rose:['الوردة','La rose','The rose'], rb_thorn:['الشوكة','L’épine','The thorn'], rb_bud:['البرعم','Le bourgeon','The bud'],
+  rbQ_rose:['ما أجمل شيء حدث لك اليوم؟','Quelle est la plus belle chose de ta journée ?','What was the best thing about your day?'],
+  rbQ_thorn:['ما الشيء الذي كان صعبًا اليوم؟','Qu’est-ce qui a été difficile aujourd’hui ?','What was hard today?'],
+  rbQ_bud:['ما الشيء الذي تنتظره أو تتمنى أن يحدث؟','Qu’est-ce que tu attends, ou que tu espères ?','What are you looking forward to, or hoping for?'],
+  rbHelp_rose:['شيء صغير يكفي: أكلة، ضحكة، رسالة.','Une petite chose suffit : un plat, un rire, un message.','Something small is enough: a meal, a laugh, a message.'],
+  rbHelp_thorn:['من يسمع يقول فقط: «شكرًا لأنك قلتها».','Celui qui écoute dit seulement : « Merci de l’avoir dit ».','The listener only says: “Thank you for telling me.”'],
+  rbHelp_bud:['غدًا، هذا الأسبوع، أو يومًا ما.','Demain, cette semaine, ou un jour.','Tomorrow, this week, or some day.'],
+  rbTap:['بعد أن يتكلم كل واحد، يلمس صورته.','Quand chacun a parlé, il touche son visage.','After each of you has spoken, tap your face.'],
+  rbGrow:['النبتة تكبر!','La plante grandit !','The plant is growing!'],
+  rbSee:['انظر إلى النبتة','Voir la plante','See the plant'],
+  rbEnd:['نبتتكما فيها وردة وشوكة وبرعم، مثل كل يوم. ما الشيء الذي سمعته اليوم وأحببت أن تعرفه؟','Votre plante a une rose, une épine et un bourgeon, comme chaque journée. Qu’as-tu entendu ce soir que tu es content de savoir ?','Your plant has a rose, a thorn and a bud, like every day. What did you hear tonight that you are glad to know?'],
+  rbNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});
