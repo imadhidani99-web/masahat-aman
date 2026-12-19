@@ -1524,3 +1524,32 @@ Object.assign(T,{
   ttEnd:['الفوز جميل، لكن الأجمل ما عرفتماه عن بعضكما. أي جواب فاجأكما؟','Gagner, c’est bien, mais le plus beau, c’est ce que vous avez appris l’un sur l’autre. Quelle réponse vous a surpris ?','Winning is nice, but the best part is what you learned about each other. Which answer surprised you?'],
   ttNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- one word each (I42): one sentence built together, one word per turn, on a theme; nothing saved ---------------- */
+const OWTHEME = [
+ {ar:'أمنية لعائلتنا',fr:'Un souhait pour notre famille',en:'A wish for our family'},
+ {ar:'عنوان خبر مضحك عنا',fr:'Un titre de journal drôle sur nous',en:'A funny news headline about us'},
+ {ar:'أفضل عطلة',fr:'Les meilleures vacances',en:'The best holiday'},
+ {ar:'قاعدة جديدة ومضحكة للبيت',fr:'Une nouvelle règle drôle pour la maison',en:'A funny new house rule'},
+ {ar:'وصفة طبخ من الخيال',fr:'Une recette imaginaire',en:'An imaginary recipe'},
+ {ar:'ما نحبه في بعضنا',fr:'Ce qu’on aime l’un chez l’autre',en:'What we like about each other'}
+];
+GAMES.push(
+ {id:'oneword',cat:'think',c:'g2',ic:'chat',who:'together',mins:4,t:{ar:'كلمة لكل واحد',fr:'Un mot chacun',en:'One word each'},d:{ar:'نبني جملة واحدة معًا، كلمة واحدة في كل دور، ثم نقرؤها بصوت عالٍ.',fr:'On construit une seule phrase ensemble, un mot à chaque tour, puis on la lit à voix haute.',en:'Build one sentence together, one word per turn, then read it out loud.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('oneword'); PATH.push('oneword');
+Object.assign(T,{
+  owHow:['نختار موضوعًا، ثم نكتب جملة واحدة معًا: كل واحد يضيف كلمة واحدة فقط في دوره، ثم يعطي الهاتف للآخر. لا أحد يعرف إلى أين تذهب الجملة!','On choisit un sujet, puis on écrit une seule phrase ensemble : chacun ajoute un seul mot à son tour, puis passe le téléphone. Personne ne sait où va la phrase !','Pick a topic, then write one sentence together: each adds only one word on their turn, then passes the phone. Nobody knows where the sentence will go!'],
+  owGo:['لنختر موضوعًا','On choisit un sujet','Pick a topic'],
+  owTheme:['الموضوع','Le sujet','The topic'],
+  owOther:['موضوع آخر','Un autre sujet','Another topic'],
+  owTurn:['{0}، أضف كلمة واحدة','{0}, ajoute un seul mot','{0}, add one word'],
+  owPh:['كلمة واحدة','Un seul mot','One word'],
+  owAdd:['أضف','Ajouter','Add'],
+  owOne:['كلمة واحدة فقط، بلا مسافات.','Un seul mot, sans espace.','Just one word, no spaces.'],
+  owUndo:['احذف آخر كلمة','Effacer le dernier mot','Remove last word'],
+  owReady:['جملتنا جاهزة','Notre phrase est prête','Our sentence is ready'],
+  owEmpty:['الجملة تبدأ هنا…','La phrase commence ici…','The sentence starts here…'],
+  owRead:['اقرآها معًا بصوت عالٍ!','Lisez-la ensemble à voix haute !','Read it out loud together!'],
+  owEnd:['جملة واحدة، وفكرتان تبني كل منهما على الأخرى. هل خرجت كما توقعتما؟','Une seule phrase, et deux idées qui se construisent l’une sur l’autre. Est-elle sortie comme vous pensiez ?','One sentence, two minds building on each other. Did it turn out as you expected?'],
+  owNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

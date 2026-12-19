@@ -1436,5 +1436,43 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt };
+  /* ============ one word each: one sentence written together, one word per turn; the words line up as a glowing ribbon ============ */
+  function oneword(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), MIN = 4, MAX = 24; let deck, si, theme, who, words;
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const start = () => { deck = K.shuffle(OWTHEME); si = 0; words = []; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage owstage' }, h('div', { class: 'owhero' }, K.art('oneword')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('owHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: pick }, t('owGo'))); sh.body.scrollTop = 0;
+    }
+    function pick() {
+      theme = deck[si % deck.length];
+      sh.body.replaceChildren(h('div', { class: 'wstage owstage' }, h('article', { class: 'oqcard owcard' }, h('small', {}, t('owTheme')), h('b', {}, tx(theme)))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' }, h('button', { class: 'btn', onclick: () => { si++; pick(); } }, t('owOther')),
+        h('button', { class: 'btn pri', onclick: () => whoStarts(K, sh, w => { who = w; words = []; write(); }) }, t('next'))));
+      sh.body.scrollTop = 0;
+    }
+    const ribbon = (fresh) => h('p', { class: 'owribbon' + (words.length ? '' : ' empty'), 'aria-live': 'polite' }, ...(words.length ? words.map((x, i) => h('span', { class: 'oww' + (fresh && i === words.length - 1 ? ' new' : ''), style: '--pc:' + PCOL[x.r] }, x.w)) : [t('owEmpty')]));
+    function write(fresh, note) {
+      const inp = h('input', { class: 'yainp owinp', maxlength: '20', autocomplete: 'off', placeholder: t('owPh'), 'aria-label': t('owTurn', K.name(who)) });
+      const hint = h('small', { class: 'owhint', role: 'status' }, note ? t('owOne') : '');
+      const add = () => { const w = inp.value.trim().split(/\s+/)[0] || ''; if (!w) return inp.focus(); const multi = /\s/.test(inp.value.trim());
+        words.push({ w: w.slice(0, 20), r: who }); K.vib(); who = other(who); write(true, multi); };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+      const full = words.length >= MAX;
+      sh.body.replaceChildren(h('div', { class: 'wstage owstage' }, h('small', { class: 'owtheme' }, tx(theme)), ribbon(fresh),
+        full ? null : h('div', { class: 'owturn', style: '--pc:' + PCOL[who] }, h('div', { class: 'whos' }, face(who), h('p', {}, t('owTurn', K.name(who)))),
+          h('div', { class: 'owrow' }, inp, h('button', { class: 'btn pri', onclick: add }, t('owAdd'))), hint),
+        words.length ? h('button', { class: 'btn owundo', onclick: () => { const x = words.pop(); who = x.r; write(); } }, t('owUndo')) : null));
+      const ready = h('button', { class: 'btn pri full', disabled: words.length < MIN, onclick: finish }, t('owReady'));
+      sh.foot.replaceChildren(ready); sh.body.scrollTop = 0;
+      if (!full) inp.focus({ preventScroll: true });
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('small', { class: 'owtheme' }, tx(theme)), ribbon(), h('p', { class: 'bigq' }, t('owRead')), h('p', {}, t('owEnd')), h('p', { class: 'sec' }, t('owNote'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword };
 })();
