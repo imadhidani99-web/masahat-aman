@@ -543,3 +543,21 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 @keyframes otdring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.15);opacity:0}}
 @media (prefers-reduced-motion:reduce){.otdorb i{animation:none!important}.otdorb i:nth-child(n+2){opacity:.5}}
 :root:is([data-still],[data-fx="1"],[data-fx="0"]) .otdorb i{animation:none}
+/* glimmer hunt (I60): three small good things to spot today */
+.glim{position:relative;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,#B9A2FF 20%,var(--elev)),var(--elev) 60%)}
+.glsky{position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,#B9A2FF 35%,transparent),transparent 70%)}
+.glsky i{position:absolute;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--fg) 22%,transparent);transition:background .5s,box-shadow .5s,transform .5s}
+.glsky i:nth-child(1){top:14px;inset-inline-start:12px}.glsky i:nth-child(2){top:8px;inset-inline-end:14px}.glsky i:nth-child(3){bottom:12px;inset-inline-start:26px}
+.glsky i.on{background:#FFE9A8;box-shadow:0 0 12px 3px rgba(255,220,130,.8);transform:scale(1.2)}
+.glrow{display:grid;gap:8px;margin-top:4px}
+.glb{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:18px;text-align:start;font:inherit;font-weight:600;color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent);box-shadow:inset 0 0 0 1px var(--edge);transition:background .3s,box-shadow .3s}
+.glstar{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,#B9A2FF 22%,transparent);color:#B9A2FF}
+.glstar svg{width:18px;height:18px}
+.glb.on{background:color-mix(in srgb,#FFD978 16%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#FFD978 65%,transparent)}
+.glb.on .glstar{background:#FFD978;color:#3a2a00;box-shadow:0 0 16px rgba(255,214,120,.7)}
+.glb.pop .glstar{animation:glpop .6s cubic-bezier(.3,1.7,.5,1)}
+.glim.all{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#FFD978 55%,transparent),0 14px 36px rgba(255,214,120,.18)}
+.glnote{margin:8px 0 0}
+@keyframes glpop{0%{transform:scale(.5) rotate(-40deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.glb.pop .glstar{animation:none}.glsky i,.glb{transition:none}}
+:root[data-still] .glb.pop .glstar{animation:none}

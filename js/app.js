@@ -449,6 +449,19 @@ function tipPost(){
     ...sit.say.map(s=>h('blockquote',{},h('p',{},tx(s)),h('button',{class:'press','aria-label':t('copy'),title:t('copy'),onclick:()=>copyText(tx(s))},ic('copy')))),
     h('p',{class:'tavoid'},h('b',{},t('avoid')+': '),tx(sit.avoid)));
 }
+/** Glimmer hunt (I60): three small good things to spot together today, a new three each day from GLIMMERS.
+    PLAY.glim keeps only today's taps {d, f:[indexes]}; tomorrow it starts empty. No count, no streak. */
+function glimPost(){
+  const tk=todayKey(); if(!PLAY.glim||PLAY.glim.d!==tk) PLAY.glim={d:tk,f:[]};
+  const G=PLAY.glim, n=GLIMMERS.length, o=dayIdx()*3, ids=[o%n,(o+1)%n,(o+2)%n], box=h('section',{class:'clay glim'});
+  const paint=pop=>{ const all=ids.every(i=>G.f.includes(i)); box.classList.toggle('all',all);
+    box.replaceChildren(h('div',{class:'ch'},h('div',{},h('h2',{},t('glT')),h('p',{},all?t('glAll'):t('glS'))),h('span',{class:'glsky','aria-hidden':'true'},...ids.map(i=>h('i',{class:G.f.includes(i)?'on':''})))),
+      h('div',{class:'glrow'},...ids.map(i=>{ const on=G.f.includes(i);
+        return h('button',{class:'glb press'+(on?' on':'')+(pop===i?' pop':''),'aria-pressed':String(on),onclick:()=>{ G.f=on?G.f.filter(x=>x!==i):[...G.f,i]; savePlay(); if(!on){ vib(); if(ids.every(x=>G.f.includes(x))) celebrate(); } paint(on?null:i); }},
+          h('span',{class:'glstar','aria-hidden':'true'},ic(on?'check':'star')),h('span',{},tx(GLIMMERS[i]))); })),
+      h('p',{class:'note glnote'},t('glNote'))); };
+  paint(); return box;
+}
 function challengePost(){
   const ch=CHALLENGES[dayIdx()%CHALLENGES.length];
   return h('section',{class:'clay butter chal'},h('div',{class:'ch'},h('div',{},h('h2',{},t('challenge')),h('p',{},tx(ch))),art('trophy')),
@@ -553,7 +566,7 @@ function vHome(){
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); const otd=onThisDay(); if(otd) body.append(otd); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),meetPost(),letterPost());
+  body.append(tipPost()); const otd=onThisDay(); if(otd) body.append(otd); if(L.length) body.append(homeStats()); body.append(challengePost(),glimPost(),kindPost(),meetPost(),letterPost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);

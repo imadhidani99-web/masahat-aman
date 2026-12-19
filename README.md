@@ -73,6 +73,7 @@
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - بطاقة «في مثل هذا اليوم»: فكرة الذكريات من [glimmer](https://github.com/nathanc0730-svg/glimmer) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - لعبة «خمس خطوات صغيرة»: فكرة الخطوات الخمس من [sel-emotion-cards-game](https://github.com/kiteyoung0520/sel-emotion-cards-game) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة آثار الأقدام من Fluent Emoji (MIT).
+- بطاقة «لحظات صغيرة نلتقطها»: فكرة الـglimmers من [glimmer-journal](https://github.com/sunnyskyess420/glimmer-journal) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
 
 ## حدود التطبيق

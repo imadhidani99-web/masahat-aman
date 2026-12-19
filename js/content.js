@@ -1901,3 +1901,25 @@ Object.assign(T,{
   spEnd:['{0}، ماذا تعلّمت عن الآخر في هذه الخطوات؟','{0}, qu’as-tu appris sur l’autre pendant ces pas ?','{0}, what did you learn about the other in these steps?'],
   spSwap:['في المرة القادمة يحكي {0}.','La prochaine fois, c’est {0} qui raconte.','Next time {0} tells.']
 });
+/* ---------------- glimmer hunt (I60): small good things to spot together today; own list ---------------- */
+const GLIMMERS = [
+ {ar:'شيء جميل في السماء',fr:'Une belle chose dans le ciel',en:'Something beautiful in the sky'},
+ {ar:'شيء جعلنا نبتسم',fr:'Une chose qui nous a fait sourire',en:'Something that made us smile'},
+ {ar:'لحظة هادئة',fr:'Un moment calme',en:'A calm moment'},
+ {ar:'كلمة طيبة سمعناها',fr:'Un mot gentil entendu',en:'A kind word we heard'},
+ {ar:'رائحة نحبها',fr:'Une odeur qu’on aime',en:'A smell we like'},
+ {ar:'صوت جميل',fr:'Un joli son',en:'A nice sound'},
+ {ar:'شيء أخضر ينمو',fr:'Quelque chose de vert qui pousse',en:'Something green that grows'},
+ {ar:'مساعدة صغيرة من أحد',fr:'Un petit coup de main de quelqu’un',en:'A small help from someone'},
+ {ar:'طعام لذيذ',fr:'Quelque chose de bon à manger',en:'Something tasty'},
+ {ar:'ضحكة معًا',fr:'Un rire ensemble',en:'A laugh together'},
+ {ar:'ضوء جميل',fr:'Une belle lumière',en:'A beautiful light'},
+ {ar:'شيء صغير نجح',fr:'Une petite chose réussie',en:'A small thing that went well'},
+ {ar:'حيوان رأيناه',fr:'Un animal qu’on a vu',en:'An animal we saw'}
+];
+Object.assign(T,{
+  glT:['لحظات صغيرة نلتقطها','Petites lueurs à repérer','Glimmer hunt'],
+  glS:['ثلاثة أشياء صغيرة طيبة لنلاحظها معًا اليوم. المسا كل واحد عندما تجدانه.','Trois petites bonnes choses à repérer ensemble aujourd’hui. Touchez-en une quand vous la trouvez.','Three small good things to spot together today. Tap one when you find it.'],
+  glAll:['وجدتما الثلاثة! أيّها كانت الأجمل؟ احكيا عنها هذا المساء.','Vous avez trouvé les trois ! Laquelle était la plus belle ? Racontez-la ce soir.','You found all three! Which one was the best? Tell each other this evening.'],
+  glNote:['تتجدد كل يوم. لا عدّ ولا ضغط.','Elles changent chaque jour. Pas de compteur, pas de pression.','New ones every day. No count, no pressure.']
+});
