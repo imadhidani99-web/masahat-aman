@@ -401,7 +401,7 @@ const PLAYS = (() => {
     function finish(nm) {
       const used = [...new Set(ln.flatMap(l => [l[0], l[1]]))], map = new Map(used.map((v, i) => [v, i]));
       const rec = { d: new Date().toISOString().slice(0, 10), n: nm.slice(0, 40), s: used.map(i => st[i]), l: ln.map(l => [map.get(l[0]), map.get(l[1]), l[2]]) };
-      const P = K.play(), past = (P.cons || []).slice(-5).reverse(); P.cons = [...(P.cons || []), rec].slice(-12); K.savePlay();
+      const P = K.play(), past = (P.cons || []).slice(-5).reverse(); P.cons = [...(P.cons || []), rec]; K.savePlay();
       K.endScreen(sh, g, 25, start, h('div', { class: 'endx' }, h('div', { class: 'cnwrap cnfin' }, consSvg(rec.s, rec.l, 'lit'), h('b', { class: 'cnttl' }, rec.n)),
         h('p', { class: 'bigq' }, t('cnEnd')), h('p', { class: 'sec' }, t('cnTip')),
         past.length ? h('div', {}, h('p', { class: 'sec' }, t('cnPast')), h('div', { class: 'cnpast' }, ...past.map(c => h('div', {}, consSvg(c.s, c.l), h('small', {}, c.n))))) : null));
@@ -537,7 +537,7 @@ const PLAYS = (() => {
       const st = stage(h('div', { class: 'tjwrite' }, ta, ideas), h('div', { class: 'ghd' }, h('div', { class: 'whos' }, pic, h('p', {}, t('tjAsk', K.name(r), K.name(o))))));
       go.onclick = () => {
         const v = ta.value.trim().slice(0, 120); if (!v) return ta.focus();
-        const n = { d: K.todayKey(), r, x: v }; P.thanks = [...P.thanks, n].slice(-60); K.savePlay(); made++;
+        const n = { d: K.todayKey(), r, x: v }; P.thanks = [...P.thanks, n]; K.savePlay(); made++;
         const el = st.sim.drop(n); st.paintCount(); K.vib(); ta.disabled = true; ideas.remove(); turn++;
         ta.closest('.tjwrite').replaceChildren(h('p', { class: 'tjin done' }, t('tjIn', K.name(o))));
         const nx = roleOf(turn);
@@ -577,7 +577,7 @@ const PLAYS = (() => {
       mine.forEach((el, k) => { const b = el.querySelector('.kwdel'); let arm = false; b.onclick = () => { if (!arm) { arm = true; b.classList.add('arm'); b.setAttribute('aria-label', t('tSure')); b.append(h('span', {}, t('tSure'))); return; } const w = P.words[P.words.length - 1 - k]; P.words = P.words.filter(x => x !== w); K.savePlay(); main(); }; });
       sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwT')), h('p', { class: 'sec' }, t('kwS'))),
         h('div', { class: 'kwdeck' }, h('i', { class: 'kwunder', 'aria-hidden': 'true' }), h('i', { class: 'kwunder two', 'aria-hidden': 'true' }), card), live,
-        h('h3', { class: 'kwh' }, t('kwMine', P.words.length)), mine.length ? h('div', { class: 'kwlist' }, ...mine) : h('p', { class: 'sec' }, t('kwNone'))));
+        h('h3', { class: 'kwh' }, t('kwMine', P.words.length)), mine.length ? h('div', { class: 'kwlist' }, ...mine.slice(0, 5), mine.length > 5 ? h('button', { class: 'btn full', onclick: e => { const rest = mine.slice(5); e.currentTarget.replaceWith(...rest); rest[0].querySelector('button').focus({ preventScroll: true }); } }, t('showMore') + ' (' + mine.length + ')') : null) : h('p', { class: 'sec' }, t('kwNone'))));
       sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: add }, K.ic('plus'), t('kwAdd'))); sh.body.scrollTop = 0;
       if (open) draw();
     }
@@ -586,7 +586,7 @@ const PLAYS = (() => {
       const seg = h('div', { class: 'segs kwwho', role: 'group', 'aria-label': t('kwWho') });
       const paint = () => seg.replaceChildren(...['parent', 'teen'].map(r => { const im = h('img', { alt: '' }); im.src = K.avatar(r); return h('button', { class: 'press', 'aria-pressed': String(who === r), onclick: () => { who = r; paint(); } }, im, K.name(r)); }));
       paint();
-      const save = h('button', { class: 'btn pri full', disabled: true, onclick: () => { const v = ta.value.trim().slice(0, 100); if (!v) return; P.words = [...P.words, { r: who, x: v, d: K.todayKey() }].slice(-50); K.savePlay(); K.toast(t('saved')); main(); } }, t('kwSave'));
+      const save = h('button', { class: 'btn pri full', disabled: true, onclick: () => { const v = ta.value.trim().slice(0, 100); if (!v) return; P.words = [...P.words, { r: who, x: v, d: K.todayKey() }]; K.savePlay(); K.toast(t('saved')); main(); } }, t('kwSave'));
       ta.addEventListener('input', () => { save.disabled = !ta.value.trim(); });
       sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwAdd')), h('p', { class: 'sec' }, t('kwAddS'))),
         h('p', { class: 'kwh' }, t('kwWho')), seg, ta, h('p', { class: 'note' }, t('kwSeen'))));
@@ -814,7 +814,7 @@ const PLAYS = (() => {
       let talk;
       if (gaps.length) { const i = gaps[0], ask = P[i] < Tn[i] ? 'parent' : 'teen'; talk = t('vlAsk', K.name(ask), K.name(other(ask)), tx(VALUES[i].t)); }
       else talk = both.length ? t('vlSame') : t('vlNone');
-      if (both.length) { const pl = K.play(); pl.vals = [...(pl.vals || []), { d: K.todayKey(), b: both }].slice(-6); K.savePlay(); }
+      if (both.length) { const pl = K.play(); pl.vals = [...(pl.vals || []), { d: K.todayKey(), b: both }]; K.savePlay(); }
       sh.body.replaceChildren(h('div', { class: 'wstage vlstage vlcmp' }, h('div', { class: 'ghd' }, h('h2', {}, t('vlCmp'))), h('p', { class: 'vltalk' }, talk),
         h('div', { class: 'vlhead' }, h('span'), mini('parent'), mini('teen')),
         h('ol', { class: 'vlrows' }, ...rows.map((i, k) => h('li', { class: 'vlrow' + (both.includes(i) ? ' both' : '') + (gaps.includes(i) ? ' gap' : ''), style: `--vc:${VALUES[i].c};--d:${k * .07}s` },
@@ -1380,7 +1380,7 @@ const PLAYS = (() => {
       const row = h('div', { class: 'yawho', role: 'group', 'aria-label': t('yaWhose') }, chip('parent'), chip('teen'));
       const box = h('div', { class: 'yareal' }, h('p', {}, h('b', {}, t('yaReal'))), inp, h('small', {}, t('yaWhose')), row);
       const add = h('button', { class: 'btn full', onclick: () => { const x = inp.value.trim(); if (!x) return inp.focus();
-        const P = K.play(); P.bucket = [...(P.bucket || []), { x: x.slice(0, 80), r: by, d: K.todayKey(), done: '' }].slice(-30); K.savePlay(); K.vib();
+        const P = K.play(); P.bucket = [...(P.bucket || []), { x: x.slice(0, 80), r: by, d: K.todayKey(), done: '' }]; K.savePlay(); K.vib();
         box.replaceChildren(h('p', { class: 'yadone', role: 'status' }, t('yaAdded'))); } }, t('yaAdd'));
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') add.click(); });
       box.append(add); return box;

@@ -207,7 +207,7 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 .tnote{padding:12px 14px;border-radius:18px;background:var(--elev);border:1px solid var(--line)}.tnote p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .tnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.tnh small,.twin small{color:var(--sec);font-size:.8rem}
 .tdel{min-height:44px;min-width:44px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--sec);font-size:.8rem}
-.tdel span{display:none}.tdel.arm{background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--fg)}.tdel.arm span{display:inline}.tdel .i{width:18px;height:18px}
+.tdel span:not(.i){display:none}.tdel.arm{background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--fg)}.tdel.arm span:not(.i){display:inline}.tdel .i{width:18px;height:18px}
 .tempty{color:var(--sec);text-align:center;padding:10px}
 .tjarw{display:grid;justify-items:center;gap:8px;margin-bottom:8px}
 .tjar{position:relative;width:170px;aspect-ratio:1;border-radius:46% 46% 40% 40%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.22),transparent 40%),color-mix(in srgb,var(--m1) 10%,var(--chip));border:1px solid color-mix(in srgb,var(--m1) 40%,var(--line));box-shadow:inset 0 -18px 40px color-mix(in srgb,var(--m1) 18%,transparent),0 18px 40px rgba(0,20,28,.18);overflow:hidden}

@@ -519,7 +519,7 @@ function pickKind(r){
   api=sheet(t('kdT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('kdPickS',r==='teen'?tName():pName(),to)),
     h('div',{class:'tideas kdlist'},...KIND_ACTS[r].map((x,i)=>h('button',{class:'opt press',onclick:()=>{ PLAY.kind[r]={i,done:false}; savePlay(); vib(); api.close(); reView(); }},tx(x))))));
 }
-/* a ten-minute family meeting: three short steps once a week; the plan stays on the home until the next week (PLAY.meet, the last 8 in PLAY.meets) */
+/* a ten-minute family meeting: three short steps once a week; the plan stays on the home until the next week (PLAY.meet, all of them in PLAY.meets) */
 function meetPost(){
   const M=PLAY.meet&&PLAY.meet.wk===weekKey()?PLAY.meet:null, box=h('section',{class:'clay meet'+(M?' has':'')});
   const row=(icon,label,txt)=>txt?h('div',{class:'mtrow'},h('span',{class:'mtic','aria-hidden':'true'},ic(icon)),h('div',{},h('small',{},label),h('b',{},txt))):null;
@@ -549,7 +549,7 @@ function openMeet(){
   };
   go.onclick=()=>{ if(!ok()) return; if(st<2){ st++; paint(); return; }
     const rec={wk:weekKey(),d:todayKey(),good:D.good.map(x=>x.trim()),fix:D.fix.trim(),how:D.how.trim(),fun:D.fun.trim()};
-    PLAY.meet=rec; PLAY.meets=[...(PLAY.meets||[]).filter(m=>m.wk!==rec.wk),rec].slice(-8); savePlay(); vib(); celebrate(); api.close(); reView(); };
+    PLAY.meet=rec; PLAY.meets=[...(PLAY.meets||[]).filter(m=>m.wk!==rec.wk),rec]; savePlay(); vib(); celebrate(); api.close(); reView(); };
   paint(); api=sheet(t('mtT'),h('div',{},body,foot));
 }
 /** On this day (I57): a good moment from exactly one week, one month, three months, six months or one year ago comes back on the home.
@@ -782,7 +782,7 @@ function askMotion(){ if(motionAsked) return; motionAsked=true; try{ const D=win
     const f=Math.hypot(a.x||0,a.y||0,a.z||0), now=e.timeStamp; if(f<22||now<quiet) return; hits=hits.filter(x=>now-x<700); hits.push(now);
     if(hits.length>=3){ hits=[]; quiet=now+1500; drawMemory(); } }); }
 /** A letter in time (I22): parent and teen each write a letter, sealed in PLAY.cap until the chosen day, then opened together.
-    The app never shows the words before that day. Opened letters are kept in PLAY.caps (the last 6). */
+    The app never shows the words before that day. Opened letters are all kept in PLAY.caps. */
 const daysTo=k=>Math.round((parseKey(k)-parseKey(todayKey()))/864e5);
 function capsule(){
   const C=PLAY.cap, box=h('section',{class:'clay capsule'+(C?(daysTo(C.open)<=0?' ready':' sealed'):'')});
@@ -820,10 +820,10 @@ function openCapsule(){
     body.replaceChildren(h('small',{class:'sec'},t('tcFrom',fmt(C.made,{day:'numeric',month:'long',year:'numeric'}))),
       h('div',{class:'tcpaper',style:'--pc:var('+(k?'--pt':'--pp')+')'},h('div',{class:'mtwho'},im,h('b',{},r==='teen'?tName():pName())),h('p',{},k?C.t:C.p)));
     go.textContent=k?t('tcKeep'):t('tcNext',tName()); };
-  go.onclick=()=>{ if(!k){ k=1; vib(); paint(); return; } PLAY.caps=[...(PLAY.caps||[]),C].slice(-6); PLAY.cap=null; savePlay(); celebrate(); api.close(); render('profile'); };
+  go.onclick=()=>{ if(!k){ k=1; vib(); paint(); return; } PLAY.caps=[...(PLAY.caps||[]),C]; PLAY.cap=null; savePlay(); celebrate(); api.close(); render('profile'); };
   paint(); vib(); api=sheet(t('tcT'),h('div',{},body,h('p',{class:'sec',style:'text-align:center'},t('tcTalk')),go));
 }
-/** Strengths I saw (I23): PLAY.strengths holds {r: who saw, s: strength index, x: example, d: day}, the last 40.
+/** Strengths I saw (I23): PLAY.strengths holds {r: who saw, s: strength index, x: example, d: day}, all kept.
     Eight stars in a small sky; each grows with the times it was seen, and a tap shows its latest example. */
 const ST_POS=[[15,60],[28,24],[43,56],[56,18],[69,50],[82,22],[84,74],[34,84]];
 function strengthsCard(){
@@ -851,7 +851,7 @@ function addStrength(){
   let api, who='parent', pick=-1; const body=h('div',{class:'stflow'});
   const ta=h('textarea',{class:'inp',maxlength:'140',rows:'2',placeholder:t('stPh'),'aria-label':t('stEx')});
   const go=h('button',{class:'btn pri full',disabled:true,onclick:()=>{ const x=ta.value.trim(); if(pick<0||!x) return;
-    PLAY.strengths=[...(PLAY.strengths||[]),{r:who,s:pick,x:x.slice(0,140),d:todayKey()}].slice(-40); savePlay(); vib(); celebrate(); api.close(); render('profile'); }},ic('star'),t('stSave'));
+    PLAY.strengths=[...(PLAY.strengths||[]),{r:who,s:pick,x:x.slice(0,140),d:todayKey()}]; savePlay(); vib(); celebrate(); api.close(); render('profile'); }},ic('star'),t('stSave'));
   const ok=()=>{ go.disabled=!(pick>=0&&ta.value.trim()); }; ta.addEventListener('input',ok);
   /* G3: six families as tabs, the four strengths of the open family as chips, and one plain sentence for the chosen one */
   let fam=0; const q=h('p',{class:'kwh'}), fams=h('div',{class:'segs stfams',role:'group','aria-label':t('stFam')}), chips=h('div',{class:'stchips'}), desc=h('p',{class:'stdesc','aria-live':'polite'});
@@ -904,7 +904,7 @@ function openTimeline(){
     h('p',{class:'note'},t('tlNote')));
   api=sheet(t('tlT'),body);
 }
-/** Our list for this year (I28): PLAY.bucket holds {x: text, r: who added it, d: day added, done: day done or ''}, at most 30. Shared, so in the backup. */
+/** Our list for this year (I28): PLAY.bucket holds {x: text, r: who added it, d: day added, done: day done or ''}, all kept. Shared, so in the backup. */
 /** Our family crest (I61): PLAY.crest {s: shape, a, b: colours, y: symbol, w: three words}. Drawn as SVG from these few numbers. */
 const CR_COL=['#45E6D0','#7FD6FF','#9F8CFF','#FF8FB1','#FFB86B','#FFD978','#7BE495','#FF6B6B'];
 const CR_SYM=['heart','star','home','sparkle','book','globe','wind','smile'];
@@ -959,7 +959,7 @@ function bucketCard(){
 function addBucket(){
   let api, who='parent'; const ta=h('input',{class:'inp',maxlength:'80',placeholder:t('blPh'),'aria-label':t('blWhat')});
   const go=h('button',{class:'btn pri full',disabled:true,onclick:()=>{ const x=ta.value.trim(); if(!x) return;
-    PLAY.bucket=[...(PLAY.bucket||[]),{x:x.slice(0,80),r:who,d:todayKey(),done:''}].slice(-30); savePlay(); vib(); api.close(); render('profile'); }},ic('plus'),t('blSave'));
+    PLAY.bucket=[...(PLAY.bucket||[]),{x:x.slice(0,80),r:who,d:todayKey(),done:''}]; savePlay(); vib(); api.close(); render('profile'); }},ic('plus'),t('blSave'));
   ta.addEventListener('input',()=>{ go.disabled=!ta.value.trim(); });
   ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&ta.value.trim()) go.click(); });
   const seg=h('div',{class:'segs kwwho',role:'group','aria-label':t('blWho')});
@@ -1587,16 +1587,17 @@ function openTeen(){
   }
   // notes from the parent that the teen chose to keep
   function keptList(){
-    if(!TEEN.kept.length) return null; const box=h('div',{class:'tkept'});
-    const pk=()=>{ if(!TEEN.kept.length){ box.remove(); return; } box.replaceChildren(h('h3',{},ic('heart'),t('lnKept')),...TEEN.kept.slice().reverse().map(n=>h('article',{class:'tnote lnk'},
+    if(!TEEN.kept.length) return null; const box=h('div',{class:'tkept'}); let all=false; // the five newest, then "Show all"
+    const pk=()=>{ if(!TEEN.kept.length){ box.remove(); return; } const L=TEEN.kept.slice().reverse(), more=!all&&L.length>5;
+      box.replaceChildren(h('h3',{},ic('heart'),t('lnKept')),...(more?L.slice(0,5):L).map(n=>h('article',{class:'tnote lnk'},
       h('div',{class:'tnh'},h('small',{},t('lnFrom',pName())+' · '+rel(n.day)),sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.kept=TEEN.kept.filter(x=>x.id!==n.id);saveTeen();pk();})),
-      h('p',{},n.txt)))); };
+      h('p',{},n.txt))),more?h('button',{class:'btn full',onclick:()=>{ all=true; pk(); const a=box.querySelectorAll('article')[5]; a&&a.querySelector('button')&&a.querySelector('button').focus(); }},t('showMore')+' ('+L.length+')'):null); };
     pk(); return box;
   }
   // a note the parent left: an envelope at the top of the teen space; the teen keeps it or lets it go, the parent only learns it was found
   function letterCard(){
     const L=TEEN.letter; if(!L||!L.txt||L.seen) return null; let open=false; const box=h('div',{class:'tletter'});
-    const done=keep=>{ if(keep){ TEEN.kept.push({id:uid('k'),day:L.day,txt:L.txt}); TEEN.kept=TEEN.kept.slice(-30); }
+    const done=keep=>{ if(keep){ TEEN.kept.push({id:uid('k'),day:L.day,txt:L.txt}); }
       TEEN.letter={day:L.day,seen:true}; saveTeen(); dirty.add('home'); vib(); if(keep) toast(t('saved')); paint(); };
     const pb=()=>{ box.classList.toggle('open',open); box.replaceChildren(...(open
       ?[h('small',{},t('lnFor',pName())),h('p',{class:'tlp'},L.txt),h('small',{class:'tlpriv'},t('lnPriv',pName())),
@@ -1660,7 +1661,7 @@ function talkGame(g){
   const deck=n=>{ const s=S(n), all=TALK[n].map((_,k)=>k); return [...shuffle(all.filter(k=>!s.includes(k))),...shuffle(all.filter(k=>s.includes(k)))]; };
   /* favourites (I45): PLAY.talkFav holds "pack:card" ids the family starred (at most 60); the last tab shows them again */
   const F=TALK.length, favs=()=>PLAY.talkFav=(PLAY.talkFav||[]).filter(x=>{ const [n,k]=String(x).split(':').map(Number); return TALK[n]&&TALK[n][k]; });
-  const isFav=(n,k)=>favs().includes(n+':'+k), toggleFav=(n,k)=>{ const id=n+':'+k, f=favs(); PLAY.talkFav=f.includes(id)?f.filter(x=>x!==id):[...f,id].slice(-60); savePlay(); };
+  const isFav=(n,k)=>favs().includes(n+':'+k), toggleFav=(n,k)=>{ const id=n+':'+k, f=favs(); PLAY.talkFav=f.includes(id)?f.filter(x=>x!==id):[...f,id]; savePlay(); };
   const order=[...TALK.map((_,n)=>deck(n)),shuffle(favs())];
   const tabs=h('div',{class:'segs tpacks',role:'group','aria-label':t('talkT')});
   const stage=h('div',{class:'tstage'}); const info=h('p',{class:'sec',style:'text-align:center;font-size:.8rem;margin:10px 0 0'});
