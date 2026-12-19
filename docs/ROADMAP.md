@@ -113,6 +113,7 @@ E4 research again, 19 December (run 10, GitHub, ideas only, own code):
 - Chapter 12 now has three new games (values, story dice, how well do you know me). Keep them in one chapter, or split them?
 - Chapter 13 (Before sleep) now has three new games: Hold and let go, Inner weather and A goodnight word. Is this the right place for them?
 - "Build the bridge" (chapter 14, After the storm) puts listening before saying sorry: calm down, say what happened, listen, say sorry for my part, find one fix. Can the specialist check this order and the sentences?
+- Chapter 14 (After the storm) now has three games: Build the bridge, Role swap and Fortunately, unfortunately; chapter 15 (All week long) has the feelings bingo, which keeps its board for one week. Is this grouping right?
 
 ## Log
 
