@@ -39,6 +39,18 @@ How to test without a server: the work folder outside the repository has `bundle
 - [x] E3. Clean the code: merge style rules that override each other, remove what is unused.
 - [x] E4. Research again on GitHub for strong open-source interfaces, write 5 new ideas below, then build the best ones.
 
+### F. Simpler and calmer (the owner's choice, 19 December)
+No new games, cards or features from here on. Make what exists simpler, calmer and solid. Never delete what a family saved: moved things keep their data, and finished games, chapters and skies stay won.
+- [ ] F1. Parent streak: replace the day-streak count and flame on the parent home and profile with a plain "days logged" total, as in the teen space. No streak words left anywhere in the app.
+- [ ] F2. "Mirror me": remove the percentage at the end and keep only the kind sentence.
+- [ ] F3. Short home: move the glimmer hunt to the games page and the family meeting to the profile. Then look at the home at 375 px: keep it to the daily essentials and move the other cards to the profile or the games page.
+- [ ] F4. Profile: group the long profile into a few clear sections that open and close (for example: our year, strengths and letters, settings and backup), with the most used one open.
+- [ ] F5. Chapters: no chapter with more than four games. Regroup the crowded ones (13 Before sleep, 17 Game night and any other), then check that the order and names of all chapters read as one clear journey.
+- [ ] F6. Phone pass at 360 px and 375 px, dark and light, Arabic, French and English: every screen, fix overflow, crowded text and small touch targets.
+- [ ] F7. Lighter app: remove unused code, styles and pictures; check that FILES in sw.js matches the files the app loads; raise VERSION once at the end of each run that changed files.
+- [ ] F8. Words: shorten long texts, use the same word for the same thing everywhere, simple Arabic.
+- [ ] F9. Final check: play every game to its end in Arabic, then the specialist page and the printed report; fix what breaks.
+
 ## New ideas
 
 (Add ideas found while working. Build them after the items above.)
@@ -130,6 +142,8 @@ E4 research again, 19 December (run 14, GitHub, ideas only, own code):
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
+
+- Owner's answers, 19 December: replace the parent streak with a plain total (F1); remove the percentage in "Mirror me" (F2); make the home shorter (F3), the profile grouped (F4) and chapters at most four games (F5); stop adding new games and features and spend the remaining runs on quality (section F). Questions below about these points are answered by section F.
 
 - The new sentences about feelings and lying were written without a professional. Can the specialist read them?
 - The teen's private notebook is left out of the backup file, so it is lost if the family moves to a new phone. This keeps it private from anyone who opens the file. Keep it so, or add it to the backup?
