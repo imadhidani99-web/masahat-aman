@@ -1151,8 +1151,8 @@ function openSOS(sitId){
 
 /* ============ game path ============ */
 const pathNext=()=>PATH.find(id=>!PLAY.done[id]);
-function celebrate(){ if(typeof window.confetti!=='function') return; const o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
-  window.confetti(Object.assign({particleCount:70,spread:75,origin:{x:.5,y:.45}},o)); setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
+function celebrate(){ const R=document.documentElement; if(typeof window.confetti!=='function'||R.hasAttribute('data-still')) return; const slow=R.getAttribute('data-fx')==='0', o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
+  window.confetti(Object.assign({particleCount:slow?40:70,spread:75,origin:{x:.5,y:.45}},o)); if(slow) return; setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
 /* chapters: a finished chapter gives a sky. What is open comes from the finished games, so nothing else is stored but the chosen sky. */
 // a chapter once finished (stamped in PLAY.chd) stays finished, even when the chapters are regrouped (F5)
 const chLeft=c=>PLAY.chd&&(c.sky in PLAY.chd)?0:c.games.filter(id=>!PLAY.done[id]).length;
