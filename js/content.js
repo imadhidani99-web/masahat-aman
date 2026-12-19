@@ -1763,3 +1763,24 @@ Object.assign(T,{
   impWarn:['سيحلّ محلّ المذكرة الحالية ({0} يومًا). دفتر المراهق الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
   impGo:['استبدل','Remplacer','Replace']
 });
+/* ---------------- two hands, one light (I53): a co-op maze; one moves left and right, the other up and down ---------------- */
+GAMES.push(
+ {id:'duo',cat:'act',c:'g3',ic:'puzzle',who:'together',mins:5,t:{ar:'يدان ونور واحد',fr:'Deux mains, une lumière',en:'Two hands, one light'},d:{ar:'واحد يحرّك النور يمينًا ويسارًا، والآخر فوق وتحت. تكلّما لتوصلا النور إلى البيت.',fr:'L’un déplace la lumière à gauche et à droite, l’autre en haut et en bas. Parlez-vous pour la ramener à la maison.',en:'One moves the light left and right, the other up and down. Talk to each other to bring it home.'}}
+);
+CHAPTERS.find(c => c.sky === 'spark').games.push('duo'); PATH.splice(PATH.indexOf('mirror') + 1, 0, 'duo');
+Object.assign(T,{
+  duHow:['ضعا الهاتف بينكما. واحد عنده زرّا اليمين واليسار فقط، والآخر عنده زرّا الأعلى والأسفل فقط. لا أحد يصل وحده: قولا لبعضكما ما تريان، واتفقا على الطريق. ثلاث متاهات، وبعد كل واحدة تتبادلان الأزرار.','Posez le téléphone entre vous. L’un n’a que les boutons gauche et droite, l’autre que haut et bas. Personne n’arrive seul : dites ce que vous voyez et mettez-vous d’accord sur le chemin. Trois labyrinthes, et on échange les boutons après chacun.','Put the phone between you. One has only the left and right buttons, the other only up and down. Nobody gets there alone: say what you see and agree on the way. Three mazes, and you swap buttons after each one.'],
+  duGo:['لنبدأ','On commence','Let’s start'],
+  duLevel:['متاهة {0} من {1}','Labyrinthe {0} sur {1}','Maze {0} of {1}'],
+  duSideH:['يمين ويسار','gauche et droite','left and right'], duSideV:['فوق وتحت','haut et bas','up and down'],
+  duL:['يسار','Gauche','Left'], duR:['يمين','Droite','Right'], duU:['أعلى','Haut','Up'], duD:['أسفل','Bas','Down'],
+  duArea:['المتاهة: النور في البداية والبيت في الزاوية الأخرى','Le labyrinthe : la lumière au départ, la maison dans l’autre coin','The maze: the light at the start, the home in the other corner'],
+  duTip:['تكلّما قبل كل خطوة: «أنا أذهب يمينًا، ثم دورك».','Parlez avant chaque pas : « Je vais à droite, puis c’est à toi. »','Talk before each step: “I go right, then it’s your turn.”'],
+  duWall:['جدار! جرّبا طريقًا آخر.','Un mur ! Essayez un autre chemin.','A wall! Try another way.'],
+  duHome:['وصل النور إلى البيت!','La lumière est rentrée à la maison !','The light is home!'],
+  duQ0:['من كان يقود أكثر في هذه المتاهة؟ وكيف كان ذلك؟','Qui a le plus guidé dans ce labyrinthe ? Comment c’était ?','Who led more in this maze? How did that feel?'],
+  duQ1:['ما الكلمة أو الجملة التي ساعدتكما أكثر؟','Quel mot ou quelle phrase vous a le plus aidés ?','Which word or sentence helped you most?'],
+  duQ2:['هل انتظر أحدكما الآخر؟ كيف شعر وهو ينتظر؟','L’un de vous a-t-il attendu l’autre ? Qu’a-t-il ressenti ?','Did one of you wait for the other? How did waiting feel?'],
+  duNext:['تبادلا الأزرار','On échange les boutons','Swap buttons'],
+  duEnd:['في البيت أيضًا، لا أحد يملك كل الأزرار. نصل حين نتكلم وننتظر بعضنا. ما الشيء الذي يمكن أن نقرّره معًا هذا الأسبوع بالطريقة نفسها؟','À la maison non plus, personne n’a tous les boutons. On arrive quand on se parle et qu’on s’attend. Qu’est-ce qu’on pourrait décider ensemble cette semaine de la même façon ?','At home too, nobody has all the buttons. We get there when we talk and wait for each other. What could we decide together this week in the same way?']
+});

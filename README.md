@@ -65,6 +65,8 @@
 - لعبة «وردة وشوكة وبرعم»: فكرة معروفة لحديث آخر اليوم في العائلة، والكود والنبتة المرسومة من عندنا. صورة الوردة من Fluent Emoji (MIT).
 - لعبة «ارسم وخمّن»: فكرة من لعبة الرسم والتخمين المعروفة، والكود والكلمات من عندنا. صورة الفرشاة من Fluent Emoji (MIT).
 - لعبة «قلّدني كالمرآة»: فكرة من تمرين المرآة في الألعاب المسرحية، والكود من عندنا. صورة المرآة من Fluent Emoji (MIT).
+- لعبة «يدان ونور واحد»: فكرة عامة من ألعاب التعاون التي يتحكم فيها كل لاعب باتجاه واحد، والمتاهة والكود من عندنا. صورة المصافحة من Fluent Emoji (MIT).
+- بطاقة «احفظ مذكرتك» والتحقق قبل الاستيراد: فكرة من [trace](https://github.com/ChowDeXian/trace) (بلا رخصة: الفكرة فقط، والكود من عندنا).
 - فكرة «الأسئلة المفضلة» في بطاقات الحوار: [icebreakers](https://github.com/edgar-durand/icebreakers) (بلا رخصة) و[ConversationStarters](https://github.com/AnsonLai/ConversationStarters) (رخصة MIT). الفكرة فقط، والكود من عندنا.
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.

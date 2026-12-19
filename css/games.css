@@ -1081,3 +1081,41 @@
 .mrmeter i{display:block;height:100%;width:calc(var(--g)*100%);border-radius:inherit;background:linear-gradient(90deg,#FFB45A,#FFE9A8);box-shadow:0 0 14px rgba(255,214,120,.7)}
 .mrtip{min-height:1.5em;text-align:center;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){.mrhero{animation:none}}
+/* two hands, one light (I53) */
+.duintro{text-align:center}.duintro h2{margin:4px 0 10px;font:700 1.5rem/1.3 var(--head)}
+.duhero{width:132px;aspect-ratio:1;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,214,120,.42),transparent 68%);animation:gnfloat 6s ease-in-out infinite}
+.duhero .art{width:88px;height:88px;margin:0;filter:drop-shadow(0 0 16px rgba(255,214,120,.55))}
+.duplay{display:grid;gap:10px}
+.dubox{display:grid;place-items:center;width:100%;max-width:400px;margin:0 auto;padding:12px;border-radius:28px;background:radial-gradient(circle at 30% 20%,#173A55,#08151F 80%);box-shadow:inset 0 0 0 1.5px rgba(170,235,240,.22),0 20px 44px rgba(0,20,28,.3);box-sizing:border-box}
+.dusvg{display:block;width:100%;height:auto;max-height:min(48vh,440px);overflow:visible}
+.duwall{fill:none;stroke:#8FF3FF;stroke-width:1.1;stroke-linecap:round;filter:drop-shadow(0 0 1.4px rgba(120,235,255,.9))}
+.dutrail circle{fill:#FFD978;opacity:.7;filter:drop-shadow(0 0 1px #FFC94D)}
+.duplay.won .dupads{opacity:.35;pointer-events:none;transition:opacity .4s}
+.duhalo{fill:rgba(255,190,110,.22);animation:duhalo 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.duhouse{fill:#FFB86B;filter:drop-shadow(0 0 1.6px rgba(255,190,110,.9))}
+.duorb{transition:transform .13s cubic-bezier(.3,1.3,.5,1)}
+.duglow{fill:rgba(255,236,170,.35);filter:blur(.8px)}
+.ducore{fill:#FFF6D6;filter:drop-shadow(0 0 2.4px #FFD978)}
+.duorb.bump .ducore{animation:dubump .3s ease}
+.dusvg.won .duhalo{fill:rgba(255,214,120,.6);animation:duwin .7s ease-out}
+.dusvg.won .duwall{stroke:#FFE2A0;transition:stroke .6s}
+@keyframes duhalo{50%{transform:scale(1.25);opacity:.6}}
+@keyframes dubump{30%{transform:translateX(-.8px)}60%{transform:translateX(.8px)}}
+@keyframes duwin{from{transform:scale(1)}50%{transform:scale(2.2)}to{transform:scale(1.3)}}
+.dutip{min-height:1.5em;text-align:center;margin:0}
+.dupads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dupad{display:grid;gap:8px;padding:10px;border-radius:22px;background:var(--elev);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 55%,var(--edge))}
+.duwho{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center}
+.duwho img{grid-row:span 2;width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.duwho b{font-size:.86rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duwho small{font-weight:700;color:var(--pc);font-size:.74rem}
+.dukeys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dubtn{min-height:58px;border-radius:18px;display:grid;place-items:center;color:var(--fg);background:color-mix(in srgb,var(--pc) 22%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 70%,transparent),0 6px 18px color-mix(in srgb,var(--pc) 22%,transparent);touch-action:manipulation}
+.dubtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dubtn:active{transform:scale(.94);background:color-mix(in srgb,var(--pc) 38%,transparent)}
+.duq{text-align:center;padding:12px 14px;border-radius:22px;background:var(--elev);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.5);animation:impin .4s ease}
+.duq b{display:block;font:700 1.1rem/1.3 var(--head);color:#E9A93A}.duq .bigq{margin:6px 0 0}
+:root[data-mode="dark"] .duq b{color:#FFD978}
+@media (prefers-reduced-motion:reduce){.duhero,.duhalo,.duorb.bump .ducore,.dusvg.won .duhalo,.duq{animation:none}.duorb{transition:none}}
+:root[data-still] .duorb{transition:none}:root[data-still] .duhalo{animation:none}
+.duwhoh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.duwhoh span{font-size:1.1rem;color:#FFD978;margin-inline-start:6px}.duwhoh span:first-child{margin:0}
+:root:not([data-mode="dark"]) .duwhoh span{color:#C98A1E}

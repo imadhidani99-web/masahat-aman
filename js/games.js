@@ -1827,5 +1827,73 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror };
+  /* ============ two hands, one light: a co-op maze; one moves the light left and right, the other up and down ============ */
+  function duo(K, g) {
+    const { h, t, tx } = K, SIZES = [[5, 6], [6, 8], [7, 9]], N = 1, E = 2, S = 4, Wd = 8;
+    let lvl, sideH, log, keyOn = null;
+    const stop = () => { if (keyOn) { removeEventListener('keydown', keyOn); keyOn = null; } };
+    const sh = K.shell(g, stop);
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    /* a perfect maze (one way between any two cells) by a random depth-first walk; walls[i] holds the sides that are closed */
+    function maze(C, R) {
+      const walls = Array(C * R).fill(N | E | S | Wd), seen = Array(C * R).fill(false), st = [0]; seen[0] = true;
+      const D = [[0, -1, N, S], [1, 0, E, Wd], [0, 1, S, N], [-1, 0, Wd, E]];
+      while (st.length) {
+        const i = st[st.length - 1], x = i % C, y = (i / C) | 0;
+        const nb = D.filter(([dx, dy]) => { const a = x + dx, b = y + dy; return a >= 0 && b >= 0 && a < C && b < R && !seen[b * C + a]; });
+        if (!nb.length) { st.pop(); continue; }
+        const [dx, dy, w1, w2] = nb[(Math.random() * nb.length) | 0], j = (y + dy) * C + x + dx;
+        walls[i] &= ~w1; walls[j] &= ~w2; seen[j] = true; st.push(j);
+      }
+      return walls;
+    }
+    const start = () => { stop(); lvl = 0; log = []; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage dustage duintro' }, h('div', { class: 'duhero' }, K.art('duo')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('duHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { sideH = w; play(); }) }, t('duGo'))); sh.body.scrollTop = 0;
+    }
+    function play() {
+      stop(); const [C, R] = SIZES[lvl], walls = maze(C, R), sideV = other(sideH), U = 10, goal = C * R - 1;
+      let pos = 0, moving = false, done = false; const lit = new Set([0]);
+      const svg = s('svg', { viewBox: `-2 -2 ${C * U + 4} ${R * U + 4}`, class: 'dusvg', role: 'img', 'aria-label': t('duArea') });
+      const trail = s('g', { class: 'dutrail' });
+      const wl = s('path', { class: 'duwall', d: (() => { let d = ''; for (let i = 0; i < C * R; i++) { const x = (i % C) * U, y = ((i / C) | 0) * U, w = walls[i];
+        if (w & N) d += `M${x} ${y}h${U}`; if (w & Wd) d += `M${x} ${y}v${U}`; if ((w & E) && i % C === C - 1) d += `M${x + U} ${y}v${U}`; if ((w & S) && ((i / C) | 0) === R - 1) d += `M${x} ${y + U}h${U}`; } return d; })() });
+      const gx = (goal % C) * U + U / 2, gy = ((goal / C) | 0) * U + U / 2;
+      const home = s('g', { class: 'duhome', transform: `translate(${gx} ${gy})` }, s('circle', { r: '4.2', class: 'duhalo' }), s('path', { d: 'M-2.6 .4 0-2.2 2.6 .4V2.6H-2.6Z', class: 'duhouse' }));
+      const orb = s('g', { class: 'duorb' }, s('circle', { r: '3.6', class: 'duglow' }), s('circle', { r: '2.2', class: 'ducore' }));
+      svg.append(trail, wl, home, orb);
+      const place = () => { orb.setAttribute('transform', `translate(${(pos % C) * U + U / 2} ${((pos / C) | 0) * U + U / 2})`); };
+      const dot = i => trail.append(s('circle', { cx: String((i % C) * U + U / 2), cy: String(((i / C) | 0) * U + U / 2), r: '1.1' }));
+      const tip = h('p', { class: 'sec dutip', role: 'status' }, t('duTip'));
+      const move = (dir, who) => {
+        if (done || moving) return; const x = pos % C, y = (pos / C) | 0, M = { L: [Wd, -1, 0], R: [E, 1, 0], U: [N, 0, -1], D: [S, 0, 1] }[dir];
+        if (walls[pos] & M[0]) { orb.classList.remove('bump'); void orb.getBBox(); orb.classList.add('bump'); K.vib(); tip.textContent = t('duWall'); return; }
+        pos = (y + M[2]) * C + x + M[1]; place(); if (!lit.has(pos)) { lit.add(pos); dot(pos); } tip.textContent = t('duTip');
+        if (!still()) { moving = true; setTimeout(() => { moving = false; }, 130); }
+        if (pos === goal) win();
+      };
+      const btn = (dir, who, lab, d) => h('button', { class: 'dubtn press', style: '--pc:' + PCOL[who], 'aria-label': t(lab), onclick: () => move(dir, who) }, h('span', { html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>` }));
+      const pad = (who, kind) => h('div', { class: 'dupad', style: '--pc:' + PCOL[who] }, h('div', { class: 'duwho' }, face(who), h('b', {}, K.name(who)), h('small', {}, t(kind === 'h' ? 'duSideH' : 'duSideV'))),
+        h('div', { class: 'dukeys' }, ...(kind === 'h' ? [btn('L', who, 'duL', 'M15 5 8 12l7 7'), btn('R', who, 'duR', 'M9 5l7 7-7 7')] : [btn('U', who, 'duU', 'M5 15l7-7 7 7'), btn('D', who, 'duD', 'M5 9l7 7 7-7')])));
+      sh.body.replaceChildren(h('div', { class: 'wstage dustage duplay' }, h('small', { class: 'poround' }, t('duLevel', lvl + 1, SIZES.length)),
+        h('div', { class: 'dubox', dir: 'ltr' }, svg), tip, h('div', { class: 'dupads', dir: 'ltr' }, pad(sideH, 'h'), pad(sideV, 'v'))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0; place();
+      keyOn = e => { const k = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D' }[e.key]; if (!k || !svg.isConnected) return; e.preventDefault(); move(k, k === 'L' || k === 'R' ? sideH : sideV); };
+      addEventListener('keydown', keyOn);
+      function win() {
+        done = true; stop(); K.vib(); svg.classList.add('won'); svg.closest('.duplay').classList.add('won'); log.push({ h: sideH, v: sideV });
+        tip.textContent = t('duHome'); const q = h('div', { class: 'duq' }, h('b', {}, t('duHome')), h('p', { class: 'bigq' }, t('duQ' + (lvl % 3))));
+        setTimeout(() => { if (!svg.isConnected) return; tip.replaceWith(q);
+          sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { lvl++; if (lvl < SIZES.length) { sideH = sideV; play(); } else finish(); } }, t(lvl + 1 < SIZES.length ? 'duNext' : 'drEndBtn'))); }, still() ? 0 : 700);
+      }
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...log.map((x, i) => h('div', { style: '--pc:' + PCOL[x.h] }, face(x.h), h('span', {}, h('small', {}, t('duLevel', i + 1, SIZES.length)), h('b', { class: 'duwhoh' }, h('span', { 'aria-label': t('duSideH') }, '↔'), h('bdi', {}, K.name(x.h)), h('span', { 'aria-label': t('duSideV') }, '↕'), h('bdi', {}, K.name(x.v))))))),
+        h('p', { class: 'bigq' }, t('duEnd')), h('p', { class: 'sec' }, t('mrNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror, duo };
 })();
