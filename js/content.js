@@ -1923,3 +1923,25 @@ Object.assign(T,{
   glAll:['وجدتما الثلاثة! أيّها كانت الأجمل؟ احكيا عنها هذا المساء.','Vous avez trouvé les trois ! Laquelle était la plus belle ? Racontez-la ce soir.','You found all three! Which one was the best? Tell each other this evening.'],
   glNote:['تتجدد كل يوم. لا عدّ ولا ضغط.','Elles changent chaque jour. Pas de compteur, pas de pression.','New ones every day. No count, no pressure.']
 });
+/* ---------------- our family crest (I61): own words ---------------- */
+const CR_WORDS = [
+ {ar:'لطفاء',fr:'Gentils',en:'Kind'},{ar:'فضوليون',fr:'Curieux',en:'Curious'},{ar:'شجعان',fr:'Courageux',en:'Brave'},{ar:'نضحك',fr:'On rit',en:'We laugh'},
+ {ar:'صبورون',fr:'Patients',en:'Patient'},{ar:'صادقون',fr:'Honnêtes',en:'Honest'},{ar:'معًا',fr:'Ensemble',en:'Together'},{ar:'نتعلم',fr:'On apprend',en:'We learn'},
+ {ar:'نسامح',fr:'On pardonne',en:'We forgive'},{ar:'نساعد',fr:'On aide',en:'We help'}
+];
+Object.assign(T,{
+  crT:['شعار عائلتنا','Notre blason de famille','Our family crest'],
+  crS:['اختارا معًا شكلًا ولونين ورمزًا وثلاث كلمات تقول من نحن.','Choisissez ensemble une forme, deux couleurs, un symbole et trois mots qui disent qui vous êtes.','Choose together a shape, two colours, a symbol and three words that say who you are.'],
+  crHas:['هذا نحن. يمكنكما تغييره متى كبرتما معًا.','C’est nous. Vous pouvez le changer quand vous grandissez ensemble.','This is us. You can change it as you grow together.'],
+  crA:['شعار العائلة','Le blason de la famille','The family crest'],
+  crMake:['نصنع شعارنا','Créer notre blason','Make our crest'],
+  crEdit:['تغيير الشعار','Modifier le blason','Change the crest'],
+  crShape:['الشكل','La forme','Shape'],
+  crCol1:['اللون الأول','Première couleur','First colour'],
+  crCol2:['اللون الثاني','Deuxième couleur','Second colour'],
+  crSym:['الرمز','Le symbole','Symbol'],
+  crWords:['ثلاث كلمات عنا','Trois mots sur nous','Three words about us'],
+  crWordsS:['يختار كل واحد كلمة، والثالثة تختارانها معًا.','Chacun choisit un mot, et le troisième vous le choisissez ensemble.','Each picks one word, and you choose the third together.'],
+  crW:['الكلمة {0}','Mot {0}','Word {0}'],
+  crSave:['هذا شعارنا','C’est notre blason','This is our crest']
+});

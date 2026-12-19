@@ -881,6 +881,43 @@ function openTimeline(){
   api=sheet(t('tlT'),body);
 }
 /** Our list for this year (I28): PLAY.bucket holds {x: text, r: who added it, d: day added, done: day done or ''}, at most 30. Shared, so in the backup. */
+/** Our family crest (I61): PLAY.crest {s: shape, a, b: colours, y: symbol, w: three words}. Drawn as SVG from these few numbers. */
+const CR_COL=['#45E6D0','#7FD6FF','#9F8CFF','#FF8FB1','#FFB86B','#FFD978','#7BE495','#FF6B6B'];
+const CR_SYM=['heart','star','home','sparkle','book','globe','wind','smile'];
+const CR_SHAPE=['M60 6 108 22V64c0 34-22 56-48 70C34 120 12 98 12 64V22Z','M60 12a56 56 0 1 1 0 112a56 56 0 1 1 0-112Z','M60 8l50 29v62l-50 29-50-29V37Z','M60 6c30 34 50 54 50 78a50 50 0 0 1-100 0c0-24 20-44 50-78Z'];
+let crN=0;
+function crestSvg(c,small){
+  const id='crg'+(++crN), sh=CR_SHAPE[c.s]||CR_SHAPE[0], A=CR_COL[c.a]||CR_COL[0], B=CR_COL[c.b]||CR_COL[2];
+  return h('span',{class:'crsvg'+(small?' sm':''),'aria-hidden':'true',html:`<svg viewBox="0 0 120 140"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${A}"/><stop offset="1" stop-color="${B}"/></linearGradient>`+
+    `<radialGradient id="${id}h" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+
+    `<path d="${sh}" fill="url(#${id})"/><path d="${sh}" fill="url(#${id}h)"/><path d="${sh}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>`+
+    `<path d="${sh}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" transform="translate(60 70) scale(.84) translate(-60 -70)"/>`+
+    (small?'':`<g transform="translate(36 46) scale(2)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))">${P[CR_SYM[c.y]]||P.heart}</g>`)+`</svg>`});
+}
+function crestCard(){
+  const C=PLAY.crest, box=h('section',{class:'clay crest'+(C?' has':'')});
+  box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('crT')),h('p',{},C?t('crHas'):t('crS')))));
+  if(C){ box.append(h('div',{class:'crshow',role:'img','aria-label':t('crA')+': '+C.w.filter(Boolean).join(', ')},h('div',{class:'crglow'},crestSvg(C)),h('p',{class:'crwords','aria-hidden':'true'},...C.w.filter(Boolean).flatMap((w,i)=>i?[h('i',{'aria-hidden':'true'},'✦'),h('b',{},w)]:[h('b',{},w)]))),h('button',{class:'btn',onclick:openCrest},ic('edit'),t('crEdit'))); }
+  else box.append(h('div',{class:'crshow empty'},crestSvg({s:0,a:1,b:2,y:0})),h('button',{class:'btn pri',onclick:openCrest},ic('sparkle'),t('crMake')));
+  return box;
+}
+function openCrest(){
+  let api; const C=Object.assign({s:0,a:0,b:2,y:0,w:['','','']},PLAY.crest||{}); C.w=[...C.w,'','',''].slice(0,3);
+  const prev=h('div',{class:'crprev'}), words=h('p',{class:'crwords'});
+  const paint=()=>{ prev.replaceChildren(crestSvg(C)); words.replaceChildren(...C.w.filter(x=>x.trim()).flatMap((w,i)=>i?[h('i',{'aria-hidden':'true'},'✦'),h('b',{},w)]:[h('b',{},w)])); save.disabled=!C.w.some(x=>x.trim());
+    body.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(C[b.dataset.k]===+b.dataset.v))); };
+  const opt=(k,v,kids,label)=>h('button',{class:'crop press','data-k':k,'data-v':String(v),'aria-label':label,'aria-pressed':'false',onclick:()=>{ C[k]=v; vib(); paint(); }},kids);
+  const ins=C.w.map((v,i)=>{ const n=h('input',{class:'inp',maxlength:'18',placeholder:t('crW',i+1),'aria-label':t('crW',i+1)}); n.value=v; n.addEventListener('input',()=>{ C.w[i]=n.value; paint(); }); return n; });
+  const save=h('button',{class:'btn pri full',onclick:()=>{ if(!C.w.some(x=>x.trim())) return; PLAY.crest={s:C.s,a:C.a,b:C.b,y:C.y,w:C.w.map(x=>x.trim()),d:todayKey()}; savePlay(); vib(); celebrate(); api.close(); const y=window.scrollY; render('profile'); window.scrollTo(0,y); }},ic('check'),t('crSave'));
+  const body=h('div',{class:'crflow'},h('div',{class:'crtop'},prev,words),
+    h('h3',{class:'secttl'},t('crShape')),h('div',{class:'crops'},...CR_SHAPE.map((_,i)=>opt('s',i,crestSvg({s:i,a:C.a,b:C.b},true),t('crShape')+' '+(i+1)))),
+    h('h3',{class:'secttl'},t('crCol1')),h('div',{class:'crops col'},...CR_COL.map((c,i)=>opt('a',i,h('i',{style:'background:'+c}),t('crCol1')+' '+(i+1)))),
+    h('h3',{class:'secttl'},t('crCol2')),h('div',{class:'crops col'},...CR_COL.map((c,i)=>opt('b',i,h('i',{style:'background:'+c}),t('crCol2')+' '+(i+1)))),
+    h('h3',{class:'secttl'},t('crSym')),h('div',{class:'crops sym'},...CR_SYM.map((s,i)=>opt('y',i,ic(s),t('crSym')+' '+(i+1)))),
+    h('h3',{class:'secttl'},t('crWords')),h('p',{class:'sec',style:'margin:0 0 8px'},t('crWordsS')),h('div',{class:'crins'},...ins),
+    h('div',{class:'tideas crideas'},...CR_WORDS.map(x=>h('button',{class:'opt press',onclick:()=>{ const j=ins.findIndex(n=>!n.value.trim()); const k=j<0?2:j; ins[k].value=tx(x); C.w[k]=tx(x); paint(); }},tx(x)))),save);
+  paint(); api=sheet(t('crT'),body);
+}
 let blLast=null;
 function bucketCard(){
   const B=PLAY.bucket||[], open=B.filter(b=>!b.done), done=B.filter(b=>b.done).sort((a,b)=>a.done<b.done?1:-1);
@@ -921,7 +958,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
-    timelineCard(),bucketCard(),shelf(L),strengthsCard(),capsule(),
+    timelineCard(),crestCard(),bucketCard(),shelf(L),strengthsCard(),capsule(),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),
