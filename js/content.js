@@ -90,7 +90,7 @@ const T = {
   catAll:['الكل','Tout','All'], catThink:['الأفكار','Pensées','Thoughts'], catFeel:['المشاعر','Émotions','Feelings'], catAct:['السلوك','Comportement','Behaviour'], catCalm:['الهدوء','Calme','Calm'],
   together:['معًا','Ensemble','Together'], forParent:['للوالد','Parent','Parent'], forTeen:['للابن','Ado','Teen'], min:['د','min','min'],
   cbtT:['ما هو العلاج المعرفي السلوكي؟','Les TCC, c’est quoi ?','What is CBT?'],
-  cbtD:['أفكارنا تؤثر في مشاعرنا، ومشاعرنا تؤثر في تصرفاتنا. عندما نلاحظ الفكرة ونعيد النظر فيها، يتغيّر الشعور ويصبح السلوك أهدأ. هذه الألعاب تدرّب على ذلك خطوة خطوة.','Nos pensées influencent nos émotions, qui influencent nos actes. Repérer une pensée et la revoir change l’émotion et apaise le comportement. Ces jeux l’entraînent pas à pas.','Our thoughts shape our feelings, and our feelings shape what we do. Noticing a thought and rethinking it changes the feeling and calms the behaviour. These games practise that step by step.'],
+  cbtD:['أفكارنا تؤثر في مشاعرنا، ومشاعرنا في تصرفاتنا. حين نراجع الفكرة، يهدأ الشعور والتصرف. هذه الألعاب تدرّب على ذلك خطوة خطوة.','Nos pensées influencent nos émotions, qui influencent nos actes. Repérer une pensée et la revoir change l’émotion et apaise le comportement. Ces jeux l’entraînent pas à pas.','Our thoughts shape our feelings, and our feelings shape what we do. Noticing a thought and rethinking it changes the feeling and calms the behaviour. These games practise that step by step.'],
   correct:['صحيح!','Correct !','Correct!'], notQuite:['ليس تمامًا','Pas tout à fait','Not quite'],
   scoreL:['النتيجة','Score','Score'], qOf:['سؤال {0} من {1}','Question {0} sur {1}','Question {0} of {1}'],
   endT:['أحسنت!','Bravo !','Well done!'], endS:['ربحت {0} نقطة.','Vous gagnez {0} points.','You earned {0} points.'],
@@ -303,7 +303,7 @@ Object.assign(T,{
   tToday:['اليوم','Aujourd’hui','Today'], tNotes:['دفتري','Carnet','My notes'], tWins:['انتصاراتي','Victoires','My wins'],
   tDaysN:['أيام سجّلت فيها مزاجك: {0}','Jours où tu as noté ton humeur : {0}','Days you shared your mood: {0}'],
   tSure:['متأكد؟','Sûr ?','Sure?'],
-  tNotesPriv:['هذا الدفتر لك وحدك: لا يظهر في شاشات والديك ولا في التقارير ولا في ملخص الشهر ولا في ملف النسخة الاحتياطية. يبقى على هذا الهاتف فقط، فمن يفتح مساحتك هنا يستطيع قراءته.','Ce carnet est à toi : il n’apparaît ni dans les écrans de tes parents, ni dans les bilans, ni dans le fichier de sauvegarde. Il reste sur ce téléphone, donc quelqu’un qui ouvre ton espace ici peut le lire.','This notebook is yours: it never shows in your parents’ screens, the reports, the month recap or the backup file. It stays on this phone only, so someone who opens your space here can read it.'],
+  tNotesPriv:['هذا الدفتر لك وحدك: لا يظهر لوالديك، ولا في التقارير ولا في ملف النسخة الاحتياطية. لكنه يبقى على هذا الهاتف، فمن يفتح مساحتك هنا يستطيع قراءته.','Ce carnet est à toi : tes parents ne le voient pas, ni dans les bilans ni dans le fichier de sauvegarde. Mais il reste sur ce téléphone : quelqu’un qui ouvre ton espace ici peut le lire.','This notebook is yours: your parents don’t see it, and it is not in the reports or the backup file. But it stays on this phone, so someone who opens your space here can read it.'],
   tNotePh:['اكتب ما تريد، لنفسك فقط…','Écris ce que tu veux, juste pour toi…','Write anything, just for you…'],
   tKeep:['احفظ في دفتري','Garder dans mon carnet','Keep in my notes'], tNoNotes:['لا شيء هنا بعد.','Rien ici pour l’instant.','Nothing here yet.'],
   tWinQ:['ما انتصارك الصغير اليوم؟','Ta petite victoire du jour ?','What is your small win today?'],
@@ -391,7 +391,7 @@ Object.assign(T,{
 /* ---------------- game path, mood insights, avatars ---------------- */
 const TAGS = {'المدرسة':['المدرسة','École','School'],'الهاتف':['الهاتف','Téléphone','Phone'],'النوم':['النوم','Sommeil','Sleep'],'الأصدقاء':['الأصدقاء','Amis','Friends'],'الرياضة':['الرياضة','Sport','Sport'],'وقت معًا':['وقت معًا','Temps ensemble','Time together'],'العائلة':['العائلة','Famille','Family'],'الصحة':['الصحة','Santé','Health'],'المصروف':['المصروف','Argent','Money']};
 Object.assign(T,{
-  shelfT:['رفّ اللحظات الجميلة','L’étagère des beaux moments','Shelf of good moments'],
+  shelfT:['رفّ اللحظات الجيدة','L’étagère des bons moments','Shelf of good moments'],
   pathT:['الطريق','Parcours','Path'], pathN:['المراحل المنجزة: {0} من {1}','Étapes faites : {0} sur {1}','Stages done: {0} of {1}'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
   pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
   pathHint:['كل المراحل مفتوحة. يمكنكم البدء من أي واحدة.','Toutes les étapes sont ouvertes.','Every stage is open. Start anywhere.'],
@@ -404,7 +404,7 @@ Object.assign(T,{
   insGoodN:['{0} من {1} أيام كانت جيدة','{0} jours sur {1} étaient bons','{0} of {1} days were good'], insHardN:['{0} من {1} أيام كانت صعبة','{0} jours sur {1} étaient difficiles','{0} of {1} days were hard'],
   insNone:['لا يوجد فرق واضح بعد.','Pas encore de différence nette.','No clear difference yet.'],
   insFew:['سجّل المزاج في 7 أيام على الأقل لتظهر المقارنة. لديك الآن {0}.','Notez votre humeur au moins 7 jours pour comparer. Vous en avez {0}.','Log your mood on at least 7 days to compare. You have {0}.'],
-  insNote:['الأيام الجيدة: هادئ ومتفائل. الأيام الصعبة: متعب وقلق وغاضب وحزين. يظهر العنصر إذا تكرر 3 مرات على الأقل. هذا تزامن، ولا يعني أنه السبب. ناقشه مع المختص.','Bons jours : calme, optimiste. Jours difficiles : fatigué, anxieux, en colère, triste. Un élément apparaît à partir de 3 fois. C’est une coïncidence dans le temps, pas une cause. Parlez-en au spécialiste.','Good days: calm, hopeful. Hard days: tired, anxious, angry, sad. An item appears after 3 times. This shows what happens together, not what causes it. Discuss it with the specialist.'],
+  insNote:['الأيام الجيدة: هادئ ومتفائل. الأيام الصعبة: متعب وقلق وغاضب وحزين. يظهر الشيء إذا تكرر 3 مرات. هذا يعني أنهما جاءا معًا، لا أنه السبب. ناقشه مع المختص.','Bons jours : calme, optimiste. Jours difficiles : fatigué, anxieux, en colère, triste. Un élément apparaît à partir de 3 fois. Cela montre ce qui arrive ensemble, pas une cause. Parlez-en au spécialiste.','Good days: calm, hopeful. Hard days: tired, anxious, angry, sad. An item appears after 3 times. This shows what happens together, not what causes it. Discuss it with the specialist.'],
   insMe:['تصرّفك','Votre réaction','Your reaction'], insTeen:['رد فعل الابن','Réaction de l’ado','Teen’s reaction'], insTag:['الموضوع','Sujet','Topic'], insGoodM:['لحظة جيدة مسجّلة','Un bon moment noté','A good moment logged'],
   avT:['اختر الشخصية','Choisir un personnage','Choose a character'], avN:['شخصية {0}','Personnage {0}','Character {0}'], avUp:['استعمل صورة من الجهاز','Utiliser une photo','Use a photo'], avDef:['الرسم الأصلي','Dessin d’origine','Original drawing'], avTap:['اضغط لاختيار الشخصيات','Touchez pour choisir les personnages','Tap to choose your characters']
 });
@@ -1032,7 +1032,7 @@ Object.assign(T,{
   tlS:['{0} محطة في طريقكما منذ {1}.','{0} étapes sur votre chemin depuis {1}.','{0} moments on your way since {1}.'],
   tlOpenB:['افتح الخط الزمني','Ouvrir la frise','Open the timeline'],
   tlHow:['كل محطة مأخوذة مما حفظتماه. المس يومًا لتفتحه.','Chaque étape vient de ce que vous avez gardé. Touchez un jour pour l’ouvrir.','Each moment comes from what you saved. Tap a day to open it.'],
-  tlNote:['دفتر المراهق الخاص لا يظهر هنا أبدًا.','Le carnet privé de l’ado n’apparaît jamais ici.','The teen’s private notebook never shows here.'],
+  tlNote:['دفتر الابن الخاص لا يظهر هنا أبدًا.','Le carnet privé de l’ado n’apparaît jamais ici.','The teen’s private notebook never shows here.'],
   tlFirst:['أول يوم في دفترنا','Notre premier jour dans le journal','Our first day in the journal'],
   tlDays:['اليوم رقم {0} في دفترنا','Le {0}e jour dans notre journal','Day {0} in our journal'],
   tlCh:['أنهينا الفصل {0}: {1}','Chapitre {0} terminé : {1}','Chapter {0} finished: {1}'],
@@ -1400,7 +1400,7 @@ CHAPTERS.push(
 );
 PATH.push('pairs');
 Object.assign(T,{
-  pmHow:['اثنتا عشرة بطاقة مقلوبة: ست صور لمشاعر، وست كلمات بألوانها. بالتناوب، اقلب بطاقتين. إذا وجدت صورة وكلمة من اللون نفسه، قل متى شعرت بهذا آخر مرة. نلعب معًا، بلا نقاط.','Douze cartes retournées : six images d’émotions et six mots de la même couleur. À tour de rôle, retournez deux cartes. Si vous trouvez une image et un mot de la même couleur, dites quand vous l’avez ressenti la dernière fois. On joue ensemble, sans points.','Twelve cards face down: six feeling pictures and six words in the same colours. In turns, flip two cards. If you find a picture and a word of the same colour, say when you last felt it. We play together, with no points.'],
+  pmHow:['اثنتا عشرة بطاقة مقلوبة: صور مشاعر وكلمات بألوانها. اقلبا بطاقتين بالتناوب. صورة وكلمة من اللون نفسه؟ قل متى شعرت بهذا آخر مرة.','Douze cartes retournées : des images d’émotions et des mots de leur couleur. Retournez deux cartes chacun votre tour. Une image et un mot de la même couleur ? Dites quand vous l’avez ressenti la dernière fois.','Twelve cards face down: feeling pictures and words in their colours. Take turns flipping two. A picture and a word of the same colour? Say when you last felt it.'],
   pmGo:['لنقلب البطاقات','On retourne les cartes','Flip the cards'],
   pmTurn:['{0}، اقلب بطاقتين','{0}, retourne deux cartes','{0}, flip two cards'],
   pmNo:['ليستا زوجًا. الدور لـ{0}.','Pas une paire. À {0} de jouer.','Not a pair. {0}’s turn.'],
@@ -1468,7 +1468,7 @@ GAMES.push(
 );
 CHAPTERS[CHAPTERS.length - 1].games.push('yesand'); PATH.push('yesand');
 Object.assign(T,{
-  yaHow:['نتخيل معًا يومًا عائليًا، من الصباح إلى الليل. الأول يقول ما نفعله، وكل جملة بعدها تبدأ بـ«نعم، و…» وتضيف شيئًا إلى ما قيل. لا نقول «لا» ولا «لكن»: كل فكرة مقبولة.','On imagine ensemble une journée en famille, du matin au soir. Le premier dit ce qu’on fait, puis chaque phrase commence par « Oui, et… » et ajoute quelque chose. On ne dit ni « non » ni « mais » : toutes les idées sont acceptées.','We imagine a family day together, from morning to night. The first one says what we do, then every sentence starts with “Yes, and…” and adds something. We never say “no” or “but”: every idea is welcome.'],
+  yaHow:['نتخيل معًا يومًا عائليًا. الأول يقول ما نفعله، وكل جملة بعدها تبدأ بـ«نعم، و…» وتضيف شيئًا. لا «لا» ولا «لكن»: كل فكرة مقبولة.','On imagine ensemble une journée en famille. Le premier dit ce qu’on fait, puis chaque phrase commence par « Oui, et… » et ajoute quelque chose. Ni « non » ni « mais » : toutes les idées sont bonnes.','We imagine a family day together. The first says what we do, then each sentence starts with “Yes, and…” and adds something. No “no” and no “but”: every idea is welcome.'],
   yaGo:['لنختر يومنا','On choisit notre journée','Pick our day'],
   yaDay:['يومنا من الخيال','Notre journée imaginaire','Our pretend day'],
   yaOther:['يوم آخر','Une autre journée','Another day'],
@@ -1509,7 +1509,7 @@ CHAPTERS.push(
 );
 PATH.push('ttt');
 Object.assign(T,{
-  ttHow:['إكس-أو، لكن لكل واحد ثلاث قطع فقط: عندما تضع الرابعة، تختفي أقدم قطعة لك. في كل خانة سؤال صغير: من يلعب فيها يجيب عنه بصوت عالٍ. من يصنع خطًا من ثلاث يفوز.','Un morpion, mais chacun n’a que trois pièces : quand tu poses la quatrième, ta plus ancienne disparaît. Chaque case cache une petite question : qui y joue y répond à voix haute. Trois en ligne pour gagner.','Tic-tac-toe, but each has only three pieces: when you place a fourth, your oldest one fades away. Each cell holds a small question: whoever plays there answers it out loud. Three in a row wins.'],
+  ttHow:['إكس-أو بثلاث قطع لكل واحد: حين تضع الرابعة تختفي أقدم قطعة لك. في كل خانة سؤال صغير تجيب عنه حين تلعب فيها. ثلاث في خط تفوز.','Un morpion à trois pièces chacun : quand tu poses la quatrième, ta plus ancienne disparaît. Chaque case cache une petite question : tu y réponds en y jouant. Trois en ligne pour gagner.','Tic-tac-toe with three pieces each: place a fourth and your oldest one fades. Each cell holds a small question you answer when you play there. Three in a row wins.'],
   ttGo:['لنلعب','On joue','Let’s play'],
   ttTurn:['دور {0}: اختر خانة','À {0} : choisis une case','{0}’s turn: pick a cell'],
   ttOld:['القطعة التي تنبض ستختفي عندما تضع الجديدة.','La pièce qui clignote disparaîtra quand tu poseras la nouvelle.','The pulsing piece will fade when you place a new one.'],
@@ -1562,7 +1562,7 @@ GAMES.push(
 );
 CHAPTERS.find(c => c.sky === 'mend').games.push('storm'); PATH.splice(PATH.indexOf('bingo'), 0, 'storm');
 Object.assign(T,{
-  smHow:['عندما يكبر الغضب أو القلق، الضرب أو الصراخ لا يصغّرانه. كثير من الناس يجدون أن التنفس البطيء يساعد العاصفة على المرور. يمكن أن يلعبها واحد منكما، أو الاثنان معًا.','Quand la colère ou l’inquiétude grandit, taper ou crier ne la rend pas plus petite. Beaucoup de gens trouvent que respirer lentement aide l’orage à passer. Un seul de vous peut jouer, ou les deux ensemble.','When anger or worry gets big, hitting or shouting does not make it smaller. Many people find that slow breathing helps the storm pass. One of you can play, or both together.'],
+  smHow:['حين يكبر الغضب أو القلق، الصراخ لا يصغّره. كثيرون يجدون أن التنفس البطيء يساعد العاصفة على المرور. يلعبها واحد منكما، أو الاثنان معًا.','Quand la colère ou l’inquiétude grandit, crier ne la rend pas plus petite. Beaucoup trouvent que respirer lentement aide l’orage à passer. Un seul de vous peut jouer, ou les deux.','When anger or worry gets big, shouting doesn’t make it smaller. Many people find slow breathing helps the storm pass. One of you can play, or both together.'],
   smGo:['لنبدأ','On commence','Start'],
   smSizeQ:['كم هي كبيرة العاصفة الآن؟','Quelle taille a l’orage maintenant ?','How big is the storm right now?'],
   smS0:['صغيرة','Petit','Small'], smS1:['متوسطة','Moyen','Medium'], smS2:['كبيرة','Grand','Big'],
@@ -1585,7 +1585,7 @@ GAMES.push(
 );
 CHAPTERS[CHAPTERS.length - 1].games.push('passorb'); PATH.push('passorb');
 Object.assign(T,{
-  poHow:['اجلسا جنبًا إلى جنب مع الهاتف بينكما. من يمسك الكرة يلمسها ليمرّرها إلى الآخر، بسرعة! الكرة تتوقف في لحظة مفاجئة، ومن تتوقف عنده يجيب عن سؤال صغير. أربع جولات.','Asseyez-vous côte à côte avec le téléphone entre vous. Celui qui tient l’orbe le touche pour le passer à l’autre, vite ! L’orbe s’arrête à un moment surprise, et celui qui l’a répond à une petite question. Quatre manches.','Sit side by side with the phone between you. Whoever holds the orb taps it to pass it to the other, quickly! The orb stops at a surprise moment, and whoever has it answers a small question. Four rounds.'],
+  poHow:['اجلسا جنبًا إلى جنب والهاتف بينكما. المس الكرة لتمرّرها بسرعة. تتوقف فجأة، ومن تتوقف عنده يجيب عن سؤال صغير. أربع جولات.','Côte à côte, le téléphone entre vous. Touchez l’orbe pour le passer, vite ! Il s’arrête par surprise, et celui qui l’a répond à une petite question. Quatre manches.','Side by side, the phone between you. Tap the orb to pass it, quickly! It stops by surprise, and whoever has it answers a small question. Four rounds.'],
   poGo:['لنلعب','On joue','Let’s play'], poStart:['ابدأ الجولة','Lancer la manche','Start the round'],
   poRound:['الجولة {0} من {1}','Manche {0} sur {1}','Round {0} of {1}'],
   poHold:['الكرة عند {0}. المسها لتمرّرها!','L’orbe est chez {0}. Touche-le pour le passer !','{0} has the orb. Tap it to pass!'],
@@ -1616,7 +1616,7 @@ const LV_IDEAS=[
  {ar:'الهاتف',fr:'Le téléphone',en:'The phone'},{ar:'غدًا',fr:'Demain',en:'Tomorrow'}
 ];
 Object.assign(T,{
-  lvHow:['أحيانًا تعود إلينا فكرة مرة بعد مرة. اكتبها بكلمات قليلة على ورقة شجر، وضعها على النهر، وانظر إليها وهي تبتعد. لا تحتاج أن تحلّها الآن. العبا بالتناوب، أو وحدك.','Parfois une pensée revient encore et encore. Écris-la en quelques mots sur une feuille, pose-la sur la rivière et regarde-la partir. Pas besoin de la régler maintenant. Jouez chacun votre tour, ou seul.','Sometimes a thought keeps coming back. Write it in a few words on a leaf, put it on the river and watch it drift away. You don’t need to fix it now. Take turns, or play alone.'],
+  lvHow:['أحيانًا تعود فكرة مرة بعد مرة. اكتبها بكلمات قليلة على ورقة، ضعها على النهر وانظر إليها تبتعد. لا داعي لحلّها الآن. بالتناوب، أو وحدك.','Parfois une pensée revient sans cesse. Écris-la en quelques mots sur une feuille, pose-la sur la rivière et regarde-la partir. Pas besoin de la régler maintenant. Chacun son tour, ou seul.','Sometimes a thought keeps coming back. Write it in a few words on a leaf, put it on the river and watch it drift away. No need to fix it now. Take turns, or play alone.'],
   lvGo:['إلى النهر','Vers la rivière','To the river'],
   lvWho:['من يكتب الآن؟','Qui écrit maintenant ?','Who is writing now?'],
   lvAsk:['الفكرة التي تريد وضعها على الورقة','La pensée à poser sur la feuille','The thought to put on the leaf'],
@@ -1644,7 +1644,7 @@ const HC_CATS=[
  {ar:'حلوى',fr:'Un dessert',en:'A sweet treat'},{ar:'شيء يجعلنا نشعر بالراحة',fr:'Une chose qui nous fait du bien',en:'Something that makes us feel good'}
 ];
 Object.assign(T,{
-  hcHow:['يظهر حرف. معًا، ابحثا عن كلمة تبدأ بهذا الحرف لكل فئة. قولا الكلمة بصوت عالٍ، ثم يلمس صاحبها صورته على الفئة. لديكما دقيقتان. لا أحد يخسر: كل كلمة تُحسب للفريق.','Une lettre apparaît. Ensemble, trouvez un mot qui commence par cette lettre pour chaque catégorie. Dites le mot à voix haute, puis celui qui l’a trouvé touche son visage sur la catégorie. Vous avez deux minutes. Personne ne perd : chaque mot compte pour l’équipe.','A letter appears. Together, find a word that starts with it for each category. Say the word out loud, then whoever found it taps their face on that category. You have two minutes. Nobody loses: every word counts for the team.'],
+  hcHow:['يظهر حرف. ابحثا معًا عن كلمة تبدأ به لكل فئة، قولاها بصوت عالٍ، ثم يلمس صاحبها صورته. دقيقتان، وكل كلمة تُحسب للفريق.','Une lettre apparaît. Trouvez ensemble un mot qui commence par elle pour chaque catégorie, dites-le, puis celui qui l’a trouvé touche son visage. Deux minutes, et chaque mot compte pour l’équipe.','A letter appears. Together, find a word starting with it for each category, say it, then whoever found it taps their face. Two minutes, and every word counts for the team.'],
   hcGo:['اسحب حرفًا','Tirer une lettre','Draw a letter'],
   hcLetters:['ب ت ج ح د ر س ش ص ع ف ق ك ل م ن و','A B C D F G L M N P R S T V','A B C D F G H L M P R S T W'],
   hcDrawing:['الحرف يدور…','La lettre tourne…','The letter is spinning…'],
@@ -1667,7 +1667,7 @@ GAMES.push(
 );
 CHAPTERS.find(c => c.sky === 'moon').games.push('rose'); { const ch = CHAPTERS.find(c => c.sky === 'moon').games; PATH.splice(PATH.indexOf(ch[ch.length - 2]) + 1, 0, 'rose'); }
 Object.assign(T,{
-  rbHow:['لعبة قصيرة لآخر اليوم. كل واحد يقول بصوت عالٍ ثلاثة أشياء: وردة (شيء جميل حدث اليوم)، شوكة (شيء كان صعبًا)، وبرعم (شيء ينتظره). الآخر يسمع فقط، بلا نصائح ولا حكم. ومع كل جواب تنمو نبتتكما.','Un petit jeu pour la fin de la journée. Chacun dit à voix haute trois choses : une rose (une belle chose aujourd’hui), une épine (une chose difficile) et un bourgeon (une chose qu’il attend). L’autre écoute seulement, sans conseil ni jugement. À chaque réponse, votre plante pousse.','A short game for the end of the day. Each of you says three things out loud: a rose (something good today), a thorn (something hard) and a bud (something you look forward to). The other only listens, with no advice and no judging. With each answer, your plant grows.'],
+  rbHow:['لآخر اليوم. كل واحد يقول: وردة (شيء جميل اليوم)، شوكة (شيء صعب)، وبرعم (شيء ينتظره). الآخر يسمع فقط، بلا نصيحة. ومع كل جواب تنمو نبتتكما.','Pour la fin de la journée. Chacun dit une rose (une belle chose aujourd’hui), une épine (une chose difficile) et un bourgeon (une chose qu’il attend). L’autre écoute, sans conseil. À chaque réponse, votre plante pousse.','For the end of the day. Each says a rose (something good today), a thorn (something hard) and a bud (something to look forward to). The other just listens, with no advice. Your plant grows with each answer.'],
   rbGo:['لنبدأ','On commence','Start'],
   rbStep:['الخطوة {0} من 3','Étape {0} sur 3','Step {0} of 3'],
   rb_rose:['الوردة','La rose','The rose'], rb_thorn:['الشوكة','L’épine','The thorn'], rb_bud:['البرعم','Le bourgeon','The bud'],
@@ -1698,7 +1698,7 @@ const DR_WORDS=[
  {ar:'الجبل',fr:'La montagne',en:'The mountain'},{ar:'كعكة',fr:'Un gâteau',en:'A cake'}
 ];
 Object.assign(T,{
-  drHow:['واحد يرى كلمة سرية ويرسمها بإصبعه في دقيقة، بلا حروف ولا أرقام. الآخر يخمّن من أربع كلمات. بعدها، يحكي الرسام متى عاش هذا الشيء أو شعر به آخر مرة. أربع جولات بالتناوب.','L’un voit un mot secret et le dessine du doigt en une minute, sans lettres ni chiffres. L’autre devine parmi quatre mots. Ensuite, le dessinateur raconte la dernière fois qu’il a vécu ou ressenti cette chose. Quatre manches, chacun son tour.','One sees a secret word and draws it with a finger in one minute, with no letters or numbers. The other guesses from four words. Then the artist tells when they last lived or felt it. Four rounds, taking turns.'],
+  drHow:['واحد يرسم كلمة سرية بإصبعه في دقيقة، بلا حروف. الآخر يخمّن من أربع كلمات. ثم يحكي الرسام متى عاشها آخر مرة. أربع جولات بالتناوب.','L’un dessine un mot secret du doigt en une minute, sans lettres. L’autre devine parmi quatre mots. Puis le dessinateur raconte la dernière fois qu’il l’a vécu. Quatre manches, chacun son tour.','One draws a secret word with a finger in one minute, with no letters. The other guesses from four words. Then the artist tells when they last lived it. Four rounds, taking turns.'],
   drGo:['لنلعب','On joue','Let’s play'],
   drOnly:['{0} فقط يرى الكلمة. {1}، لا تنظر!','Seul·e {0} regarde le mot. {1}, ne regarde pas !','Only {0} looks at the word. {1}, don’t peek!'],
   drPeek:['المس لترى الكلمة السرية','Touche pour voir le mot secret','Tap to see the secret word'],
@@ -1722,7 +1722,7 @@ GAMES.push(
 );
 CHAPTERS.find(c => c.sky === 'spark').games.push('mirror'); PATH.splice(PATH.indexOf('yesand') + 1, 0, 'mirror');
 Object.assign(T,{
-  mrHow:['ضعا الهاتف بينكما. القائد يضع إصبعه في النصف العلوي ويتحرك ببطء. الآخر يضع إصبعه في النصف السفلي ويقلّده كأنه مرآة: يمينًا مع يمينه، وأقرب إلى الخط حين يقترب منه. كلما كنتما معًا، أضاء النور في الوسط. 20 ثانية، ثم تتبادلان.','Posez le téléphone entre vous. Le guide met son doigt en haut et bouge lentement. L’autre met son doigt en bas et l’imite comme un miroir : du même côté, et près de la ligne quand il s’en approche. Plus vous êtes ensemble, plus la lumière du milieu brille. 20 secondes, puis on échange.','Put the phone between you. The leader puts a finger on the top half and moves slowly. The other puts a finger on the bottom half and copies like a mirror: the same side, and close to the line when the leader comes near it. The more you move together, the brighter the light in the middle. 20 seconds, then swap.'],
+  mrHow:['الهاتف بينكما. القائد يحرّك إصبعه ببطء في الأعلى، والآخر يقلّده في الأسفل كالمرآة. كلما تحركتما معًا أضاء النور. 20 ثانية، ثم تتبادلان.','Le téléphone entre vous. Le guide bouge lentement son doigt en haut, l’autre l’imite en bas comme un miroir. Plus vous bougez ensemble, plus la lumière brille. 20 secondes, puis on échange.','The phone between you. The leader moves a finger slowly on the top half; the other copies it on the bottom like a mirror. The more you move together, the brighter the light. 20 seconds, then swap.'],
   mrGo:['لنلعب','On joue','Let’s play'],
   mrLead:['يقود','guide','leads'], mrFollow:['يقلّد','imite','mirrors'],
   mrReady:['{0} في الأعلى، و{1} في الأسفل. ضعا إصبعيكما، ثم ابدأا.','{0} en haut, {1} en bas. Posez vos doigts, puis commencez.','{0} on top, {1} at the bottom. Put your fingers down, then start.'],
@@ -1747,8 +1747,8 @@ Object.assign(T,{
 });
 /* ---------------- keep this journal safe (I52) and a gentle check when importing (I56) ---------------- */
 Object.assign(T,{
-  safeOn:['هذا الهاتف يحتفظ بالمذكرة حتى لو امتلأت الذاكرة.','Ce téléphone garde le journal même si la mémoire est pleine.','This phone keeps the journal even when space runs low.'],
-  safeOff:['قد يمسح الهاتف المذكرة إذا امتلأت الذاكرة.','Le téléphone peut effacer le journal si la mémoire est pleine.','The phone may clear the journal if space runs low.'],
+  safeOn:['هذا الهاتف يحتفظ بالدفتر حتى لو امتلأت الذاكرة.','Ce téléphone garde le journal même si la mémoire est pleine.','This phone keeps the journal even when space runs low.'],
+  safeOff:['قد يمسح الهاتف الدفتر إذا امتلأت الذاكرة.','Le téléphone peut effacer le journal si la mémoire est pleine.','The phone may clear the journal if space runs low.'],
   safeAsk:['اطلب من الهاتف أن يحتفظ بها','Demander au téléphone de le garder','Ask the phone to keep it'],
   safeNo:['الهاتف لم يقبل الآن. ملف النسخة يحفظ أيامكم.','Le téléphone a refusé pour l’instant. Un fichier de sauvegarde garde vos jours.','The phone said no for now. A backup file keeps your days safe.'],
   bkLast:['آخر نسخة: {0}.','Dernière sauvegarde : {0}.','Last backup: {0}.'],
@@ -1758,7 +1758,7 @@ Object.assign(T,{
   impHolds:['في هذا الملف {0} يومًا مسجّلًا.','Ce fichier contient {0} jours notés.','This file holds {0} logged days.'],
   impRange:['من {0} إلى {1}.','Du {0} au {1}.','From {0} to {1}.'],
   impMade:['صُنع يوم {0}.','Créé le {0}.','Made on {0}.'],
-  impWarn:['سيحلّ محلّ المذكرة الحالية ({0} يومًا). دفتر المراهق الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
+  impWarn:['سيحلّ محلّ الدفتر الحالي ({0} يومًا). دفتر الابن الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
   impGo:['استبدل','Remplacer','Replace']
 });
 /* ---------------- two hands, one light (I53): a co-op maze; one moves left and right, the other up and down ---------------- */
@@ -1767,7 +1767,7 @@ GAMES.push(
 );
 CHAPTERS.find(c => c.sky === 'spark').games.push('duo'); PATH.splice(PATH.indexOf('mirror') + 1, 0, 'duo');
 Object.assign(T,{
-  duHow:['ضعا الهاتف بينكما. واحد عنده زرّا اليمين واليسار فقط، والآخر عنده زرّا الأعلى والأسفل فقط. لا أحد يصل وحده: قولا لبعضكما ما تريان، واتفقا على الطريق. ثلاث متاهات، وبعد كل واحدة تتبادلان الأزرار.','Posez le téléphone entre vous. L’un n’a que les boutons gauche et droite, l’autre que haut et bas. Personne n’arrive seul : dites ce que vous voyez et mettez-vous d’accord sur le chemin. Trois labyrinthes, et on échange les boutons après chacun.','Put the phone between you. One has only the left and right buttons, the other only up and down. Nobody gets there alone: say what you see and agree on the way. Three mazes, and you swap buttons after each one.'],
+  duHow:['الهاتف بينكما. واحد له زرّا اليمين واليسار، والآخر زرّا الأعلى والأسفل. قولا ما تريان واتفقا على الطريق. ثلاث متاهات، وتتبادلان الأزرار بعد كل واحدة.','Le téléphone entre vous. L’un a gauche et droite, l’autre haut et bas. Dites ce que vous voyez et choisissez le chemin ensemble. Trois labyrinthes, on échange les boutons après chacun.','The phone between you. One has left and right, the other up and down. Say what you see and choose the way together. Three mazes; swap buttons after each one.'],
   duGo:['لنبدأ','On commence','Let’s start'],
   duLevel:['متاهة {0} من {1}','Labyrinthe {0} sur {1}','Maze {0} of {1}'],
   duSideH:['يمين ويسار','gauche et droite','left and right'], duSideV:['فوق وتحت','haut et bas','up and down'],

@@ -49,7 +49,7 @@ No new games, cards or features from here on. Make what exists simpler, calmer a
 - [x] F6. Phone pass at 360 px and 375 px, dark and light, Arabic, French and English: every screen, fix overflow, crowded text and small touch targets.
   - Run 15, part done: the four main pages (with the profile groups open), the composer, the hard moment sheet, settings and the teen space opening checked at 360 px (French light, Arabic dark, English light): nothing wider than the screen; the heart and menu buttons of the day cards became 44 px. Left: every game screen at 360 px in the three languages, the teen space tabs, the year sky and month story, the specialist page.
 - [x] F7. Lighter app: remove unused code, styles and pictures; check that FILES in sw.js matches the files the app loads; raise VERSION once at the end of each run that changed files.
-- [ ] F8. Words: shorten long texts, use the same word for the same thing everywhere, simple Arabic.
+- [x] F8. Words: shorten long texts, use the same word for the same thing everywhere, simple Arabic.
 - [ ] F9. Final check: play every game to its end in Arabic, then the specialist page and the printed report; fix what breaks.
 
 ### G. Positive psychology, inside what exists (the owner's choice, 19 December)
@@ -180,6 +180,8 @@ E4 research again, 19 December (run 14, GitHub, ideas only, own code):
 ## Log
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
+
+- 2026-12-19 (run 16), F8: one word for one thing. The journal is always "الدفتر" (Settings said "المذكرة" in three places: keep safe and import), the teen's notebook is "دفتر الابن الخاص" (was "دفتر المراهق" in the timeline note and the import warning), and the shelf is "رفّ اللحظات الجيدة" / "L’étagère des bons moments", like "good moment" everywhere else. Shortened the 14 longest texts in the three languages, keeping every rule and number (20 seconds, three mazes, four rounds...): the how-to-play of Mirror me, Two hands one light, Rose thorn bud, Draw it guess it, Feelings pairs, Yes and, Shrink the storm, Happy categories, Leaves on the river, Pass the orb and Tic-tac-talk, the note on the games page, the note under the insights, and the teen's private notebook note (it still says the notebook stays on this phone and can be read by someone who opens the teen space here). Arabic texts are 20 to 40% shorter. Tested on the local server: every changed text exists in the three languages (script), Mirror me intro looked at in Arabic dark at 375 px; no console errors. Not tested: each changed text on screen in French and English. The specialist page texts were not reviewed.
 
 - 2026-12-19 (run 16), F7: checked every picture in img/3d (73, all used by the code and all in FILES of sw.js; 160 or 256 px, so left as they are), the avatars, icons and fonts (all used and listed). A script looked for text keys, CSS classes, functions and constants that nothing uses: removed the texts talkD, chOff and sdFlip (js/content.js), the .caught rules (css/style.css), the .peach class and the third .mstats colour (css/theme.css; the month has two numbers since F1). Classes built from a mood, sky or role name (c-calm, sk-aurora...) are used and stay. sw.js VERSION raised to masahat-v14 for this run. Tested on the local server: the app opens, the calendar, games path (49 stages) and profile show with no console errors and no raw text keys. Not tested: offline mode (the service worker still does not register in the test browser).
 
