@@ -660,4 +660,4 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 /* wide screens: dim the page around a full-screen panel, so it reads as one calm layer (run 17) */
 @media (min-width:600px){.fsx{box-shadow:0 0 0 100vmax rgba(2,10,14,0);transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s ease}.fsx.on{box-shadow:0 0 0 100vmax rgba(2,10,14,.55)}:root[data-mode="light"] .fsx.on{box-shadow:0 0 0 100vmax rgba(20,40,50,.32)}}
 /* what a family typed keeps its own direction: Arabic stays right-aligned in a French screen and French left-aligned in an Arabic one (run 17) */
-:is(.etext,.facts dd,.morb>span,.mwhy,.tile .x,.stext,.tlp,.lnq,.twin p),:is(textarea,input:not([type]),input[type="text"],input[type="search"]){unicode-bidi:plaintext}
+:is(.etext,.facts dd,.morb>span,.mwhy,.tile .x,.stext,.tlp,.lnq,.twin p,.tnote>p,.mvbub .b p,.mvbub .b em),:is(textarea,input:not([type]),input[type="text"],input[type="search"]){unicode-bidi:plaintext}
