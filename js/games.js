@@ -1044,5 +1044,62 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather };
+  /* ============ build the bridge: the five planks of making up, in order, then cross them together; nothing saved ============ */
+  function bridge(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), N = BRIDGE.length; let laid, scene;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { laid = 0; intro(); };
+    function makeScene() { // two banks, five slots over moving water, two walkers
+      const slots = BRIDGE.map((p, i) => h('i', { class: 'brslot' + (i < laid ? ' on' : ''), style: '--pc:' + p.c + ';--i:' + i }));
+      const bank = who => h('div', { class: 'brbank', style: '--pc:' + PCOL[who] }, face(who), h('small', {}, K.name(who)));
+      const walk = who => h('span', { class: 'brwalk brw-' + who, 'aria-hidden': 'true' }, face(who));
+      scene = h('div', { class: 'brscene', role: 'img', 'aria-label': t('brPick', Math.min(laid + 1, N), N) },
+        bank('parent'), h('div', { class: 'brspan' }, h('b', { class: 'brwater', 'aria-hidden': 'true' }), h('div', { class: 'brslots' }, ...slots), walk('parent'), walk('teen')), bank('teen'));
+      return scene;
+    }
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage brstage' }, h('div', { class: 'brhero' }, K.art('bridge')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('brHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: build }, t('brGo'))); sh.body.scrollTop = 0;
+    }
+    function build() {
+      const msg = h('p', { class: 'brmsg', role: 'status' }, t('brPick', laid + 1, N));
+      const pool = h('div', { class: 'brpool' }, ...K.shuffle(BRIDGE.map((p, i) => [p, i])).map(([p, i], k) => {
+        const b = h('button', { class: 'brplank press', style: '--pc:' + p.c + ';--d:' + (k * .06) + 's' }, h('i', { 'aria-hidden': 'true' }), h('span', {}, tx(p.t)));
+        b.onclick = () => {
+          if (laid >= N) return;
+          if (i !== laid) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); msg.textContent = t('brNot', tx(BRIDGE[laid].h)); return; }
+          K.vib(); b.classList.add('gone'); b.disabled = true; setTimeout(() => { b.hidden = true; }, 340);
+          const slot = scene.querySelectorAll('.brslot')[laid]; slot.classList.add('on', 'new'); laid++;
+          if (laid === N) { msg.textContent = t('brDone'); setTimeout(done, 700); return; }
+          msg.textContent = t('brYes') + ' ' + t('brPick', laid + 1, N); scene.setAttribute('aria-label', t('brPick', laid + 1, N));
+        };
+        return b; }));
+      sh.body.replaceChildren(h('div', { class: 'wstage brstage' }, makeScene(), msg, pool)); sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    const list = cur => h('ol', { class: 'brlist' }, ...BRIDGE.map((p, i) => h('li', { style: '--pc:' + p.c, class: i === cur ? 'now' : '' }, tx(p.t))));
+    function done() {
+      if (!sh.body.isConnected) return;
+      makeScene(); scene.classList.add('full'); scene.setAttribute('aria-label', t('brDone'));
+      sh.body.replaceChildren(h('div', { class: 'wstage brstage' }, scene, h('p', { class: 'brmsg' }, t('brDone')), list(-1), h('p', { class: 'bigq' }, t('brCrossQ'))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;gap:8px' }, h('button', { class: 'btn pri full', onclick: () => cross(0) }, t('brCross')), h('button', { class: 'btn full', onclick: () => finish(false) }, t('brOnly'))));
+      sh.body.scrollTop = 0;
+    }
+    function cross(j) {
+      const p = BRIDGE[j]; makeScene(); scene.classList.add('full', 'walking'); scene.style.setProperty('--p', j / N);
+      scene.querySelectorAll('.brslot').forEach((s, i) => s.classList.toggle('now', i === j));
+      scene.setAttribute('aria-label', t('brStep', j + 1, N));
+      requestAnimationFrame(() => requestAnimationFrame(() => scene.style.setProperty('--p', (j + 1) / N)));
+      sh.body.replaceChildren(h('div', { class: 'wstage brstage' }, scene,
+        h('article', { class: 'brcard', style: '--pc:' + p.c }, h('small', {}, t('brStep', j + 1, N)), h('b', {}, tx(p.t)), h('p', {}, tx(p.d))),
+        h('p', { class: 'sec brstop' }, t('brStop'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => j + 1 < N ? cross(j + 1) : finish(true) }, j + 1 < N ? t('brSaid') : t('done')));
+      sh.body.scrollTop = 0;
+    }
+    function finish(crossed) {
+      K.endScreen(sh, g, crossed ? 30 : 20, start, h('div', { class: 'endx' }, list(N), h('p', { class: 'bigq' }, t(crossed ? 'brEnd' : 'brBuilt')), h('p', { class: 'sec' }, t('brNote'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge };
 })();

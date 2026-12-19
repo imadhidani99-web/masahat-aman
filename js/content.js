@@ -1268,3 +1268,36 @@ Object.assign(T,{
   wxEnd:['الطقس يتغير، وهذا طبيعي. يمكنكما أن تسألا عن الطقس كل مساء.','La météo change, c’est normal. Vous pouvez vous la demander chaque soir.','Weather changes, and that is normal. You can ask about it every evening.'],
   wxNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- build the bridge (I33): after a small argument, put the five planks of a repair in order, then cross them together; nothing saved ---------------- */
+const BRIDGE = [
+ {id:'calm',c:'#7FD8FF',t:{ar:'نهدأ أولًا',fr:'D’abord, se calmer',en:'Calm down first'},h:{ar:'قبل الكلام، يجب أن تهدأ العاصفة.',fr:'Avant de parler, l’orage doit se calmer.',en:'Before talking, the storm has to calm down.'},d:{ar:'خذا ثلاثة أنفاس بطيئة. ثم اسألا: هل نحن مستعدان للكلام؟',fr:'Prenez trois respirations lentes. Puis demandez-vous : sommes-nous prêts à parler ?',en:'Take three slow breaths. Then ask: are we both ready to talk?'}},
+ {id:'say',c:'#FFC94D',t:{ar:'نقول ما حدث',fr:'Dire ce qui s’est passé',en:'Say what happened'},h:{ar:'بعد الهدوء، يحكي كل واحد ما حدث.',fr:'Une fois calmes, chacun raconte ce qui s’est passé.',en:'Once calm, each tells what happened.'},d:{ar:'كل واحد يحكي بلا لوم: «حدث… وشعرت بـ…»',fr:'Chacun raconte sans accuser : « Il s’est passé… et je me suis senti·e… »',en:'Each tells it without blame: “What happened was… and I felt…”'}},
+ {id:'listen',c:'#A98BFF',t:{ar:'أستمع للآخر',fr:'Écouter l’autre',en:'Listen to the other'},h:{ar:'بعد أن يحكي كل واحد، نستمع جيدًا لما قاله الآخر.',fr:'Quand chacun a raconté, on écoute bien ce que l’autre a dit.',en:'When each has told it, we listen well to what the other said.'},d:{ar:'يعيد كل واحد ما فهمه: «فهمت أنك شعرت بـ…»',fr:'Chacun redit ce qu’il a compris : « J’ai compris que tu t’es senti·e… »',en:'Each says back what they understood: “I heard that you felt…”'}},
+ {id:'sorry',c:'#FF8FB8',t:{ar:'أعتذر عن نصيبي',fr:'M’excuser pour ma part',en:'Say sorry for my part'},h:{ar:'عندما نفهم الآخر، يسهل أن نعتذر عن نصيبنا.',fr:'Quand on comprend l’autre, c’est plus facile de s’excuser pour sa part.',en:'When we understand the other, it is easier to say sorry for our part.'},d:{ar:'كل واحد يعتذر عن جزئه هو فقط: «أنا آسف لأنني…»',fr:'Chacun s’excuse seulement pour sa part : « Je suis désolé·e d’avoir… »',en:'Each says sorry only for their own part: “I am sorry that I…”'}},
+ {id:'fix',c:'#7FE08A',t:{ar:'نجد حلًا واحدًا',fr:'Trouver une solution',en:'Find one fix'},h:{ar:'الحل يأتي في الأخير، بعد الاعتذار.',fr:'La solution vient à la fin, après les excuses.',en:'The fix comes last, after saying sorry.'},d:{ar:'اتفقا على شيء صغير واحد: «في المرة القادمة سـ…»',fr:'Mettez-vous d’accord sur une petite chose : « La prochaine fois, on… »',en:'Agree on one small thing: “Next time, we will…”'}}
+];
+GAMES.push(
+ {id:'bridge',cat:'talk',c:'g4',ic:'heart',who:'together',mins:5,t:{ar:'نبني الجسر',fr:'Construire le pont',en:'Build the bridge'},d:{ar:'بعد خلاف صغير، تضعان ألواح الصلح الخمسة بالترتيب، ثم تعبران الجسر معًا.',fr:'Après une petite dispute, posez dans l’ordre les cinq planches de la réconciliation, puis traversez le pont ensemble.',en:'After a small argument, put the five planks of making up in order, then cross the bridge together.'}}
+);
+CHAPTERS.push(
+ {sky:'mend',games:['bridge'],t:{ar:'بعد العاصفة',fr:'Après l’orage',en:'After the storm'},s:{ar:'في كل بيت تهبّ عاصفة صغيرة أحيانًا. بعدها، يبني الوالد والابن جسرًا ليعودا إلى بعضهما.',fr:'Dans chaque maison, il y a parfois un petit orage. Après, le parent et l’ado construisent un pont pour se retrouver.',en:'Every home has a small storm sometimes. Afterwards, parent and teen build a bridge back to each other.'},n:{ar:'سماء الصلح',fr:'Ciel de la paix',en:'Mending sky'}}
+);
+PATH.push('bridge');
+Object.assign(T,{
+  brHow:['بعد خلاف صغير، يمكن أن نبني الجسر من جديد. ضعا ألواح الصلح الخمسة بالترتيب، من الأول إلى الأخير.','Après une petite dispute, on peut reconstruire le pont. Posez les cinq planches de la réconciliation dans l’ordre, de la première à la dernière.','After a small argument, we can build the bridge again. Put the five planks of making up in order, from the first to the last.'],
+  brGo:['لنبنِ الجسر','Construisons le pont','Let’s build it'],
+  brPick:['أيّ لوح يأتي الآن؟ ({0} من {1})','Quelle planche vient maintenant ? ({0} sur {1})','Which plank comes now? ({0} of {1})'],
+  brYes:['أحسنتما! لوح جديد في الجسر.','Bravo ! Une planche de plus sur le pont.','Well done! One more plank on the bridge.'],
+  brNot:['ليس بعد. {0}','Pas encore. {0}','Not yet. {0}'],
+  brDone:['اكتمل الجسر! هذه خطوات الصلح الخمس.','Le pont est fini ! Voici les cinq étapes pour se réconcilier.','The bridge is ready! These are the five steps of making up.'],
+  brCrossQ:['هل تريدان عبوره الآن، مع خلاف صغير حدث مؤخرًا؟','Voulez-vous le traverser maintenant, avec une petite dispute récente ?','Do you want to cross it now, with a small argument from lately?'],
+  brCross:['نعبر الجسر','On traverse','Cross it'],
+  brOnly:['يكفي البناء اليوم','Juste construire aujourd’hui','Just building today'],
+  brStep:['اللوح {0} من {1}','Planche {0} sur {1}','Plank {0} of {1}'],
+  brSaid:['قلناها، نتقدم','C’est dit, on avance','Said it, step on'],
+  brStop:['إذا كان الغضب ما زال كبيرًا، توقفا وعودا لاحقًا. هذه أيضًا خطوة جيدة.','Si la colère est encore grande, arrêtez-vous et revenez plus tard. C’est aussi un bon pas.','If the anger is still big, stop and come back later. That is a good step too.'],
+  brEnd:['عبرتما الجسر معًا. الخلاف لا يعني أن العلاقة انكسرت.','Vous avez traversé le pont ensemble. Une dispute ne veut pas dire que le lien est cassé.','You crossed the bridge together. An argument does not mean the bond is broken.'],
+  brBuilt:['الجسر جاهز. يمكن أن تعبراه بعد الخلاف الصغير القادم.','Le pont est prêt. Vous pourrez le traverser après la prochaine petite dispute.','The bridge is ready. You can cross it after the next small argument.'],
+  brSide:['ضفة {0}','Rive de {0}','{0}’s side'],
+  brNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});
