@@ -1747,3 +1747,19 @@ Object.assign(T,{
   pkAny:['أي مدة','Peu importe','Any length'], pkShort:['5 دقائق أو أقل','5 min ou moins','5 min or less'],
   pkGo:['اختر لنا','Choisis pour nous','Pick for us'], pkPlay:['لنلعب','On joue','Play'], pkOther:['لعبة أخرى','Un autre','Another one']
 });
+/* ---------------- keep this journal safe (I52) and a gentle check when importing (I56) ---------------- */
+Object.assign(T,{
+  safeOn:['هذا الهاتف يحتفظ بالمذكرة حتى لو امتلأت الذاكرة.','Ce téléphone garde le journal même si la mémoire est pleine.','This phone keeps the journal even when space runs low.'],
+  safeOff:['قد يمسح الهاتف المذكرة إذا امتلأت الذاكرة.','Le téléphone peut effacer le journal si la mémoire est pleine.','The phone may clear the journal if space runs low.'],
+  safeAsk:['اطلب من الهاتف أن يحتفظ بها','Demander au téléphone de le garder','Ask the phone to keep it'],
+  safeNo:['الهاتف لم يقبل الآن. ملف النسخة يحفظ أيامكم.','Le téléphone a refusé pour l’instant. Un fichier de sauvegarde garde vos jours.','The phone said no for now. A backup file keeps your days safe.'],
+  bkLast:['آخر نسخة: {0}.','Dernière sauvegarde : {0}.','Last backup: {0}.'],
+  bkNever:['لا توجد نسخة بعد.','Pas encore de sauvegarde.','No backup yet.'],
+  bkOld:['مرّ وقت. ملف النسخة يحفظ أيامكم إذا تغيّر الهاتف.','Cela fait un moment. Un fichier garde vos jours si vous changez de téléphone.','It has been a while. A file keeps your days if you change phones.'],
+  impBad:['هذا الملف ليس نسخة من مساحة أمان، أو أنه تالف. لم يتغيّر شيء.','Ce fichier n’est pas une sauvegarde de Masahat Aman, ou il est abîmé. Rien n’a changé.','This file is not a Masahat Aman backup, or it is damaged. Nothing was changed.'],
+  impHolds:['في هذا الملف {0} يومًا مسجّلًا.','Ce fichier contient {0} jours notés.','This file holds {0} logged days.'],
+  impRange:['من {0} إلى {1}.','Du {0} au {1}.','From {0} to {1}.'],
+  impMade:['صُنع يوم {0}.','Créé le {0}.','Made on {0}.'],
+  impWarn:['سيحلّ محلّ المذكرة الحالية ({0} يومًا). دفتر المراهق الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
+  impGo:['استبدل','Remplacer','Replace']
+});

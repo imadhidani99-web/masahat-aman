@@ -908,7 +908,35 @@ function openSettings(){
   const segs=(cur,items,on)=>h('div',{class:'segs'},...items.map(([v,l])=>h('button',{'aria-pressed':String(cur===v),onclick:e=>{on(v);[...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}},l)));
   const bio=h('textarea',{class:'inp',style:'min-height:70px',maxlength:'150'}); bio.value=lsGet(BIOK,'')||''; bio.addEventListener('change',()=>{lsSet(BIOK,bio.value.trim());refreshAll();});
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
-  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const o=JSON.parse(r.result); const app=o.app||o; if(!app.days) throw 0; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); }catch(e){ toast(t('badFile')); } }; r.readAsText(f); });
+  /* I56: read the file, show what it holds, and replace the journal only after one more tap */
+  const impBox=h('div',{class:'impbox',hidden:true,'aria-live':'polite'});
+  const doImport=o=>{ const app=o.app||o; S=fill(app); save(); if(o.likes)lsSet(LIKEK,o.likes); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); };
+  const impMsg=(cls,kids)=>{ impBox.hidden=false; impBox.className='impbox '+cls; impBox.replaceChildren(...kids); };
+  imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; imp.value=''; if(!f)return; const r=new FileReader();
+    r.onload=()=>{ let o; try{ o=JSON.parse(r.result); }catch(e){ o=null; }
+      const app=o&&(o.app||o), ok=app&&app.days&&typeof app.days==='object'&&!Array.isArray(app.days);
+      if(!ok){ impMsg('bad',[ic('triangle'),h('p',{},t('impBad'))]); return; }
+      const ks=Object.keys(app.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&hasDay(app.days[k])).sort(), n=ks.length;
+      const when=o.exportedAt&&!isNaN(Date.parse(o.exportedAt))?new Date(o.exportedAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}):'';
+      impMsg('ask',[h('b',{},t('impHolds',n)),
+        n?h('p',{},t('impRange',fmt(ks[0],{day:'numeric',month:'short',year:'numeric'}),fmt(ks[n-1],{day:'numeric',month:'short',year:'numeric'}))):null,
+        when?h('p',{},t('impMade',when)):null,
+        h('p',{class:'note'},t('impWarn',Object.keys(S.days).filter(k=>hasDay(S.days[k])).length)),
+        h('div',{class:'impbtns'},h('button',{class:'btn',onclick:()=>{impBox.hidden=true;impBox.replaceChildren();}},t('cancel')),h('button',{class:'btn pri',onclick:()=>doImport(o)},t('impGo')))]);
+      const go=impBox.querySelector('.pri'); if(go) go.focus(); };
+    r.readAsText(f); });
+  /* I52: is the journal protected from being cleared, and when was the last backup file? */
+  const BKK='masahat_v3_lastbk', markBk=()=>{ lsSetRaw(BKK,todayKey()); paintSafe(); };
+  const safeSt=h('p',{class:'safest'}), safeBk=h('p',{class:'note'}), safeBtn=h('button',{class:'btn full',hidden:true},ic('lock'),t('safeAsk'));
+  const SM=navigator.storage&&navigator.storage.persisted?navigator.storage:null;
+  const paintSafe=()=>{ let last=''; try{ last=localStorage.getItem(BKK)||''; }catch(e){}
+    const nDays=Object.keys(S.days).filter(k=>hasDay(S.days[k])).length, age=last?Math.round((parseKey(todayKey())-parseKey(last))/864e5):-1;
+    safeBk.textContent=last?t('bkLast',fmt(last,{day:'numeric',month:'long',year:'numeric'})):t('bkNever');
+    safeBk.classList.toggle('old',nDays>=7&&(age<0||age>30)); if(nDays>=7&&(age<0||age>30)) safeBk.textContent+=' '+t('bkOld');
+    if(!SM){ safeSt.hidden=true; return; }
+    SM.persisted().then(p=>{ safeSt.replaceChildren(ic(p?'check':'lock'),h('span',{},t(p?'safeOn':'safeOff'))); safeSt.classList.toggle('on',p); safeBtn.hidden=p; }).catch(()=>{ safeSt.hidden=true; }); };
+  safeBtn.addEventListener('click',()=>{ if(!SM||!SM.persist)return; SM.persist().then(ok=>{ if(!ok) toast(t('safeNo')); paintSafe(); }).catch(()=>toast(t('safeNo'))); });
+  paintSafe();
   const bundle=()=>JSON.stringify({app:S,likes:[...likes()],play:PLAY,teen:teenShared(),bio:lsGet(BIOK,''),exportedAt:new Date().toISOString()});
   const lockSw=h('button',{class:'sw',role:'switch','aria-checked':String(pinSet()),'aria-label':t('lockT'),onclick:()=>{ if(pinSet()){ try{localStorage.removeItem(PINK);}catch(e){} lockSw.setAttribute('aria-checked','false'); toast(t('pinOff')); } else setupPin(ok=>lockSw.setAttribute('aria-checked',String(!!ok))); }});
   let rc=false; const resetB=h('button',{class:'btn full',style:'color:var(--red)',onclick:()=>{ if(!rc){rc=true;resetB.textContent=t('resetQ');return;} try{[KEY,LIKEK,SEENK,PLAYK,BIOK,'masahat_v3_pin','masahat_v3_teen','masahat_v3_teenmode'].forEach(k=>localStorage.removeItem(k));}catch(e){} S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; api.close(); boot(); }},t('reset'));
@@ -924,9 +952,10 @@ function openSettings(){
     h('div',{class:'fld'},h('span',{},t('fxT')),segs(FX,[['auto',t('auto')],['on',t('fxOn')],['off',t('fxOff')]],v=>{FX=v;lsSetRaw(FXK,v);LIVE.fx(v);}),h('p',{class:'note'},t('fxS'))),
     h('div',{class:'fld'},h('span',{},t('lockT')),h('div',{class:'toggle'},h('span',{style:'flex:1;font-weight:500;font-size:.86rem'},t('lockS')),lockSw)),
     h('div',{class:'fld'},h('span',{},t('backup')),h('div',{style:'display:grid;gap:8px'},
-      h('button',{class:'btn full',onclick:()=>copyText(bundle())},ic('copy'),t('copyData')),
-      h('button',{class:'btn full',onclick:()=>{ try{ const a=h('a',{href:URL.createObjectURL(new Blob([bundle()],{type:'application/json'})),download:'masahat-aman-'+todayKey()+'.json'}); document.body.append(a); a.click(); a.remove(); }catch(e){ copyText(bundle()); } }},ic('report'),t('dlData')),
-      h('label',{class:'btn full'},ic('book'),t('importData'),imp))),
+      h('div',{class:'safe glassy'},safeSt,safeBk,safeBtn),
+      h('button',{class:'btn full',onclick:()=>{copyText(bundle());markBk();}},ic('copy'),t('copyData')),
+      h('button',{class:'btn full',onclick:()=>{ try{ const a=h('a',{href:URL.createObjectURL(new Blob([bundle()],{type:'application/json'})),download:'masahat-aman-'+todayKey()+'.json'}); document.body.append(a); a.click(); a.remove(); }catch(e){ copyText(bundle()); } markBk(); }},ic('report'),t('dlData')),
+      h('label',{class:'btn full'},ic('book'),t('importData'),imp),impBox)),
     h('a',{class:'btn full',style:'margin-bottom:8px',href:'specialist.html'},ic('book'),t('spSpace')),
     resetB));
 }
