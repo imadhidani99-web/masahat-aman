@@ -1389,5 +1389,52 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand };
+  /* ============ tic-tac-talk: three pieces each (the oldest fades), every cell holds a question for whoever plays there ============ */
+  function ttt(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+    let cells, pool, mine, who, heard, lock, grid, svg, status;
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const token = w => w === 'parent' ? s('svg', { class: 'ttk', viewBox: '0 0 40 40', 'aria-hidden': 'true' }, s('circle', { cx: 20, cy: 20, r: 13, pathLength: 1 }))
+      : s('svg', { class: 'ttk', viewBox: '0 0 40 40', 'aria-hidden': 'true' }, s('path', { d: 'M9 9 31 31', pathLength: 1 }), s('path', { d: 'M31 9 9 31', pathLength: 1 }));
+    const start = () => { const qs = K.shuffle(TTQ); cells = qs.slice(0, 9).map(q => ({ q, who: null })); pool = qs.slice(9); mine = { parent: [], teen: [] }; heard = 0; lock = false; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage ttstage' }, h('div', { class: 'tthero' }, K.art('ttt')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('ttHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { who = w; board(); }) }, t('ttGo'))); sh.body.scrollTop = 0;
+    }
+    function say(msg, ask) { status.replaceChildren(h('div', { class: 'whos' }, face(who), h('p', { role: 'status' }, msg))); status.style.setProperty('--pc', PCOL[who]); status.classList.toggle('ask', !!ask); }
+    function board() {
+      svg = s('svg', { class: 'bglines ttlines', viewBox: '0 0 3 3', 'aria-hidden': 'true' });
+      grid = h('div', { class: 'ttgrid' }, ...cells.map((c, i) => { const b = h('button', { class: 'ttcell press', style: '--d:' + (i * .04) + 's' }); b.onclick = () => place(i); return b; }), svg);
+      status = h('div', { class: 'pmstatus ttstatus' });
+      sh.body.replaceChildren(h('div', { class: 'wstage ttstage play' }, status, grid));
+      stopBtn(); paint(); turnMsg(); sh.body.scrollTop = 0;
+    }
+    const stopBtn = () => sh.foot.replaceChildren(h('button', { class: 'btn full', onclick: () => finish(null) }, t('ttStop')));
+    const turnMsg = () => say(mine[who].length === 3 ? h('span', {}, t('ttTurn', K.name(who)), h('br'), h('small', {}, t('ttOld'))) : t('ttTurn', K.name(who)));
+    function paint() {
+      const old = mine[who].length === 3 ? mine[who][0] : -1;
+      [...grid.querySelectorAll('.ttcell')].forEach((b, i) => { const c = cells[i];
+        b.className = 'ttcell press' + (c.who ? ' on ' + (c.who === 'parent' ? 'p' : 't') : '') + (i === old ? ' old' : '');
+        b.style.setProperty('--pc', c.who ? PCOL[c.who] : 'transparent');
+        b.replaceChildren(c.who ? token(c.who) : h('span', { class: 'ttq' }, tx(c.q)));
+        b.setAttribute('aria-label', c.who ? K.name(c.who) : t('ttCell', tx(c.q))); b.disabled = !!c.who || lock; });
+    }
+    function place(i) {
+      if (lock || cells[i].who) return;
+      if (mine[who].length === 3) { const o = mine[who].shift(); pool.push(cells[o].q); cells[o] = { q: pool.shift(), who: null }; }
+      cells[i].who = who; mine[who].push(i); heard++; K.vib();
+      const line = LINES.find(l => l.every(j => cells[j].who === who)); lock = true; paint();
+      if (line) { const X = j => (rtl() ? 2 - j % 3 : j % 3) + .5, Y = j => Math.floor(j / 3) + .5; svg.replaceChildren(s('line', { x1: X(line[0]), y1: Y(line[0]), x2: X(line[2]), y2: Y(line[2]), pathLength: 1 })); grid.classList.add('lit'); }
+      say(h('span', {}, line ? h('b', { class: 'ttwin' }, t('ttWin', K.name(who))) : null, line ? h('br') : null, t('ttAnswer', K.name(who)), ' ', h('b', {}, tx(cells[i].q))), true);
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { if (line) return finish(who); lock = false; who = other(who); stopBtn(); paint(); turnMsg(); } }, t('ttDone')));
+      sh.foot.firstChild.focus({ preventScroll: true });
+    }
+    function finish(winner) {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, winner ? h('p', { class: 'bigq' }, t('ttWin', K.name(winner))) : null,
+        heard ? h('p', {}, t('ttHeard', heard)) : null, h('p', { class: 'bigq' }, t('ttEnd')), h('p', { class: 'sec' }, t('ttNote'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt };
 })();

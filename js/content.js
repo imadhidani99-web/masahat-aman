@@ -1491,3 +1491,36 @@ Object.assign(T,{
   yaAdded:['أُضيفت إلى «قائمتنا لهذه السنة» في الملف.','Ajoutée à « Notre liste de l’année » dans le profil.','Added to “Our list for this year” in the profile.'],
   yaNote:['لا يُحفظ شيء من الحكاية.','Rien de l’histoire n’est gardé.','Nothing of the story is saved.']
 });
+/* ---------------- tic-tac-talk (I41): three pieces each, the oldest fades; each cell holds a light question for whoever plays there ---------------- */
+const TTQ = [
+ {ar:'رائحة تحبها؟',fr:'Une odeur que tu aimes ?',en:'A smell you love?'},{ar:'أكلة لا تحبها؟',fr:'Un plat que tu n’aimes pas ?',en:'A food you dislike?'},
+ {ar:'أفضل لحظة اليوم؟',fr:'Le meilleur moment du jour ?',en:'Best moment today?'},{ar:'أغنية تعيدها كثيرًا؟',fr:'Une chanson en boucle ?',en:'A song on repeat?'},
+ {ar:'مكان تحلم به؟',fr:'Un lieu de rêve ?',en:'A dream place?'},{ar:'شيء يضحكك؟',fr:'Ce qui te fait rire ?',en:'What makes you laugh?'},
+ {ar:'حيوانك المفضل؟',fr:'Ton animal préféré ?',en:'Favourite animal?'},{ar:'قوة خارقة تريدها؟',fr:'Un super-pouvoir ?',en:'A superpower you want?'},
+ {ar:'شيء تعلمته مؤخرًا؟',fr:'Un truc appris récemment ?',en:'Something you learned lately?'},{ar:'لون يشبه يومك؟',fr:'La couleur de ta journée ?',en:'The colour of your day?'},
+ {ar:'ذكرى من الطفولة؟',fr:'Un souvenir d’enfance ?',en:'A childhood memory?'},{ar:'فيلم تنصح به؟',fr:'Un film à conseiller ?',en:'A film to recommend?'},
+ {ar:'هواية تريد تجربتها؟',fr:'Un loisir à essayer ?',en:'A hobby to try?'},{ar:'شخص يلهمك؟',fr:'Quelqu’un qui t’inspire ?',en:'Someone who inspires you?'},
+ {ar:'أجمل هدية أخذتها؟',fr:'Ton plus beau cadeau ?',en:'The best gift you got?'},{ar:'شيء يهدئك؟',fr:'Ce qui te calme ?',en:'Something that calms you?'},
+ {ar:'عطلة أحلامك؟',fr:'Tes vacances de rêve ?',en:'Your dream holiday?'},{ar:'كلمة تصف أسبوعك؟',fr:'Un mot pour ta semaine ?',en:'A word for your week?'}
+];
+GAMES.push(
+ {id:'ttt',cat:'think',c:'g5',ic:'square',who:'together',mins:5,t:{ar:'إكس-أو نتكلم',fr:'Morpion bavard',en:'Tic-tac-talk'},d:{ar:'إكس-أو لاثنين على هاتف واحد: ثلاث قطع فقط لكل واحد، وفي كل خانة سؤال يجيب عنه من يلعب فيها.',fr:'Un morpion à deux sur un téléphone : trois pièces chacun, et chaque case cache une question pour celui qui y joue.',en:'Tic-tac-toe for two on one phone: three pieces each, and every cell holds a question for whoever plays there.'}}
+);
+CHAPTERS.push(
+ {sky:'neon',games:['ttt'],t:{ar:'سهرة ألعاب',fr:'Soirée jeux',en:'Game night'},s:{ar:'الليلة سهرة ألعاب في البيت. نلعب ونتنافس بلطف، والأهم: نتكلم ونضحك معًا.',fr:'Ce soir, c’est soirée jeux à la maison. On joue, on se défie gentiment, et surtout on parle et on rit ensemble.',en:'Tonight is game night at home. We play, we challenge each other kindly, and above all we talk and laugh together.'},n:{ar:'سماء السهرة',fr:'Ciel de soirée',en:'Night-out sky'}}
+);
+PATH.push('ttt');
+Object.assign(T,{
+  ttHow:['إكس-أو، لكن لكل واحد ثلاث قطع فقط: عندما تضع الرابعة، تختفي أقدم قطعة لك. في كل خانة سؤال صغير: من يلعب فيها يجيب عنه بصوت عالٍ. من يصنع خطًا من ثلاث يفوز.','Un morpion, mais chacun n’a que trois pièces : quand tu poses la quatrième, ta plus ancienne disparaît. Chaque case cache une petite question : qui y joue y répond à voix haute. Trois en ligne pour gagner.','Tic-tac-toe, but each has only three pieces: when you place a fourth, your oldest one fades away. Each cell holds a small question: whoever plays there answers it out loud. Three in a row wins.'],
+  ttGo:['لنلعب','On joue','Let’s play'],
+  ttTurn:['دور {0}: اختر خانة','À {0} : choisis une case','{0}’s turn: pick a cell'],
+  ttOld:['القطعة التي تنبض ستختفي عندما تضع الجديدة.','La pièce qui clignote disparaîtra quand tu poseras la nouvelle.','The pulsing piece will fade when you place a new one.'],
+  ttAnswer:['{0}، أجب:','{0}, réponds :','{0}, answer:'],
+  ttDone:['أجبت','J’ai répondu','Answered'],
+  ttWin:['ثلاثة في خط! {0} يفوز.','Trois en ligne ! {0} gagne.','Three in a row! {0} wins.'],
+  ttStop:['نكتفي بهذا','On s’arrête là','Stop here'],
+  ttCell:['خانة: {0}','Case : {0}','Cell: {0}'],
+  ttHeard:['الأجوبة التي سمعتماها من بعضكما: {0}','Réponses entendues l’un de l’autre : {0}','Answers you heard from each other: {0}'],
+  ttEnd:['الفوز جميل، لكن الأجمل ما عرفتماه عن بعضكما. أي جواب فاجأكما؟','Gagner, c’est bien, mais le plus beau, c’est ce que vous avez appris l’un sur l’autre. Quelle réponse vous a surpris ?','Winning is nice, but the best part is what you learned about each other. Which answer surprised you?'],
+  ttNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});
