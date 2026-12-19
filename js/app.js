@@ -36,7 +36,10 @@ const FXK='masahat_v3_fx'; let FX=rawPick(FXK,['auto','on','off'],'auto'); LIVE.
 const LI=()=>({ar:0,fr:1,en:2})[LANG];
 /* French: a no-break space before ? ! and inside « », so the mark never sits alone on a new line (run 17) */
 const nb=s=>LANG==='fr'&&typeof s==='string'?s.replace(/ ([?!»])/g,'\u00A0$1').replace(/« /g,'«\u00A0'):s;
-const t=(k,...a)=>{let s=nb((T[k]||[k,k,k])[LI()]);a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v);});return s;};
+/* a text may hold one form per number ({one,two,few,many,other}), picked by the first number given; Arabic 3 to 10 take the plural (run 18) */
+const PR={}; const plf=(v,a)=>{ const n=+a.find(x=>typeof x==='number'); let c='other'; try{ c=(PR[LANG]||(PR[LANG]=new Intl.PluralRules(LANG))).select(n); }catch(e){ c=n===1?'one':'other'; }
+  return v[c]||(c==='zero'&&v.few)||v.many||v.other||v.one; };
+const t=(k,...a)=>{let v=(T[k]||[k,k,k])[LI()]; if(v&&typeof v==='object') v=plf(v,a); let s=nb(v);a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v);});return s;};
 const tx=o=>o?nb(o[LANG]||o.ar):'';
 const tv=(map,v)=>map[v]?nb(map[v][LI()]):v;
 const $=(s,r=document)=>r.querySelector(s);

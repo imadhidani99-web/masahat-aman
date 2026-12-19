@@ -38,7 +38,7 @@ const T = {
   logged:['أيام مسجّلة','jours notés','days logged'], goodN:['لحظات جيدة','bons moments','good moments'], logged1:['يوم مسجّل','jour noté','day logged'], goodN1:['لحظة جيدة','bon moment','good moment'],
   moodMonth:['المزاج هذا الشهر','Humeur du mois','Mood this month'], bestMoments:['أجمل لحظات الشهر','Plus beaux moments du mois','Best moments this month'],
   noMonth:['لا توجد أيام مسجّلة في هذا الشهر بعد.','Aucune journée notée ce mois-ci.','No days logged this month yet.'],
-  yearStat:['{0} يومًا مسجّلًا من {1}','{0} jours notés sur {1}','{0} of {1} days logged'],
+  yearStat:[{one:'يوم واحد مسجّل من {1}',two:'يومان مسجّلان من {1}',few:'{0} أيام مسجّلة من {1}',many:'{0} يومًا مسجّلًا من {1}',other:'{0} يوم مسجّل من {1}'},{one:'{0} jour noté sur {1}',other:'{0} jours notés sur {1}'},'{0} of {1} days logged'],
   legendEmpty:['فارغ','Vide','Empty'],
   points:['نقطة','points','points'],
   bioDefault:['دفتر علاقتنا السنوي — خطوة صغيرة كل يوم.','Notre journal de l’année — un petit pas chaque jour.','Our yearly journal — one small step every day.'],
@@ -93,7 +93,7 @@ const T = {
   cbtD:['أفكارنا تؤثر في مشاعرنا، ومشاعرنا في تصرفاتنا. حين نراجع الفكرة، يهدأ الشعور والتصرف. هذه الألعاب تدرّب على ذلك خطوة خطوة.','Nos pensées influencent nos émotions, qui influencent nos actes. Repérer une pensée et la revoir change l’émotion et apaise le comportement. Ces jeux l’entraînent pas à pas.','Our thoughts shape our feelings, and our feelings shape what we do. Noticing a thought and rethinking it changes the feeling and calms the behaviour. These games practise that step by step.'],
   correct:['صحيح!','Correct !','Correct!'], notQuite:['ليس تمامًا','Pas tout à fait','Not quite'],
   scoreL:['النتيجة','Score','Score'], qOf:['سؤال {0} من {1}','Question {0} sur {1}','Question {0} of {1}'],
-  endT:['أحسنت!','Bravo !','Well done!'], endS:['ربحت {0} نقطة.','Vous gagnez {0} points.','You earned {0} points.'],
+  endT:['أحسنت!','Bravo !','Well done!'], endS:[{one:'ربحت نقطة واحدة.',two:'ربحت نقطتين.',few:'ربحت {0} نقاط.',many:'ربحت {0} نقطة.'},'Vous gagnez {0} points.','You earned {0} points.'],
   thought:['فكرة','Pensée','Thought'], feeling:['شعور','Émotion','Feeling'], behaviour:['سلوك','Comportement','Behaviour'],
   triQ:['هل هذه فكرة أم شعور أم سلوك؟','Pensée, émotion ou comportement ?','Thought, feeling or behaviour?'],
   whichDist:['ما نوع هذا الفخّ في التفكير؟','Quel piège de pensée est-ce ?','Which thinking trap is this?'],
@@ -107,7 +107,7 @@ const T = {
   chartS:['اختر حتى 3 سلوكات، وضع نجمة كل يوم يتحقق فيه السلوك.','Choisissez jusqu’à 3 comportements et ajoutez une étoile chaque jour réussi.','Pick up to 3 behaviours and add a star each day it happens.'],
   addBeh:['أضف سلوكًا','Ajouter','Add behaviour'], behPh:['سلوك آخر…','Autre comportement…','Another behaviour…'],
   reward:['المكافأة المتفق عليها','Récompense convenue','Agreed reward'], rewardPh:['مثلًا: نزهة يوم الأحد','Ex. : sortie dimanche','e.g. a Sunday outing'],
-  goal:['الهدف: {0} نجمة','Objectif : {0} étoiles','Goal: {0} stars'], starsN:['{0} نجمة هذا الأسبوع','{0} étoiles cette semaine','{0} stars this week'],
+  goal:[{one:'الهدف: نجمة واحدة',two:'الهدف: نجمتان',few:'الهدف: {0} نجوم',many:'الهدف: {0} نجمة'},{one:'Objectif : {0} étoile',other:'Objectif : {0} étoiles'},{one:'Goal: {0} star',other:'Goal: {0} stars'}], starsN:[{one:'نجمة واحدة هذا الأسبوع',two:'نجمتان هذا الأسبوع',few:'{0} نجوم هذا الأسبوع',many:'{0} نجمة هذا الأسبوع'},{one:'{0} étoile cette semaine',other:'{0} étoiles cette semaine'},{one:'{0} star this week',other:'{0} stars this week'}],
   rewardWon:['وصلتم إلى الهدف! حان وقت المكافأة.','Objectif atteint ! Place à la récompense.','Goal reached! Time for the reward.'],
   chartTip:['امدح السلوك فور حدوثه بجملة محددة، واجعل المكافأة صغيرة وقريبة.','Félicitez le comportement tout de suite et précisément ; gardez une récompense petite et proche.','Praise the behaviour right away and specifically; keep the reward small and soon.'],
   ps1:['ما المشكلة بالضبط؟','Quel est le problème exactement ?','What exactly is the problem?'],
@@ -124,7 +124,7 @@ const T = {
   boxS:['4 ثوانٍ لكل ضلع، أربع دورات.','4 secondes par côté, quatre tours.','4 seconds per side, four rounds.'],
   begin:['ابدأ','Démarrer','Begin'], again:['مرة أخرى','Encore','Again'],
   emoQ:['أي كلمة تصف هذا الموقف بدقة؟','Quel mot décrit le mieux la situation ?','Which word fits this situation best?'],
-  daysAgo:['منذ {0} أيام','il y a {0} jours','{0} days ago']
+  daysAgo:[{one:'منذ يوم',two:'منذ يومين',few:'منذ {0} أيام',many:'منذ {0} يومًا'},'il y a {0} jours','{0} days ago']
 };
 
 const MOODS = ['هادئ','متفائل','متعب','قلق','غاضب','حزين'];
@@ -271,7 +271,7 @@ Object.assign(T,{
   planTitle:['عنوان الخطة','Titre du plan','Plan title'], planBody:['نص الخطة (الصقه من رسالة المختص)','Texte du plan (collez le message)','Plan text (paste the message)'],
   planDate:['تاريخ الاستلام','Date de réception','Date received'], status:['الحالة','Statut','Status'], planNotes:['ملاحظاتي','Mes notes','My notes'],
   noPlans:['لا توجد خطط بعد','Aucun plan pour l’instant','No plans yet'], noPlansSub:['عندما تصلك خطة من المختص عبر واتساب، أضفها هنا لتتابع تطبيقها يومًا بيوم.','Quand un plan arrive par WhatsApp, ajoutez-le ici pour suivre son application.','When a plan arrives on WhatsApp, add it here to track it day by day.'],
-  appliedDays:['طُبّقت {0} يومًا','Appliqué {0} jours','Applied on {0} days'], applyToday:['سجّل تطبيقها اليوم','Noter une application aujourd’hui','Log it for today'],
+  appliedDays:[{one:'طُبّقت يومًا واحدًا',two:'طُبّقت يومين',few:'طُبّقت {0} أيام',many:'طُبّقت {0} يومًا'},{one:'Appliqué {0} jour',other:'Appliqué {0} jours'},{one:'Applied on {0} day',other:'Applied on {0} days'}], applyToday:['سجّل تطبيقها اليوم','Noter une application aujourd’hui','Log it for today'],
   showMore:['عرض الكل','Voir tout','Show all'], showLess:['إخفاء','Masquer','Hide'],
   planQ:['هل طبّقت خطة المختص اليوم؟','Avez-vous appliqué un plan aujourd’hui ?','Did you apply a specialist plan today?'],
   none:['لا','Non','No'], addPlansHint:['أضف خطط المختص من ملفك لتربطها بأيامك.','Ajoutez les plans du spécialiste depuis votre profil.','Add specialist plans from your profile to link them.'],
@@ -323,14 +323,14 @@ Object.assign(T,{
   newN:['{0} جديدة','{0} nouvelles','{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
   swipeHint:['اسحب للبطاقة التالية','Glissez pour la carte suivante','Swipe for the next card'], cardN:['بطاقة {0} من {1}','Carte {0} sur {1}','Card {0} of {1}'],
   wrapT:['ملخص {0}','Bilan de {0}','{0} recap'], wrapIntro:['شهرك في مساحة أمان','Votre mois dans Masahat Aman','Your month in Masahat Aman'],
-  wrapDays:['سجّلت {0} يومًا','Vous avez noté {0} jours','You logged {0} days'], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
-  wrapBest:['أجمل لحظة','Le plus beau moment','The best moment'], wrapGood:['{0} لحظة جيدة','{0} bons moments','{0} good moments'],
+  wrapDays:[{one:'سجّلت يومًا واحدًا',two:'سجّلت يومين',few:'سجّلت {0} أيام',many:'سجّلت {0} يومًا'},{one:'Vous avez noté {0} jour',other:'Vous avez noté {0} jours'},{one:'You logged {0} day',other:'You logged {0} days'}], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
+  wrapBest:['أجمل لحظة','Le plus beau moment','The best moment'], wrapGood:[{one:'لحظة جيدة واحدة',two:'لحظتان جيدتان',few:'{0} لحظات جيدة',many:'{0} لحظة جيدة'},{one:'{0} bon moment',other:'{0} bons moments'},{one:'{0} good moment',other:'{0} good moments'}],
   wrapPlan:['الخطة الأكثر تطبيقًا','Plan le plus appliqué','Most applied plan'], wrapEnd:['خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.','Un petit pas chaque jour fait une grande différence.','One small step a day makes a big difference.'],
   wrapBtn:['ملخص الشهر','Bilan du mois','Month recap'], wrapShare:['أرسله للمختص','Envoyer au spécialiste','Send to specialist'],
   mvIntroS:['كل نقطة مضيئة يوم سجّلتماه','Chaque point qui brille est un jour noté','Each glowing dot is a day you logged'],
   mvColors:['ألوان الشهر','Les couleurs du mois','The colours of the month'],
   mvColorsS:['كل خط يوم، ويطول مع اللحظات الجيدة','Chaque trait est un jour, plus haut avec les bons moments','Each line is a day, taller with good moments'],
-  mvTimes:['حضر {0} مرة هذا الشهر','{0} fois ce mois-ci','{0} times this month'],
+  mvTimes:[{one:'حضر مرة واحدة هذا الشهر',two:'حضر مرتين هذا الشهر',few:'حضر {0} مرات هذا الشهر',many:'حضر {0} مرة هذا الشهر'},'{0} fois ce mois-ci',{one:'Once this month',other:'{0} times this month'}],
   mvMoments:['لحظات تستحق أن تبقى','Des moments à garder','Moments worth keeping'],
   mvHelp:['الأيام الطيبة جاءت غالبًا مع','Les bons jours venaient souvent avec','Good days often came with'],
   mvHelpN:['أيام طيبة: {0} من {1}','{0} bons jours sur {1}','{0} good days out of {1}'],
@@ -401,7 +401,7 @@ Object.assign(T,{
   insAll:['كل الأيام','Tous les jours','All days'], insD:['{0} يومًا','{0} jours','{0} days'],
   insGood:['الأيام الجيدة','Bons jours','Good days'], insHard:['الأيام الصعبة','Jours difficiles','Hard days'],
   insWithGood:['يتكرر مع الأيام الجيدة','Revient les bons jours','Shows up on good days'], insWithHard:['يتكرر مع الأيام الصعبة','Revient les jours difficiles','Shows up on hard days'],
-  insGoodN:['{0} من {1} أيام كانت جيدة','{0} jours sur {1} étaient bons','{0} of {1} days were good'], insHardN:['{0} من {1} أيام كانت صعبة','{0} jours sur {1} étaient difficiles','{0} of {1} days were hard'],
+  insGoodN:['أيام جيدة: {0} من {1}','{0} jours sur {1} étaient bons','{0} of {1} days were good'], insHardN:['أيام صعبة: {0} من {1}','{0} jours sur {1} étaient difficiles','{0} of {1} days were hard'],
   insNone:['لا يوجد فرق واضح بعد.','Pas encore de différence nette.','No clear difference yet.'],
   insFew:['سجّل المزاج في 7 أيام على الأقل لتظهر المقارنة. لديك الآن {0}.','Notez votre humeur au moins 7 jours pour comparer. Vous en avez {0}.','Log your mood on at least 7 days to compare. You have {0}.'],
   insNote:['الأيام الجيدة: هادئ ومتفائل. الأيام الصعبة: متعب وقلق وغاضب وحزين. يظهر الشيء إذا تكرر 3 مرات. هذا يعني أنهما جاءا معًا، لا أنه السبب. ناقشه مع المختص.','Bons jours : calme, optimiste. Jours difficiles : fatigué, anxieux, en colère, triste. Un élément apparaît à partir de 3 fois. Cela montre ce qui arrive ensemble, pas une cause. Parlez-en au spécialiste.','Good days: calm, hopeful. Hard days: tired, anxious, angry, sad. An item appears after 3 times. This shows what happens together, not what causes it. Discuss it with the specialist.'],
@@ -545,7 +545,7 @@ Object.assign(T,{
 Object.assign(T,{ fxT:['الحركة والمؤثرات','Mouvement et effets','Motion and effects'], fxOn:['كاملة','Complets','Full'], fxOff:['هادئة','Calmes','Calm'], fxS:['التلقائي يخفف المؤثرات إذا كان الهاتف بطيئًا.','Auto allège les effets si le téléphone est lent.','Auto makes the effects lighter if the phone is slow.'] });
 Object.assign(T,{ aPrev:['السابق','Précédent','Previous'], aNext:['التالي','Suivant','Next'], aDate:['تاريخ اليوم','Date du jour','Date of the day'], aNav:['أقسام التطبيق','Sections de l’application','App sections'] });
 Object.assign(T,{
-  ysLabel:['سماء سنة {0}: {1} يومًا مسجّلًا','Ciel de {0} : {1} jours notés','Sky of {0}: {1} days logged'],
+  ysLabel:['سماء سنة {0}، الأيام المسجّلة: {1}','Ciel de {0}, jours notés : {1}','Sky of {0}, days logged: {1}'],
   ysHint:['كل نجمة يوم بلون مزاجه. النجمة الأكبر فيها لحظات جيدة أكثر. اضغط على نجمة.','Chaque étoile est un jour, de la couleur de son humeur. Plus elle est grande, plus il y a de bons moments. Touchez une étoile.','Each star is a day in the colour of its mood. Bigger stars hold more good moments. Tap a star.'],
   ysNone:['سجّل أول يوم لتضيء أول نجمة.','Notez un premier jour pour allumer la première étoile.','Log a first day to light the first star.']
 });
@@ -1656,9 +1656,9 @@ Object.assign(T,{
   hcLeft:['بقي {0} ثانية','Encore {0} s','{0} s left'],
   hcTime:['انتهى الوقت!','Temps écoulé !','Time’s up!'],
   hcTap:['قولا كلمة، ثم المسا صورتكما.','Dites un mot, puis touchez votre visage.','Say a word, then tap your face.'],
-  hcCount:['{0} كلمات حتى الآن. رائع!','{0} mots pour l’instant. Bravo !','{0} words so far. Great!'],
+  hcCount:['الكلمات حتى الآن: {0}. رائع!',{one:'{0} mot pour l’instant. Bravo !',other:'{0} mots pour l’instant. Bravo !'},{one:'{0} word so far. Great!',other:'{0} words so far. Great!'}],
   hcDone:['انتهينا','On a fini','We’re done'], hcSee:['لنرَ النتيجة','Voir le résultat','See how we did'],
-  hcEnd:['وجدتما {0} كلمات معًا، و{1} فئات وجد فيها كل واحد كلمته. أي كلمة أضحكتكما؟','Vous avez trouvé {0} mots ensemble, et dans {1} catégories chacun a trouvé le sien. Quel mot vous a fait rire ?','You found {0} words together, and in {1} categories you each found one. Which word made you laugh?'],
+  hcEnd:['كلمات وجدتماها معًا: {0}. وفئات وجد فيها كل واحد كلمته: {1}. أي كلمة أضحكتكما؟','Vous avez trouvé {0} mots ensemble, et dans {1} catégories chacun a trouvé le sien. Quel mot vous a fait rire ?','You found {0} words together, and in {1} categories you each found one. Which word made you laugh?'],
   hcEnd0:['هذا الحرف كان صعبًا! جرّبا حرفًا آخر.','Cette lettre était difficile ! Essayez-en une autre.','That letter was a hard one! Try another.'],
   hcNote:['لا يُحفظ شيء. «العب مرة أخرى» يسحب حرفًا جديدًا.','Rien n’est gardé. « Rejouer » tire une nouvelle lettre.','Nothing is saved. “Play again” draws a new letter.']
 });
@@ -1756,10 +1756,10 @@ Object.assign(T,{
   bkNever:['لا توجد نسخة بعد.','Pas encore de sauvegarde.','No backup yet.'],
   bkOld:['مرّ وقت. ملف النسخة يحفظ أيامكم إذا تغيّر الهاتف.','Cela fait un moment. Un fichier garde vos jours si vous changez de téléphone.','It has been a while. A file keeps your days if you change phones.'],
   impBad:['هذا الملف ليس نسخة من مساحة أمان، أو أنه تالف. لم يتغيّر شيء.','Ce fichier n’est pas une sauvegarde de Masahat Aman, ou il est abîmé. Rien n’a changé.','This file is not a Masahat Aman backup, or it is damaged. Nothing was changed.'],
-  impHolds:['في هذا الملف {0} يومًا مسجّلًا.','Ce fichier contient {0} jours notés.','This file holds {0} logged days.'],
+  impHolds:['الأيام المسجّلة في هذا الملف: {0}.','Ce fichier contient {0} jours notés.','This file holds {0} logged days.'],
   impRange:['من {0} إلى {1}.','Du {0} au {1}.','From {0} to {1}.'],
   impMade:['صُنع يوم {0}.','Créé le {0}.','Made on {0}.'],
-  impWarn:['سيحلّ محلّ الدفتر الحالي ({0} يومًا). دفتر الابن الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
+  impWarn:['سيحلّ محلّ الدفتر الحالي (الأيام المسجّلة: {0}). دفتر الابن الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
   impGo:['استبدل','Remplacer','Replace']
 });
 /* ---------------- two hands, one light (I53): a co-op maze; one moves left and right, the other up and down ---------------- */
