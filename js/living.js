@@ -86,6 +86,8 @@ const LIVE = (() => {
     gl.uniform3fv(U.a, cur.a); gl.uniform3fv(U.b, cur.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const visible = () => cv.isConnected && cv.offsetParent !== null && !document.hidden;
+  /* the page is locked when a sheet or the teen space is open: the orb inside the teen space still moves, unless a sheet covers it too (run 17) */
+  const covered = () => !!document.body.style.overflow && !(cv.closest('.teenv') && !document.querySelector('.ovl,.fsx'));
   function frame(now) {
     if (!visible() || quiet()) { running = false; return; }
     measure(now - last);
@@ -93,7 +95,7 @@ const LIVE = (() => {
     for (let i = 0; i < 3; i++) { cur.a[i] += (A[i] - cur.a[i]) * k; cur.b[i] += (B[i] - cur.b[i]) * k; }
     cur.s += (goal[2] - cur.s) * k; time += dt * cur.s * 1.6; mx += (tx - mx) * k; my += (ty - my) * k;
     const box = cv.getBoundingClientRect();
-    if (box.bottom > 0 && !document.body.style.overflow) draw(); // skip while scrolled away or covered by a sheet
+    if (box.bottom > 0 && !covered()) draw(); // skip while scrolled away or covered by a sheet
     requestAnimationFrame(frame);
   }
   function start() {

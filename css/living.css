@@ -256,7 +256,7 @@ h1,h2,h3,.bigq,.ttl,.brand,.secttl,.gsec,.stext,.qcard p,.tcard p{font-weight:60
 @media (prefers-reduced-motion:reduce){.twsky i,.twsky i.new{animation:none}.twfly span{animation:twfade .2s both}@keyframes twfade{to{opacity:0}}}
 :root[data-still] .twsky i{animation:none}
 /* four tabs in the teen space: the icon shows only on the open tab, so every label fits on one line at 375 px */
-.tsegs button{padding:0 4px;white-space:nowrap}.tsegs button:not([aria-selected="true"]) .i{display:none}
+.tsegs button{padding:0 4px;white-space:nowrap;flex:1 1 auto;min-width:0}.tsegs button:not([aria-selected="true"]) .i{display:none}
 
 /* a note for later: a card on the parent's home, an envelope in the teen space */
 .lnote{position:relative;overflow:hidden}

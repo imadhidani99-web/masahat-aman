@@ -34,9 +34,11 @@ const FXK='masahat_v3_fx'; let FX=rawPick(FXK,['auto','on','off'],'auto'); LIVE.
 
 /* ============ helpers ============ */
 const LI=()=>({ar:0,fr:1,en:2})[LANG];
-const t=(k,...a)=>{let s=(T[k]||[k,k,k])[LI()];a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v);});return s;};
-const tx=o=>o?(o[LANG]||o.ar):'';
-const tv=(map,v)=>map[v]?map[v][LI()]:v;
+/* French: a no-break space before ? ! and inside « », so the mark never sits alone on a new line (run 17) */
+const nb=s=>LANG==='fr'&&typeof s==='string'?s.replace(/ ([?!»])/g,'\u00A0$1').replace(/« /g,'«\u00A0'):s;
+const t=(k,...a)=>{let s=nb((T[k]||[k,k,k])[LI()]);a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v);});return s;};
+const tx=o=>o?nb(o[LANG]||o.ar):'';
+const tv=(map,v)=>map[v]?nb(map[v][LI()]):v;
 const $=(s,r=document)=>r.querySelector(s);
 function h(tag,attrs,...kids){
   const n=document.createElement(tag);
@@ -348,7 +350,7 @@ function dial(nodes){
   const dir=document.documentElement.dir==='rtl'?-1:1, n=nodes.length;
   nodes.forEach((b,i)=>{ const a=-Math.PI/2+dir*i*2*Math.PI/n; b.style.cssText=`--i:${i};left:${50+41.5*Math.cos(a)}%;top:${50+41.5*Math.sin(a)}%`; });
   const ring=h('div',{class:'nodes in'},...nodes); setTimeout(()=>ring.classList.remove('in'),1400);
-  return h('div',{class:'dial'},h('span',{'aria-hidden':'true',html:'<svg class="rings" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="41.5"/><circle class="r2" cx="50" cy="50" r="33.5"/></svg>'}),LIVE.orb(),pair(),ring);
+  return h('div',{class:'dial'},h('span',{'aria-hidden':'true',html:'<svg class="rings" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="41.5"/><circle class="r2" cx="50" cy="50" r="33.5"/></svg>'}),teenOpen?h('span',{class:'orbw'}):LIVE.orb(),pair(),ring) /* the teen space keeps the one orb while it is open (run 17) */;
 }
 function moodNodes(){ let busy=false;
   return MOODS.map(m=>h('button',{class:'press n-'+MOOD_KEY[m],onpointerenter:e=>{ if(e.pointerType==='mouse'&&!busy) LIVE.mood(MOOD_KEY[m]); },onpointerleave:e=>{ if(e.pointerType==='mouse'&&!busy) syncMood(); },
@@ -1551,7 +1553,8 @@ function openTeen(){
     const ta=h('textarea',{class:'inp',style:'min-height:90px',placeholder:t('tq3ph'),maxlength:'400'}); ta.value=D.msg; ta.addEventListener('input',()=>D.msg=ta.value); const tmic=micFor(ta);
     const sw=h('button',{class:'sw',role:'switch','aria-checked':String(!!D.priv),'aria-label':t('priv'),onclick:()=>{D.priv=!D.priv;sw.setAttribute('aria-checked',String(D.priv));}});
     pm(); pn();
-    return [h('p',{class:'bigq'},t('tq1')),moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
+    moods.setAttribute('role','group'); moods.setAttribute('aria-label',t('tq1'));
+    return [moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
       h('p',{class:'bigq'},t('tq3')),ta,h('div',{class:'vrow',style:'margin-top:8px'},tmic),h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('priv')),sw),
       h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){moods.scrollIntoView({behavior:'smooth'});return;}
         TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl()];
