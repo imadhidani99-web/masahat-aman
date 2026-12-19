@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .g3{background:linear-gradient(160deg,#25896A,#0F5347)}.g4{background:linear-gradient(160deg,#B34A6C,#73294A)}.g5{background:linear-gradient(160deg,#A66A12,#70430A)}
 
 /* Buttons and fields */
-.btn{border-radius:16px;min-height:46px}.btn.sm{min-height:40px;border-radius:13px}
+.btn{border-radius:16px;min-height:46px}.btn.sm{min-height:44px;border-radius:13px}
 .inp,textarea.inp{border-radius:16px;background:var(--elev);border:1.5px solid #B5C5CA}
 :root[data-mode="dark"] .inp{border-color:#48626A}
 .link,.fbar .nx,:root[data-mode="dark"] .link,:root[data-mode="dark"] .fbar .nx{color:var(--teal)}
