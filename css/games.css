@@ -83,7 +83,7 @@
 @media (prefers-reduced-motion:reduce){.mring,.mfin,.win.tip::after{animation:none}.eorb.on .art{animation:none;background:var(--nc)}}
 
 /* chapters on the path: each one carries the two colours of its sky */
-.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}.sk-aurora{--s1:#7CF5D6;--s2:#B46BFF}.sk-prism{--s1:#FF8FD8;--s2:#6BD8FF}.sk-cosmos{--s1:#8FA8FF;--s2:#FFD27A}.sk-honey{--s1:#FFB65C;--s2:#E77BD0}.sk-lagoon{--s1:#5CE1E6;--s2:#7A6BFF}.sk-ember{--s1:#FF7A59;--s2:#FFD36B}.sk-dusk{--s1:#FF9A8B;--s2:#8F6BFF}.sk-moon{--s1:#9DB4FF;--s2:#F5D58A}.sk-mend{--s1:#FF9F7A;--s2:#6FD3FF}.sk-week{--s1:#7CF5D6;--s2:#FFCB57}
+.sk-sea{--s1:#3FD8F0;--s2:#3F7BFF}.sk-dawn{--s1:#FF9EC0;--s2:#FFC37A}.sk-night{--s1:#A68BFF;--s2:#3E5BE8}.sk-garden{--s1:#8BE86B;--s2:#1FC7A0}.sk-feast{--s1:#FFD65A;--s2:#FF6FA0}.sk-aurora{--s1:#7CF5D6;--s2:#B46BFF}.sk-prism{--s1:#FF8FD8;--s2:#6BD8FF}.sk-cosmos{--s1:#8FA8FF;--s2:#FFD27A}.sk-honey{--s1:#FFB65C;--s2:#E77BD0}.sk-lagoon{--s1:#5CE1E6;--s2:#7A6BFF}.sk-ember{--s1:#FF7A59;--s2:#FFD36B}.sk-dusk{--s1:#FF9A8B;--s2:#8F6BFF}.sk-moon{--s1:#9DB4FF;--s2:#F5D58A}.sk-mend{--s1:#FF9F7A;--s2:#6FD3FF}.sk-week{--s1:#7CF5D6;--s2:#FFCB57}.sk-spark{--s1:#FFD27A;--s2:#FF6FC8}
 .chap{margin-top:22px}.chap .pathb{margin-top:0}
 .chead{position:relative;overflow:hidden;display:grid;justify-items:start;gap:4px;padding:20px 22px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 24%,transparent),color-mix(in srgb,var(--s2) 20%,transparent)),var(--elev);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s1) 45%,transparent)}
 .chead::before{content:"";position:absolute;width:190px;height:190px;inset-block-start:-84px;inset-inline-end:-56px;border-radius:50%;background:radial-gradient(circle at 38% 34%,var(--s1),var(--s2) 70%);opacity:.3;filter:blur(3px)}.chap.full .chead::before{opacity:.75}
@@ -711,3 +711,33 @@
 :root:not([data-mode="dark"]) .lkcard.up .lkword{color:#B97F00}:root:not([data-mode="dark"]) .lkcard.dn .lkword{color:#2F6FD8}
 .lkend{margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){.lkhero,.lkcard,.lkdot.new{animation:none!important}}
+/* feelings memory: glass cards that turn over in 3D; a found pair keeps the finder's colour ring */
+.pmstage{text-align:center;gap:12px}
+.pmhero{width:136px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,111,200,.38),rgba(255,210,122,.16) 50%,transparent 70%);animation:gnfloat 6s ease-in-out infinite}
+.pmhero .art{width:92px;height:92px;margin:0;filter:drop-shadow(0 0 16px rgba(255,111,200,.5))}
+.pmstage h2{margin:4px 0 6px;font:700 1.45rem/1.3 var(--head)}
+.pmstatus{min-height:64px;padding:6px 12px;border-radius:22px;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow .4s}
+.pmstatus .whos{margin:0}.pmstatus .whos img{width:44px;height:44px}.pmstatus p{margin:0;line-height:1.45}
+.pmstatus.ask{box-shadow:inset 0 0 0 2px var(--pc),0 0 26px color-mix(in srgb,var(--pc) 35%,transparent)}
+.pmword{color:color-mix(in srgb,var(--mc) 75%,var(--fg));font:700 1.12rem/1.4 var(--head)}
+.pmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;perspective:900px}
+@media (min-width:560px){.pmgrid{grid-template-columns:repeat(4,1fr);gap:12px}}
+.pmcard{position:relative;aspect-ratio:1;min-height:76px;padding:0;border:0;background:none;color:var(--fg);cursor:pointer;border-radius:18px;animation:pmdeal .5s var(--d) both}
+.pmcard:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.pmin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.pmcard.open .pmin{transform:rotateY(180deg)}
+.pmback,.pmface{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.pmback{background:radial-gradient(circle at 30% 25%,rgba(255,210,122,.45),transparent 55%),radial-gradient(circle at 75% 80%,rgba(255,111,200,.4),transparent 55%),var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.pmback i{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,210,122,.8) 35%,rgba(255,111,200,.35) 70%,transparent 72%);box-shadow:0 0 18px rgba(255,160,180,.55);animation:pmpulse 3.2s ease-in-out infinite}
+.pmcard:hover:not(.open) .pmback{box-shadow:inset 0 0 0 2px rgba(255,210,122,.7)}
+.pmface{transform:rotateY(180deg);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--mc) 55%,transparent),color-mix(in srgb,var(--mc) 18%,var(--elev)));box-shadow:inset 0 0 0 2px var(--mc),0 0 20px color-mix(in srgb,var(--mc) 40%,transparent)}
+.pmface .art{width:62%;height:auto;margin:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.pmface b{padding:6px;font:700 .98rem/1.2 var(--head);overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(0,0,0,.22)}
+:root:not([data-mode="dark"]) .pmface b{text-shadow:none}
+.pmcard.got{cursor:default}
+.pmcard.got .pmface{box-shadow:inset 0 0 0 3px var(--pc),0 0 26px color-mix(in srgb,var(--mc) 55%,transparent);animation:pmgot .6s ease}
+@keyframes pmdeal{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes pmpulse{50%{transform:scale(1.12);opacity:.8}}
+@keyframes pmgot{40%{transform:rotateY(180deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.pmhero,.pmcard,.pmback i,.pmcard.got .pmface{animation:none!important}.pmin{transition:none}}
+:root[data-still] .pmback i{animation:none}

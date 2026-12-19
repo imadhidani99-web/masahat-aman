@@ -1217,5 +1217,65 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck };
+  /* ============ feelings memory: six pairs of a feeling picture and a word in its colour; the finder says when they last felt it ============ */
+  function pairs(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g, () => clearTimeout(timer)); let cards, open, log, who, lock, grid, status, timer;
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const col = m => `var(--c${m + 1})`;
+    const start = () => {
+      const words = MOODS.map(m => K.shuffle(FINER[m])[0]);
+      cards = K.shuffle(MOODS.flatMap((m, i) => [{ m: i, pic: 1 }, { m: i, pic: 0, w: words[i] }]));
+      open = []; log = []; who = 'parent'; lock = false; intro();
+    };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage pmstage' }, h('div', { class: 'pmhero' }, K.art('pairs')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('pmHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: board }, t('pmGo'))); sh.body.scrollTop = 0;
+    }
+    const label = c => c.pic ? K.tv(MOOD_T, MOODS[c.m]) : tx(c.w);
+    function say(msg, ask) {
+      status.replaceChildren(h('div', { class: 'whos' }, face(who), h('p', { role: 'status' }, msg)));
+      status.style.setProperty('--pc', PCOL[who]); status.classList.toggle('ask', !!ask);
+    }
+    function board() {
+      grid = h('div', { class: 'pmgrid' }, ...cards.map((c, i) => {
+        const b = h('button', { class: 'pmcard', 'aria-label': t('pmCard', i + 1), style: '--mc:' + col(c.m) + ';--d:' + (i * .035) + 's' },
+          h('span', { class: 'pmin', 'aria-hidden': 'true' },
+            h('span', { class: 'pmback' }, h('i')),
+            h('span', { class: 'pmface ' + (c.pic ? 'pic' : 'word') }, c.pic ? K.art(MOOD_KEY[MOODS[c.m]]) : h('b', {}, tx(c.w)))));
+        b._c = c; b.onclick = () => tap(b); return b;
+      }));
+      status = h('div', { class: 'pmstatus' });
+      sh.body.replaceChildren(h('div', { class: 'wstage pmstage play' }, status, grid));
+      sh.foot.replaceChildren(); say(t('pmTurn', K.name(who))); sh.body.scrollTop = 0;
+    }
+    const flip = (b, on) => { b.classList.toggle('open', on); b.setAttribute('aria-label', on ? label(b._c) : t('pmCard', [...grid.children].indexOf(b) + 1)); };
+    function tap(b) {
+      if (lock || b.classList.contains('open')) return;
+      flip(b, true); open.push(b); if (open.length < 2) return;
+      lock = true; const [a, c] = open;
+      if (a._c.m !== c._c.m) {
+        timer = setTimeout(() => { flip(a, false); flip(c, false); open = []; who = other(who); lock = false; say(t('pmNo', K.name(who))); }, 1200);
+        return;
+      }
+      timer = setTimeout(() => {
+        const w = (a._c.pic ? c : a)._c.w; log.push({ m: a._c.m, w, who }); K.vib();
+        for (const x of [a, c]) { x.classList.add('got'); x.style.setProperty('--pc', PCOL[who]); x.disabled = true; }
+        say(h('span', {}, h('b', { class: 'pmword', style: '--mc:' + col(a._c.m) }, t('pmYes', tx(w))), h('br'), t('pmAsk', K.name(who))), true);
+        sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => {
+          open = []; lock = false; sh.foot.replaceChildren();
+          if (log.length === MOODS.length) return finish();
+          who = other(who); say(t('pmTurn', K.name(who)));
+        } }, t('pmSaid')));
+        sh.foot.firstChild.focus({ preventScroll: true });
+      }, 450);
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('pmEnd')),
+        h('div', { class: 'elist' }, ...log.map(x => h('div', { style: '--pc:' + PCOL[x.who] }, K.art(MOOD_KEY[MOODS[x.m]]), h('b', {}, tx(x.w)), h('small', {}, t('pmBy', K.name(x.who)))))),
+        h('p', {}, t('pmEndQ')), h('p', { class: 'sec' }, t('pmNote'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs };
 })();

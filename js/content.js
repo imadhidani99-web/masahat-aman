@@ -1393,3 +1393,25 @@ Object.assign(T,{
   lkAsk:['وفي حياتكما: ما الشيء الذي بدأ بـ«لسوء الحظ» وانتهى بـ«لحسن الحظ»؟','Et dans votre vie : qu’est-ce qui a commencé par « malheureusement » et fini par « heureusement » ?','And in your life: what started with “unfortunately” and ended with “fortunately”?'],
   lkNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- feelings memory (I37): pairs of a feeling picture and a feeling word; whoever finds a pair says when they last felt it; nothing saved ---------------- */
+GAMES.push(
+ {id:'pairs',cat:'feel',c:'g4',ic:'sparkle',who:'together',mins:5,t:{ar:'ذاكرة المشاعر',fr:'Mémoire des émotions',en:'Feelings memory'},d:{ar:'اقلبا البطاقات بالتناوب وابحثا عن صورة الشعور وكلمته. من يجد زوجًا يقول متى شعر به آخر مرة.',fr:'Retournez les cartes à tour de rôle et cherchez l’image d’une émotion et son mot. Qui trouve une paire dit quand il l’a ressentie la dernière fois.',en:'Take turns turning cards to find a feeling picture and its word. Whoever finds a pair says when they last felt it.'}}
+);
+CHAPTERS.push(
+ {sky:'spark',games:['pairs'],t:{ar:'نلعب ونتكلم',fr:'Jouer et parler',en:'Play and talk'},s:{ar:'البيت المضيء صار مكانًا للّعب. نلعب، نضحك، وفي كل لعبة نعرف عن بعضنا شيئًا جديدًا.',fr:'La maison éclairée est devenue un lieu de jeu. On joue, on rit, et chaque jeu nous apprend quelque chose l’un sur l’autre.',en:'The bright house has become a place to play. We play, we laugh, and every game teaches us something new about each other.'},n:{ar:'سماء اللعب',fr:'Ciel du jeu',en:'Playful sky'}}
+);
+PATH.push('pairs');
+Object.assign(T,{
+  pmHow:['اثنتا عشرة بطاقة مقلوبة: ست صور لمشاعر، وست كلمات بألوانها. بالتناوب، اقلب بطاقتين. إذا وجدت صورة وكلمة من اللون نفسه، قل متى شعرت بهذا آخر مرة. نلعب معًا، بلا نقاط.','Douze cartes retournées : six images d’émotions et six mots de la même couleur. À tour de rôle, retournez deux cartes. Si vous trouvez une image et un mot de la même couleur, dites quand vous l’avez ressenti la dernière fois. On joue ensemble, sans points.','Twelve cards face down: six feeling pictures and six words in the same colours. In turns, flip two cards. If you find a picture and a word of the same colour, say when you last felt it. We play together, with no points.'],
+  pmGo:['لنقلب البطاقات','On retourne les cartes','Flip the cards'],
+  pmTurn:['{0}، اقلب بطاقتين','{0}, retourne deux cartes','{0}, flip two cards'],
+  pmNo:['ليستا زوجًا. الدور لـ{0}.','Pas une paire. À {0} de jouer.','Not a pair. {0}’s turn.'],
+  pmYes:['زوج! «{0}»','Une paire ! « {0} »','A pair! “{0}”'],
+  pmAsk:['{0}، متى شعرت بهذا آخر مرة؟','{0}, quand l’as-tu ressenti la dernière fois ?','{0}, when did you last feel this?'],
+  pmSaid:['قلتها، الدور التالي','C’est dit, au suivant','Said it, next turn'],
+  pmCard:['بطاقة {0}','Carte {0}','Card {0}'],
+  pmBy:['وجدها {0}','Trouvée par {0}','Found by {0}'],
+  pmEnd:['وجدتما الأزواج الستة، وسمعتما ست لحظات من حياة بعضكما.','Vous avez trouvé les six paires et entendu six moments de la vie de l’autre.','You found all six pairs and heard six moments from each other’s lives.'],
+  pmEndQ:['أي لحظة سمعتها اليوم فاجأتك؟','Quel moment entendu aujourd’hui vous a surpris ?','Which moment you heard today surprised you?'],
+  pmNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});
