@@ -1136,7 +1136,7 @@ function openSOS(sitId){
   const lbl=h('b',{},t('breathNow'));
   const bBtn=h('button',{class:'btn pri sm',onclick:()=>{ bt.forEach(clearTimeout); bt=[]; let tm=0; const dot=ring.firstChild;
     for(let i=0;i<3;i++){ bt.push(setTimeout(()=>{dot.style.transitionDuration='4s';dot.style.transform='scale(1.7)';lbl.textContent=t('inhale');},tm)); tm+=4000; bt.push(setTimeout(()=>{dot.style.transitionDuration='6s';dot.style.transform='scale(.8)';lbl.textContent=t('exhale');},tm)); tm+=6000; }
-    bt.push(setTimeout(()=>{lbl.textContent=t('endT');},tm)); }},t('begin'));
+    bt.push(setTimeout(()=>{lbl.textContent=t('endOne');},tm)); }},t('begin'));
   const chips=h('div',{class:'chipsrow',style:'padding:0;margin-bottom:10px'}); const box=h('div',{});
   const paint=()=>{ const s=SITS.find(x=>x.id===cur)||SITS[0];
     chips.replaceChildren(...SITS.filter(x=>!x.good||x.id===cur).map(x=>h('button',{class:'chip press','aria-pressed':String(x.id===cur),onclick:()=>{cur=x.id;paint();}},tx(x.l))));

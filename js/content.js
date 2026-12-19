@@ -93,7 +93,7 @@ const T = {
   cbtD:['أفكارنا تؤثر في مشاعرنا، ومشاعرنا في تصرفاتنا. حين نراجع الفكرة، يهدأ الشعور والتصرف. هذه الألعاب تدرّب على ذلك خطوة خطوة.','Nos pensées influencent nos émotions, qui influencent nos actes. Repérer une pensée et la revoir change l’émotion et apaise le comportement. Ces jeux l’entraînent pas à pas.','Our thoughts shape our feelings, and our feelings shape what we do. Noticing a thought and rethinking it changes the feeling and calms the behaviour. These games practise that step by step.'],
   correct:['صحيح!','Correct !','Correct!'], notQuite:['ليس تمامًا','Pas tout à fait','Not quite'],
   scoreL:['النتيجة','Score','Score'], qOf:['سؤال {0} من {1}','Question {0} sur {1}','Question {0} of {1}'],
-  endT:['أحسنت!','Bravo !','Well done!'], endS:[{one:'ربحت نقطة واحدة.',two:'ربحت نقطتين.',few:'ربحت {0} نقاط.',many:'ربحت {0} نقطة.'},'Vous gagnez {0} points.','You earned {0} points.'],
+  endT:['أحسنتما!','Bravo !','Well done!'], endOne:['أحسنت!','Bravo !','Well done!'], endS:[{one:'ربحتما نقطة واحدة.',two:'ربحتما نقطتين.',few:'ربحتما {0} نقاط.',many:'ربحتما {0} نقطة.'},'Vous gagnez {0} points.','You earned {0} points.'],
   thought:['فكرة','Pensée','Thought'], feeling:['شعور','Émotion','Feeling'], behaviour:['سلوك','Comportement','Behaviour'],
   triQ:['هل هذه فكرة أم شعور أم سلوك؟','Pensée, émotion ou comportement ?','Thought, feeling or behaviour?'],
   whichDist:['ما نوع هذا الفخّ في التفكير؟','Quel piège de pensée est-ce ?','Which thinking trap is this?'],
@@ -108,7 +108,7 @@ const T = {
   addBeh:['أضف سلوكًا','Ajouter','Add behaviour'], behPh:['سلوك آخر…','Autre comportement…','Another behaviour…'],
   reward:['المكافأة المتفق عليها','Récompense convenue','Agreed reward'], rewardPh:['مثلًا: نزهة يوم الأحد','Ex. : sortie dimanche','e.g. a Sunday outing'],
   goal:[{one:'الهدف: نجمة واحدة',two:'الهدف: نجمتان',few:'الهدف: {0} نجوم',many:'الهدف: {0} نجمة'},{one:'Objectif : {0} étoile',other:'Objectif : {0} étoiles'},{one:'Goal: {0} star',other:'Goal: {0} stars'}], starsN:[{one:'نجمة واحدة هذا الأسبوع',two:'نجمتان هذا الأسبوع',few:'{0} نجوم هذا الأسبوع',many:'{0} نجمة هذا الأسبوع'},{one:'{0} étoile cette semaine',other:'{0} étoiles cette semaine'},{one:'{0} star this week',other:'{0} stars this week'}],
-  rewardWon:['وصلتم إلى الهدف! حان وقت المكافأة.','Objectif atteint ! Place à la récompense.','Goal reached! Time for the reward.'],
+  rewardWon:['وصلتما إلى الهدف! حان وقت المكافأة.','Objectif atteint ! Place à la récompense.','Goal reached! Time for the reward.'],
   chartTip:['امدح السلوك فور حدوثه بجملة محددة، واجعل المكافأة صغيرة وقريبة.','Félicitez le comportement tout de suite et précisément ; gardez une récompense petite et proche.','Praise the behaviour right away and specifically; keep the reward small and soon.'],
   ps1:['ما المشكلة بالضبط؟','Quel est le problème exactement ?','What exactly is the problem?'],
   ps2:['اكتبوا كل الحلول الممكنة، دون حكم','Toutes les solutions possibles, sans juger','All possible solutions, no judging'],
@@ -320,7 +320,7 @@ Object.assign(T,{
   catTalk:['الحوار','Dialogue','Talk'],
   talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'],
   lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'], lv4:['المدرسة','École','School'], lv5:['المستقبل','Avenir','Future'], lv6:['ماذا لو؟','Et si… ?','What if?'],
-  newN:['جديدة: {0}',{one:'{0} nouvelle',other:'{0} nouvelles'},'{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
+  newN:['جديدة: {0}',{one:'{0} nouvelle',other:'{0} nouvelles'},'{0} new'], seenAll:['رأيتما كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
   swipeHint:['اسحب للبطاقة التالية','Glissez pour la carte suivante','Swipe for the next card'], cardN:['بطاقة {0} من {1}','Carte {0} sur {1}','Card {0} of {1}'],
   wrapT:['ملخص {0}','Bilan de {0}','{0} recap'], wrapIntro:['شهرك في مساحة أمان','Votre mois dans Masahat Aman','Your month in Masahat Aman'],
   wrapDays:[{one:'سجّلت يومًا واحدًا',two:'سجّلت يومين',few:'سجّلت {0} أيام',many:'سجّلت {0} يومًا'},{one:'Vous avez noté {0} jour',other:'Vous avez noté {0} jours'},{one:'You logged {0} day',other:'You logged {0} days'}], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
@@ -393,9 +393,9 @@ const TAGS = {'المدرسة':['المدرسة','École','School'],'الهات�
 Object.assign(T,{
   shelfT:['رفّ اللحظات الجيدة','L’étagère des bons moments','Shelf of good moments'],
   pathT:['الطريق','Parcours','Path'], pathN:['المراحل المنجزة: {0} من {1}','Étapes faites : {0} sur {1}','Stages done: {0} of {1}'], pathStart:['ابدأ من هنا','Commencez ici','Start here'],
-  pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتم الطريق كله. أحسنتم.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
+  pathEnd:['نهاية الطريق','Fin du parcours','End of the path'], pathDone:['أكملتما الطريق كله. أحسنتما.','Parcours terminé. Bravo à vous deux.','You finished the whole path. Well done.'],
   pathHint:['كل المراحل مفتوحة. يمكنكم البدء من أي واحدة.','Toutes les étapes sont ouvertes.','Every stage is open. Start anywhere.'],
-  stageDone:['أكملتم المرحلة!','Étape terminée !','Stage complete!'], nextStage:['المرحلة التالية','Étape suivante','Next stage'],
+  stageDone:['أكملتما المرحلة!','Étape terminée !','Stage complete!'], nextStage:['المرحلة التالية','Étape suivante','Next stage'],
   tagsQ:['بماذا يتعلق؟','De quoi s’agit-il ?','What was it about?'],
   insT:['ما الذي يتكرر مع مزاجك؟','Qu’est-ce qui revient avec votre humeur ?','What goes along with your mood?'], insS:['قارن بين الأيام الجيدة والأيام الصعبة','Comparez les bons jours et les jours difficiles','Compare good days and hard days'],
   insAll:['كل الأيام','Tous les jours','All days'], insD:['{0} يومًا','{0} jours','{0} days'],
@@ -539,7 +539,7 @@ EMO.push(
  {q:{ar:'أعاد الواجب ثلاث مرات ولم ينجح.',fr:'Il a refait l’exercice trois fois sans y arriver.',en:'He redid the exercise three times and still couldn’t do it.'},o:[{ar:'غيرة',fr:'Jaloux',en:'Jealous'},{ar:'حماس',fr:'Enthousiaste',en:'Excited'},{ar:'إحباط',fr:'Frustré',en:'Frustrated'}],a:2}
 );
 Object.assign(T,{
-  rvT:['لنراجع هذه معًا','À revoir ensemble','Look at these again together'], rvAll:['أصبتم في كل الأسئلة. أيها يشبه موقفًا عشتموه؟','Tout est juste. Laquelle ressemble à une situation vécue ?','All correct. Which one is like something you have lived?'],
+  rvT:['لنراجع هذه معًا','À revoir ensemble','Look at these again together'], rvAll:['أصبتما في كل الأسئلة. أيها يشبه موقفًا عشتموه؟','Tout est juste. Laquelle ressemble à une situation vécue ?','All correct. Which one is like something you have lived?'],
   bx2:['دورتان','2 tours','2 rounds'], bx3:['3 دورات','3 tours','3 rounds'], bx4:['4 دورات','4 tours','4 rounds'], thHist:['آخر المرات','Les dernières fois','The last few times'], thBA:['قبل التهدئة وبعدها','Avant et après s’être apaisé','Before and after calming down'], psYours:['خطتكم','Votre plan','Your plan']
 });
 Object.assign(T,{ fxT:['الحركة والمؤثرات','Mouvement et effets','Motion and effects'], fxOn:['كاملة','Complets','Full'], fxOff:['هادئة','Calmes','Calm'], fxS:['التلقائي يخفف المؤثرات إذا كان الهاتف بطيئًا.','Auto allège les effets si le téléphone est lent.','Auto makes the effects lighter if the phone is slow.'] });
@@ -953,7 +953,7 @@ Object.assign(T,{
   miYes:['قرأتَ وجهه!','Bien lu !','You read it!'],
   miClose:['ليس هذه المرة. كان: {0}','Pas cette fois. C’était : {0}','Not this time. It was: {0}'],
   miAsk:['{0}، متى شعرت بهذا آخر مرة؟ احكِ في جملة واحدة.','{0}, quand avez-vous ressenti cela la dernière fois ? En une phrase.','{0}, when did you last feel this? Say it in one sentence.'],
-  miRead:['قرأتم {0} من {1}','Lus : {0} sur {1}','Read: {0} of {1}'],
+  miRead:['قرأتما {0} من {1}','Lus : {0} sur {1}','Read: {0} of {1}'],
   miEnd:['الوجه يتكلم قبل الكلمات. وإذا لم تفهمه، اسأل بلطف.','Le visage parle avant les mots. Si vous ne comprenez pas, demandez doucement.','Faces speak before words. If you are not sure, ask gently.'],
   miTip:['هذا الأسبوع، قل ما تراه: «تبدو متعبًا، هل أنا محق؟»','Cette semaine, dites ce que vous voyez : « Tu as l’air fatigué, c’est ça ? »','This week, say what you see: “You look tired, am I right?”']
 });/* ---------------- two truths and a wish (I25): say three things about your week, two true and one wish; the other finds the wish. Own idea. ---------------- */
