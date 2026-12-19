@@ -1610,5 +1610,57 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves };
+
+  /* ============ happy categories: a letter is drawn; together find a word for each warm category before the soft timer ends ============ */
+  function cats(K, g) {
+    const { h, t, tx } = K, SECS = 120, N = 5; let tmr = 0, spin = 0, found, letter, list, left;
+    const stop = () => { clearInterval(tmr); clearTimeout(spin); tmr = spin = 0; };
+    const sh = K.shell(g, stop);
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); return im; };
+    const letters = () => t('hcLetters').split(' ');
+    const start = () => { stop(); intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage hcstage hcintro' }, h('div', { class: 'hchero' }, K.art('cats')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('hcHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: draw }, t('hcGo'))); sh.body.scrollTop = 0;
+    }
+    function draw() {
+      stop(); const L = letters(); letter = L[Math.floor(Math.random() * L.length)];
+      list = K.shuffle(HC_CATS).slice(0, N); found = list.map(() => ({ parent: false, teen: false }));
+      const orb = h('div', { class: 'hcorb', 'aria-hidden': 'true' }, h('b', {}, L[0]));
+      const msg = h('p', { class: 'bigq hcmsg', role: 'status' }, t('hcDrawing'));
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: play }, t('hcStart'));
+      sh.body.replaceChildren(h('div', { class: 'wstage hcstage hcdraw' }, orb, msg)); sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+      let k = 0; const hops = still() ? 0 : 14;
+      const land = () => { orb.firstChild.textContent = letter; orb.classList.add('won'); msg.textContent = t('hcLetter', letter); go.disabled = false; K.vib(); go.focus({ preventScroll: true }); };
+      const hop = () => { if (!orb.isConnected) return; if (k >= hops) return land(); k++; orb.firstChild.textContent = L[Math.floor(Math.random() * L.length)]; orb.classList.remove('tick'); void orb.offsetWidth; orb.classList.add('tick'); spin = setTimeout(hop, 50 * Math.pow(1.18, k)); };
+      hops ? (spin = setTimeout(hop, 200)) : land();
+    }
+    function play() {
+      stop(); left = SECS;
+      const ring = h('div', { class: 'hcring', style: '--p:1', 'aria-hidden': 'true' }, h('b', {}, letter));
+      const clock = h('small', { class: 'hcclock', 'aria-live': 'off' }, t('hcLeft', left));
+      const end = h('button', { class: 'btn pri full', onclick: finish }, t('hcDone'));
+      const cards = list.map((c, i) => {
+        const btn = w => { const b = h('button', { class: 'hcwho press', 'aria-pressed': 'false', style: '--pc:' + PCOL[w], 'aria-label': t('hcFound', K.name(w), tx(c)) }, face(w), K.ic('check'));
+          b.onclick = () => { found[i][w] = !found[i][w]; b.setAttribute('aria-pressed', String(found[i][w])); card.classList.toggle('both', found[i].parent && found[i].teen); card.classList.toggle('one', found[i].parent !== found[i].teen); if (found[i][w]) K.vib(); paint(); };
+          return b; };
+        const card = h('div', { class: 'hccard' }, h('span', { class: 'hccat' }, h('b', {}, tx(c))), h('span', { class: 'hcbtns' }, btn('parent'), btn('teen')));
+        return card; });
+      const count = h('p', { class: 'sec hccount', role: 'status' });
+      const paint = () => { const n = found.reduce((a, f) => a + f.parent + f.teen, 0); count.textContent = n ? t('hcCount', n) : t('hcTap'); };
+      sh.body.replaceChildren(h('div', { class: 'wstage hcstage' }, h('div', { class: 'hctop' }, ring, h('div', {}, h('b', {}, t('hcLetter', letter)), clock)), h('div', { class: 'hccards' }, ...cards), count));
+      sh.foot.replaceChildren(end); paint(); sh.body.scrollTop = 0;
+      tmr = setInterval(() => { left--; ring.style.setProperty('--p', (left / SECS).toFixed(3)); clock.textContent = left > 0 ? t('hcLeft', left) : t('hcTime');
+        if (left === 10) ring.classList.add('low'); if (left <= 0) { clearInterval(tmr); tmr = 0; ring.classList.add('over'); K.vib(); end.textContent = t('hcSee'); } }, 1000);
+    }
+    function finish() {
+      stop(); const n = found.reduce((a, f) => a + f.parent + f.teen, 0), both = found.filter(f => f.parent && f.teen).length;
+      K.endScreen(sh, g, 15, draw, h('div', { class: 'endx' }, h('div', { class: 'hcring hcbig over', style: '--p:1', 'aria-hidden': 'true' }, h('b', {}, letter)),
+        h('ul', { class: 'hcsum' }, ...list.map((c, i) => h('li', { class: found[i].parent && found[i].teen ? 'both' : found[i].parent || found[i].teen ? 'one' : '' }, h('span', {}, tx(c)), h('span', { class: 'hcdots' }, ...['parent', 'teen'].map(w => found[i][w] ? face(w) : h('i', { 'aria-hidden': 'true' })))))),
+        h('p', { class: 'bigq' }, n ? t('hcEnd', n, both) : t('hcEnd0')), h('p', { class: 'sec' }, t('hcNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats };
 })();

@@ -1632,3 +1632,34 @@ Object.assign(T,{
   lvEnd:['{0} أوراق ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟','{0} feuilles sont parties avec la rivière. Les pensées viennent et partent comme l’eau. Laquelle semble plus légère maintenant ?','{0} leaves went with the river. Thoughts come and go like water. Which one feels lighter now?'],
   lvNote:['لا يُحفظ شيء: الكلمات تختفي مع الأوراق.','Rien n’est gardé : les mots partent avec les feuilles.','Nothing is saved: the words go with the leaves.']
 });
+/* ---------------- happy categories (I47): a letter is drawn; together find one word for each warm category before the soft timer ends ---------------- */
+GAMES.push(
+ {id:'cats',cat:'act',c:'g2',ic:'sparkle',who:'together',mins:4,t:{ar:'حرف وفئات سعيدة',fr:'Le jeu du bac joyeux',en:'Happy categories'},d:{ar:'يظهر حرف، ونبحث معًا عن كلمة تبدأ به لكل فئة: أكلة نحبها، مكان نزوره، شيء يضحكنا…',fr:'Une lettre apparaît, et ensemble on trouve un mot qui commence par elle pour chaque catégorie : un plat aimé, un lieu à visiter, ce qui nous fait rire…',en:'A letter appears, and together you find a word starting with it for each category: a food you like, a place to visit, something that makes you laugh…'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('cats'); PATH.push('cats');
+const HC_CATS=[
+ {ar:'أكلة نحبها',fr:'Un plat qu’on aime',en:'A food we like'},{ar:'مكان نحب أن نزوره معًا',fr:'Un lieu à visiter ensemble',en:'A place to visit together'},
+ {ar:'شيء يضحكنا',fr:'Quelque chose qui nous fait rire',en:'Something that makes us laugh'},{ar:'حيوان',fr:'Un animal',en:'An animal'},
+ {ar:'شيء في بيتنا',fr:'Un objet de notre maison',en:'Something in our home'},{ar:'كلمة لطيفة',fr:'Un mot gentil',en:'A kind word'},
+ {ar:'مهنة',fr:'Un métier',en:'A job'},{ar:'لعبة أو رياضة',fr:'Un jeu ou un sport',en:'A game or a sport'},
+ {ar:'شيء في الطبيعة',fr:'Quelque chose dans la nature',en:'Something in nature'},{ar:'شيء نأخذه في سفر',fr:'Une chose à emporter en voyage',en:'Something to take on a trip'},
+ {ar:'حلوى',fr:'Un dessert',en:'A sweet treat'},{ar:'شيء يجعلنا نشعر بالراحة',fr:'Une chose qui nous fait du bien',en:'Something that makes us feel good'}
+];
+Object.assign(T,{
+  hcHow:['يظهر حرف. معًا، ابحثا عن كلمة تبدأ بهذا الحرف لكل فئة. قولا الكلمة بصوت عالٍ، ثم يلمس صاحبها صورته على الفئة. لديكما دقيقتان. لا أحد يخسر: كل كلمة تُحسب للفريق.','Une lettre apparaît. Ensemble, trouvez un mot qui commence par cette lettre pour chaque catégorie. Dites le mot à voix haute, puis celui qui l’a trouvé touche son visage sur la catégorie. Vous avez deux minutes. Personne ne perd : chaque mot compte pour l’équipe.','A letter appears. Together, find a word that starts with it for each category. Say the word out loud, then whoever found it taps their face on that category. You have two minutes. Nobody loses: every word counts for the team.'],
+  hcGo:['اسحب حرفًا','Tirer une lettre','Draw a letter'],
+  hcLetters:['ب ت ج ح د ر س ش ص ع ف ق ك ل م ن و','A B C D F G L M N P R S T V','A B C D F G H L M P R S T W'],
+  hcDrawing:['الحرف يدور…','La lettre tourne…','The letter is spinning…'],
+  hcLetter:['الحرف: {0}','La lettre : {0}','The letter: {0}'],
+  hcStart:['ابدأ الوقت','Lancer le temps','Start the timer'],
+
+  hcFound:['{0} وجد كلمة: {1}','{0} a trouvé un mot : {1}','{0} found a word: {1}'],
+  hcLeft:['بقي {0} ثانية','Encore {0} s','{0} s left'],
+  hcTime:['انتهى الوقت!','Temps écoulé !','Time’s up!'],
+  hcTap:['قولا كلمة، ثم المسا صورتكما.','Dites un mot, puis touchez votre visage.','Say a word, then tap your face.'],
+  hcCount:['{0} كلمات حتى الآن. رائع!','{0} mots pour l’instant. Bravo !','{0} words so far. Great!'],
+  hcDone:['انتهينا','On a fini','We’re done'], hcSee:['لنرَ النتيجة','Voir le résultat','See how we did'],
+  hcEnd:['وجدتما {0} كلمات معًا، و{1} فئات وجد فيها كل واحد كلمته. أي كلمة أضحكتكما؟','Vous avez trouvé {0} mots ensemble, et dans {1} catégories chacun a trouvé le sien. Quel mot vous a fait rire ?','You found {0} words together, and in {1} categories you each found one. Which word made you laugh?'],
+  hcEnd0:['هذا الحرف كان صعبًا! جرّبا حرفًا آخر.','Cette lettre était difficile ! Essayez-en une autre.','That letter was a hard one! Try another.'],
+  hcNote:['لا يُحفظ شيء. «العب مرة أخرى» يسحب حرفًا جديدًا.','Rien n’est gardé. « Rejouer » tire une nouvelle lettre.','Nothing is saved. “Play again” draws a new letter.']
+});
