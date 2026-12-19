@@ -93,3 +93,6 @@
 /* light mode: a deeper red, 4.5:1 or more on the tinted buttons (F29) */
 :root:not([data-mode="dark"]){--red:#A32A22}
 .sp-risk .btn.sm{background:color-mix(in srgb,var(--elev) 85%,transparent)}
+/* text the specialist typed follows its own direction (a French note in this Arabic page) */
+.sp-ut,.sp-note p,textarea.inp,input.inp:not([type]){unicode-bidi:plaintext}
+.sp-d{white-space:nowrap}

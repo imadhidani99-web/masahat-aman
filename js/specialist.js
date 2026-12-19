@@ -51,9 +51,15 @@ function h(tag, attrs, ...kids) {
     else if (k === 'html') n.innerHTML = v; // only for SVG built here from numbers and escaped text
     else n.setAttribute(k, v === true ? '' : v);
   }
-  n.append(...kids.flat().filter(x => x != null && x !== false));
+  n.append(...kids.flat(Infinity).filter(x => x != null && x !== false));
   return n;
 }
+/* Text the specialist typed keeps its own direction inside an Arabic line (a French reason, an English note). */
+const bi = t => h('bdi', {}, t);
+/* A date such as 2026-12-10 after Arabic words would show as 10-12-2026: each date is isolated too. */
+const bd = d => h('bdi', { class: 'sp-d' }, d);
+const dates = s => String(s).split(/(\d{4}-\d\d-\d\d)/).map((x, i) => (i % 2 ? bd(x) : x)).filter(x => x !== '');
+const joinN = (parts, sep) => parts.filter(Boolean).flatMap((p, i) => (i ? [sep, p] : [p]));
 let timer;
 function toast(m) { const t = $('#toast'); t.firstElementChild.textContent = m; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 2400); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { toast('تعذّر الحفظ في هذا المتصفح'); return false; } }
@@ -95,7 +101,7 @@ function listView() {
       h('p', { class: 'sp-hint' }, 'استعمل رمزًا بدل اسم التلميذ. تبقى المعطيات في هذا المتصفح فقط وبلا تشفير، فلا تستعمل حاسوبًا مشتركًا.'),
       h('form', { class: 'sp-row', onsubmit: add }, code, level, reason, h('button', { class: 'btn pri', type: 'submit' }, 'افتح الحالة')), err),
     sorted.length ? sorted.map(c => h('button', { class: 'sp-case' + (c.risk.on ? ' risk' : ''), onclick: () => { openId = c.id; render(); window.scrollTo(0, 0); } },
-      h('span', {}, h('b', {}, c.code), h('small', {}, [c.level, c.reason].filter(Boolean).join(' · '))),
+      h('span', {}, h('b', {}, c.code), h('small', {}, joinN([c.level && bi(c.level), c.reason && bi(c.reason)], ' · '))),
       chart(c, false), c.risk.on ? tag('خطر', '#B23A48') : null, tag(STAGES[c.stage], '#2A6A92')))
       : h('p', { class: 'empty' }, 'لا توجد حالات بعد.'),
     h('div', { class: 'sp-row', style: 'margin-top:18px' },
@@ -113,7 +119,7 @@ function exportAll() {
 function caseView(c) {
   return [
     h('header', { class: 'sp-top' }, h('button', { class: 'btn sm', onclick: () => { openId = null; render(); } }, 'رجوع'), h('h1', {}, c.code), h('button', { class: 'btn sm pri', onclick: () => printReport(c) }, 'تقرير للطباعة')),
-    h('p', { class: 'sp-hint', style: 'margin-top:12px' }, [c.level, c.reason, 'فُتحت في ' + c.opened].filter(Boolean).join(' · ')),
+    h('p', { class: 'sp-hint', style: 'margin-top:12px' }, joinN([c.level && bi(c.level), c.reason && bi(c.reason), ['فُتحت في ', bd(c.opened)]], ' · ')),
     riskCard(c),
     h('section', { class: 'sp-card' }, h('h2', {}, 'دورة التدخل'),
       h('div', { class: 'sp-stages' }, STAGES.map((s, i) => h('button', { class: i < c.stage ? 'past' : '', 'aria-current': i === c.stage ? 'step' : null, onclick: () => { c.stage = i; save(); render(); } }, s))),
@@ -144,7 +150,7 @@ function notesCard(c) {
   const text = h('textarea', { class: 'inp', style: 'min-height:90px;margin-bottom:10px', 'aria-label': 'نص الملاحظة' });
   return h('section', { class: 'sp-card' }, h('h2', {}, 'الملاحظات'), type, hint, text,
     h('button', { class: 'btn pri', onclick: () => { const v = text.value.trim(); if (!v) return text.focus(); c.notes.unshift({ id: uid(), type: type.value, text: v, at: today() }); save(); render(); } }, 'أضف الملاحظة'),
-    c.notes.map(n => h('div', { class: 'sp-note' }, h('div', {}, tag(TYPES[n.type].l, TYPES[n.type].c), ' ', h('small', {}, n.at), h('p', {}, n.text)),
+    c.notes.map(n => h('div', { class: 'sp-note' }, h('div', {}, tag(TYPES[n.type].l, TYPES[n.type].c), ' ', h('small', {}, n.at), h('p', { class: 'sp-ut' }, dates(n.text))),
       confirmBtn('حذف', () => { c.notes = c.notes.filter(x => x !== n); save(); render(); }))));
 }
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -285,17 +291,17 @@ function board() {
 
 /* ---------- printed report: judgements are never included ---------- */
 function printReport(c) {
-  const sec = (title, type) => { const L = c.notes.filter(n => n.type === type); return L.length ? [h('h2', {}, title), h('ul', {}, L.map(n => h('li', {}, n.at + ': ' + n.text)))] : []; };
+  const sec = (title, type) => { const L = c.notes.filter(n => n.type === type); return L.length ? [h('h2', {}, title), h('ul', {}, L.map(n => h('li', {}, n.at + ': ', bi(dates(n.text)))))] : []; };
   const g = c.goal;
   $('#print').replaceChildren(
     h('h1', {}, 'تقرير المواكبة الاجتماعية'),
-    h('p', {}, ['الحالة: ' + c.code, c.level && 'المستوى: ' + c.level, 'تاريخ التقرير: ' + today()].filter(Boolean).join(' — ')),
-    h('p', {}, 'سبب المواكبة: ' + (c.reason || 'غير محدد') + '. المرحلة الحالية: ' + STAGES[c.stage] + '.'),
-    ...(c.risk.on ? [h('h2', {}, 'خطر على السلامة'), h('p', {}, c.risk.what || 'لم يوصف بعد.'), h('p', {}, c.risk.reported ? 'رُفع إلى المدير في ' + c.risk.reported + '.' : 'لم يُسجَّل رفعه إلى المدير بعد.')] : []),
+    h('p', {}, joinN([['الحالة: ', bi(c.code)], c.level && ['المستوى: ', bi(c.level)], ['تاريخ التقرير: ', bd(today())]], ' — ')),
+    h('p', {}, 'سبب المواكبة: ', c.reason ? bi(c.reason) : 'غير محدد', '. المرحلة الحالية: ' + STAGES[c.stage] + '.'),
+    ...(c.risk.on ? [h('h2', {}, 'خطر على السلامة'), h('p', { class: 'sp-ut' }, c.risk.what ? dates(c.risk.what) : 'لم يوصف بعد.'), h('p', {}, c.risk.reported ? ['رُفع إلى المدير في ', bd(c.risk.reported), '.'] : 'لم يُسجَّل رفعه إلى المدير بعد.')] : []),
     ...sec('الوقائع', 'fact'), ...sec('فرضيات للتحقق', 'hypothesis'), ...sec('معطيات ناقصة', 'missing'),
-    ...(g.name || g.before != null || g.target != null || g.now != null ? [h('h2', {}, 'قياس النتيجة'), h('p', {}, [g.name || 'المؤشر', g.before != null && 'قبل التدخل: ' + g.before, g.now != null && 'الآن: ' + g.now, g.target != null && 'الهدف: ' + g.target].filter(Boolean).join(' — ')), ...(g.hist.length ? [h('ul', {}, g.hist.map(p => h('li', {}, p.at + ': ' + p.v)))] : []), ...(progress(g) != null ? [h('p', {}, 'التقدم نحو الهدف: ' + Math.round(progress(g) * 100) + '%')] : [])] : []),
+    ...(g.name || g.before != null || g.target != null || g.now != null ? [h('h2', {}, 'قياس النتيجة'), h('p', {}, joinN([g.name ? bi(g.name) : 'المؤشر', g.before != null && 'قبل التدخل: ' + g.before, g.now != null && 'الآن: ' + g.now, g.target != null && 'الهدف: ' + g.target], ' — ')), ...(g.hist.length ? [h('ul', {}, g.hist.map(p => h('li', {}, p.at + ': ' + p.v)))] : []), ...(progress(g) != null ? [h('p', {}, 'التقدم نحو الهدف: ' + Math.round(progress(g) * 100) + '%')] : [])] : []),
     chart(c, true) || '',
-    ...(() => { const L = c.reports.map(r => parseReport(r.text)).filter(P => P.ok); return L.length ? [h('h2', {}, 'ما نقله الوالد'), h('ul', {}, L.map(P => h('li', {}, [P.week || 'أسبوع', P.days != null && 'أيام مسجّلة: ' + P.days + ' من 7', P.moods.length && 'المزاج: ' + P.moods.map(x => x.name + ' ×' + x.n).join('، ')].filter(Boolean).join(' — '))))] : []; })(),
+    ...(() => { const L = c.reports.map(r => parseReport(r.text)).filter(P => P.ok); return L.length ? [h('h2', {}, 'ما نقله الوالد'), h('ul', {}, L.map(P => h('li', {}, joinN([P.week ? bi(P.week) : 'أسبوع', P.days != null && 'أيام مسجّلة: ' + P.days + ' من 7', P.moods.length && ['المزاج: ', joinN(P.moods.map(x => bi(x.name + ' ×' + x.n)), '، ')]], ' — '))))] : []; })(),
     h('p', { style: 'margin-top:8mm' }, 'هذا التقرير وصف اجتماعي تربوي، وليس تشخيصًا سريريًا.'),
     h('p', { style: 'margin-top:10mm' }, 'التوقيع:'));
   window.print();
