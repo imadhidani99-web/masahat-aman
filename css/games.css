@@ -638,3 +638,33 @@
 .brstop{margin:0;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.brhero,.brwater::before,.brslot,.brplank,.brlist li,.brcard,.brwalk img{animation:none!important}.brwalk,.brplank{transition:none}}
 .brplank[hidden]{display:none}
+/* role swap: a scene card, two people wearing each other's colours, a one-minute ring */
+.rsstage{text-align:center;gap:12px}
+.rshero{width:136px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,143,216,.38),rgba(127,216,255,.18) 50%,transparent 70%);animation:gnfloat 6s ease-in-out infinite}
+.rshero .art{width:92px;height:92px;margin:0;filter:drop-shadow(0 0 16px rgba(255,143,216,.5))}
+.rsstage h2{margin:4px 0 6px;font:700 1.45rem/1.3 var(--head)}
+.rscard{display:grid;gap:4px;padding:16px;border-radius:22px;text-align:start;background:linear-gradient(150deg,color-mix(in srgb,var(--pp) 14%,var(--elev)),color-mix(in srgb,var(--pt) 14%,var(--elev)));box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .45s both}
+.rscard small{opacity:.8}.rscard b{font:700 1.25rem/1.3 var(--head)}.rscard p{margin:2px 0 0;font-size:1.02rem;line-height:1.5}
+.rsduo{display:grid;grid-template-columns:1fr 34px 1fr;align-items:stretch;gap:6px}
+.rsrole{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 8px;border-radius:20px;background:color-mix(in srgb,var(--pc) 13%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .45s .1s both}
+.rsrole img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:var(--elev);box-shadow:0 0 0 3px var(--pc),0 0 18px color-mix(in srgb,var(--pc) 60%,transparent);animation:rsflip .8s .25s both}
+@keyframes rsflip{from{transform:rotateY(180deg) scale(.7);opacity:.3}}
+.rsrole b{font:700 .95rem/1.25 var(--head)}.rsrole small{opacity:.75;font-size:.75rem}
+.rsrole q{font-size:.92rem;line-height:1.4;font-style:italic}
+.rsswap{align-self:center;width:34px;height:34px;border-radius:50%;position:relative;background:conic-gradient(from 0deg,var(--pp),var(--pt),var(--pp));-webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px);animation:wxspin 5s linear infinite}
+.rsring{position:relative;width:170px;aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.rsring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rsbg{fill:none;stroke:var(--edge);stroke-width:8}
+.rsarc{fill:none;stroke:var(--pt);stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px var(--pt))}
+.rsring b{font:700 3rem/1 var(--head);font-variant-numeric:tabular-nums}
+.rsring::before{content:"";position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pp) 30%,transparent),transparent 70%);animation:rsbeat 2s ease-in-out infinite}
+.rsring.paused::before{animation-play-state:paused}.rsring.paused b{opacity:.55}
+.rsring.over .rsarc{stroke:var(--pp)}.rsring.over b{color:var(--pp)}
+@keyframes rsbeat{50%{transform:scale(1.12);opacity:.6}}
+.rsttl{margin:0;font:700 1.1rem/1.3 var(--head)}
+.rsmsg{min-height:1.5em;margin:0;font-weight:600}
+.rsask{display:grid;justify-items:center;gap:6px;padding:20px 16px;border-radius:24px;background:color-mix(in srgb,var(--pc) 12%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .45s both}
+.rsask img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--pc)}
+.rsask p{margin:0;line-height:1.5}
+@media (max-width:360px){.rsduo{grid-template-columns:1fr}.rsswap{justify-self:center}}
+@media (prefers-reduced-motion:reduce){.rshero,.rscard,.rsrole,.rsrole img,.rsswap,.rsring::before,.rsask{animation:none!important}.rsarc{transition:none}}

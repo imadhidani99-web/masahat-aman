@@ -1301,3 +1301,37 @@ Object.assign(T,{
   brSide:['ضفة {0}','Rive de {0}','{0}’s side'],
   brNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- role swap (I34): the parent plays the teen and the teen plays the parent for one minute; nothing saved ---------------- */
+const SWAP = [
+ {t:{ar:'الواجبات قبل اللعب',fr:'Les devoirs avant les jeux',en:'Homework before games'},d:{ar:'الثامنة مساءً، والواجب لم يُنجز بعد. الابن يلعب على الهاتف.',fr:'Il est 20 h, les devoirs ne sont pas faits. L’ado joue sur son téléphone.',en:'It is 8 pm and the homework is not done. The teen is playing on the phone.'},p:{ar:'متى ستبدأ واجبك؟',fr:'Tu commences tes devoirs quand ?',en:'When will you start your homework?'},k:{ar:'خمس دقائق فقط!',fr:'Juste cinq minutes !',en:'Just five more minutes!'}},
+ {t:{ar:'الهاتف على مائدة الطعام',fr:'Le téléphone à table',en:'Phone at dinner'},d:{ar:'العائلة تأكل معًا، والابن ينظر إلى هاتفه.',fr:'La famille mange ensemble, l’ado regarde son téléphone.',en:'The family is eating together, and the teen is looking at the phone.'},p:{ar:'نضع الهواتف جانبًا وقت الأكل.',fr:'On pose les téléphones pendant le repas.',en:'We put phones away while we eat.'},k:{ar:'لحظة، أردّ على صديقي فقط.',fr:'Attends, je réponds juste à un ami.',en:'Wait, I am just answering a friend.'}},
+ {t:{ar:'الخروج مع الأصدقاء',fr:'Sortir avec des amis',en:'Going out with friends'},d:{ar:'الابن يريد الخروج مع أصدقائه مساء السبت.',fr:'L’ado veut sortir avec ses amis samedi soir.',en:'The teen wants to go out with friends on Saturday evening.'},p:{ar:'مع من؟ وإلى أين؟ ومتى تعود؟',fr:'Avec qui ? Où ? Tu rentres à quelle heure ?',en:'With whom? Where? When will you be back?'},k:{ar:'الكل ذاهب، إلا أنا!',fr:'Tout le monde y va, sauf moi !',en:'Everyone is going except me!'}},
+ {t:{ar:'الغرفة غير مرتبة',fr:'La chambre en désordre',en:'A messy room'},d:{ar:'الملابس على الأرض منذ أيام.',fr:'Les vêtements sont par terre depuis des jours.',en:'The clothes have been on the floor for days.'},p:{ar:'رتّب غرفتك اليوم من فضلك.',fr:'Range ta chambre aujourd’hui, s’il te plaît.',en:'Please tidy your room today.'},k:{ar:'إنها غرفتي، أعرف أين كل شيء.',fr:'C’est ma chambre, je sais où tout est.',en:'It is my room, I know where everything is.'}},
+ {t:{ar:'العودة متأخرًا',fr:'Rentrer en retard',en:'Coming home late'},d:{ar:'عاد الابن بعد الوقت المتفق عليه بنصف ساعة، ولم يتصل.',fr:'L’ado rentre une demi-heure après l’heure prévue, sans appeler.',en:'The teen comes home half an hour after the agreed time, without calling.'},p:{ar:'كنت قلقًا عليك.',fr:'J’étais inquiet·e pour toi.',en:'I was worried about you.'},k:{ar:'نسيت الوقت، آسف.',fr:'J’ai oublié l’heure, pardon.',en:'I lost track of time, sorry.'}},
+ {t:{ar:'نقطة ضعيفة في المدرسة',fr:'Une mauvaise note',en:'A low mark at school'},d:{ar:'الابن يُري الوالد نقطة ضعيفة في الامتحان.',fr:'L’ado montre une mauvaise note au contrôle.',en:'The teen shows a low mark on a test.'},p:{ar:'ماذا حدث في هذا الامتحان؟',fr:'Qu’est-ce qui s’est passé à ce contrôle ?',en:'What happened in this test?'},k:{ar:'درست، لكن الأسئلة كانت صعبة.',fr:'J’ai révisé, mais c’était dur.',en:'I studied, but the questions were hard.'}},
+ {t:{ar:'شيء غالٍ',fr:'Un achat cher',en:'Something expensive'},d:{ar:'الابن يريد حذاءً غاليًا لأن أصدقاءه عندهم مثله.',fr:'L’ado veut des chaussures chères parce que ses amis en ont.',en:'The teen wants expensive shoes because friends have them.'},p:{ar:'لنتكلم عن الميزانية.',fr:'Parlons du budget.',en:'Let us talk about the budget.'},k:{ar:'أنا الوحيد الذي ليس عنده!',fr:'Je suis le seul à ne pas en avoir !',en:'I am the only one without them!'}},
+ {t:{ar:'وقت النوم',fr:'L’heure de dormir',en:'Bedtime'},d:{ar:'إنها الحادية عشرة ليلًا، وغدًا يوم دراسة.',fr:'Il est 23 h, et demain il y a école.',en:'It is 11 pm, and tomorrow is a school day.'},p:{ar:'حان وقت النوم.',fr:'C’est l’heure de dormir.',en:'It is time to sleep.'},k:{ar:'لست متعبًا بعد.',fr:'Je ne suis pas fatigué·e.',en:'I am not tired yet.'}}
+];
+GAMES.push(
+ {id:'swap',cat:'act',c:'g5',ic:'refresh',who:'together',mins:4,t:{ar:'نتبادل الأدوار',fr:'On échange les rôles',en:'Role swap'},d:{ar:'الوالد يمثّل دور الابن، والابن يمثّل دور الوالد، لدقيقة واحدة. ثم يقول كل واحد ما فاجأه.',fr:'Le parent joue l’ado et l’ado joue le parent, pendant une minute. Puis chacun dit ce qui l’a surpris.',en:'The parent plays the teen and the teen plays the parent, for one minute. Then each says what surprised them.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('swap'); PATH.push('swap');
+Object.assign(T,{
+  swHow:['اختارا موقفًا من الحياة اليومية. لمدة دقيقة: الوالد يصبح الابن، والابن يصبح الوالد. العبا بلطف، بلا سخرية. ثم تكلما عمّا شعرتما به.','Choisissez une scène de tous les jours. Pendant une minute, le parent devient l’ado et l’ado devient le parent. Jouez avec douceur, sans vous moquer. Puis parlez de ce que vous avez ressenti.','Pick an everyday scene. For one minute, the parent becomes the teen and the teen becomes the parent. Play kindly, without making fun. Then talk about how it felt.'],
+  swGo:['لنتبادل','On échange','Let’s swap'],
+  swScene:['الموقف','La scène','The scene'],
+  swOther:['موقف آخر','Une autre scène','Another scene'],
+  swPlays:['{0} في دور {1}','{0} joue {1}','{0} plays {1}'],
+  swLine:['جملة للبداية:','Pour commencer :','A line to start:'],
+  swStart:['ابدأا: دقيقة واحدة','Partez : une minute','Start: one minute'],
+  swPause:['توقف قليلًا','Pause','Pause'],
+  swGoOn:['تابعا','On reprend','Go on'],
+  swStop:['انتهينا','On a fini','We’re done'],
+  swLeft:['بقي {0} ثانية','Encore {0} s','{0} s left'],
+  swTime:['انتهت الدقيقة! عودا إلى دوركما.','La minute est finie ! Reprenez vos vrais rôles.','The minute is over! Back to your own roles.'],
+  swAsk1:['{0}، ماذا فاجأك وأنت في مكان {1}؟','{0}, qu’est-ce qui t’a surpris·e à la place de {1} ?','{0}, what surprised you in {1}’s place?'],
+  swAsk2:['وماذا فهمت عن {0} لم تكن تراه من قبل؟','Et qu’as-tu compris de {0} que tu ne voyais pas avant ?','And what did you understand about {0} that you did not see before?'],
+  swNextQ:['التالي','Suivant','Next'],
+  swEnd:['أن تقف في مكان الآخر دقيقة واحدة يساعد على فهمه أكثر.','Se mettre une minute à la place de l’autre aide à mieux le comprendre.','Standing in the other’s place for one minute helps you understand them better.'],
+  swNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

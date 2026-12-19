@@ -1101,5 +1101,54 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge };
+  /* ============ role swap: the parent plays the teen and the teen plays the parent for one minute, then each says what surprised them ============ */
+  function swap(K, g) {
+    const { h, t, tx } = K, SECS = 60; let deck, si, timer = 0, left;
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const sh = K.shell(g, stop);
+    const face = (who, ring) => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[ring]); return im; };
+    const P = () => K.name('parent'), C = () => K.name('teen');
+    const start = () => { stop(); deck = K.shuffle(SWAP); si = 0; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage rsstage' }, h('div', { class: 'rshero' }, K.art('swap')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('swHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: scene }, t('swGo'))); sh.body.scrollTop = 0;
+    }
+    const roles = s => h('div', { class: 'rsduo' }, // each person, with the other's colour ring and the other's line
+      h('div', { class: 'rsrole', style: '--pc:' + PCOL.teen }, face('parent', 'teen'), h('b', {}, t('swPlays', P(), C())), h('small', {}, t('swLine')), h('q', {}, tx(s.k))),
+      h('i', { class: 'rsswap', 'aria-hidden': 'true' }),
+      h('div', { class: 'rsrole', style: '--pc:' + PCOL.parent }, face('teen', 'parent'), h('b', {}, t('swPlays', C(), P())), h('small', {}, t('swLine')), h('q', {}, tx(s.p))));
+    const card = s => h('article', { class: 'rscard' }, h('small', {}, t('swScene')), h('b', {}, tx(s.t)), h('p', {}, tx(s.d)));
+    function scene() {
+      const s = deck[si % deck.length];
+      sh.body.replaceChildren(h('div', { class: 'wstage rsstage' }, card(s), roles(s)));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' },
+        h('button', { class: 'btn', onclick: () => { si++; scene(); } }, t('swOther')), h('button', { class: 'btn pri', onclick: () => play(s) }, t('swStart'))));
+      sh.body.scrollTop = 0;
+    }
+    function play(s) {
+      left = SECS;
+      const arc = s_('circle', { class: 'rsarc', cx: 60, cy: 60, r: 52, pathLength: 1 }), num = h('b', {}, String(left));
+      const ring = h('div', { class: 'rsring', role: 'timer', 'aria-label': t('swLeft', left) }, (() => { const v = s_('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, s_('circle', { class: 'rsbg', cx: 60, cy: 60, r: 52 }), arc); return v; })(), num);
+      const msg = h('p', { class: 'rsmsg', role: 'status' });
+      const pause = h('button', { class: 'btn' }, t('swPause')), end = h('button', { class: 'btn pri' }, t('swStop'));
+      const tick = () => { left--; num.textContent = String(Math.max(left, 0)); arc.style.strokeDashoffset = String(1 - left / SECS); if (left % 10 === 0) ring.setAttribute('aria-label', t('swLeft', left));
+        if (left <= 0) { stop(); K.vib(); ring.classList.add('over'); msg.textContent = t('swTime'); pause.hidden = true; end.style.gridColumn = '1 / -1'; end.textContent = t('swNextQ'); } };
+      const run = () => { timer = setInterval(tick, 1000); };
+      pause.onclick = () => { if (timer) { stop(); pause.textContent = t('swGoOn'); ring.classList.add('paused'); } else { run(); pause.textContent = t('swPause'); ring.classList.remove('paused'); } };
+      end.onclick = () => { stop(); reflect(0); };
+      sh.body.replaceChildren(h('div', { class: 'wstage rsstage' }, h('p', { class: 'rsttl' }, tx(s.t)), ring, msg, roles(s)));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' }, pause, end)); sh.body.scrollTop = 0;
+      arc.style.strokeDashoffset = '0'; run();
+    }
+    function reflect(k) {
+      const who = k ? 'teen' : 'parent', me = K.name(who), them = K.name(k ? 'parent' : 'teen');
+      sh.body.replaceChildren(h('div', { class: 'wstage rsstage' }, h('div', { class: 'rsask', style: '--pc:' + PCOL[who] }, face(who, who), h('p', { class: 'bigq' }, t('swAsk1', me, them)), h('p', {}, t('swAsk2', them)))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => k ? finish() : reflect(1) }, k ? t('done') : t('swNextQ'))); sh.body.scrollTop = 0;
+    }
+    function finish() { K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('swEnd')), h('p', { class: 'sec' }, t('swNote')))); }
+    const s_ = s; // the svg helper at the top of this file
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap };
 })();
