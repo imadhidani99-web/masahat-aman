@@ -855,14 +855,14 @@ const PLAYS = (() => {
         if (!total) { land(); return; }
         spin = setInterval(() => { dice.forEach(b => b.firstChild.replaceChildren(K.ic(STORY_DICE[Math.floor(Math.random() * STORY_DICE.length)].ic))); if (++n >= total) land(); }, 90);
       };
-      sh.body.replaceChildren(h('div', { class: 'wstage sdstage' }, h('div', { class: 'ghd' }, h('b', {}, t('sdN', k + 1, STORIES)), h('div', { class: 'whos' }, face(teller), h('p', {}, t('sdOne')))),
+      sh.body.replaceChildren(h('div', { class: 'wstage sdstage' }, h('div', { class: 'ghd' }, h('b', {}, t('dsN', k + 1, STORIES)), h('div', { class: 'whos' }, face(teller), h('p', {}, t('sdOne')))),
         h('div', { class: 'sddice' }, ...dice), info));
       sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: roll }, K.ic('refresh'), t('sdRoll'))); sh.body.scrollTop = 0;
     }
     function finish() {
       K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'sdsets', 'aria-hidden': 'true' }, ...sets.map((fs, j) => h('div', { class: 'sdset', style: '--d:' + (j * .15) + 's' }, ...fs.map(i => K.ic(STORY_DICE[i].ic))))),
         h('p', { class: 'sec' }, sets.map(fs => fs.map(i => tx(STORY_DICE[i].t)).join(' · ')).join(' — ')),
-        h('p', { class: 'bigq' }, t('sdEnd', sets.length)), h('p', { class: 'sec' }, t('sdTip'))));
+        h('p', { class: 'bigq' }, t('dsEnd', sets.length)), h('p', { class: 'sec' }, t('dsTip'))));
     }
     start();
   }

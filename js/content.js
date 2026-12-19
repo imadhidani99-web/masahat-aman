@@ -280,7 +280,7 @@ Object.assign(T,{
   mr1:['نيّتي لهذا الشهر','Mon intention ce mois-ci','My intention this month'], mr2:['التحدّي الأكبر','Le plus grand défi','The biggest challenge'],
   mr3:['شيء أنا ممتنّ له','Une chose pour laquelle je suis reconnaissant·e','Something I’m grateful for'], mr4:['ماذا تعلّمت؟','Qu’ai-je appris ?','What did I learn?'],
   search:['بحث','Rechercher','Search'], searchPh:['ابحث في أيامك…','Rechercher dans vos journées…','Search your days…'], noResults:['لا نتائج','Aucun résultat','No results'],
-  results:['{0} نتيجة','{0} résultat(s)','{0} result(s)'],
+  results:[{one:'نتيجة واحدة',two:'نتيجتان',few:'{0} نتائج',many:'{0} نتيجة'},{one:'{0} résultat',other:'{0} résultats'},{one:'{0} result',other:'{0} results'}],
   lockT:['قفل التطبيق برمز','Verrouiller avec un code','Lock with a passcode'], lockS:['يحمي دفترك عندما يستعمل أحد آخر الهاتف.','Protège votre journal quand quelqu’un d’autre utilise le téléphone.','Protects your journal when someone else uses the phone.'],
   enterPin:['أدخل الرمز','Entrez le code','Enter passcode'], newPin:['اختر رمزًا من 4 أرقام','Choisissez un code à 4 chiffres','Choose a 4-digit code'], confirmPin:['أعد إدخال الرمز','Confirmez le code','Confirm the code'],
   pinMismatch:['الرمزان غير متطابقين','Les codes ne correspondent pas','Codes don’t match'], pinWrong:['رمز غير صحيح','Code incorrect','Wrong code'], pinOn:['تم تفعيل القفل','Verrouillage activé','Lock enabled'], pinOff:['تم إيقاف القفل','Verrouillage désactivé','Lock disabled'],
@@ -310,7 +310,7 @@ Object.assign(T,{
   tWinPh:['مثلًا: أنهيت واجبي قبل العشاء','Par ex. : j’ai fini mes devoirs avant le dîner','e.g. I finished my homework before dinner'],
   tWinShare:['يمكن لـ{0} أن يراه','{0} peut le voir','{0} can see it'], tWinSeen:['يراه {0}','{0} le voit','{0} sees it'],
   tWinAdd:['أضف إلى جرّتي','Ajouter à mon bocal','Add to my jar'],
-  tWinsN:['في جرّتك {0} من الانتصارات الصغيرة. كل واحد منها مهم.','{0} petites victoires dans ton bocal. Chacune compte.','{0} small wins in your jar. Each one counts.'],
+  tWinsN:[{one:'في جرّتك انتصار صغير واحد. وهو مهم.',two:'في جرّتك انتصاران صغيران. كل واحد منهما مهم.',few:'في جرّتك {0} انتصارات صغيرة. كل واحد منها مهم.',many:'في جرّتك {0} انتصارًا صغيرًا. كل واحد منها مهم.'},{one:'{0} petite victoire dans ton bocal. Elle compte.',other:'{0} petites victoires dans ton bocal. Chacune compte.'},{one:'{0} small win in your jar. It counts.',other:'{0} small wins in your jar. Each one counts.'}],
   tWinsNone:['جرّتك تنتظر أول انتصار صغير.','Ton bocal attend sa première petite victoire.','Your jar is waiting for its first small win.'],
   tWinOf:['انتصار صغير','Petite victoire','Small win'],
   back2:['رجوع','Retour','Back'],
@@ -320,7 +320,7 @@ Object.assign(T,{
   catTalk:['الحوار','Dialogue','Talk'],
   talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'],
   lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'], lv4:['المدرسة','École','School'], lv5:['المستقبل','Avenir','Future'], lv6:['ماذا لو؟','Et si… ?','What if?'],
-  newN:['{0} جديدة','{0} nouvelles','{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
+  newN:['جديدة: {0}',{one:'{0} nouvelle',other:'{0} nouvelles'},'{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
   swipeHint:['اسحب للبطاقة التالية','Glissez pour la carte suivante','Swipe for the next card'], cardN:['بطاقة {0} من {1}','Carte {0} sur {1}','Card {0} of {1}'],
   wrapT:['ملخص {0}','Bilan de {0}','{0} recap'], wrapIntro:['شهرك في مساحة أمان','Votre mois dans Masahat Aman','Your month in Masahat Aman'],
   wrapDays:[{one:'سجّلت يومًا واحدًا',two:'سجّلت يومين',few:'سجّلت {0} أيام',many:'سجّلت {0} يومًا'},{one:'Vous avez noté {0} jour',other:'Vous avez noté {0} jours'},{one:'You logged {0} day',other:'You logged {0} days'}], wrapMood:['المزاج الأكثر حضورًا','Humeur la plus fréquente','Most frequent mood'],
@@ -906,7 +906,7 @@ Object.assign(T,{
 });
 /* ---------------- the teen's mood garden (I18): one flower for each check-in this month. Idea from Mood-Garden, own code. ---------------- */
 Object.assign(T,{
-  tgT:['حديقتك هذا الشهر','Ton jardin ce mois-ci','Your garden this month'], tgN:['{0} زهرة','{0} fleurs','{0} flowers'],
+  tgT:['حديقتك هذا الشهر','Ton jardin ce mois-ci','Your garden this month'], tgN:[{one:'زهرة واحدة',two:'زهرتان',few:'{0} زهرات',many:'{0} زهرة'},{one:'{0} fleur',other:'{0} fleurs'},{one:'{0} flower',other:'{0} flowers'}],
   tgS:['كل مرة تشارك فيها مزاجك تنبت زهرة بلونه. لا بأس بالأيام الفارغة.','Chaque fois que tu partages ton humeur, une fleur pousse de sa couleur. Les jours vides, ce n’est pas grave.','Each time you share your mood, a flower grows in its colour. Empty days are fine.']
 });
 /* ---------------- take the compliment (I19): give a specific compliment, answer only "thank you". Idea from compliment-game, own code. ---------------- */
@@ -1030,7 +1030,7 @@ Object.assign(T,{
 /* ---------------- our year, a timeline (I24): milestones from what is already saved. Idea from family-timeline projects (no licence: idea only), own code. ---------------- */
 Object.assign(T,{
   tlT:['سنتنا خطوة بخطوة','Notre année, pas à pas','Our year, step by step'],
-  tlS:['{0} محطة في طريقكما منذ {1}.','{0} étapes sur votre chemin depuis {1}.','{0} moments on your way since {1}.'],
+  tlS:[{one:'محطة واحدة في طريقكما منذ {1}.',two:'محطتان في طريقكما منذ {1}.',few:'{0} محطات في طريقكما منذ {1}.',many:'{0} محطة في طريقكما منذ {1}.'},{one:'{0} étape sur votre chemin depuis {1}.',other:'{0} étapes sur votre chemin depuis {1}.'},{one:'{0} moment on your way since {1}.',other:'{0} moments on your way since {1}.'}],
   tlOpenB:['افتح الخط الزمني','Ouvrir la frise','Open the timeline'],
   tlHow:['كل محطة مأخوذة مما حفظتماه. المس يومًا لتفتحه.','Chaque étape vient de ce que vous avez gardé. Touchez un jour pour l’ouvrir.','Each moment comes from what you saved. Tap a day to open it.'],
   tlNote:['دفتر الابن الخاص لا يظهر هنا أبدًا.','Le carnet privé de l’ado n’apparaît jamais ici.','The teen’s private notebook never shows here.'],
@@ -1114,15 +1114,15 @@ GAMES.push(
 CHAPTERS[CHAPTERS.length - 1].games.push('dice'); PATH.push('dice');
 Object.assign(T,{
   sdHow:['ارميا النرد. ثم احكيا قصة واحدة معًا، جملة لكل واحد بالتناوب، واستعملا كل الصور.','Lancez les dés. Puis racontez une histoire ensemble, une phrase chacun à tour de rôle, avec toutes les images.','Roll the dice. Then tell one story together, one sentence each in turn, using every picture.'],
-  sdN:['قصة {0} من {1}','Histoire {0} sur {1}','Story {0} of {1}'],
+  dsN:['قصة {0} من {1}','Histoire {0} sur {1}','Story {0} of {1}'],
   sdRoll:['ارمِ النرد','Lancer les dés','Roll the dice'],
   sdAgain:['ارمِ من جديد','Relancer','Roll again'],
   sdStart:['{0} يبدأ القصة. ثم بالتناوب، جملة لكل واحد.','{0} commence l’histoire. Puis chacun son tour, une phrase chacun.','{0} starts the story. Then take turns, one sentence each.'],
   sdTap:['المسا الصورة حين تدخل القصة.','Touchez une image quand elle entre dans l’histoire.','Tap a picture when it comes into the story.'],
   sdOne:['«كان يا ما كان…»','« Il était une fois… »','“Once upon a time…”'],
   sdDone:['انتهت قصتنا','Notre histoire est finie','Our story is told'],
-  sdEnd:['لكل عائلة حكاياتها. صنعتما الآن {0} حكايات جديدة.','Chaque famille a ses histoires. Vous venez d’en inventer {0}.','Every family has its stories. You just made {0} new ones.'],
-  sdTip:['احكيا أجمل واحدة الليلة لشخص آخر في البيت.','Ce soir, racontez la meilleure à quelqu’un d’autre à la maison.','Tonight, tell the best one to someone else at home.']
+  dsEnd:[{one:'لكل عائلة حكاياتها. صنعتما الآن حكاية جديدة.',two:'لكل عائلة حكاياتها. صنعتما الآن حكايتين جديدتين.',few:'لكل عائلة حكاياتها. صنعتما الآن {0} حكايات جديدة.',many:'لكل عائلة حكاياتها. صنعتما الآن {0} حكاية جديدة.'},'Chaque famille a ses histoires. Vous venez d’en inventer {0}.',{one:'Every family has its stories. You just made {0} new one.',other:'Every family has its stories. You just made {0} new ones.'}],
+  dsTip:['احكيا أجمل واحدة الليلة لشخص آخر في البيت.','Ce soir, racontez la meilleure à quelqu’un d’autre à la maison.','Tonight, tell the best one to someone else at home.']
 });
 /* ---------------- our list for this year (I28): small things to do together; done ones go on the timeline. Idea from family-bucket-list projects (no licence: idea only), own code. ---------------- */
 const BL_IDEAS = [
@@ -1179,7 +1179,7 @@ Object.assign(T,{
   knYes:['تعرف {0} جيدًا!','Vous connaissez bien {0} !','You know {0} well!'],
   knNo:['شيء جديد تعرفه: جواب {0} كان «{1}». اسأله لماذا.','Quelque chose de nouveau : {0} avait répondu « {1} ». Demandez pourquoi.','Something new to learn: {0} said “{1}”. Ask why.'],
   knQ:['سؤال {0} من {1}','Question {0} sur {1}','Question {0} of {1}'],
-  knEnd:['خمّنتما {0} من {1}، وتعلّمتما {2} أشياء جديدة عن بعضكما.','Vous avez deviné {0} sur {1}, et appris {2} choses nouvelles l’un sur l’autre.','You guessed {0} of {1}, and learned {2} new things about each other.'],
+  knEnd:['خمّنتما {0} من {1}. أشياء جديدة تعلّمتماها عن بعضكما: {2}.','Vous avez deviné {0} sur {1}. Choses nouvelles apprises l’un sur l’autre : {2}.','You guessed {0} of {1}. New things you learned about each other: {2}.'],
   knAll:['خمّنتما كل شيء! اسأل كل واحد الآخر سؤالًا من عنده.','Tout deviné ! Chacun pose maintenant une question de son choix.','You guessed everything! Now each asks one question of their own.'],
   knTip:['الناس يتغيرون. أعيدا اللعبة بعد شهر.','On change. Rejouez dans un mois.','People change. Play again in a month.']
 });/* ---------------- a goodnight word (I30): one word each for today, one small hope for tomorrow; nothing is saved ---------------- */
@@ -1628,7 +1628,7 @@ Object.assign(T,{
   lvGoes:['الورقة تبتعد مع الماء. ورقة {0}.','La feuille s’en va avec l’eau. Feuille {0}.','The leaf drifts away with the water. Leaf {0}.'],
   lvMore:['ورقة {0}. يمكنكما إضافة أخرى، أو التوقف هنا.','Feuille {0}. Vous pouvez en ajouter une autre, ou vous arrêter ici.','Leaf {0}. You can add another one, or stop here.'],
   lvDone:['انتهينا','On a fini','We’re done'],
-  lvEnd:['{0} أوراق ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟','{0} feuilles sont parties avec la rivière. Les pensées viennent et partent comme l’eau. Laquelle semble plus légère maintenant ?','{0} leaves went with the river. Thoughts come and go like water. Which one feels lighter now?'],
+  lvEnd:[{one:'ورقة واحدة ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟',two:'ورقتان ذهبتا مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟',few:'{0} أوراق ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟',many:'{0} ورقة ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟'},{one:'{0} feuille est partie avec la rivière. Les pensées viennent et partent comme l’eau. Laquelle semble plus légère maintenant ?',other:'{0} feuilles sont parties avec la rivière. Les pensées viennent et partent comme l’eau. Laquelle semble plus légère maintenant ?'},{one:'{0} leaf went with the river. Thoughts come and go like water. Which one feels lighter now?',other:'{0} leaves went with the river. Thoughts come and go like water. Which one feels lighter now?'}],
   lvNote:['لا يُحفظ شيء: الكلمات تختفي مع الأوراق.','Rien n’est gardé : les mots partent avec les feuilles.','Nothing is saved: the words go with the leaves.']
 });
 /* ---------------- happy categories (I47): a letter is drawn; together find one word for each warm category before the soft timer ends ---------------- */

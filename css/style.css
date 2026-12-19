@@ -257,7 +257,7 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 .gfoot{flex-shrink:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .score{display:flex;justify-content:space-between;color:var(--sec);font-size:.82rem;margin-bottom:10px}
 .endc{text-align:center;padding:30px 10px}
-.endc .i{width:84px;height:84px;padding:18px;border-radius:50%;background:var(--brand);color:#fff;margin-bottom:12px}
+.endc>.i{width:84px;height:84px;padding:18px;border-radius:50%;background:var(--brand);color:#fff;margin-bottom:12px}
 .endc h2{margin:0 0 6px}
 .slider{width:100%;accent-color:var(--teal);height:34px}
 .therm{display:flex;align-items:flex-end;gap:4px;height:120px;margin:10px 0 4px}
