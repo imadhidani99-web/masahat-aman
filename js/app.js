@@ -612,7 +612,25 @@ function insightData(days){
     if(d.parentReaction) add(t('insMe'),tv(PARENT_R,d.parentReaction),k); if(d.teenReaction) add(t('insTeen'),tv(TEEN_R,d.teenReaction),k);
     if(d.good.filter(Boolean).length) add('',t('insGoodM'),k); });
   const fs=[...F.values()].filter(f=>f.n>=3).map(f=>Object.assign(f,{diff:f.good/f.n-base}));
-  return {n,good,enough:n>=7,up:fs.filter(f=>f.diff>=.1).sort((a,b)=>b.diff-a.diff).slice(0,5),down:fs.filter(f=>f.diff<=-.1).sort((a,b)=>a.diff-b.diff).slice(0,5)};
+  return {n,good,enough:n>=7,wk:weekdayData(ks,isGood),up:fs.filter(f=>f.diff>=.1).sort((a,b)=>b.diff-a.diff).slice(0,5),down:fs.filter(f=>f.diff<=-.1).sort((a,b)=>a.diff-b.diff).slice(0,5)};
+}
+/* I55: days of the week; for each weekday the usual mood and the share of good days, only with 14 logged days or more */
+function weekdayData(ks,isGood){
+  const W=Array.from({length:7},()=>({n:0,good:0,m:{}}));
+  ks.forEach(k=>{ const w=W[(parseKey(k).getDay()+6)%7], m=S.days[k].mood; w.n++; if(isGood(k))w.good++; w.m[m]=(w.m[m]||0)+1; });
+  W.forEach(w=>{ w.top=Object.keys(w.m).sort((a,b)=>w.m[b]-w.m[a])[0]||''; w.r=w.n?w.good/w.n:0; });
+  const ok=W.filter(w=>w.n>=2); if(ks.length<14||ok.length<4) return null;
+  const best=ok.reduce((a,b)=>b.r>a.r?b:a), worst=ok.reduce((a,b)=>b.r<a.r?b:a);
+  return {W,best:best.r-worst.r>=.25?W.indexOf(best):-1,worst:best.r-worst.r>=.25?W.indexOf(worst):-1};
+}
+function weekdayCard(wk){
+  const name=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'long'});};
+  const short=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'short'}).replace(/^ال/,'');};
+  return h('section',{class:'clay inswk'},h('div',{class:'ch'},h('h2',{},t('wkT')),art('cal')),h('p',{class:'note',style:'margin:0 0 10px'},t('wkS')),
+    h('div',{class:'wkrow'},...wk.W.map((w,i)=>h('div',{class:'wkday'+(i===wk.best?' best':'')+(i===wk.worst?' hard':''),'aria-label':name(i)+': '+(w.n>=2?tv(MOOD_T,w.top)+', '+t('insGoodN',w.good,w.n):t('wkFew'))},
+      h('span',{class:'wkorb',style:'--r:'+(w.n>=2?Math.max(w.r,.08):0).toFixed(2)},h('i',{class:w.n>=2&&w.top?'c-'+MOOD_KEY[w.top]:''})),h('b',{},short(i)),h('small',{},w.n>=2?w.good+'/'+w.n:'—')))),
+    wk.best>=0?h('p',{class:'wkline'},ic('sparkle'),h('span',{},t('wkBest',name(wk.best)))):null,
+    wk.worst>=0?h('p',{class:'wkline'},ic('heart'),h('span',{},t('wkHard',name(wk.worst)))):null);
 }
 function openInsights(){
   let days=30; const body=h('div',{});
@@ -624,6 +642,7 @@ function openInsights(){
     body.replaceChildren(h('div',{class:'segs'},...[30,90,0].map(x=>h('button',{'aria-pressed':String(x===days),onclick:()=>{days=x;paint();}},x?t('insD',x):t('insAll')))),
       ...(D.enough?[
         h('div',{class:'insum'},h('div',{class:'clay mint'},art('hopeful'),h('b',{},D.good),h('span',{},t('insGood'))),h('div',{class:'clay rose'},art('sad'),h('b',{},hard),h('span',{},t('insHard')))),
+        D.wk?weekdayCard(D.wk):null,
         list(t('insWithGood'),'chart',D.up,true),list(t('insWithHard'),'anger',D.down,false),
         h('p',{class:'note'},t('insNote')),
         h('div',{style:'display:grid;gap:8px;margin-top:14px'},h('a',{class:'btn pri full',href:wa(txt),target:'_blank',rel:'noopener'},ic('send'),t('sendWa')),h('button',{class:'btn full',onclick:()=>copyText(txt)},ic('copy'),t('copy')))

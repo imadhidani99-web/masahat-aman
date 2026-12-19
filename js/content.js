@@ -1833,3 +1833,11 @@ Object.assign(T,{
   fkTalk:['سؤال لكما','Une question pour vous','A question for you'],
   fkOther:['العبا مرة أخرى لتجرّبا طريقًا آخر أو القصة الثانية.','Rejouez pour essayer un autre chemin ou l’autre histoire.','Play again to try another path or the other story.']
 });
+/* ---------------- days of the week in the insights (I55) ---------------- */
+Object.assign(T,{
+  wkT:['أيام الأسبوع','Les jours de la semaine','Days of the week'],
+  wkS:['لون كل يوم هو المزاج الأكثر فيه، والامتلاء هو نصيب الأيام الطيبة.','La couleur de chaque jour est l’humeur la plus fréquente ; le remplissage montre la part de bons jours.','Each day’s colour is its most common mood; the fill shows the share of good days.'],
+  wkFew:['أيام قليلة بعد','Encore peu de jours','Not enough days yet'],
+  wkBest:['يوم {0} غالبًا أسهل. ما الذي يحدث فيه ويساعد؟','Le {0} est souvent plus facile. Qu’est-ce qui aide ce jour-là ?','{0} is often easier. What happens that day that helps?'],
+  wkHard:['يوم {0} غالبًا أصعب. خطّطوا فيه لشيء لطيف وخفيف.','Le {0} est souvent plus dur. Prévoyez quelque chose de doux et léger ce jour-là.','{0} is often harder. Plan something gentle and light for that day.']
+});
