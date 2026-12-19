@@ -36,6 +36,8 @@ const FXK='masahat_v3_fx'; let FX=rawPick(FXK,['auto','on','off'],'auto'); LIVE.
 const LI=()=>({ar:0,fr:1,en:2})[LANG];
 /* French: a no-break space before ? ! and inside « », so the mark never sits alone on a new line (run 17) */
 const nb=s=>LANG==='fr'&&typeof s==='string'?s.replace(/ ([?!»;])/g,'\u00A0$1').replace(/« /g,'«\u00A0'):s;
+/* list comma and label colon in the screen's language: Arabic "، ", French " :" with a no-break space */
+const comma=()=>LANG==='ar'?'، ':', ', col=()=>LANG==='fr'?'\u00A0:':':';
 /* a text may hold one form per number ({one,two,few,many,other}), picked by the first number given; Arabic 3 to 10 take the plural (run 18) */
 const PR={}; const plf=(v,a)=>{ const n=+a.find(x=>typeof x==='number'); let c='other'; try{ c=(PR[LANG]||(PR[LANG]=new Intl.PluralRules(LANG))).select(n); }catch(e){ c=n===1?'one':'other'; }
   return v[c]||(c==='zero'&&v.few)||v.many||v.other||v.one; };
@@ -419,7 +421,7 @@ function dayPost(k){
   const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on){vib();toast(t('likedLine'));}};
   likeB.addEventListener('click',()=>toggle(!liked)); paint();
   const goods=d.good.filter(Boolean);
-  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join('، ')],[t('whyL'),goods.length&&d.why],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
+  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join(comma())],[t('whyL'),goods.length&&d.why],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
   return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
     h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
       h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
@@ -1085,11 +1087,11 @@ function weekText(mon){
   L.forEach(k=>{const m=S.days[k].mood;if(m)moods[m]=(moods[m]||0)+1;});
   const out=[t('hi')+(S.specialistName?' '+S.specialistName:'')+(LANG==='ar'?'،':','),
     t('repHead',fmt(ks[0],{day:'numeric',month:'short'}),fmt(ks[6],{day:'numeric',month:'short'})),'', t('repDays',L.length)];
-  if(Object.keys(moods).length) out.push(t('repMoods')+': '+Object.entries(moods).map(([m,n])=>tv(MOOD_T,m)+' ×'+n).join('، '));
-  if(L.length){ out.push('',t('repSits')+':'); L.forEach(k=>{const d=S.days[k]; let s='- '+fmt(k,{weekday:'short',day:'numeric'})+': '+(d.situation||'—'); if(d.parentReaction)s+=' | '+t('iReacted')+': '+tv(PARENT_R,d.parentReaction); if(d.teenReaction)s+=' | '+t('teenTook')+': '+tv(TEEN_R,d.teenReaction); out.push(s); const g=d.good.filter(Boolean); if(g.length) out.push('  ✦ '+g.join(' · ')); }); }
-  const ap=[...new Set(L.map(k=>S.days[k].applied).filter(Boolean))]; if(ap.length) out.push('',t('repPlans')+': '+ap.map(id=>planLabel(id)+' ('+L.filter(k=>String(S.days[k].applied)===String(id)).length+')').join('، '));
-  const tk=ks.filter(k=>TEEN.days[k]); if(tk.length){ out.push('',t('repTeen')+' ('+tName()+'): '+tk.map(k=>{const d=TEEN.days[k];return fmt(k,{weekday:'short'})+' '+tv(MOOD_T,d.mood)+(d.need?' / '+tv(NEEDS,d.need):'');}).join('، ')); }
-  const w=S.weeks[mon]; if(w&&Object.values(w).some(Boolean)){ out.push('',t('repRefl')+':'); [['situation','r1'],['myState','r2'],['worked','r3'],['teenFeeling','r4'],['next','r5']].forEach(([f,l])=>{ if(w[f]) out.push('- '+t(l)+': '+w[f]); }); }
+  if(Object.keys(moods).length) out.push(t('repMoods')+col()+' '+Object.entries(moods).map(([m,n])=>tv(MOOD_T,m)+' ×'+n).join(comma()));
+  if(L.length){ out.push('',t('repSits')+col()); L.forEach(k=>{const d=S.days[k]; let s='- '+fmt(k,{weekday:'short',day:'numeric'})+col()+' '+(d.situation||'—'); if(d.parentReaction)s+=' | '+t('iReacted')+col()+' '+tv(PARENT_R,d.parentReaction); if(d.teenReaction)s+=' | '+t('teenTook')+col()+' '+tv(TEEN_R,d.teenReaction); out.push(s); const g=d.good.filter(Boolean); if(g.length) out.push('  ✦ '+g.join(' · ')); }); }
+  const ap=[...new Set(L.map(k=>S.days[k].applied).filter(Boolean))]; if(ap.length) out.push('',t('repPlans')+col()+' '+ap.map(id=>planLabel(id)+' ('+L.filter(k=>String(S.days[k].applied)===String(id)).length+')').join(comma()));
+  const tk=ks.filter(k=>TEEN.days[k]); if(tk.length){ out.push('',t('repTeen')+' ('+tName()+')'+col()+' '+tk.map(k=>{const d=TEEN.days[k];return fmt(k,{weekday:'short'})+' '+tv(MOOD_T,d.mood)+(d.need?' / '+tv(NEEDS,d.need):'');}).join(comma())); }
+  const w=S.weeks[mon]; if(w&&Object.values(w).some(Boolean)){ out.push('',t('repRefl')+col()); [['situation','r1'],['myState','r2'],['worked','r3'],['teenFeeling','r4'],['next','r5']].forEach(([f,l])=>{ if(w[f]) out.push('- '+t(l)+col()+' '+w[f]); }); }
   return out.join('\n');
 }
 function openActivity(){

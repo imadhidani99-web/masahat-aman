@@ -239,19 +239,19 @@ function parseReport(text) {
 }
 function reportView(r) {
   const P = parseReport(r.text);
-  const raw = h('details', { class: 'sp-raw' }, h('summary', {}, 'النص كما وصل'), h('pre', {}, r.text));
-  if (!P.ok) return [h('p', { class: 'sp-hint' }, 'لم نتعرف على شكل التقرير، فهذا نصه كما هو.'), h('pre', { class: 'sp-pre' }, r.text)];
+  const raw = h('details', { class: 'sp-raw' }, h('summary', {}, 'النص كما وصل'), h('pre', { class: 'sp-ut' }, r.text));
+  if (!P.ok) return [h('p', { class: 'sp-hint' }, 'لم نتعرف على شكل التقرير، فهذا نصه كما هو.'), h('pre', { class: 'sp-pre sp-ut' }, r.text)];
   const tot = P.moods.reduce((s, x) => s + x.n, 0) || 1;
   return [
     h('div', { class: 'sp-rtop' },
       P.days != null ? h('div', { class: 'sp-ring', style: `--p:${P.days / 7}`, role: 'img', 'aria-label': 'أيام مسجلة: ' + P.days + ' من 7' }, h('b', {}, String(P.days)), h('small', {}, 'من 7')) : null,
-      h('div', { style: 'flex:1;min-width:0' }, h('b', {}, P.week || 'تقرير أسبوعي'), h('small', {}, 'وصل في ', h('bdi', {}, r.at)),
+      h('div', { style: 'flex:1;min-width:0' }, h('b', {}, P.week ? bi(P.week) : 'تقرير أسبوعي'), h('small', {}, 'وصل في ', h('bdi', {}, r.at)),
         P.moods.length ? h('div', { class: 'sp-mbar', role: 'img', 'aria-label': P.moods.map(x => x.name + ' ' + x.n).join('، ') }, P.moods.map((x, i) => h('i', { style: `flex:${x.n / tot};background:${MOODC[x.k] || 'var(--sec)'};--d:${(i * .08).toFixed(2)}s` }))) : null,
-        P.moods.length ? h('div', { class: 'sp-mkey' }, P.moods.map(x => h('span', { style: '--c:' + (MOODC[x.k] || 'var(--sec)') }, x.name + ' ×' + x.n))) : null)),
-    P.sits.length ? h('ol', { class: 'sp-sits' }, P.sits.map(s => h('li', {}, h('small', {}, s.day), h('p', {}, s.text), s.more.length ? h('span', { class: 'sp-more' }, s.more.join(' · ')) : null, s.good ? h('span', { class: 'sp-good' }, '✦ ' + s.good) : null))) : null,
-    P.plans ? h('p', { class: 'sp-line' }, h('b', {}, 'الخطط المطبّقة: '), P.plans) : null,
-    P.teen ? h('p', { class: 'sp-line' }, h('b', {}, 'تسجيلات الابن: '), P.teen) : null,
-    P.refl.length ? h('div', { class: 'sp-refl' }, h('b', {}, 'تأمّل الوالد'), h('ul', {}, P.refl.map(x => h('li', {}, x)))) : null,
+        P.moods.length ? h('div', { class: 'sp-mkey' }, P.moods.map(x => h('span', { style: '--c:' + (MOODC[x.k] || 'var(--sec)') }, bi(x.name + ' ×' + x.n)))) : null)),
+    P.sits.length ? h('ol', { class: 'sp-sits' }, P.sits.map(s => h('li', {}, h('small', {}, bi(s.day)), h('p', { class: 'sp-ut' }, s.text), s.more.length ? h('span', { class: 'sp-more' }, bi(s.more.join(' · '))) : null, s.good ? h('span', { class: 'sp-good' }, '✦ ', bi(s.good)) : null))) : null,
+    P.plans ? h('p', { class: 'sp-line' }, h('b', {}, 'الخطط المطبّقة: '), bi(P.plans)) : null,
+    P.teen ? h('p', { class: 'sp-line' }, h('b', {}, 'تسجيلات الابن: '), bi(P.teen)) : null,
+    P.refl.length ? h('div', { class: 'sp-refl' }, h('b', {}, 'تأمّل الوالد'), h('ul', {}, P.refl.map(x => h('li', { class: 'sp-ut' }, x)))) : null,
     raw];
 }
 function reportsCard(c) {
