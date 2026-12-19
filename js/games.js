@@ -1182,5 +1182,40 @@ const PLAYS = (() => {
     board();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo };
+  /* ============ fortunately, unfortunately: eight sentences in turns; the story draws hills that end on a high point ============ */
+  function luck(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), N = 8; let deck, si, k;
+    const ORDER = ['parent', 'teen', 'teen', 'parent', 'parent', 'teen', 'teen', 'parent']; // each says both kinds of sentence
+    const good = i => i % 2 === 1; // 0 unfortunately, 1 fortunately, ..., 7 fortunately
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { deck = K.shuffle(LUCK); si = 0; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage lkstage' }, h('div', { class: 'lkhero' }, K.art('luck')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('lkHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: opening }, t('lkGo'))); sh.body.scrollTop = 0;
+    }
+    function hills(n) { // the story line: up for fortunately, down for unfortunately; n points said so far
+      const W = 300, H = 120, x = i => 14 + i * (W - 28) / N, ys = [H / 2]; let y = H / 2;
+      for (let i = 0; i < N; i++) { y = good(i) ? Math.max(14, y - 34) : Math.min(H - 14, y + 30); ys.push(y); }
+      const X = i => rtl() ? W - x(i) : x(i), pts = ys.slice(0, n + 1).map((v, i) => [X(i), v]);
+      const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+      return s('svg', { class: 'lkhills', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, s('path', { class: 'lkpath', d }),
+        ...pts.map((p, i) => s('circle', { class: 'lkdot' + (i === 0 ? ' st' : good(i - 1) ? ' up' : ' dn') + (i === n && n ? ' new' : ''), cx: p[0], cy: p[1], r: i === 0 ? 5 : 6.5 })));
+    }
+    function opening() {
+      const line = deck[si % deck.length];
+      sh.body.replaceChildren(h('div', { class: 'wstage lkstage' }, hills(0), h('article', { class: 'lkcard st' }, h('small', {}, t('lkStart')), h('b', {}, tx(line)), h('p', { class: 'sec' }, t('lkRead')))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' }, h('button', { class: 'btn', onclick: () => { si++; opening(); } }, t('lkOther')), h('button', { class: 'btn pri', onclick: () => { k = 0; turn(); } }, t('next'))));
+      sh.body.scrollTop = 0;
+    }
+    function turn() {
+      const who = ORDER[k], up = good(k);
+      sh.body.replaceChildren(h('div', { class: 'wstage lkstage' }, hills(k),
+        h('article', { class: 'lkcard ' + (up ? 'up' : 'dn'), style: '--pc:' + PCOL[who] }, h('small', {}, t('lkN', k + 1, N)), h('div', { class: 'whos' }, face(who), h('p', {}, t('lkTurn', K.name(who)))), h('b', { class: 'lkword' }, t(up ? 'lkF' : 'lkU')))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { K.vib(); k++; k < N ? turn() : finish(); } }, t('lkSaid'))); sh.body.scrollTop = 0;
+    }
+    function finish() { K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'lkend' }, hills(N)), h('p', { class: 'bigq' }, t('lkEnd')), h('p', {}, t('lkAsk')), h('p', { class: 'sec' }, t('lkNote')))); }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck };
 })();

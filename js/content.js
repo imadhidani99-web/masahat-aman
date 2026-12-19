@@ -1363,3 +1363,33 @@ Object.assign(T,{
   bgEnd:['تسمية الشعور بصوت عالٍ تجعل الكلام عنه أسهل.','Nommer une émotion à voix haute aide à en parler.','Naming a feeling out loud makes it easier to talk about.'],
   bgNote:['تبقى اللوحة على هذا الهاتف حتى نهاية الأسبوع.','Le tableau reste sur ce téléphone jusqu’à la fin de la semaine.','The board stays on this phone until the end of the week.']
 });
+/* ---------------- fortunately, unfortunately (I36): a story in turns that goes up and down and ends on a good turn; nothing saved ---------------- */
+const LUCK = [
+ {ar:'ذات صباح، استيقظنا فوجدنا قطة تتكلم في المطبخ.',fr:'Un matin, nous avons trouvé un chat qui parlait dans la cuisine.',en:'One morning, we found a talking cat in the kitchen.'},
+ {ar:'ربحنا رحلة عائلية إلى القمر.',fr:'Nous avons gagné un voyage en famille sur la Lune.',en:'We won a family trip to the Moon.'},
+ {ar:'قررنا أن نطبخ أكبر كعكة في المدينة.',fr:'Nous avons décidé de faire le plus grand gâteau de la ville.',en:'We decided to bake the biggest cake in town.'},
+ {ar:'في يوم الامتحان، رنّ المنبّه متأخرًا ساعة.',fr:'Le jour du contrôle, le réveil a sonné une heure en retard.',en:'On test day, the alarm rang one hour late.'},
+ {ar:'وجدنا خريطة قديمة في صندوق الجدّة.',fr:'Nous avons trouvé une vieille carte dans la boîte de grand-mère.',en:'We found an old map in grandma’s box.'},
+ {ar:'ذهبنا في نزهة إلى الجبل يوم الأحد.',fr:'Dimanche, nous sommes partis en balade à la montagne.',en:'On Sunday, we went for a walk in the mountains.'},
+ {ar:'صار هاتفنا فجأة يفهم كلام الحيوانات.',fr:'Tout à coup, notre téléphone a compris la langue des animaux.',en:'Suddenly, our phone could understand animals.'},
+ {ar:'جاء ضيوف كثيرون، والثلاجة شبه فارغة.',fr:'Beaucoup d’invités sont arrivés, et le frigo était presque vide.',en:'Lots of guests arrived, and the fridge was almost empty.'}
+];
+GAMES.push(
+ {id:'luck',cat:'think',c:'g3',ic:'sparkle',who:'together',mins:4,t:{ar:'لحسن الحظ، لسوء الحظ',fr:'Heureusement, malheureusement',en:'Fortunately, unfortunately'},d:{ar:'حكاية بالتناوب: جملة تبدأ بـ«لسوء الحظ» وأخرى بـ«لحسن الحظ»، والحكاية تنتهي دائمًا بخير.',fr:'Une histoire à tour de rôle : une phrase commence par « Malheureusement », l’autre par « Heureusement », et elle finit toujours bien.',en:'A story in turns: one sentence starts with “Unfortunately”, the next with “Fortunately”, and it always ends well.'}}
+);
+CHAPTERS[CHAPTERS.length - 2].games.push('luck'); PATH.splice(PATH.indexOf('bingo'), 0, 'luck');
+Object.assign(T,{
+  lkHow:['نحكي حكاية واحدة بالتناوب. جملة تبدأ بـ«لسوء الحظ…» والتي بعدها بـ«لحسن الحظ…». ثماني جمل، والأخيرة دائمًا «لحسن الحظ».','On raconte une seule histoire à tour de rôle. Une phrase commence par « Malheureusement… », la suivante par « Heureusement… ». Huit phrases, et la dernière est toujours « Heureusement ».','We tell one story in turns. One sentence starts with “Unfortunately…”, the next with “Fortunately…”. Eight sentences, and the last one is always “Fortunately”.'],
+  lkGo:['لنبدأ الحكاية','On commence l’histoire','Start the story'],
+  lkStart:['بداية الحكاية','Le début de l’histoire','How the story starts'],
+  lkOther:['بداية أخرى','Un autre début','Another start'],
+  lkRead:['اقرأها بصوت عالٍ','Lisez-le à voix haute','Read it out loud'],
+  lkF:['لحسن الحظ…','Heureusement…','Fortunately…'],
+  lkU:['لسوء الحظ…','Malheureusement…','Unfortunately…'],
+  lkTurn:['{0}، ابدأ جملتك بـ:','{0}, commence ta phrase par :','{0}, start your sentence with:'],
+  lkN:['الجملة {0} من {1}','Phrase {0} sur {1}','Sentence {0} of {1}'],
+  lkSaid:['قلتها','C’est dit','Said it'],
+  lkEnd:['بعد كل «لسوء الحظ» جاء «لحسن الحظ». في الحياة أيضًا، المنعطف الصعب لا يدوم.','Après chaque « malheureusement » est venu un « heureusement ». Dans la vie aussi, un moment difficile ne dure pas.','Every “unfortunately” was followed by a “fortunately”. In life too, a hard turn does not last.'],
+  lkAsk:['وفي حياتكما: ما الشيء الذي بدأ بـ«لسوء الحظ» وانتهى بـ«لحسن الحظ»؟','Et dans votre vie : qu’est-ce qui a commencé par « malheureusement » et fini par « heureusement » ?','And in your life: what started with “unfortunately” and ended with “fortunately”?'],
+  lkNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

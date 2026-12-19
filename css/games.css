@@ -691,3 +691,23 @@
 :root:not([data-mode="dark"]) .bglines line{stroke:#E0A400}
 @media (prefers-reduced-motion:reduce){.bgcell,.bggrid.pop{animation:none!important}.bglines line{animation:none;stroke-dashoffset:0}.bgcell{transition:none}}
 :root[data-still] .bglines line{stroke-dashoffset:0}
+/* fortunately, unfortunately: the story draws glowing hills, gold for good turns, blue for hard ones */
+.lkstage{text-align:center;gap:12px}
+.lkhero{width:136px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(127,224,138,.4),rgba(255,203,87,.16) 50%,transparent 70%);animation:gnfloat 6s ease-in-out infinite}
+.lkhero .art{width:92px;height:92px;margin:0;filter:drop-shadow(0 0 16px rgba(127,224,138,.5))}
+.lkstage h2{margin:4px 0 6px;font:700 1.45rem/1.3 var(--head)}
+.lkhills{width:100%;max-width:420px;height:auto;margin:0 auto;display:block;overflow:visible;padding:6px;border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,#FFCB57 10%,var(--elev)),color-mix(in srgb,#6FA8FF 12%,var(--elev)));box-shadow:inset 0 0 0 1.5px var(--edge);box-sizing:border-box}
+.lkpath{fill:none;stroke:color-mix(in srgb,#FFCB57 70%,var(--fg));stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,203,87,.6))}
+.lkdot{stroke:var(--elev);stroke-width:2}.lkdot.st{fill:var(--fg);opacity:.7}.lkdot.up{fill:#FFCB57;filter:drop-shadow(0 0 5px #FFCB57)}.lkdot.dn{fill:#6FA8FF;filter:drop-shadow(0 0 5px #6FA8FF)}
+.lkdot.new{transform-box:fill-box;transform-origin:center;animation:lkpop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lkpop{from{transform:scale(0)}}
+.lkcard{display:grid;gap:8px;padding:18px 16px;border-radius:24px;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .45s both}
+.lkcard small{opacity:.8}.lkcard>b{font:700 1.2rem/1.45 var(--head)}
+.lkcard.up{background:radial-gradient(circle at 50% 0,rgba(255,203,87,.28),transparent 70%),var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge),0 0 30px rgba(255,203,87,.25)}
+.lkcard.dn{background:radial-gradient(circle at 50% 100%,rgba(111,168,255,.28),transparent 70%),var(--elev)}
+.lkcard .whos{justify-content:center}
+.lkword{font:700 2rem/1.2 var(--head)!important;letter-spacing:.01em}
+.lkcard.up .lkword{color:#F2B320;text-shadow:0 0 18px rgba(255,203,87,.55)}.lkcard.dn .lkword{color:#6FA8FF;text-shadow:0 0 18px rgba(111,168,255,.5)}
+:root:not([data-mode="dark"]) .lkcard.up .lkword{color:#B97F00}:root:not([data-mode="dark"]) .lkcard.dn .lkword{color:#2F6FD8}
+.lkend{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.lkhero,.lkcard,.lkdot.new{animation:none!important}}

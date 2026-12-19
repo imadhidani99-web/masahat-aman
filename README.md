@@ -51,6 +51,7 @@
 - فكرة لعبة «نبني الجسر»: وضع «Harmony Bridge» في [PeaceQuest](https://github.com/marvus-creator/PeaceQuest) (بلا رخصة: الفكرة العامة فقط، والكود من عندنا). صورة الجسر من Fluent Emoji (MIT).
 - لعبة «نتبادل الأدوار»: فكرة وكود من عندنا. صورة الأقنعة من Fluent Emoji (MIT).
 - فكرة «بينغو المشاعر»: [emotion-bingo](https://github.com/woosuri25-a11y/emotion-bingo) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة الهدف من Fluent Emoji (MIT).
+- فكرة لعبة «لحسن الحظ، لسوء الحظ»: الألعاب الكلامية في [family-conversation-games](https://github.com/matthew-peter/family-conversation-games) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة النفل من Fluent Emoji (MIT).
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
