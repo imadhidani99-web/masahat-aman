@@ -105,6 +105,13 @@ E4 research again, 19 December (run 11, GitHub, ideas only, own code):
 - [x] I44. Pass the orb: a glowing orb is handed back and forth on one phone with a tap; it stops at a random moment and whoever holds it answers a light question; the next round the other gets more time (idea from the "pass the flower" game in zhou2030109-glitch/icebreaker-games, no licence: idea only).
 - [x] I45. Our favourite questions: in the talk cards, a star keeps the questions the family liked; a small "favourites" pack shows them again later (idea from edgar-durand/icebreakers and AnsonLai/ConversationStarters (MIT); idea only, own code).
 
+E4 research again, 19 December (run 12, GitHub, ideas only, own code):
+- [ ] I46. Leaves on the stream: a calm game; write a passing thought in a few words on a leaf, put it on a glowing river and watch it float away; take turns or play alone; nothing is saved (idea from Thaumalab/innerworlds, a mindfulness collection with leaf catching and thought release, no licence: idea only).
+- [ ] I47. Happy categories: a letter is drawn, and together the two find one word for each warm category (a food we like, a place to visit together, something that makes us laugh...) before the soft timer ends; one tap per player for each word found, no score against each other (idea from cyaiara/wolke, a city-country game, MIT; idea only, own code and words).
+- [ ] I48. Draw it, guess it: one draws a secret word (a feeling, a family moment) on the glowing canvas for one minute, the other guesses from four choices, then swap (idea from the common drawing-guessing party game; own code).
+- [ ] I49. Rose, bud, thorn: an evening check-in card for two; each says one good thing of the day (rose), one hard thing (thorn) and one thing they look forward to (bud); a small plant grows its three parts as they answer; nothing saved (own idea, a common family check-in).
+- [ ] I50. Mirror me: one leads a glowing dot on the top half of the screen, the other follows it with a finger on the bottom half; the closer the two trails, the brighter the light; then swap (own idea, from the mirror exercise of theatre games).
+
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
