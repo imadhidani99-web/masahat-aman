@@ -262,7 +262,8 @@ function sheet(title,body,opts={}){
   return api;
 }
 function fullscreen(bar,body,foot){
-  const o=h('div',{class:'fsx',role:'dialog','aria-modal':'true'},bar,body,foot||null);
+  const o=h('div',{class:'fsx',role:'dialog','aria-modal':'true'},bar,body,foot||null), tt=bar&&bar.querySelector&&bar.querySelector('.t');
+  if(tt&&tt.textContent.trim()) o.setAttribute('aria-label',tt.textContent.trim()); // the dialog is named by its title
   const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
   o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock(); const back=holdFocus(o);
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
@@ -634,7 +635,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   // swipe between steps
   let sx=null; track.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,button'))return; sx=e.clientX; });
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
-  const api=fullscreen(bar,h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},prog,track));
+  const api=fullscreen(bar,h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},prog,track)); api.node.setAttribute('aria-label',t('newPost'));
   api.onClose=()=>{ syncMood(); STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
   paintAll(); show(step);
 }
@@ -1531,7 +1532,7 @@ function openTeen(){
   if($('#teenv')) return; teenOpen=true; lsSetRaw(TMODEK,'1'); zTop=Math.max(zTop,190);
   const body=h('div',{class:'tbody'}); let editing=false, tt='today';
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
-  const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true'},
+  const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true','aria-label':t('teenSpace',tName())},
     h('div',{class:'thead'},h('button',{class:'press','aria-label':t('avT'),onclick:e=>{const i=e.currentTarget.firstChild;openAvatar('teen',()=>{i.src=avatar('teen');},true);}},h('img',{src:avatar('teen'),alt:''})),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
   const tabs=[['today','tToday','smile'],['notes','tNotes','lock'],['wins','tWins','star'],['letgo','twTab','wind']];
   const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;editing=false;paint();body.scrollTop=0;}},ic(i),t(l))));
