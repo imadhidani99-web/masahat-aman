@@ -102,7 +102,7 @@
 .qans.off button:not(.ok):not(.no){opacity:.5}
 .qcard.yes{animation:qyes .5s ease}@keyframes qyes{40%{transform:scale(1.03);box-shadow:0 0 0 3px var(--pp),0 0 60px color-mix(in srgb,var(--pp) 60%,transparent)}}
 .qcard.hmm{animation:qhmm .45s ease}@keyframes qhmm{30%{transform:rotate(-1.2deg)}70%{transform:rotate(1.2deg)}}
-.endc .wlog .i{padding:0;margin-bottom:0;background:none;width:18px;height:18px;margin-inline-end:6px;color:var(--pp);vertical-align:-4px}.wlog li>span:first-child{display:block;margin-bottom:4px;color:var(--sec)}
+.wlog li>span:first-child{display:block;margin-bottom:4px;color:var(--sec)}
 .rvall{margin:20px auto 0;max-width:320px;font-weight:600;line-height:1.6}
 /* box breathing: a light that grows and a line that walks around the square */
 .bl{text-align:center;min-height:2.4em}.bl b{font:600 1.7rem/1.4 var(--head)}
