@@ -1297,7 +1297,7 @@ function openGame(id){
 }
 /** What the games in js/games.js may use. shell(g,leave) runs leave() when the game closes. */
 /** a reward without an end screen, for open decks: points, and the chapter gift if this closes a chapter */
-const softWin=(id,pts)=>{ const gift=closing(id); if(!PLAY.done[id]) celebrate(); award(id,pts); if(gift) sheet(null,chapterGift(gift)); else toast("+"+pts+" "+t("points")); };
+const softWin=(id,pts)=>{ const gift=closing(id); if(!PLAY.done[id]) celebrate(); award(id,pts); if(gift) sheet(null,chapterGift(gift)); else toast(t("ptsPlus",pts)); };
 const KIT={h,t,tx,tv,ic,art,avatar,shuffle,vib,celebrate,toast,endScreen,todayKey,fmt,softWin,play:()=>PLAY,savePlay,name:r=>r==='teen'?tName():pName(),shell(g,leave){ const sh=gameShell(g), c=sh.api.onClose; sh.api.onClose=()=>{ leave&&leave(); c(); }; return sh; }};
 function thermGame(g){
   const sh=gameShell(g); const st={emo:null,before:5,cope:null,after:5}; let stp=0;
@@ -1679,7 +1679,7 @@ function talkGame(g){
     const s=lv===F?null:S(lv);
     stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+(lv===F?t('favHint'):(!fresh&&s.length===L.length?t('seenAll'):t('swipeHint')));
     paintTabs(); };
-  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ const gift=closing('talk'); if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); if(gift) sheet(null,chapterGift(gift)); else toast('+25 '+t('points')); } show(1); };
+  const next=()=>{ i++; seenN++; vib(); if(seenN===5){ const gift=closing('talk'); if(!PLAY.done.talk) celebrate(); PLAY.points+=25; PLAY.done.talk=1; savePlay(); if(gift) sheet(null,chapterGift(gift)); else toast(t('ptsPlus',25)); } show(1); };
   nextB.onclick=next;
   sh.body.replaceChildren(tabs,stage,info); sh.foot.replaceChildren(nextB); show(0);
 }

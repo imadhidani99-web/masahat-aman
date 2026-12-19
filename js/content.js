@@ -40,7 +40,7 @@ const T = {
   noMonth:['لا توجد أيام مسجّلة في هذا الشهر بعد.','Aucune journée notée ce mois-ci.','No days logged this month yet.'],
   yearStat:[{one:'يوم واحد مسجّل من {1}',two:'يومان مسجّلان من {1}',few:'{0} أيام مسجّلة من {1}',many:'{0} يومًا مسجّلًا من {1}',other:'{0} يوم مسجّل من {1}'},{one:'{0} jour noté sur {1}',other:'{0} jours notés sur {1}'},'{0} of {1} days logged'],
   legendEmpty:['فارغ','Vide','Empty'],
-  points:['نقطة','points','points'],
+  points:['نقطة','points','points'], ptsPlus:[{one:'+نقطة واحدة',two:'+نقطتان',few:'+{0} نقاط',many:'+{0} نقطة'},'+{0} points',{one:'+{0} point',other:'+{0} points'}],
   bioDefault:['دفتر علاقتنا السنوي — خطوة صغيرة كل يوم.','Notre journal de l’année — un petit pas chaque jour.','Our yearly journal — one small step every day.'],
   editProfile:['تعديل الملف','Modifier le profil','Edit profile'], weekly:['التقرير الأسبوعي','Rapport hebdo','Weekly report'],
   allDays:['كل الأيام','Tous les jours','All days'], specials:['أيام مميّزة','Jours marquants','Special days'],
