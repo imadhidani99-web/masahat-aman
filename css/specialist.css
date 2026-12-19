@@ -96,3 +96,5 @@
 /* text the specialist typed follows its own direction (a French note in this Arabic page) */
 .sp-ut,.sp-note p,textarea.inp,input.inp:not([type]){unicode-bidi:plaintext}
 .sp-d{white-space:nowrap}
+/* light mode: the gold of good moments was 2.2:1 on the light card; a deeper gold reads at 4.5:1 or more */
+:root:not([data-mode="dark"]) .sp-good{color:#8A5A00}
