@@ -298,7 +298,7 @@ function renderTop(){
   if(!stack.length) syncMood();
   const top=$('#top'); let mid;
   if(view==='home') mid=h('div',{class:'brand'},h('img',{src:LOGO,alt:''}),h('span',{},LANG==='ar'?h('span',{},'مساحة ',h('span',{class:'lt'},'أمان')):h('span',{},'Masahat ',h('span',{class:'lt'},'Aman'))));
-  else mid=h('div',{class:'ttl'},view==='cal'?t('cal'):view==='games'?t('gamesT'):pName()+' · '+tName());
+  else mid=h('div',{class:'ttl',role:'heading','aria-level':'1'},view==='cal'?t('cal'):view==='games'?t('gamesT'):pName()+' · '+tName());
   const left=h('button',{class:'tb press','aria-label':t('sos'),title:t('sos'),onclick:openSOS},ic('pulse'));
   const right=view==='profile'
     ? h('button',{class:'tb press','aria-label':t('settings'),onclick:openSettings},ic('settings'))
