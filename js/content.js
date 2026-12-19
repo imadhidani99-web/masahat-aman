@@ -1605,3 +1605,30 @@ Object.assign(T,{
   favEmpty:['لا أسئلة مفضلة بعد. المسا النجمة على بطاقة أعجبتكما.','Pas encore de favoris. Touchez l’étoile d’une carte que vous avez aimée.','No favourites yet. Tap the star on a card you liked.'],
   favHint:['أسئلتكما المفضلة','Vos questions préférées','Your favourite questions']
 });
+/* ---------------- leaves on the stream (I46): write a passing thought on a leaf and watch the river carry it away; nothing is saved ---------------- */
+GAMES.push(
+ {id:'leaves',cat:'calm',c:'g3',ic:'wind',who:'together',mins:3,t:{ar:'أوراق على النهر',fr:'Des feuilles sur la rivière',en:'Leaves on the stream'},d:{ar:'نكتب فكرة تشغلنا على ورقة شجر، ونضعها على النهر، ونراها تبتعد.',fr:'On écrit une pensée qui nous occupe sur une feuille, on la pose sur la rivière et on la regarde partir.',en:'Write a thought that keeps coming back on a leaf, put it on the river and watch it drift away.'}}
+);
+CHAPTERS.find(c => c.sky === 'cosmos').games.push('leaves'); PATH.splice(PATH.indexOf('stars') + 1, 0, 'leaves');
+const LV_IDEAS=[
+ {ar:'امتحان غدًا',fr:'Le contrôle de demain',en:'Tomorrow’s test'},{ar:'خلاف صغير',fr:'Une petite dispute',en:'A small argument'},
+ {ar:'الواجبات',fr:'Les devoirs',en:'Homework'},{ar:'صديق لم يرد',fr:'Un ami qui n’a pas répondu',en:'A friend who didn’t reply'},
+ {ar:'شغل كثير',fr:'Trop de travail',en:'Too much work'},{ar:'ماذا سيقولون؟',fr:'Ce qu’ils vont dire',en:'What will they think?'},
+ {ar:'كلمة قلتها',fr:'Un mot que j’ai dit',en:'Something I said'},{ar:'التأخر صباحًا',fr:'Le retard du matin',en:'Being late in the morning'},
+ {ar:'الهاتف',fr:'Le téléphone',en:'The phone'},{ar:'غدًا',fr:'Demain',en:'Tomorrow'}
+];
+Object.assign(T,{
+  lvHow:['أحيانًا تعود إلينا فكرة مرة بعد مرة. اكتبها بكلمات قليلة على ورقة شجر، وضعها على النهر، وانظر إليها وهي تبتعد. لا تحتاج أن تحلّها الآن. العبا بالتناوب، أو وحدك.','Parfois une pensée revient encore et encore. Écris-la en quelques mots sur une feuille, pose-la sur la rivière et regarde-la partir. Pas besoin de la régler maintenant. Jouez chacun votre tour, ou seul.','Sometimes a thought keeps coming back. Write it in a few words on a leaf, put it on the river and watch it drift away. You don’t need to fix it now. Take turns, or play alone.'],
+  lvGo:['إلى النهر','Vers la rivière','To the river'],
+  lvWho:['من يكتب الآن؟','Qui écrit maintenant ?','Who is writing now?'],
+  lvAsk:['الفكرة التي تريد وضعها على الورقة','La pensée à poser sur la feuille','The thought to put on the leaf'],
+  lvPh:['فكرة في كلمات قليلة…','Une pensée en quelques mots…','A thought in a few words…'],
+  lvPut:['على النهر','Sur la rivière','On the river'],
+  lvIdeas:['أو اختر واحدة','Ou choisis-en une','Or pick one'],
+  lvFirst:['اكتب فكرة، ثم ضعها على النهر.','Écris une pensée, puis pose-la sur la rivière.','Write a thought, then put it on the river.'],
+  lvGoes:['الورقة تبتعد مع الماء. ورقة {0}.','La feuille s’en va avec l’eau. Feuille {0}.','The leaf drifts away with the water. Leaf {0}.'],
+  lvMore:['ورقة {0}. يمكنكما إضافة أخرى، أو التوقف هنا.','Feuille {0}. Vous pouvez en ajouter une autre, ou vous arrêter ici.','Leaf {0}. You can add another one, or stop here.'],
+  lvDone:['انتهينا','On a fini','We’re done'],
+  lvEnd:['{0} أوراق ذهبت مع النهر. الأفكار تأتي وتذهب مثل الماء. أي فكرة صارت أخف الآن؟','{0} feuilles sont parties avec la rivière. Les pensées viennent et partent comme l’eau. Laquelle semble plus légère maintenant ?','{0} leaves went with the river. Thoughts come and go like water. Which one feels lighter now?'],
+  lvNote:['لا يُحفظ شيء: الكلمات تختفي مع الأوراق.','Rien n’est gardé : les mots partent avec les feuilles.','Nothing is saved: the words go with the leaves.']
+});

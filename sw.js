@@ -1,7 +1,7 @@
 /* مساحة أمان: offline support.
    Every file: network first, then the saved copy when offline.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
-const VERSION = 'masahat-v9';
+const VERSION = 'masahat-v10';
 const FILES = [
   './', './index.html', './specialist.html', './manifest.webmanifest',
   './css/style.css', './css/theme.css', './css/living.css', './css/games.css', './css/specialist.css',
@@ -14,7 +14,7 @@ const FILES = [
   ...['anger','angry','anxious','box','cal','calm','chart','dist','echo','emo','fire','folder','friends',
       'game','gem','hopeful','lights','mandala','medal','memo','money','ps','reframe','refuse','repair',
       'sad','screens','sides','silence','sleep','sos','study','talk','therm','tired','tri','trophy','trust',
-      'senses','stars','under','wave','wheel','jar','words','listen','compl','mime','wish','values','dice','know','goodnight','hold','weather','bridge','swap','bingo','luck','pairs','asks','yesand','ttt','oneword','storm','passorb'].map(n => `./img/3d/${n}.png`)
+      'senses','stars','under','wave','wheel','jar','words','listen','compl','mime','wish','values','dice','know','goodnight','hold','weather','bridge','swap','bingo','luck','pairs','asks','yesand','ttt','oneword','storm','passorb','leaves','cats','rose'].map(n => `./img/3d/${n}.png`)
 ];
 
 self.addEventListener('install', e => {

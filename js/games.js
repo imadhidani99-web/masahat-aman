@@ -1564,5 +1564,51 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb };
+
+  /* ============ leaves on the stream: write a passing thought on a leaf and watch the river carry it away; nothing is saved ============ */
+  function leaves(K, g) {
+    const { h, t, tx } = K, MIN = 3; let n, who, tms = [];
+    const stop = () => { tms.forEach(clearTimeout); tms = []; };
+    const sh = K.shell(g, stop);
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); return im; };
+    const start = () => { stop(); n = 0; who = 'parent'; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage lvstage lvintro' }, h('div', { class: 'lvhero' }, K.art('leaves')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('lvHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: river }, t('lvGo'))); sh.body.scrollTop = 0;
+    }
+    function river() {
+      stop();
+      const water = h('div', { class: 'lvriver', 'aria-hidden': 'true' }, h('i', { class: 'lvflow a' }), h('i', { class: 'lvflow b' }), h('i', { class: 'lvflow c' }));
+      const info = h('p', { class: 'sec lvinfo', role: 'status', 'aria-live': 'polite' }, t('lvFirst'));
+      const inp = h('input', { class: 'gnin lvin', type: 'text', maxlength: '28', enterkeyhint: 'send', placeholder: t('lvPh'), 'aria-label': t('lvAsk') });
+      const put = h('button', { class: 'btn pri lvput', disabled: true }, K.ic('sparkle'), t('lvPut'));
+      const end = h('button', { class: 'btn pri full', disabled: true, onclick: finish }, t('lvDone'));
+      const seg = h('div', { class: 'lvwho', role: 'group', 'aria-label': t('lvWho') }, ...['parent', 'teen'].map(w => {
+        const b = h('button', { class: 'press', 'aria-pressed': String(w === who), style: '--pc:' + PCOL[w], onclick: () => { who = w; for (const c of seg.children) c.setAttribute('aria-pressed', String(c === b)); row.style.setProperty('--pc', PCOL[w]); inp.focus({ preventScroll: true }); } }, face(w), h('span', {}, K.name(w)));
+        return b; }));
+      const row = h('div', { class: 'lvrow gnrow on', style: '--pc:' + PCOL[who] }, inp, put);
+      const float = word => {
+        const leaf = h('div', { class: 'lvleaf', style: `--pc:${PCOL[who]};--x:${18 + Math.random() * 44}%;--r:${Math.round(Math.random() * 30 - 15)}deg` }, h('span', {}, word));
+        water.append(leaf);
+        if (still()) { leaf.classList.add('calm'); tms.push(setTimeout(() => leaf.classList.add('gone'), 1800)); tms.push(setTimeout(() => leaf.remove(), 5200)); }
+        else tms.push(setTimeout(() => leaf.remove(), 11000));
+      };
+      const send = () => { const w = inp.value.trim(); if (!w) return; float(w); inp.value = ''; put.disabled = true; n++; K.vib();
+        info.textContent = t(n < MIN ? 'lvGoes' : 'lvMore', n); end.disabled = n < MIN; inp.focus({ preventScroll: true }); };
+      inp.addEventListener('input', () => { put.disabled = !inp.value.trim(); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+      put.onclick = send;
+      const ideas = h('div', { class: 'cnsug lvideas' }, ...K.shuffle(LV_IDEAS).slice(0, 5).map(x => h('button', { class: 'press', onclick: () => { inp.value = tx(x); put.disabled = false; inp.focus({ preventScroll: true }); } }, tx(x))));
+      sh.body.replaceChildren(h('div', { class: 'wstage lvstage' }, water, seg, row, h('small', { class: 'sec gnhint' }, t('lvIdeas')), ideas, info));
+      sh.foot.replaceChildren(end); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      stop();
+      K.endScreen(sh, g, 15, start, h('div', { class: 'endx' }, h('div', { class: 'lvriver lvcalm', 'aria-hidden': 'true' }, h('i', { class: 'lvflow a' }), h('i', { class: 'lvflow b' }), h('div', { class: 'lvhero' }, K.art('leaves'))),
+        h('p', { class: 'bigq' }, t('lvEnd', n)), h('p', { class: 'sec' }, t('lvNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves };
 })();

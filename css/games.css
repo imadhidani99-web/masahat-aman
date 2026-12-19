@@ -910,3 +910,41 @@
 .polog span{display:grid}.polog small{color:var(--pc);font-weight:700}
 @media (prefers-reduced-motion:reduce){.pohero,.potrack.live .poorb i,.poorb.hop i,.potrack.stopped .poorb i,.pocard{animation:none!important}.poorb{transition:none}}
 .pocard[hidden]{display:none}
+/* ---------- leaves on the stream (I46) ---------- */
+.lvstage{position:relative}
+.lvintro{text-align:center}.lvintro h2{margin:4px 0 10px;font:700 1.5rem/1.3 var(--head)}
+.lvhero{width:132px;aspect-ratio:1;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(120,230,170,.38),transparent 68%);animation:gnfloat 6s ease-in-out infinite}
+.lvhero .art{width:88px;height:88px;margin:0;filter:drop-shadow(0 0 16px rgba(120,230,170,.5))}
+.lvriver{position:relative;isolation:isolate;height:270px;margin:0 0 14px;border-radius:30px;overflow:hidden;contain:paint;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(140,240,220,.28),transparent 60%),linear-gradient(180deg,#0E4E5C 0%,#0B3550 55%,#122A52 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(160,240,230,.22),inset 0 -30px 60px rgba(4,10,30,.45),0 18px 40px rgba(0,30,50,.28)}
+.lvriver::before,.lvriver::after{content:"";position:absolute;top:0;bottom:0;width:16%;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(30,90,60,.75),transparent)}
+.lvriver::before{left:0}.lvriver::after{right:0;transform:scaleX(-1)}
+.lvflow{position:absolute;inset:-50% 0 0;z-index:0;pointer-events:none;opacity:.42;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 35%,#000 65%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 35%,#000 65%,transparent 92%);
+  background:repeating-linear-gradient(176deg,transparent 0 34px,rgba(190,255,245,.22) 36px,transparent 40px 70px);animation:lvflow 6s linear infinite}
+.lvflow.b{opacity:.35;background:repeating-linear-gradient(183deg,transparent 0 52px,rgba(170,230,255,.25) 54px,transparent 58px 96px);animation-duration:9s}
+.lvflow.c{opacity:.25;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/58px 74px;animation-duration:12s}
+@keyframes lvflow{to{transform:translateY(33.3%)}}
+.lvleaf{position:absolute;top:-64px;left:var(--x);z-index:1;will-change:transform,opacity;animation:lvdown 10.5s linear forwards}
+.lvleaf span{display:block;max-width:150px;padding:12px 18px;border-radius:4px 46px 4px 46px;font:700 .95rem/1.25 var(--head);color:#08261E;text-align:center;overflow-wrap:anywhere;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 55%,#B9F5C8),color-mix(in srgb,var(--pc) 30%,#6FD99A));
+  box-shadow:0 8px 22px rgba(0,20,20,.35),0 0 24px color-mix(in srgb,var(--pc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+  transform:rotate(var(--r));animation:lvsway 3.4s ease-in-out infinite alternate}
+@keyframes lvdown{0%{transform:translateY(0);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translateY(400px);opacity:0}}
+@keyframes lvsway{from{transform:translateX(-14px) rotate(calc(var(--r) - 8deg))}to{transform:translateX(14px) rotate(calc(var(--r) + 8deg))}}
+.lvleaf.calm{top:42%;animation:none;transition:opacity 3s ease}.lvleaf.calm span{animation:none}.lvleaf.gone{opacity:0}
+.lvwho{display:flex;gap:8px;margin:0 0 10px}
+.lvwho button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:18px;background:var(--elev);color:var(--fg);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--edge);transition:box-shadow .3s,transform .3s}
+.lvwho button img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.lvwho button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvwho button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--pc),0 0 20px color-mix(in srgb,var(--pc) 35%,transparent);transform:scale(1.02)}
+.lvrow{gap:8px;padding:6px 6px 6px 14px}[dir=rtl] .lvrow{padding:6px 14px 6px 6px}
+.lvrow .lvin{flex:1;min-width:0}
+.lvput{flex-shrink:0;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.lvideas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.lvinfo{min-height:1.5em;margin-top:12px;text-align:center}
+.lvcalm{height:200px;display:grid;place-items:center}.lvcalm .lvhero{position:relative;z-index:3;margin:0}
+:root:not([data-mode="dark"]) .lvriver{background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,#8FE0D8 0%,#6CC3E0 55%,#7FA8E8 100%);box-shadow:inset 0 0 0 1.5px rgba(40,120,140,.25),inset 0 -30px 60px rgba(30,70,140,.18),0 18px 40px rgba(30,90,120,.18)}
+:root:not([data-mode="dark"]) .lvriver::before,:root:not([data-mode="dark"]) .lvriver::after{background:linear-gradient(90deg,rgba(90,190,120,.6),transparent)}
+:root:not([data-mode="dark"]) .lvflow{background:repeating-linear-gradient(176deg,transparent 0 34px,rgba(255,255,255,.5) 36px,transparent 40px 70px)}
+@media (prefers-reduced-motion:reduce){.lvflow,.lvhero{animation:none}.lvleaf{top:42%;animation:none}.lvleaf span{animation:none}}
