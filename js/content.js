@@ -1987,3 +1987,50 @@ Object.assign(T,{
   whyPh:['ما الذي فعلناه، ما الذي ساعد…','Ce qu’on a fait, ce qui a aidé…','What we did, what helped…'],
   whyL:['ما ساعد','Ce qui a aidé','What helped']
 });
+/* ---------------- G3: strengths with clear names (the 24 character strengths of Peterson and Seligman, an idea from research; own words).
+   The first eight keep their place, so strengths already saved (PLAY.strengths[].s) keep their meaning; sixteen are added after them.
+   f: family (ST_FAM), s: one plain sentence, ex: an idea to use it in a new way this week. ---------------- */
+const ST_FAM = [
+ {c:'#55C8FF',t:{ar:'عقل منفتح',fr:'Esprit ouvert',en:'Open mind'}},
+ {c:'#FF8A5C',t:{ar:'قلب شجاع',fr:'Cœur courageux',en:'Brave heart'}},
+ {c:'#4FF0B0',t:{ar:'قريب من الناس',fr:'Proche des autres',en:'Close to people'}},
+ {c:'#FFD36B',t:{ar:'عدل وتعاون',fr:'Justice et équipe',en:'Fair and together'}},
+ {c:'#B0A2FF',t:{ar:'توازن وهدوء',fr:'Équilibre',en:'Balance'}},
+ {c:'#FF8FD8',t:{ar:'نور وأمل',fr:'Lumière et espoir',en:'Light and hope'}}
+];
+(() => {
+  const X = [
+   [1,{ar:'يفعل ما هو صحيح حتى حين يخاف.',fr:'Fait ce qui est juste, même avec la peur.',en:'Does what is right, even when afraid.'},{ar:'قل رأيك بهدوء في موقف كنت تسكت فيه.',fr:'Dis ton avis calmement là où tu te taisais.',en:'Calmly say what you think where you used to stay quiet.'}],
+   [2,{ar:'يساعد الآخرين ويهتم بهم دون أن يُطلب منه.',fr:'Aide les autres et prend soin d’eux sans qu’on le demande.',en:'Helps and cares for others without being asked.'},{ar:'افعل شيئًا لطيفًا لشخص لا تعرفه جيدًا.',fr:'Fais une gentillesse à quelqu’un que tu connais peu.',en:'Do something kind for someone you don’t know well.'}],
+   [4,{ar:'يعرف كيف ينتظر ويهدأ ويتحكم في نفسه.',fr:'Sait attendre, garder son calme et se maîtriser.',en:'Can wait, stay calm and hold back.'},{ar:'حين تغضب هذا الأسبوع، خذ ثلاثة أنفاس قبل أن تتكلم.',fr:'Cette semaine, quand tu te fâches, prends trois respirations avant de parler.',en:'This week, when you get angry, take three breaths before you speak.'}],
+   [5,{ar:'يضحك ويُضحك الآخرين بلطف.',fr:'Rit et fait rire, avec gentillesse.',en:'Laughs and makes others laugh, kindly.'},{ar:'أضحك أحدًا من العائلة في يوم صعب عليه.',fr:'Fais rire quelqu’un de la famille un jour difficile pour lui.',en:'Make a family member laugh on a hard day for them.'}],
+   [0,{ar:'يحب أن يسأل ويكتشف أشياء جديدة.',fr:'Aime poser des questions et découvrir.',en:'Loves to ask and discover new things.'},{ar:'اسأل أحد الكبار عن شيء لا تعرفه عن حياته.',fr:'Demande à un adulte une chose que tu ignores de sa vie.',en:'Ask an older person something you don’t know about their life.'}],
+   [1,{ar:'يكمل ما بدأه، حتى حين يصعب.',fr:'Termine ce qu’il commence, même quand c’est dur.',en:'Finishes what they start, even when it’s hard.'},{ar:'اختر مهمة صغيرة تؤجلها، وأكملها.',fr:'Choisis une petite tâche que tu repousses, et finis-la.',en:'Pick a small task you keep putting off, and finish it.'}],
+   [1,{ar:'يقول الحقيقة ويعترف بخطئه.',fr:'Dit la vérité et reconnaît ses erreurs.',en:'Tells the truth and owns their mistakes.'},{ar:'قل «أخطأت» مرة هذا الأسبوع، بلا أعذار.',fr:'Dis « je me suis trompé·e » une fois cette semaine, sans excuse.',en:'Say “I got it wrong” once this week, with no excuses.'}],
+   [0,{ar:'يجد أفكارًا وطرقًا جديدة.',fr:'Trouve des idées et des façons nouvelles.',en:'Finds new ideas and new ways.'},{ar:'حلّ مشكلة صغيرة في البيت بطريقة لم نجرّبها.',fr:'Règle un petit souci de la maison d’une façon jamais essayée.',en:'Solve a small home problem in a way we never tried.'}]
+  ];
+  X.forEach(([f,s,ex],i) => Object.assign(STRENGTHS[i], {f, c:ST_FAM[f].c, s, ex}));
+  STRENGTHS[2].t = {ar:'الصبر وضبط النفس',fr:'Patience et maîtrise de soi',en:'Patience and self-control'};
+  const N = (f,t,s,ex) => STRENGTHS.push({f, c:ST_FAM[f].c, t, s, ex});
+  N(0,{ar:'التفكير المنفتح',fr:'L’esprit ouvert',en:'Open-mindedness'},{ar:'ينظر من كل الجهات قبل أن يقرر.',fr:'Regarde tous les côtés avant de décider.',en:'Looks at every side before deciding.'},{ar:'اسمع رأيًا مختلفًا عن رأيك حتى آخره.',fr:'Écoute jusqu’au bout un avis différent du tien.',en:'Listen to the end to an opinion different from yours.'});
+  N(0,{ar:'حب التعلم',fr:'L’amour d’apprendre',en:'Love of learning'},{ar:'يستمتع بتعلم مهارات وأشياء جديدة.',fr:'Aime apprendre de nouvelles choses.',en:'Enjoys learning new skills and things.'},{ar:'تعلّم شيئًا صغيرًا جديدًا وعلّمه لنا.',fr:'Apprends une petite chose nouvelle et montre-la-nous.',en:'Learn something small and new, and teach it to us.'});
+  N(0,{ar:'الحكمة',fr:'La sagesse',en:'Wisdom'},{ar:'يعطي نصيحة جيدة ويرى الصورة كاملة.',fr:'Donne de bons conseils et voit la situation en grand.',en:'Gives good advice and sees the big picture.'},{ar:'ساعد صديقًا يفكر في قرار، بالأسئلة لا بالأوامر.',fr:'Aide un ami à réfléchir à un choix, avec des questions, pas des ordres.',en:'Help a friend think about a choice, with questions, not orders.'});
+  N(1,{ar:'الحيوية',fr:'L’énergie',en:'Zest'},{ar:'يعيش يومه بحماس ونشاط.',fr:'Vit sa journée avec entrain.',en:'Lives the day with energy and joy.'},{ar:'اقترح نشاطًا يحرّك العائلة كلها.',fr:'Propose une activité qui fait bouger toute la famille.',en:'Suggest something that gets the whole family moving.'});
+  N(2,{ar:'المحبة',fr:'L’amour des siens',en:'Love'},{ar:'يُظهر حبه ويبقى قريبًا من أهله.',fr:'Montre son affection et reste proche des siens.',en:'Shows love and stays close to their people.'},{ar:'قل لشخص تحبه لماذا هو مهم لك.',fr:'Dis à quelqu’un que tu aimes pourquoi il compte pour toi.',en:'Tell someone you love why they matter to you.'});
+  N(2,{ar:'فهم الآخرين',fr:'Comprendre les autres',en:'Social intelligence'},{ar:'يفهم مشاعر الآخرين ويعرف ماذا يقول.',fr:'Comprend ce que ressentent les autres et sait quoi dire.',en:'Understands how others feel and knows what to say.'},{ar:'لاحظ شعور أحد اليوم وسمّه له بلطف.',fr:'Remarque ce que ressent quelqu’un aujourd’hui et nomme-le gentiment.',en:'Notice how someone feels today and name it kindly.'});
+  N(3,{ar:'روح الفريق',fr:'L’esprit d’équipe',en:'Teamwork'},{ar:'يعمل مع الآخرين ويقوم بدوره.',fr:'Travaille avec les autres et fait sa part.',en:'Works well with others and does their part.'},{ar:'خذ دورًا في عمل البيت دون أن يُطلب منك.',fr:'Prends une part des tâches de la maison sans qu’on le demande.',en:'Take a part of the housework without being asked.'});
+  N(3,{ar:'العدل',fr:'L’équité',en:'Fairness'},{ar:'يعامل الجميع بالعدل ويعطي كل واحد فرصته.',fr:'Traite chacun avec justice et lui donne sa chance.',en:'Treats everyone fairly and gives each a chance.'},{ar:'اقتسم شيئًا بالعدل، أو دافع عن شخص ظُلم.',fr:'Partage équitablement, ou défends quelqu’un traité injustement.',en:'Share something fairly, or stand up for someone treated unfairly.'});
+  N(3,{ar:'القيادة',fr:'Savoir guider',en:'Leadership'},{ar:'ينظّم الآخرين بلطف ليصلوا معًا.',fr:'Organise les autres avec gentillesse pour avancer ensemble.',en:'Kindly organises others so they get there together.'},{ar:'نظّم نشاطًا صغيرًا للعائلة هذا الأسبوع.',fr:'Organise une petite activité en famille cette semaine.',en:'Plan a small family activity this week.'});
+  N(4,{ar:'المسامحة',fr:'Le pardon',en:'Forgiveness'},{ar:'يسامح ويعطي فرصة ثانية.',fr:'Pardonne et donne une seconde chance.',en:'Forgives and gives a second chance.'},{ar:'سامح خطأ صغيرًا وقل ذلك بصوت عالٍ.',fr:'Pardonne une petite erreur et dis-le à voix haute.',en:'Forgive a small mistake and say it out loud.'});
+  N(4,{ar:'التواضع',fr:'L’humilité',en:'Humility'},{ar:'لا يتفاخر، ويترك مكانًا للآخرين.',fr:'Ne se vante pas et laisse de la place aux autres.',en:'Doesn’t show off and leaves room for others.'},{ar:'امدح نجاح شخص آخر بدل أن تحكي نجاحك.',fr:'Félicite la réussite de quelqu’un au lieu de parler de la tienne.',en:'Praise someone else’s success instead of telling yours.'});
+  N(4,{ar:'الحذر',fr:'La prudence',en:'Prudence'},{ar:'يفكر قبل أن يتصرف، ولا يخاطر بلا داعٍ.',fr:'Réfléchit avant d’agir, sans risque inutile.',en:'Thinks before acting and takes no needless risks.'},{ar:'قبل قرار هذا الأسبوع، اكتب سببًا «مع» وسببًا «ضد».',fr:'Avant une décision cette semaine, écris un « pour » et un « contre ».',en:'Before a choice this week, write one reason for and one against.'});
+  N(5,{ar:'تذوّق الجمال',fr:'Le sens du beau',en:'Appreciation of beauty'},{ar:'يلاحظ الجمال في الناس والأشياء والطبيعة.',fr:'Remarque la beauté des gens, des choses et de la nature.',en:'Notices beauty in people, things and nature.'},{ar:'صوّر أو ارسم شيئًا جميلًا رأيته وشاركه معنا.',fr:'Photographie ou dessine une belle chose et partage-la avec nous.',en:'Photograph or draw a beautiful thing you saw and share it with us.'});
+  N(5,{ar:'الامتنان',fr:'La gratitude',en:'Gratitude'},{ar:'ينتبه لما هو جميل ويقول شكرًا.',fr:'Remarque le bon et dit merci.',en:'Notices the good and says thank you.'},{ar:'اشكر شخصًا على شيء لم تشكره عليه من قبل.',fr:'Remercie quelqu’un pour une chose que tu n’avais jamais remerciée.',en:'Thank someone for something you never thanked them for.'});
+  N(5,{ar:'الأمل',fr:'L’espoir',en:'Hope'},{ar:'يؤمن أن الغد يمكن أن يكون أفضل، ويعمل لذلك.',fr:'Croit que demain peut être meilleur, et agit pour ça.',en:'Believes tomorrow can be better, and works for it.'},{ar:'اكتب هدفًا صغيرًا لهذا الأسبوع وأول خطوة له.',fr:'Écris un petit but pour la semaine et son premier pas.',en:'Write one small goal for this week and its first step.'});
+  N(5,{ar:'الإحساس بالمعنى',fr:'Le sens',en:'Sense of meaning'},{ar:'يعرف ما يهمّه في الحياة، ويتصرف حسبه.',fr:'Sait ce qui compte pour lui et agit selon ça.',en:'Knows what matters to them and acts on it.'},{ar:'احكِ لنا عن شيء يعطي يومك معنى.',fr:'Raconte-nous ce qui donne du sens à ta journée.',en:'Tell us about something that gives your day meaning.'});
+})();
+Object.assign(T,{
+  stNew:['جرّبها بطريقة جديدة هذا الأسبوع:','Essayez-la autrement cette semaine :','Try it in a new way this week:'],
+  stFam:['عائلات نقاط القوة','Familles de forces','Families of strengths'],
+  stMore:['و{0} أخرى','et {0} autres','and {0} more']
+});

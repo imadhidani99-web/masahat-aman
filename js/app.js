@@ -817,14 +817,19 @@ function strengthsCard(){
   const A=PLAY.strengths||[], box=h('section',{class:'clay strengths'}), say=h('p',{class:'stsay','aria-live':'polite'},A.length?t('stTap'):t('stNone'));
   const n=i=>A.filter(x=>x.s===i).length, NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
   svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('preserveAspectRatio','none'); svg.setAttribute('aria-hidden','true'); svg.setAttribute('class','stlines');
-  const lit=ST_POS.map((_,i)=>i).filter(i=>n(i));
+  /* G3: 24 strengths, eight places in the sky: the strengths seen most, then the first eight not yet seen */
+  const seenIx=[...new Set(A.map(x=>x.s))].filter(i=>STRENGTHS[i]).sort((a,b)=>n(b)-n(a));
+  const shown=[...seenIx,...STRENGTHS.map((_,i)=>i).filter(i=>!seenIx.includes(i))].slice(0,ST_POS.length), extra=Math.max(0,seenIx.length-ST_POS.length);
+  const lit=shown.map((s,j)=>j).filter(j=>n(shown[j]));
   for(let j=1;j<lit.length;j++){ const a=ST_POS[lit[j-1]], b=ST_POS[lit[j]], l=document.createElementNS(NS,'line'); l.setAttribute('x1',a[0]); l.setAttribute('y1',a[1]); l.setAttribute('x2',b[0]); l.setAttribute('y2',b[1]); l.style.setProperty('--d',(j*.15)+'s'); svg.append(l); }
-  const stars=STRENGTHS.map((S,i)=>{ const c=n(i), last=[...A].reverse().find(x=>x.s===i);
-    return h('button',{class:'ststar press'+(c?' on':''),style:`--x:${ST_POS[i][0]}%;--y:${ST_POS[i][1]}%;--sc:${S.c};--z:${Math.min(1+c*.18,1.9)};--i:${i}`,'aria-label':tx(S.t)+(c?' ×'+c:''),
-      onclick:()=>{ vib(); if(!last){ say.textContent=tx(S.t)+' — '+t('stNone'); return; } const by=last.r==='teen'?tName():pName(), to=last.r==='teen'?pName():tName();
+  const newWay=S=>S.ex?h('span',{class:'stnew'},h('b',{},t('stNew')),' ',tx(S.ex)):null;
+  const stars=shown.map((i,j)=>{ const S=STRENGTHS[i], c=n(i), last=[...A].reverse().find(x=>x.s===i);
+    return h('button',{class:'ststar press'+(c?' on':''),style:`--x:${ST_POS[j][0]}%;--y:${ST_POS[j][1]}%;--sc:${S.c};--z:${Math.min(1+c*.18,1.9)};--i:${j}`,'aria-label':tx(S.t)+(c?' ×'+c:''),
+      onclick:()=>{ vib(); if(!last){ say.replaceChildren(h('b',{},h('i',{class:'stdot',style:'--sc:'+S.c,'aria-hidden':'true'}),tx(S.t)+': '),S.s?tx(S.s)+' ':'',h('small',{},t('stNone'))); return; } const by=last.r==='teen'?tName():pName(), to=last.r==='teen'?pName():tName();
         let arm=false; const del=h('button',{class:'link stdel',onclick:()=>{ if(!arm){ arm=true; del.textContent=t('stDelQ'); return; } PLAY.strengths=(PLAY.strengths||[]).filter(x=>x!==last); savePlay(); render('profile'); }},t('stDel'));
-        say.replaceChildren(h('small',{},t('stSaw',by,to)),h('b',{},h('i',{class:'stdot',style:'--sc:'+S.c,'aria-hidden':'true'}),tx(S.t)+': '),last.x,del); }},
+        say.replaceChildren(h('small',{},t('stSaw',by,to)),h('b',{},h('i',{class:'stdot',style:'--sc:'+S.c,'aria-hidden':'true'}),tx(S.t)+': '),last.x,newWay(S),del); }},
       h('i',{'aria-hidden':'true'}),h('span',{},tx(S.t))); });
+  if(extra) stars.push(h('small',{class:'stextra'},t('stMore',extra)));
   box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('stT')),h('p',{},t('stS')))),h('div',{class:'stsky'},svg,...stars),say,
     h('button',{class:'btn',onclick:addStrength},ic('plus'),t('stAdd')));
   return box;
@@ -835,11 +840,17 @@ function addStrength(){
   const go=h('button',{class:'btn pri full',disabled:true,onclick:()=>{ const x=ta.value.trim(); if(pick<0||!x) return;
     PLAY.strengths=[...(PLAY.strengths||[]),{r:who,s:pick,x:x.slice(0,140),d:todayKey()}].slice(-40); savePlay(); vib(); celebrate(); api.close(); render('profile'); }},ic('star'),t('stSave'));
   const ok=()=>{ go.disabled=!(pick>=0&&ta.value.trim()); }; ta.addEventListener('input',ok);
-  const q=h('p',{class:'kwh'}), chips=h('div',{class:'stchips'},...STRENGTHS.map((S,i)=>h('button',{class:'press',style:'--sc:'+S.c,'aria-pressed':'false',onclick:e=>{ pick=i; chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget))); ok(); }},h('i',{'aria-hidden':'true'}),tx(S.t))));
+  /* G3: six families as tabs, the four strengths of the open family as chips, and one plain sentence for the chosen one */
+  let fam=0; const q=h('p',{class:'kwh'}), fams=h('div',{class:'segs stfams',role:'group','aria-label':t('stFam')}), chips=h('div',{class:'stchips'}), desc=h('p',{class:'stdesc','aria-live':'polite'});
+  const paintSt=()=>{ fams.replaceChildren(...ST_FAM.map((F,k)=>h('button',{class:'press','aria-pressed':String(fam===k),style:'--sc:'+F.c,onclick:()=>{ fam=k; paintSt(); }},h('i',{'aria-hidden':'true'}),tx(F.t))));
+    const cf=fams.children[fam]; if(cf&&fams.isConnected) cf.scrollIntoView({inline:'nearest',block:'nearest'});
+    chips.replaceChildren(...STRENGTHS.map((S,i)=>[S,i]).filter(([S])=>S.f===fam).map(([S,i])=>h('button',{class:'press',style:'--sc:'+S.c,'aria-pressed':String(pick===i),onclick:()=>{ pick=i; paintSt(); ok(); }},h('i',{'aria-hidden':'true'}),tx(S.t))));
+    const P=STRENGTHS[pick]; desc.replaceChildren(...(P&&P.s?[h('b',{},tx(P.t)+': '),tx(P.s)]:[])); };
+  paintSt();
   const seg=h('div',{class:'segs kwwho',role:'group','aria-label':t('stWho')});
   const paint=()=>{ seg.replaceChildren(...['parent','teen'].map(r=>{ const im=h('img',{alt:''}); im.src=avatar(r); return h('button',{class:'press kwwhob','aria-pressed':String(who===r),onclick:()=>{ who=r; paint(); seg.querySelector('[aria-pressed="true"]').focus(); }},im,r==='teen'?tName():pName()); }));
     q.textContent=t('stPick',who==='teen'?pName():tName()); };
-  paint(); body.append(h('p',{class:'kwh'},t('stWho')),seg,q,chips,h('p',{class:'kwh'},t('stEx')),ta,go);
+  paint(); body.append(h('p',{class:'kwh'},t('stWho')),seg,q,fams,chips,desc,h('p',{class:'kwh'},t('stEx')),ta,go);
   api=sheet(t('stAdd'),body);
 }
 /** Our year, a timeline (I24): milestones taken only from what is already saved. Nothing new is stored but the chapter days (PLAY.chd).
