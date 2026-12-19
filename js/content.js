@@ -1841,3 +1841,12 @@ Object.assign(T,{
   wkBest:['يوم {0} غالبًا أسهل. ما الذي يحدث فيه ويساعد؟','Le {0} est souvent plus facile. Qu’est-ce qui aide ce jour-là ?','{0} is often easier. What happens that day that helps?'],
   wkHard:['يوم {0} غالبًا أصعب. خطّطوا فيه لشيء لطيف وخفيف.','Le {0} est souvent plus dur. Prévoyez quelque chose de doux et léger ce jour-là.','{0} is often harder. Plan something gentle and light for that day.']
 });
+/* ---------------- on this day (I57) ---------------- */
+Object.assign(T,{
+  otdW:['قبل أسبوع، في مثل هذا اليوم','Il y a une semaine, ce jour-là','One week ago today'],
+  otd1:['قبل شهر، في مثل هذا اليوم','Il y a un mois, ce jour-là','One month ago today'],
+  otd3:['قبل ثلاثة أشهر، في مثل هذا اليوم','Il y a trois mois, ce jour-là','Three months ago today'],
+  otd6:['قبل ستة أشهر، في مثل هذا اليوم','Il y a six mois, ce jour-là','Six months ago today'],
+  otd12:['قبل سنة، في مثل هذا اليوم','Il y a un an, ce jour-là','One year ago today'],
+  otdAsk:['هل تتذكران هذه اللحظة معًا؟','Vous vous souvenez de ce moment ensemble ?','Do you remember this moment together?']
+});

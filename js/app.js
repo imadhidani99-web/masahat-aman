@@ -532,12 +532,28 @@ function homeStats(){
   const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
   return h('div',{class:'hstats'},s('fire',streak(),t('streak'),'peach'),s('chart',goods,t('goodN'),'mint'));
 }
+/** On this day (I57): a good moment from exactly one week, one month, three months, six months or one year ago comes back on the home.
+    Only days with a good moment are shown, so a hard day is never brought back. Nothing new is stored. */
+function onThisDay(){
+  const tk=todayKey(), back=(n,u)=>{ const d=parseKey(tk); if(u==='m'){ const day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()-n);
+    if(new Date(d.getFullYear(),d.getMonth()+1,0).getDate()<day) return null; d.setDate(day); } else d.setDate(d.getDate()-n*7); return keyOf(d); };
+  for(const [n,u,lab] of [[12,'m','otd12'],[6,'m','otd6'],[3,'m','otd3'],[1,'m','otd1'],[1,'w','otdW']]){
+    const k=back(n,u), d=k&&S.days[k], g=d&&hasDay(d)?d.good.filter(Boolean):[];
+    if(!g.length) continue;
+    const g0=g[dayIdx()%g.length], o={day:'numeric',month:'long'}; if(n===12) o.year='numeric';
+    return h('button',{class:'clay otd press n-'+(MOOD_KEY[d.mood]||'none'),onclick:()=>openDay(k),'aria-label':t(lab)+': '+g0},
+      h('span',{class:'otdorb','aria-hidden':'true'},h('i'),h('i'),h('i')),
+      h('span',{class:'otdtx'},h('small',{},t(lab)+' · '+fmt(k,o)),h('b',{},g0),h('em',{},t('otdAsk'))),
+      ic('sparkle','otdgo'));
+  }
+  return null;
+}
 function vHome(){
   const L=logged(), shown=L.slice(0,feedN), done=hasDay(S.days[todayKey()]);
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),meetPost(),letterPost());
+  body.append(tipPost()); const otd=onThisDay(); if(otd) body.append(otd); if(L.length) body.append(homeStats()); body.append(challengePost(),kindPost(),meetPost(),letterPost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);
