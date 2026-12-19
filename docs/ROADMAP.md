@@ -51,6 +51,13 @@ No new games, cards or features from here on. Make what exists simpler, calmer a
 - [ ] F8. Words: shorten long texts, use the same word for the same thing everywhere, simple Arabic.
 - [ ] F9. Final check: play every game to its end in Arabic, then the specialist page and the printed report; fix what breaks.
 
+### G. Positive psychology, inside what exists (the owner's choice, 19 December)
+Do these after section F. Put each one inside a screen that already exists: no new card on the home, no new game, no new tab. Ideas from the general research field only (no text copied from any book). Keep the words simple and kind, with no diagnosis and no grade. Mark each as "to be read by the specialist" under "Needs the owner".
+- [ ] G1. Answering good news (active-constructive responding, Shelly Gable): when the teen shares something good, the parent shows real joy and asks for details, instead of a short "good" or changing the subject. Add it as one situation in the situation of the day (what to say, what to avoid) and as a short pack in the talk cards to practise it together.
+- [ ] G2. "What went well, and why?" (three good things, Martin Seligman): when the parent logs a good moment, add one optional short question "Why did it happen?" (what we did, what helped). Show the answer with the moment on the shelf of good moments and in the monthly story. Old moments without an answer stay as they are.
+- [ ] G3. Strengths with clear names (the 24 VIA character strengths, Peterson and Seligman): in "Strengths I saw", use these strengths grouped in a few simple families, with one plain sentence each, in the three languages. Add one optional line: "Use this strength in a new way this week" with a small example. Keep the strengths already saved and map them to the new names.
+- [ ] G4. Kindness to yourself for the parent (self-compassion, Kristin Neff): in the "Hard moment?" button, add a short path for the parent after a hard day or a shout: notice it is hard, remember every parent has such days, say one kind sentence to yourself, then one small step for tomorrow (for example a repair sentence). Keep the emergency guidance as it is.
+
 ## New ideas
 
 (Add ideas found while working. Build them after the items above.)
@@ -143,6 +150,7 @@ E4 research again, 19 December (run 14, GitHub, ideas only, own code):
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
 
+- Owner's answer, 19 December: add four ideas from positive psychology after section F, each inside an existing screen (section G).
 - Owner's answers, 19 December: replace the parent streak with a plain total (F1); remove the percentage in "Mirror me" (F2); make the home shorter (F3), the profile grouped (F4) and chapters at most four games (F5); stop adding new games and features and spend the remaining runs on quality (section F). Questions below about these points are answered by section F.
 
 - The new sentences about feelings and lying were written without a professional. Can the specialist read them?
