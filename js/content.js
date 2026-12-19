@@ -1553,3 +1553,31 @@ Object.assign(T,{
   owEnd:['جملة واحدة، وفكرتان تبني كل منهما على الأخرى. هل خرجت كما توقعتما؟','Une seule phrase, et deux idées qui se construisent l’une sur l’autre. Est-elle sortie comme vous pensiez ?','One sentence, two minds building on each other. Did it turn out as you expected?'],
   owNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- shrink the storm (I43): name how big the feeling is, then slow breaths shrink the storm cloud; never rewards hitting or shouting ---------------- */
+const SM_HELP = [
+ {ar:'كأس ماء',fr:'Un verre d’eau',en:'A glass of water'},{ar:'مشي قليل',fr:'Marcher un peu',en:'A short walk'},
+ {ar:'كلام مع شخص أثق به',fr:'Parler à quelqu’un de confiance',en:'Talking to someone I trust'},{ar:'موسيقى هادئة',fr:'Une musique calme',en:'Calm music'},
+ {ar:'عناق',fr:'Un câlin',en:'A hug'},{ar:'أكتب ما أشعر به',fr:'Écrire ce que je ressens',en:'Writing down how I feel'}
+];
+GAMES.push(
+ {id:'storm',cat:'calm',c:'g1',ic:'wind',who:'together',mins:3,t:{ar:'نصغّر العاصفة',fr:'On rétrécit l’orage',en:'Shrink the storm'},d:{ar:'عندما يكبر الغضب أو القلق: نقول كم هو كبير، ثم نتنفس ببطء فتصغر الغيمة.',fr:'Quand la colère ou l’inquiétude grandit : on dit sa taille, puis on respire lentement et le nuage rétrécit.',en:'When anger or worry gets big: say how big it is, then breathe slowly and the cloud shrinks.'}}
+);
+CHAPTERS.find(c => c.sky === 'mend').games.push('storm'); PATH.splice(PATH.indexOf('bingo'), 0, 'storm');
+Object.assign(T,{
+  smHow:['عندما يكبر الغضب أو القلق، الضرب أو الصراخ لا يصغّرانه. كثير من الناس يجدون أن التنفس البطيء يساعد العاصفة على المرور. يمكن أن يلعبها واحد منكما، أو الاثنان معًا.','Quand la colère ou l’inquiétude grandit, taper ou crier ne la rend pas plus petite. Beaucoup de gens trouvent que respirer lentement aide l’orage à passer. Un seul de vous peut jouer, ou les deux ensemble.','When anger or worry gets big, hitting or shouting does not make it smaller. Many people find that slow breathing helps the storm pass. One of you can play, or both together.'],
+  smGo:['لنبدأ','On commence','Start'],
+  smSizeQ:['كم هي كبيرة العاصفة الآن؟','Quelle taille a l’orage maintenant ?','How big is the storm right now?'],
+  smS0:['صغيرة','Petit','Small'], smS1:['متوسطة','Moyen','Medium'], smS2:['كبيرة','Grand','Big'],
+  smOk:['شكرًا لأنك قلتها. تسمية الشعور خطوة أولى.','Merci de l’avoir dit. Nommer ce qu’on ressent est un premier pas.','Thank you for saying it. Naming a feeling is a first step.'],
+  smPress:['اضغط مطولًا على الغيمة وخذ نفسًا بطيئًا من الأنف.','Appuie longtemps sur le nuage et inspire lentement par le nez.','Press and hold the cloud and breathe in slowly through your nose.'],
+  smIn:['شهيق… {0}','Inspire… {0}','Breathe in… {0}'],
+  smLet:['الآن اترك الغيمة وأخرج النفس ببطء.','Maintenant lâche le nuage et souffle lentement.','Now let go and breathe out slowly.'],
+  smOut:['زفير بطيء…','Souffle lentement…','Breathe out slowly…'],
+  smSoon:['أطول قليلًا. خذ وقتك.','Un peu plus longtemps. Prends ton temps.','A little longer. Take your time.'],
+  smAgain:['جيد. مرة أخرى.','Bien. Encore une fois.','Good. Once more.'],
+  smCloud:['الغيمة: اضغط مطولًا أثناء الشهيق','Le nuage : appuie longtemps en inspirant','The cloud: press and hold while breathing in'],
+  smSmall:['العاصفة صغرت. ما الذي يمكن أن يساعدك الآن؟','L’orage est plus petit. Qu’est-ce qui peut t’aider maintenant ?','The storm is smaller. What could help you now?'],
+  smPick:['اختيار جيد. يمكنك أن تفعله الآن.','Bon choix. Tu peux le faire maintenant.','Good choice. You can do it now.'],
+  smEnd:['المشاعر الكبيرة تمرّ مثل العواصف. يمكنكما العودة إلى هنا كلما احتجتما.','Les grandes émotions passent comme les orages. Vous pouvez revenir ici quand vous en avez besoin.','Big feelings pass like storms. You can come back here whenever you need.'],
+  smNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

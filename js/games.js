@@ -1474,5 +1474,61 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword };
+  /* ============ shrink the storm: say how big the feeling is, then each slow breath (hold to breathe in, let go to breathe out) shrinks the cloud ============ */
+  function storm(K, g) {
+    const { h, t, tx } = K, IN = 4, OUT = 5; let size, need, done, tmr = 0, iv = 0;
+    const stop = () => { clearTimeout(tmr); clearInterval(iv); tmr = iv = 0; };
+    const sh = K.shell(g, stop);
+    const sky = lvl => { // lvl from 1 (full storm) to 0 (calm); drawn with own shapes
+      const rain = h('div', { class: 'smrain', 'aria-hidden': 'true' }, ...Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${12 + i * 9.5}%;--d:${(i * .17) % 1}s` })));
+      return h('div', { class: 'smsky', style: '--l:' + lvl, 'aria-hidden': 'true' }, h('div', { class: 'smsun' }),
+        s('svg', { class: 'smcloud', viewBox: '0 0 200 120' }, s('path', { class: 'smbolt', d: 'M104 70 90 96h12l-8 22 22-32h-12l8-16z' }),
+          s('path', { class: 'smshape', d: 'M52 92a26 26 0 0 1-2-52 36 36 0 0 1 68-12 30 30 0 0 1 38 24 22 22 0 0 1-4 40z' })), rain);
+    };
+    const start = () => { stop(); done = 0; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage smstage' }, h('div', { class: 'smhero' }, K.art('storm')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('smHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: askSize }, t('smGo'))); sh.body.scrollTop = 0;
+    }
+    function askSize() {
+      const pick = i => { size = i; need = 3 + i; done = 0; K.vib(); breathe(t('smOk')); };
+      sh.body.replaceChildren(h('div', { class: 'wstage smstage' }, h('h2', {}, t('smSizeQ')),
+        h('div', { class: 'smsizes' }, ...[0, 1, 2].map(i => h('button', { class: 'smsize press', style: '--z:' + (.55 + i * .22), onclick: () => pick(i) }, h('span', { class: 'smmini', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 200 120' }, s('path', { d: 'M52 92a26 26 0 0 1-2-52 36 36 0 0 1 68-12 30 30 0 0 1 38 24 22 22 0 0 1-4 40z' }))), h('b', {}, t('smS' + i)))))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function breathe(first) {
+      stop(); let state = 'idle', n = 0;
+      const lvl = () => 1 - done / need, view = sky(lvl());
+      const info = h('p', { class: 'bigq sminfo', role: 'status', 'aria-live': 'polite' }, first ? h('span', {}, first, h('br'), t('smPress')) : t('smPress'));
+      const dots = h('div', { class: 'hddots smdots', 'aria-hidden': 'true' }, ...Array.from({ length: need }, (_, j) => h('i', { class: j < done ? 'on' : j === done ? 'cur' : '', style: '--hc:#7FD3FF' })));
+      const pad = h('button', { class: 'smpad', 'aria-label': t('smCloud') }, view);
+      const down = e => { if (state !== 'idle') return; if (e && e.pointerId != null) { try { pad.setPointerCapture(e.pointerId); } catch (_) {} }
+        state = 'hold'; n = IN; pad.classList.add('in'); info.textContent = t('smIn', n); K.vib();
+        iv = setInterval(() => { n--; if (n > 0 && state === 'hold') info.textContent = t('smIn', n); }, 1000);
+        tmr = setTimeout(() => { if (state !== 'hold') return; clearInterval(iv); state = 'ready'; pad.classList.add('ready'); info.textContent = t('smLet'); K.vib(); }, IN * 1000); };
+      const up = () => {
+        if (state === 'ready') { state = 'out'; stop(); pad.classList.remove('in', 'ready'); pad.classList.add('out'); info.textContent = t('smOut');
+          done++; view.style.setProperty('--l', lvl()); dots.children[done - 1].className = 'on'; if (dots.children[done]) dots.children[done].className = 'cur';
+          tmr = setTimeout(() => { pad.classList.remove('out'); if (done >= need) return calm(); state = 'idle'; info.textContent = t('smAgain') + ' ' + t('smPress'); }, OUT * 1000); return; }
+        if (state !== 'hold') return; stop(); state = 'idle'; pad.classList.remove('in'); info.textContent = t('smSoon');
+      };
+      pad.addEventListener('pointerdown', e => { e.preventDefault(); down(e); });
+      pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('lostpointercapture', up);
+      pad.addEventListener('contextmenu', e => e.preventDefault());
+      pad.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+      pad.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
+      sh.body.replaceChildren(h('div', { class: 'wstage smstage' }, pad, dots, info));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function calm() {
+      stop(); const msg = h('p', { class: 'sminfo', role: 'status' });
+      const chips = h('div', { class: 'smhelp' }, ...SM_HELP.map(x => { const b = h('button', { class: 'chip press', 'aria-pressed': 'false', onclick: () => { for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b)); msg.textContent = t('smPick'); K.vib(); } }, tx(x)); return b; }));
+      sh.body.replaceChildren(h('div', { class: 'wstage smstage' }, sky(0), h('p', { class: 'bigq' }, t('smSmall')), chips, msg));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('smEnd')), h('p', { class: 'sec' }, t('smNote')))) }, t('done')));
+      sh.body.scrollTop = 0;
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm };
 })();
