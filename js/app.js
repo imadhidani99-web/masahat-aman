@@ -61,6 +61,7 @@ const diffDays=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
 function rel(k){const n=diffDays(k,todayKey());if(n===0)return t('today');if(n===1)return t('yesterday');if(n<7)return t('daysAgo',n);return fmt(k,{day:'numeric',month:'long'});}
 const hasDay=d=>!!(d&&(d.situation||d.mood||d.parentReaction||d.teenReaction||(d.good&&d.good.filter(Boolean).length)||d.note||d.applied));
 const logged=()=>Object.keys(S.days).filter(k=>hasDay(S.days[k])).sort().reverse();
+const nL=(n,k)=>t(n===1?k+'1':k); /* one day logged, one good moment: singular label (run 17) */
 const dayIdx=()=>Math.floor(parseKey(todayKey()).getTime()/864e5);
 const pName=()=>S.names.parent||t('parent'); const tName=()=>S.names.teen||t('teen');
 /** 3D artwork: img/3d, Microsoft Fluent Emoji (MIT). */
@@ -709,7 +710,7 @@ function monthView(){
   const max=Math.max(1,...Object.values(moods));
   if(mk.length) head.lastChild.prepend(h('button',{class:'todayb press',style:'background:var(--brand);color:#fff',onclick:()=>{const w=wrapStory(calY,calM);if(w)openStory(-1,[w]);}},t('wrapBtn')));
   const out=h('div',{},head,h('div',{class:'wk'},...WEEK().map(w=>h('span',{},w))),grid,legend(),
-    h('div',{class:'mstats'},h('div',{},h('b',{},mk.length),h('small',{},t('logged'))),h('div',{},h('b',{},goods.length),h('small',{},t('goodN')))));
+    h('div',{class:'mstats'},h('div',{},h('b',{},mk.length),h('small',{},nL(mk.length,'logged'))),h('div',{},h('b',{},goods.length),h('small',{},nL(goods.length,'goodN')))));
   if(mk.length){
     out.append(h('div',{class:'secttl'},t('moodMonth')),h('div',{class:'bars'},...MOODS.map(m=>h('div',{class:'r'},h('span',{},tv(MOOD_T,m)),h('span',{class:'tr'},h('i',{class:'c-'+MOOD_KEY[m],style:`width:${moods[m]/max*100}%`})),h('b',{},moods[m])))));
     if(goods.length) out.append(h('div',{class:'secttl'},t('bestMoments')),h('ul',{class:'goodlist'},...goods.slice(-6).reverse().map(([k,g])=>h('li',{},ic('sparkle'),h('span',{style:'flex:1'},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
@@ -722,7 +723,7 @@ function skyCard(n){
   const names=Array.from({length:12},(_,m)=>new Date(calY,m,1).toLocaleDateString(loc(),{calendar:'gregory',month:LANG==='ar'?'long':'short'}).replace('.','')), lk=likes();
   const get=k=>{ const D=S.days[k]; return hasDay(D)?{mood:MOOD_KEY[D.mood]||'none',good:D.good.filter(Boolean).length,special:lk.has(k)}:null; };
   const open=k=>{ const D=S.days[k], has=hasDay(D); return {go:()=>has?openDay(k):openComposer(k),kids:[has&&D.mood?face(D.mood):ic(has?'check':'plus','',2.2),h('span',{},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},has?tv(MOOD_T,D.mood)||t('viewDay'):t('logDay'))),ic('fwd','flipx')]}; };
-  return h('section',{class:'skyc1'},yearSky({year:calY,today:todayKey(),get,months:names,open,label:t('ysLabel',calY,n),center:[h('b',{},n),h('small',{},t('logged'))]}),h('p',{class:'sec'},n?t('ysHint'):t('ysNone')));
+  return h('section',{class:'skyc1'},yearSky({year:calY,today:todayKey(),get,months:names,open,label:t('ysLabel',calY,n),center:[h('b',{},n),h('small',{},nL(n,'logged'))]}),h('p',{class:'sec'},n?t('ysHint'):t('ysNone')));
 }
 function yearView(){
   const tk=todayKey(); let n=0; const total=(new Date(calY,1,29).getMonth()===1)?366:365;
@@ -974,7 +975,7 @@ function vProfile(){
   return h('div',{},
     h('div',{class:'prof'},
       h('div',{class:'prow'},h('button',{class:'duo press','aria-label':t('avT'),onclick:()=>openAvatar('parent')},h('img',{class:'a',src:avatar('parent'),alt:''}),h('img',{class:'b',src:avatar('teen'),alt:''})),
-        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))))),
+        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},nL(L.length,'logged'))),h('div',{},h('b',{},goods),h('span',{},nL(goods,'goodN'))))),
       h('p',{class:'pname'},pName()+' & '+tName()),
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
