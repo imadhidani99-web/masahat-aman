@@ -247,6 +247,7 @@ function holdFocus(node){ const was=document.activeElement; node.tabIndex=-1; no
 function sheet(title,body,opts={}){
   const sb=h('div',{class:'sb'},body);
   const sh=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title||''},h('div',{class:'grab'}),title?h('div',{class:'sh'},title):null,sb);
+  if(!title){ const hd=sb.querySelector('h1,h2,h3,b,strong'); sh.removeAttribute('aria-label'); if(hd&&hd.textContent.trim()){ hd.id=hd.id||'sh'+Math.random().toString(36).slice(2,8); sh.setAttribute('aria-labelledby',hd.id); } } // no title: named by its first heading
   const scrim=h('div',{class:'scrim'});
   const o=h('div',{class:'ovl'},scrim,sh);
   const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
