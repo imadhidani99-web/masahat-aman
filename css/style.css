@@ -257,7 +257,7 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 .endc{text-align:center;padding:30px 10px}
 .endc>.i{width:84px;height:84px;padding:18px;border-radius:50%;background:var(--brand);color:#fff;margin-bottom:12px}
 .endc h2{margin:0 0 6px}
-.slider{width:100%;accent-color:var(--teal);height:34px}
+.slider{width:100%;accent-color:var(--teal);height:44px}
 .therm{display:flex;align-items:flex-end;gap:4px;height:120px;margin:10px 0 4px}
 .therm i{flex:1;border-radius:6px 6px 2px 2px;background:var(--chip);transition:background .2s,height .2s}
 .bgrid{width:100%;border-collapse:separate;border-spacing:3px;font-size:.8rem}

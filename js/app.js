@@ -35,7 +35,7 @@ const FXK='masahat_v3_fx'; let FX=rawPick(FXK,['auto','on','off'],'auto'); LIVE.
 /* ============ helpers ============ */
 const LI=()=>({ar:0,fr:1,en:2})[LANG];
 /* French: a no-break space before ? ! and inside « », so the mark never sits alone on a new line (run 17) */
-const nb=s=>LANG==='fr'&&typeof s==='string'?s.replace(/ ([?!»])/g,'\u00A0$1').replace(/« /g,'«\u00A0'):s;
+const nb=s=>LANG==='fr'&&typeof s==='string'?s.replace(/ ([?!»;])/g,'\u00A0$1').replace(/« /g,'«\u00A0'):s;
 /* a text may hold one form per number ({one,two,few,many,other}), picked by the first number given; Arabic 3 to 10 take the plural (run 18) */
 const PR={}; const plf=(v,a)=>{ const n=+a.find(x=>typeof x==='number'); let c='other'; try{ c=(PR[LANG]||(PR[LANG]=new Intl.PluralRules(LANG))).select(n); }catch(e){ c=n===1?'one':'other'; }
   return v[c]||(c==='zero'&&v.few)||v.many||v.other||v.one; };
@@ -1303,7 +1303,7 @@ function thermGame(g){
   const sh=gameShell(g); const st={emo:null,before:5,cope:null,after:5}; let stp=0;
   const therm=v=>h('div',{class:'therm'},...Array.from({length:11},(_,i)=>h('i',{style:`height:${12+i*8}%;background:${i<=v?(i<4?'#2E9E6B':i<7?'#E6A23A':'#D9502F'):'var(--chip)'}`})));
   const slider=(val,on)=>{ const vis=h('div',{},therm(val)); const num=h('b',{style:'font-size:2rem;display:block;text-align:center'},val);
-    const s=h('input',{type:'range',min:'0',max:'10',value:String(val),class:'slider','aria-label':'0-10'}); s.addEventListener('input',()=>{const v=+s.value;on(v);num.textContent=v;vis.replaceChildren(therm(v));}); return h('div',{},num,vis,s); };
+    const s=h('input',{type:'range',min:'0',max:'10',value:String(val),class:'slider','aria-label':t(stp===3?'thermQ4':'thermQ2')}); s.addEventListener('input',()=>{const v=+s.value;on(v);num.textContent=v;vis.replaceChildren(therm(v));}); return h('div',{},num,vis,s); };
   const next=h('button',{class:'btn pri full'},t('next'));
   next.onclick=()=>{ if(stp===0&&st.emo==null)return; if(stp===2&&st.cope==null)return; stp++; paint(); };
   function paint(){
@@ -1330,7 +1330,7 @@ function chartGame(g){
       h('tbody',{},...PLAY.beh.flatMap(b=>[h('tr',{class:'bname'},h('td',{colspan:'7'},h('div',{class:'bnrow'},h('span',{},b.l),h('button',{class:'bdel press','aria-label':t('del')+' · '+b.l,onclick:e=>{const x=e.currentTarget; if(!x.classList.contains('ask')){x.classList.add('ask');x.textContent=t('del');return;} PLAY.beh=PLAY.beh.filter(y=>y!==b);savePlay();paint();}},'×')))),h('tr',{},
         ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+' '+k,onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
     const reward=h('input',{class:'inp',placeholder:t('rewardPh'),maxlength:'80'}); reward.value=PLAY.reward||''; reward.addEventListener('change',()=>{PLAY.reward=reward.value.trim();savePlay();});
-    const goalIn=h('input',{type:'range',min:'5',max:'21',value:String(goal),class:'slider'}); goalIn.addEventListener('change',()=>{PLAY.goal=+goalIn.value;savePlay();paint();});
+    const goalIn=h('input',{type:'range',min:'5',max:'21',value:String(goal),class:'slider','aria-label':t('goal',goal)}); goalIn.addEventListener('change',()=>{PLAY.goal=+goalIn.value;savePlay();paint();});
     sh.body.replaceChildren(
       h('div',{class:'qcard '+g.c},h('small',{},t('chartT')),h('p',{style:'font-size:1rem;font-weight:600'},t('chartS'))),
       PLAY.beh.length<3?h('div',{},h('div',{class:'opts'},...BEH_PRESETS.filter(p=>!PLAY.beh.some(b=>b.l===tx(p))).map(p=>h('button',{class:'opt press',onclick:()=>{PLAY.beh.push({id:'b'+Date.now(),l:tx(p)});savePlay();paint();}},'+ '+tx(p)))),
