@@ -409,7 +409,7 @@ function dayPost(k){
   const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on){vib();toast(t('likedLine'));}};
   likeB.addEventListener('click',()=>toggle(!liked)); paint();
   const goods=d.good.filter(Boolean);
-  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join('، ')],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
+  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join('، ')],[t('whyL'),goods.length&&d.why],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
   return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
     h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
       h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
@@ -570,7 +570,7 @@ let feedN=5;
 
 /* ============ composer ============ */
 function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
-  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:''},JSON.parse(JSON.stringify(base)));
+  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:'',why:''},JSON.parse(JSON.stringify(base)));
   if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
@@ -581,7 +581,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   if(VN.has(k)) VN.get(k).then(r=>{ if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; recUI&&recUI.replaceWith((()=>{const n=recorderUI(vstate);return n;})()); } });
   const ta=h('textarea',{class:'inp',placeholder:t('q1ph'),'aria-label':t('q1')}); ta.value=D.situation; ta.addEventListener('input',()=>{D.situation=ta.value;});
   const dateIn=h('input',{type:'date',class:'inp',value:key,'aria-label':t('aDate'),max:todayKey(),style:'width:auto'});
-  dateIn.addEventListener('change',()=>{ if(dateIn.value&&dateIn.value<=todayKey()){ key=dateIn.value; const b=S.days[key]; if(b){ Object.assign(D,JSON.parse(JSON.stringify(b))); D.good=[0,1,2].map(i=>D.good[i]||''); ta.value=D.situation; paintAll(); } } });
+  dateIn.addEventListener('change',()=>{ if(dateIn.value&&dateIn.value<=todayKey()){ key=dateIn.value; const b=S.days[key]; if(b){ Object.assign(D,JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); ta.value=D.situation; paintAll(); } } });
   const tagBox=h('div',{class:'opts',style:'margin:0'});
   const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
   const p1=h('div',{class:'pg'},h('div',{style:'display:flex;gap:10px;align-items:center;margin-bottom:12px'},h('img',{src:avatar('parent'),alt:'',style:'width:40px;height:40px;border-radius:50%;object-fit:cover'}),h('b',{},pName()),h('span',{style:'flex:1'}),dateIn),
@@ -593,19 +593,23 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const p2=h('div',{class:'pg'},h('p',{class:'bigq'},t('q2')),moodBox);
   const prBox=h('div',{class:'opts'}), trBox=h('div',{class:'opts'});
   const p3=h('div',{class:'pg'},h('p',{class:'bigq'},t('q3a')),prBox,h('p',{class:'bigq'},t('q3b',tName())),trBox);
-  const goodIns=[0,1,2].map(i=>{const x=h('input',{class:'inp',placeholder:t('q4ph'),'aria-label':t('good')+' '+(i+1),maxlength:'200'});x.value=D.good[i];x.addEventListener('input',()=>{D.good[i]=x.value;});return x;});
+  const goodIns=[0,1,2].map(i=>{const x=h('input',{class:'inp',placeholder:t('q4ph'),'aria-label':t('good')+' '+(i+1),maxlength:'200'});x.value=D.good[i];x.addEventListener('input',()=>{D.good[i]=x.value;paintWhy();});return x;});
+  /* G2: "Why did it happen?" one optional line for the day's good moments, shown once a good moment is typed */
+  const whyIn=h('input',{class:'inp',placeholder:t('whyPh'),maxlength:'200'}); whyIn.value=D.why||''; whyIn.addEventListener('input',()=>{D.why=whyIn.value;});
+  const whyBox=h('label',{class:'fld whyf'},h('span',{},t('whyQ')),whyIn);
+  const paintWhy=()=>{ whyBox.hidden=!D.good.some(s=>s&&s.trim()); };
   const noteIn=h('textarea',{class:'inp',placeholder:t('noteph'),style:'min-height:80px'}); noteIn.value=D.note; noteIn.addEventListener('input',()=>{D.note=noteIn.value;});
   const planBox=h('div',{class:'opts'});
   const paintPlans=()=>{ const ps=S.plans.filter(p=>p.status!=='مؤجلة'||String(p.id)===String(D.applied));
     if(!ps.length){ planBox.replaceChildren(h('button',{class:'opt press',onclick:()=>{api.close();openPlans();}},ic('report'),' ',t('addPlansHint'))); return; }
     planBox.replaceChildren(h('button',{class:'opt press','aria-pressed':String(!D.applied),onclick:()=>{D.applied='';paintPlans();}},t('none')),
       ...ps.map(p=>h('button',{class:'opt press','aria-pressed':String(String(D.applied)===String(p.id)),onclick:()=>{D.applied=p.id;paintPlans();}},p.title))); };
-  const p4=h('div',{class:'pg'},h('p',{class:'bigq'},t('q4')),h('div',{style:'display:grid;gap:8px;margin-bottom:16px'},...goodIns),
+  const p4=h('div',{class:'pg'},h('p',{class:'bigq'},t('q4')),h('div',{style:'display:grid;gap:8px;margin-bottom:16px'},...goodIns),whyBox,
     h('label',{class:'fld'},h('span',{},t('note')),noteIn,h('div',{class:'vrow',style:'margin-top:8px'},micFor(noteIn))),h('p',{class:'bigq',style:'font-size:1.05rem'},t('planQ')),planBox);
   const pages=[p1,p2,p3,p4]; const track=h('div',{class:'track'},...pages);
   function paintMoods(){ LIVE.mood(MOOD_KEY[D.mood]||''); moodBox.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=D.mood===m?'':m;paintMoods();if(D.mood){vib();setTimeout(()=>show(2),260);}}},face(m),tv(MOOD_T,m)))); }
   function paintOpts(){ const mk=(box,map,f)=>box.replaceChildren(...Object.keys(map).map(v=>h('button',{class:'opt press','aria-pressed':String(D[f]===v),onclick:()=>{D[f]=D[f]===v?'':v;paintOpts();}},tv(map,v)))); mk(prBox,PARENT_R,'parentReaction'); mk(trBox,TEEN_R,'teenReaction'); }
-  function paintAll(){ if(!Array.isArray(D.tags)) D.tags=[]; paintTags(); paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); noteIn.value=D.note; paintPlans(); }
+  function paintAll(){ if(!Array.isArray(D.tags)) D.tags=[]; paintTags(); paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); whyIn.value=D.why||''; paintWhy(); noteIn.value=D.note; paintPlans(); }
   function show(n){ step=Math.max(0,Math.min(N-1,n)); const dir=document.documentElement.dir==='rtl'?1:-1;
     pages.forEach(p=>p.style.transform=`translateX(${dir*step*100}%)`);
     [...prog.children].forEach((x,i)=>x.classList.toggle('on',i<=step));
@@ -617,7 +621,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
     if(vstate.removed&&!vstate.blob) VN.del(key);
     if(!hasDay(out)&&vstate.blob){ out.note=t('vnote'); }
     if(!hasDay(out)){ api.close(); return; }
-    S.days[key]=Object.assign({},S.days[key]||{},out); if(!S.startedOn) S.startedOn=key; save(); api.close(); toast(t('posted')); refreshAll(); if(view!=='home') go('home'); else window.scrollTo({top:0,behavior:'smooth'}); }
+    S.days[key]=Object.assign({},S.days[key]||{},out); const why=out.good.length?String(D.why||'').trim().slice(0,200):''; if(why) S.days[key].why=why; else delete S.days[key].why; if(!S.startedOn) S.startedOn=key; save(); api.close(); toast(t('posted')); refreshAll(); if(view!=='home') go('home'); else window.scrollTo({top:0,behavior:'smooth'}); }
   // swipe between steps
   let sx=null; track.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,button'))return; sx=e.clientX; });
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
@@ -736,14 +740,15 @@ function openDay(k){ sheet(null,h('div',{style:'margin:-12px -16px'},dayPost(k))
 let pTab='grid';
 /** Shelf of good moments (I4): the latest good moments the parent logged, as small orbs in the colour of the day's mood. Nothing new is stored. */
 function shelf(L){
-  const items=[]; for(const k of L){ for(const g of S.days[k].good.filter(Boolean)){ if(items.length<10) items.push([k,g]); } if(items.length>=10) break; }
+  /* the day's "why" (G2) goes with its first good moment only */
+  const items=[]; for(const k of L){ S.days[k].good.filter(Boolean).forEach((g,j)=>{ if(items.length<10) items.push([k,g,j?'':(S.days[k].why||'')]); }); if(items.length>=10) break; }
   if(!items.length) return null;
   const shake=('DeviceMotionEvent' in window)&&matchMedia('(pointer: coarse)').matches;
   return h('section',{class:'shelf','aria-label':t('shelfT')},h('div',{class:'shelfh'},h('h3',{class:'secttl'},t('shelfT')),
       h('button',{class:'btn sm shkb',onclick:()=>{ askMotion(); drawMemory(); }},ic('sparkle'),t('shkB'))),
     shake?h('p',{class:'shkh'},t('shkHint')):null,
-    h('div',{class:'orbs'},...items.map(([k,g],i)=>h('button',{class:'morb press n-'+(MOOD_KEY[S.days[k].mood]||'none'),style:'--i:'+i,onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})+': '+g},
-      h('i',{'aria-hidden':'true'}),h('span',{},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
+    h('div',{class:'orbs'},...items.map(([k,g,w],i)=>h('button',{class:'morb press n-'+(MOOD_KEY[S.days[k].mood]||'none'),style:'--i:'+i,onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})+': '+g+(w?'. '+t('whyL')+': '+w:'')},
+      h('i',{'aria-hidden':'true'}),h('span',{},g),w?h('em',{class:'mwhy','aria-hidden':'true'},w):null,h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
 }
 /** Shake for a memory (I11): one good moment from any logged day falls out of the shelf. Shaking the phone on the profile does the same. */
 let lastMemory='';
@@ -1663,7 +1668,7 @@ function wrapStory(y,m){
     sl(name,t('wrapDays',ks.length),{viz:()=>MV.count(ks.length),sub:t('wrapGood',goods.length)}),
     sl(t('mvColors'),long,{viz:()=>MV.ribbon(days,mlist.map(([md,n])=>[MOOD_KEY[md],n])),sub:t('mvColorsS'),dur:7000})];
   if(top) slides.push(sl(t('wrapMood'),tv(MOOD_T,top[0]),{ab:[c1,c1],viz:()=>MV.orb(MOOD_KEY[top[0]]),sub:t('mvTimes',top[1])}));
-  if(best.length) slides.push(sl(t('mvMoments'),'',{viz:()=>MV.bubbles(best.slice(0,3).map(([k,g])=>[g,fmt(k,{day:'numeric',month:'long'})])),dur:8000}));
+  if(best.length) slides.push(sl(t('mvMoments'),'',{viz:()=>MV.bubbles(best.slice(0,3).map(([k,g],i,a)=>[g,fmt(k,{day:'numeric',month:'long'}),a.findIndex(x=>x[0]===k)===i&&S.days[k].why?t('whyL')+': '+S.days[k].why:''])),dur:8000}));
   if(help) slides.push(sl(t('mvHelp'),tv(TAGS,help[0]),{ab:[MV.col('calm'),MV.col('hopeful')],viz:()=>MV.orb('calm'),sub:t('mvHelpN',help[1].g,help[1].n)}));
   if(more) slides.push(sl(t('mvStep'),t('mvMore',more),{viz:()=>MV.rise(pg,goods.length,mon(pm),mon(first))}));
   if(tn) slides.push(sl(t('mvTeenK',tName()),t('mvTeen',tName(),tn),{viz:()=>h('div',{class:'mvpair'},h('img',{src:avatar('teen'),alt:''}))}));

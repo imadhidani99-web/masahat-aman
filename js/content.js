@@ -1981,3 +1981,9 @@ TALK.push([
  {ar:'ما الخبر الجيد الذي تتمنى أن تحكيه لنا في آخر هذه السنة؟',fr:'Quelle bonne nouvelle aimerais-tu nous annoncer à la fin de cette année ?',en:'What good news would you love to share with us at the end of this year?'}
 ]);
 Object.assign(T,{ lv8:['أخبار سعيدة','Bonnes nouvelles','Good news'] });
+/* ---------------- G2: "What went well, and why?" (an idea from positive psychology research; own words). One optional line per day, saved as days[k].why only when written. ---------------- */
+Object.assign(T,{
+  whyQ:['لماذا حدث هذا؟ (اختياري)','Pourquoi c’est arrivé ? (facultatif)','Why did it happen? (optional)'],
+  whyPh:['ما الذي فعلناه، ما الذي ساعد…','Ce qu’on a fait, ce qui a aidé…','What we did, what helped…'],
+  whyL:['ما ساعد','Ce qui a aidé','What helped']
+});

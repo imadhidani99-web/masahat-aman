@@ -624,3 +624,8 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 
 /* F6: the heart and the menu on each day card are 44 px touch targets */
 .eh .like,.eh .more{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%}
+/* G2: "why did it happen?" under the good moments (composer, shelf, month story) */
+.whyf{margin:-4px 0 16px}.whyf[hidden]{display:none}
+.whyf span::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:7px;border-radius:50%;background:var(--gold,#FFCB57);box-shadow:0 0 10px var(--gold,#FFCB57);vertical-align:middle}
+.morb .mwhy{font-style:normal;font-size:.7rem;line-height:1.3;color:var(--sec);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mvbub em{display:block;margin:5px 0 2px;font-style:normal;font-size:.88rem;line-height:1.4;opacity:.92;overflow-wrap:anywhere}

@@ -38,10 +38,10 @@ const MV = (() => {
   /** A glowing orb in the colour of a mood. */
   function orb(k) { const o = el('div', 'mvorb', `--c:${col(k)}`); o.setAttribute('aria-hidden', 'true'); o.append(el('i'), el('i'), el('i')); return o; }
 
-  /** Up to three short texts floating as glass bubbles. items: [[text, small]] */
+  /** Up to three short texts floating as glass bubbles. items: [[text, small, why]]; why (G2) is an optional line under the text */
   function bubbles(items) {
     const w = el('div', 'mvbub');
-    items.slice(0, 3).forEach(([txt, sm], i) => { const b = el('div', 'b', `--d:${(.2 + i * .35).toFixed(2)}s;--f:${(5 + i * 1.3).toFixed(1)}s`); const p = el('p'); p.textContent = txt; b.append(p); if (sm) { const s = el('small'); s.textContent = sm; b.append(s); } w.append(b); });
+    items.slice(0, 3).forEach(([txt, sm, why], i) => { const b = el('div', 'b', `--d:${(.2 + i * .35).toFixed(2)}s;--f:${(5 + i * 1.3).toFixed(1)}s`); const p = el('p'); p.textContent = txt; b.append(p); if (why) { const e = el('em'); e.textContent = why; b.append(e); } if (sm) { const s = el('small'); s.textContent = sm; b.append(s); } w.append(b); });
     return w;
   }
 
