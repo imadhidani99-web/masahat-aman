@@ -741,3 +741,28 @@
 @keyframes pmgot{40%{transform:rotateY(180deg) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.pmhero,.pmcard,.pmback i,.pmcard.got .pmface{animation:none!important}.pmin{transition:none}}
 :root[data-still] .pmback i{animation:none}
+/* only questions: floating question marks, a buzz button for each, open and closed questions side by side */
+.oqstage{text-align:center;gap:12px}
+.oqhero{position:relative;width:136px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,111,200,.34),rgba(255,210,122,.16) 50%,transparent 70%);animation:gnfloat 6s ease-in-out infinite}
+.oqhero .art{width:92px;height:92px;margin:0;filter:drop-shadow(0 0 16px rgba(255,90,110,.5))}
+.oqhero i{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff,#FFD27A 50%,transparent 72%);animation:oqfly 4s ease-in-out infinite}
+.oqhero i:first-of-type{top:12%;inset-inline-start:6%}.oqhero i:last-of-type{bottom:14%;inset-inline-end:4%;animation-delay:-2s;background:radial-gradient(circle,#fff,#FF6FC8 50%,transparent 72%)}
+@keyframes oqfly{50%{transform:translateY(-12px) scale(1.3);opacity:.6}}
+.oqstage h2{margin:4px 0 6px;font:700 1.45rem/1.3 var(--head)}
+.oqcard{display:grid;gap:4px;padding:18px 16px;border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,210,122,.25),transparent 70%),radial-gradient(circle at 50% 100%,rgba(255,111,200,.22),transparent 70%),var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge),0 0 30px rgba(255,111,200,.18);animation:tjin .45s both}
+.oqcard small{opacity:.8}.oqcard b{font:700 1.6rem/1.3 var(--head)}
+.oqring .rsarc{stroke:#FF6FC8;filter:drop-shadow(0 0 8px #FF6FC8)}
+.oqring.bz,.oqbuzz.bz{animation:oqbz .45s ease}
+@keyframes oqbz{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.oqbuzzes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oqbuzz{display:grid;justify-items:center;gap:6px;min-height:96px;padding:12px 8px;border:0;border-radius:22px;color:var(--fg);font:600 .95rem/1.25 var(--body,inherit);cursor:pointer;background:color-mix(in srgb,var(--pc) 13%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge)}
+.oqbuzz img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--pc),0 0 18px color-mix(in srgb,var(--pc) 50%,transparent)}
+.oqbuzz.bz{box-shadow:inset 0 0 0 2px var(--pc),0 0 26px color-mix(in srgb,var(--pc) 50%,transparent)}
+.oqmsg{min-height:3em}
+.oqcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:start}
+.oqcol{display:grid;align-content:start;gap:6px;padding:14px 12px;border-radius:22px;background:var(--elev);box-shadow:inset 0 0 0 1.5px var(--edge);animation:tjin .45s both}
+.oqcol b{font:700 1rem/1.3 var(--head)}.oqcol p{margin:0;padding:8px 10px;border-radius:14px;font-size:.92rem;line-height:1.4;background:var(--chip)}
+.oqcol.op{background:radial-gradient(circle at 50% 0,rgba(255,210,122,.3),transparent 70%),var(--elev);box-shadow:inset 0 0 0 1.5px #FFD27A,0 0 24px rgba(255,210,122,.25)}
+.oqcol.cl{animation-delay:.1s;opacity:.92}
+@media (max-width:360px){.oqcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.oqhero,.oqhero i,.oqcard,.oqcol,.oqring.bz,.oqbuzz.bz{animation:none!important}}

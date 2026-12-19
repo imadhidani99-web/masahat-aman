@@ -1277,5 +1277,51 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs };
+  /* ============ only questions: one minute of talking in questions only; a soft buzz for whoever forgets; then open and closed questions ============ */
+  function asks(K, g) {
+    const { h, t, tx } = K, SECS = 60; let deck, si, timer = 0, left;
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const sh = K.shell(g, stop);
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const start = () => { stop(); deck = K.shuffle(QTOPIC); si = 0; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, h('div', { class: 'oqhero' }, K.art('asks'), h('i', { 'aria-hidden': 'true' }), h('i', { 'aria-hidden': 'true' })), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('oqHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: topic }, t('oqGo'))); sh.body.scrollTop = 0;
+    }
+    const card = q => h('article', { class: 'oqcard' }, h('small', {}, t('oqTopic')), h('b', {}, tx(q)));
+    function topic() {
+      const q = deck[si % deck.length];
+      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, card(q), h('div', { class: 'whos', style: '--pc:' + PCOL.teen }, face('teen'), h('p', {}, t('oqFirst', K.name('teen'))))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' },
+        h('button', { class: 'btn', onclick: () => { si++; topic(); } }, t('oqOther')), h('button', { class: 'btn pri', onclick: () => play(q) }, t('swStart'))));
+      sh.body.scrollTop = 0;
+    }
+    function play(q) {
+      left = SECS;
+      const arc = s('circle', { class: 'rsarc', cx: 60, cy: 60, r: 52, pathLength: 1 }), num = h('b', {}, String(left));
+      const ring = h('div', { class: 'rsring oqring', role: 'timer', 'aria-label': t('swLeft', left) }, s('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, s('circle', { class: 'rsbg', cx: 60, cy: 60, r: 52 }), arc), num);
+      const msg = h('p', { class: 'rsmsg oqmsg', role: 'status' }, t('oqTapHint'));
+      const buzz = who => { const b = h('button', { class: 'oqbuzz press', style: '--pc:' + PCOL[who] }, face(who), h('span', {}, t('oqForgot', K.name(who))));
+        b.onclick = () => { K.vib(); msg.textContent = t('oqOops', K.name(who)); for (const el of [b, ring]) { el.classList.remove('bz'); void el.offsetWidth; el.classList.add('bz'); } };
+        return b; };
+      const pause = h('button', { class: 'btn' }, t('swPause')), end = h('button', { class: 'btn pri' }, t('swStop'));
+      const tick = () => { left--; num.textContent = String(Math.max(left, 0)); arc.style.strokeDashoffset = String(1 - left / SECS); if (left % 10 === 0) ring.setAttribute('aria-label', t('swLeft', left));
+        if (left <= 0) { stop(); K.vib(); ring.classList.add('over'); msg.textContent = t('oqTime'); pause.hidden = true; end.style.gridColumn = '1 / -1'; end.textContent = t('next'); } };
+      const run = () => { timer = setInterval(tick, 1000); };
+      pause.onclick = () => { if (timer) { stop(); pause.textContent = t('swGoOn'); ring.classList.add('paused'); } else { run(); pause.textContent = t('swPause'); ring.classList.remove('paused'); } };
+      end.onclick = () => { stop(); learn(); };
+      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, h('p', { class: 'rsttl' }, tx(q)), ring, msg, h('div', { class: 'oqbuzzes' }, buzz('parent'), buzz('teen'))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px' }, pause, end)); sh.body.scrollTop = 0;
+      arc.style.strokeDashoffset = '0'; run();
+    }
+    function learn() {
+      const col = (k, cls) => h('div', { class: 'oqcol ' + cls }, h('b', {}, t(k === 'open' ? 'oqOpenT' : 'oqClosedT')), ...QOPEN[k].map(x => h('p', {}, tx(x))));
+      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, h('h2', {}, t('oqLearn')), h('div', { class: 'oqcols' }, col('open', 'op'), col('closed', 'cl')), h('p', { class: 'bigq' }, t('oqAsk'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: finish }, t('done'))); sh.body.scrollTop = 0;
+    }
+    function finish() { K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('p', { class: 'bigq' }, t('oqEnd')), h('p', { class: 'sec' }, t('oqNote')))); }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks };
 })();

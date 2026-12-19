@@ -1415,3 +1415,35 @@ Object.assign(T,{
   pmEndQ:['أي لحظة سمعتها اليوم فاجأتك؟','Quel moment entendu aujourd’hui vous a surpris ?','Which moment you heard today surprised you?'],
   pmNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- only questions (I38): one minute of talking only in questions, a soft buzz when someone forgets, then open and closed questions; nothing saved ---------------- */
+const QTOPIC = [
+ {ar:'نهاية الأسبوع',fr:'Le week-end',en:'The weekend'},{ar:'يوم في المدرسة',fr:'Une journée à l’école',en:'A school day'},
+ {ar:'رحلة أحلامنا',fr:'Notre voyage de rêve',en:'Our dream trip'},{ar:'أكلة نحبها',fr:'Un plat qu’on aime',en:'A dish we love'},
+ {ar:'الأصدقاء',fr:'Les amis',en:'Friends'},{ar:'فيلم أو مسلسل',fr:'Un film ou une série',en:'A film or a series'},
+ {ar:'يوم أحد مثالي',fr:'Un dimanche parfait',en:'A perfect Sunday'},{ar:'المستقبل',fr:'L’avenir',en:'The future'}
+];
+const QOPEN = {
+ open:[{ar:'ماذا كان أجمل شيء اليوم؟',fr:'Quelle a été la meilleure chose aujourd’hui ?',en:'What was the best thing today?'},{ar:'كيف شعرت عندما…؟',fr:'Comment tu t’es senti quand… ?',en:'How did you feel when…?'},{ar:'ما رأيك في…؟',fr:'Qu’est-ce que tu penses de… ?',en:'What do you think about…?'}],
+ closed:[{ar:'هل كان يومك جيدًا؟',fr:'Ta journée était bien ?',en:'Was your day good?'},{ar:'هل أعجبك؟',fr:'Ça t’a plu ?',en:'Did you like it?'},{ar:'هل أنهيت؟',fr:'Tu as fini ?',en:'Are you done?'}]
+};
+GAMES.push(
+ {id:'asks',cat:'talk',c:'g2',ic:'chat',who:'together',mins:3,t:{ar:'أسئلة فقط',fr:'Rien que des questions',en:'Only questions'},d:{ar:'دقيقة واحدة نتكلم فيها بالأسئلة فقط. من ينسى يسمع «بزّ» لطيفة. ثم نرى أي الأسئلة فتحت الكلام.',fr:'Une minute où l’on parle seulement avec des questions. Qui oublie entend un petit « bzz ». Puis on voit quelles questions ont ouvert la discussion.',en:'One minute of talking only in questions. Whoever forgets hears a soft “bzz”. Then we see which questions opened up the talk.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('asks'); PATH.push('asks');
+Object.assign(T,{
+  oqHow:['لمدة دقيقة، نتكلم بالأسئلة فقط! كل جملة يجب أن تكون سؤالًا. من ينسى ويقول جملة عادية، يلمس الآخر زرّه. ثم نرى أي الأسئلة فتحت الكلام أكثر.','Pendant une minute, on ne parle qu’avec des questions ! Chaque phrase doit être une question. Si quelqu’un oublie et dit une phrase normale, l’autre touche son bouton. Puis on voit quelles questions ont le plus ouvert la discussion.','For one minute, we talk only in questions! Every sentence must be a question. If someone forgets and says a normal sentence, the other taps their button. Then we see which questions opened up the talk the most.'],
+  oqGo:['لنختر موضوعًا','On choisit un sujet','Pick a topic'],
+  oqTopic:['الموضوع','Le sujet','The topic'],
+  oqOther:['موضوع آخر','Un autre sujet','Another topic'],
+  oqFirst:['{0} يبدأ بأول سؤال.','{0} commence avec la première question.','{0} starts with the first question.'],
+  oqForgot:['{0} نسي','{0} a oublié','{0} forgot'],
+  oqTapHint:['إذا قال أحدكما جملة ليست سؤالًا، المسا زرّه.','Si l’un de vous dit une phrase qui n’est pas une question, touchez son bouton.','If one of you says a sentence that is not a question, tap their button.'],
+  oqOops:['بزّ! {0}، نعود إلى سؤال.','Bzz ! {0}, on revient à une question.','Bzz! {0}, back to a question.'],
+  oqTime:['انتهت الدقيقة!','La minute est finie !','The minute is over!'],
+  oqLearn:['الأسئلة المفتوحة تفتح الكلام','Les questions ouvertes ouvrent la discussion','Open questions open up the talk'],
+  oqOpenT:['مفتوحة: جواب طويل','Ouvertes : une longue réponse','Open: a long answer'],
+  oqClosedT:['مغلقة: نعم أو لا','Fermées : oui ou non','Closed: yes or no'],
+  oqAsk:['أي سؤال جعلكما تتكلمان أكثر؟ هل كان مفتوحًا أم مغلقًا؟','Quelle question vous a fait parler le plus ? Était-elle ouverte ou fermée ?','Which question made you talk the most? Was it open or closed?'],
+  oqEnd:['سؤال مفتوح واحد يمكن أن يفتح حديثًا طويلًا. جرّبا واحدًا الليلة على العشاء.','Une seule question ouverte peut ouvrir une longue discussion. Essayez-en une ce soir au dîner.','One open question can open a long talk. Try one tonight at dinner.'],
+  oqNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});
