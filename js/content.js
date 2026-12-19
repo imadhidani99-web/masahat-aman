@@ -1718,3 +1718,24 @@ Object.assign(T,{
   drEnd:['خمّنتما {0} من {1}. أي رسم أضحككما أكثر؟','Vous avez deviné {0} sur {1}. Quel dessin vous a fait le plus rire ?','You guessed {0} of {1}. Which drawing made you laugh the most?'],
   drNote:['لا يُحفظ شيء، ولا الرسومات.','Rien n’est gardé, pas même les dessins.','Nothing is saved, not even the drawings.']
 });
+/* ---------------- mirror me (I50): one leads a glowing dot on the top half, the other mirrors it on the bottom half ---------------- */
+GAMES.push(
+ {id:'mirror',cat:'act',c:'g1',ic:'sparkle',who:'together',mins:3,t:{ar:'قلّدني كالمرآة',fr:'Mon miroir',en:'Mirror me'},d:{ar:'واحد يحرّك نقطة مضيئة في الأعلى، والآخر يقلّدها كالمرآة في الأسفل. كلما اقتربتما، أضاء النور أكثر.',fr:'L’un guide un point lumineux en haut, l’autre l’imite comme un miroir en bas. Plus vous êtes proches, plus la lumière brille.',en:'One leads a glowing dot at the top, the other copies it like a mirror at the bottom. The closer you are, the brighter the light.'}}
+);
+CHAPTERS.find(c => c.sky === 'spark').games.push('mirror'); PATH.splice(PATH.indexOf('yesand') + 1, 0, 'mirror');
+Object.assign(T,{
+  mrHow:['ضعا الهاتف بينكما. القائد يضع إصبعه في النصف العلوي ويتحرك ببطء. الآخر يضع إصبعه في النصف السفلي ويقلّده كأنه مرآة: يمينًا مع يمينه، وأقرب إلى الخط حين يقترب منه. كلما كنتما معًا، أضاء النور في الوسط. 20 ثانية، ثم تتبادلان.','Posez le téléphone entre vous. Le guide met son doigt en haut et bouge lentement. L’autre met son doigt en bas et l’imite comme un miroir : du même côté, et près de la ligne quand il s’en approche. Plus vous êtes ensemble, plus la lumière du milieu brille. 20 secondes, puis on échange.','Put the phone between you. The leader puts a finger on the top half and moves slowly. The other puts a finger on the bottom half and copies like a mirror: the same side, and close to the line when the leader comes near it. The more you move together, the brighter the light in the middle. 20 seconds, then swap.'],
+  mrGo:['لنلعب','On joue','Let’s play'],
+  mrLead:['يقود','guide','leads'], mrFollow:['يقلّد','imite','mirrors'],
+  mrReady:['{0} في الأعلى، و{1} في الأسفل. ضعا إصبعيكما، ثم ابدأا.','{0} en haut, {1} en bas. Posez vos doigts, puis commencez.','{0} on top, {1} at the bottom. Put your fingers down, then start.'],
+  mrStart:['ابدأ','C’est parti','Start'],
+  mrArea:['لوحة المرآة: النصف العلوي للقائد، والسفلي لمن يقلّد','Le miroir : la moitié du haut pour le guide, celle du bas pour l’autre','The mirror: the top half for the leader, the bottom half for the follower'],
+  mrTip:['ببطء… الحركة البطيئة أسهل للمتابعة.','Doucement… un geste lent est plus facile à suivre.','Slowly… slow moves are easier to follow.'],
+  mrGreat:['كنتما كالمرآة تقريبًا!','Presque un vrai miroir !','Almost a real mirror!'],
+  mrGood:['جميل! كنتما معًا في أوقات كثيرة.','Bien ! Vous étiez souvent ensemble.','Nice! You were together a lot of the time.'],
+  mrTry:['ليس سهلًا! القائد يمكنه أن يبطئ أكثر.','Pas facile ! Le guide peut aller encore plus lentement.','Not easy! The leader can go even slower.'],
+  mrSwap:['تبادلا الأدوار','On échange','Swap roles'],
+  mrLedBy:['قاد {0}','Guidé par {0}','Led by {0}'], mrSync:['معًا {0}٪ من الوقت','Ensemble {0} % du temps','Together {0}% of the time'],
+  mrEnd:['أن نتبع بعضنا يحتاج انتباهًا وصبرًا، في اللعب وفي الحديث. ماذا كان أصعب: أن تقود أم أن تتبع؟','Se suivre demande attention et patience, au jeu comme dans la discussion. Le plus dur : guider ou suivre ?','Following each other takes attention and patience, in play and in talking. What was harder: leading or following?'],
+  mrNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

@@ -1059,3 +1059,25 @@
 .drchoice.right{opacity:1;box-shadow:inset 0 0 0 2px #7EE0B0,0 0 22px rgba(126,224,176,.4);transform:scale(1.03)}
 .drchoice.miss{opacity:1;box-shadow:inset 0 0 0 2px #FF9B8A}
 @media (prefers-reduced-motion:reduce){.drhero,.drclock.low{animation:none}.drsecret{transition:none}}
+/* ---------- mirror me (I50) ---------- */
+.mrintro{text-align:center}.mrintro h2{margin:4px 0 10px;font:700 1.5rem/1.3 var(--head)}
+.mrhero{width:132px;aspect-ratio:1;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(170,200,255,.4),transparent 68%);animation:gnfloat 6s ease-in-out infinite}
+.mrhero .art{width:88px;height:88px;margin:0;filter:drop-shadow(0 0 16px rgba(170,200,255,.55))}
+.mrroles{display:grid;gap:10px;margin:12px 0 16px}
+.mrroles>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;background:var(--elev);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 50%,var(--edge))}
+.mrroles img,.mrbar img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px var(--pc)}
+.mrroles small{font-weight:700;color:var(--pc)}
+.mrplay{display:grid;gap:8px}
+.mrbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mrbar span{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--pc);font-size:.9rem}.mrbar img{width:30px;height:30px}
+.mrclock{font:800 1.4rem/1 var(--head);font-variant-numeric:tabular-nums}
+.mrpad{position:relative;width:100%;max-width:420px;height:min(58vh,460px);margin:0 auto}
+.mrcv{display:block;width:100%;height:100%;border-radius:28px;touch-action:none;-webkit-user-select:none;user-select:none;
+  background:linear-gradient(180deg,rgba(69,230,208,.10),transparent 45%,transparent 55%,rgba(255,138,108,.10)),radial-gradient(circle at 50% 50%,#13304A,#08151F 78%);
+  box-shadow:inset 0 0 0 1.5px rgba(170,235,240,.22),0 20px 44px rgba(0,20,28,.3)}
+.mrlab{position:absolute;inset-inline-start:14px;z-index:1;font-weight:700;color:rgba(230,245,255,.7);pointer-events:none}
+.mrlab.mrt{top:10px}.mrlab.mrb{bottom:10px}
+.mrmeter{--g:0;height:10px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.mrmeter i{display:block;height:100%;width:calc(var(--g)*100%);border-radius:inherit;background:linear-gradient(90deg,#FFB45A,#FFE9A8);box-shadow:0 0 14px rgba(255,214,120,.7)}
+.mrtip{min-height:1.5em;text-align:center;margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){.mrhero{animation:none}}

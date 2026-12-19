@@ -14,7 +14,7 @@ const FILES = [
   ...['anger','angry','anxious','box','cal','calm','chart','dist','echo','emo','fire','folder','friends',
       'game','gem','hopeful','lights','mandala','medal','memo','money','ps','reframe','refuse','repair',
       'sad','screens','sides','silence','sleep','sos','study','talk','therm','tired','tri','trophy','trust',
-      'senses','stars','under','wave','wheel','jar','words','listen','compl','mime','wish','values','dice','know','goodnight','hold','weather','bridge','swap','bingo','luck','pairs','asks','yesand','ttt','oneword','storm','passorb','leaves','cats','rose','drawit'].map(n => `./img/3d/${n}.png`)
+      'senses','stars','under','wave','wheel','jar','words','listen','compl','mime','wish','values','dice','know','goodnight','hold','weather','bridge','swap','bingo','luck','pairs','asks','yesand','ttt','oneword','storm','passorb','leaves','cats','rose','drawit','mirror'].map(n => `./img/3d/${n}.png`)
 ];
 
 self.addEventListener('install', e => {

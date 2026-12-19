@@ -1762,5 +1762,70 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit };
+
+  /* ============ mirror me: one leads a glowing dot on the top half, the other mirrors it on the bottom half; the closer, the brighter ============ */
+  function mirror(K, g) {
+    const { h, t, tx } = K, R = 2, SECS = 20; let round, leader, scores, raf = 0, tmr = 0;
+    const stop = () => { cancelAnimationFrame(raf); clearInterval(tmr); raf = tmr = 0; };
+    const sh = K.shell(g, stop);
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const col = w => getComputedStyle(document.documentElement).getPropertyValue(w === 'parent' ? '--pp' : '--pt').trim() || '#7FE3D0';
+    const start = () => { stop(); round = 0; scores = []; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage mrstage mrintro' }, h('div', { class: 'mrhero' }, K.art('mirror')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('mrHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { leader = w; ready(); }) }, t('mrGo'))); sh.body.scrollTop = 0;
+    }
+    function ready() {
+      stop(); const fol = other(leader);
+      sh.body.replaceChildren(h('div', { class: 'wstage mrstage' }, h('small', { class: 'poround' }, t('poRound', round + 1, R)),
+        h('div', { class: 'mrroles' }, h('div', { style: '--pc:' + PCOL[leader] }, face(leader), h('b', {}, K.name(leader)), h('small', {}, t('mrLead'))),
+          h('div', { style: '--pc:' + PCOL[fol] }, face(fol), h('b', {}, K.name(fol)), h('small', {}, t('mrFollow')))),
+        h('p', { class: 'bigq' }, t('mrReady', K.name(leader), K.name(fol)))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: play }, t('mrStart'))); sh.body.scrollTop = 0;
+    }
+    function play() {
+      stop(); const fol = other(leader), CL = col(leader), CF = col(fol), still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+      const cv = h('canvas', { class: 'mrcv', role: 'img', 'aria-label': t('mrArea') }), c = cv.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), left = SECS, glow = 0, sum = 0, n = 0;
+      const pts = { lead: null, fol: null }, trails = { lead: [], fol: [] }, owner = new Map();
+      const fit = () => { const w = Math.round(cv.clientWidth * dpr), hh = Math.round(cv.clientHeight * dpr); if (w && (w !== W || hh !== H)) { W = cv.width = w; H = cv.height = hh; } };
+      new ResizeObserver(fit).observe(cv);
+      const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
+      const put = (id, p) => { const k = owner.get(id); if (!k) return; const q = k === 'lead' ? [p[0], Math.min(p[1], .5)] : [p[0], Math.max(p[1], .5)]; pts[k] = q; trails[k].push(q); if (trails[k].length > (still ? 6 : 24)) trails[k].shift(); };
+      cv.addEventListener('pointerdown', e => { e.preventDefault(); const p = at(e), k = p[1] < .5 ? 'lead' : 'fol'; if ([...owner.values()].includes(k)) return; owner.set(e.pointerId, k); try { cv.setPointerCapture(e.pointerId); } catch (_) {} put(e.pointerId, p); });
+      cv.addEventListener('pointermove', e => { if (owner.has(e.pointerId)) put(e.pointerId, at(e)); });
+      const lift = e => { const k = owner.get(e.pointerId); if (!k) return; owner.delete(e.pointerId); pts[k] = null; };
+      cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+      const dot = (p, C, r, a) => { c.globalAlpha = a; c.fillStyle = C; c.shadowColor = C; c.shadowBlur = r * 2; c.beginPath(); c.arc(p[0] * W, p[1] * H, r, 0, 7); c.fill(); };
+      const frame = () => {
+        if (!cv.isConnected) return; fit(); c.clearRect(0, 0, W, H);
+        let close = 0; const L = pts.lead, F = pts.fol;
+        if (L && F) { const mx = L[0], my = 1 - L[1]; close = Math.max(0, 1 - Math.hypot((F[0] - mx) * 1.4, (F[1] - my) * 2) / .5); sum += close; n++; }
+        const now = performance.now(), dt = Math.min(.25, (now - (frame.t || now)) / 1000); frame.t = now; glow += (close - glow) * Math.min(1, dt * 4);
+        c.globalAlpha = .5; c.strokeStyle = 'rgba(200,240,255,.35)'; c.setLineDash([6 * dpr, 8 * dpr]); c.lineWidth = dpr; c.shadowBlur = 0; c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.setLineDash([]);
+        const R0 = Math.min(W, H) * (.05 + glow * .09), g2 = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, R0 * 3);
+        g2.addColorStop(0, `rgba(255,240,190,${.25 + glow * .75})`); g2.addColorStop(1, 'rgba(255,200,120,0)'); c.globalAlpha = 1; c.shadowBlur = 0; c.fillStyle = g2; c.beginPath(); c.arc(W / 2, H / 2, R0 * 3, 0, 7); c.fill();
+        if (L) dot([L[0], 1 - L[1]], CL, 16 * dpr, .18);
+        for (const k of ['lead', 'fol']) trails[k].forEach((p, i, a) => dot(p, k === 'lead' ? CL : CF, (3 + 7 * i / a.length) * dpr, .15 + .6 * i / a.length));
+        if (L) dot(L, CL, 12 * dpr, 1); if (F) dot(F, CF, 12 * dpr, 1); c.globalAlpha = 1;
+        meter.style.setProperty('--g', glow.toFixed(3)); raf = requestAnimationFrame(frame);
+      };
+      const clock = h('b', { class: 'mrclock' }, String(left)), meter = h('div', { class: 'mrmeter', style: '--g:0', 'aria-hidden': 'true' }, h('i'));
+      const tip = h('p', { class: 'sec mrtip', role: 'status' }, t('mrTip'));
+      sh.body.replaceChildren(h('div', { class: 'wstage mrstage mrplay' },
+        h('div', { class: 'mrbar' }, h('span', { style: '--pc:' + PCOL[leader] }, face(leader), t('mrLead')), clock, h('span', { style: '--pc:' + PCOL[fol] }, face(fol), t('mrFollow'))),
+        h('div', { class: 'mrpad' }, h('small', { class: 'mrlab mrt' }, K.name(leader)), cv, h('small', { class: 'mrlab mrb' }, K.name(fol))), meter, tip));
+      sh.foot.replaceChildren(); fit(); sh.body.scrollTop = 0; raf = requestAnimationFrame(frame);
+      tmr = setInterval(() => { left--; clock.textContent = String(Math.max(left, 0)); if (left > 0) return;
+        stop(); K.vib(); const pct = n ? Math.round(sum / n * 100) : 0; scores.push({ l: leader, pct });
+        tip.textContent = t(pct >= 60 ? 'mrGreat' : pct >= 30 ? 'mrGood' : 'mrTry');
+        sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { round++; if (round < R) { leader = fol; ready(); } else finish(); } }, t(round + 1 < R ? 'mrSwap' : 'drEndBtn'))); }, 1000);
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...scores.map(x => h('div', { style: '--pc:' + PCOL[x.l] }, face(x.l), h('span', {}, h('small', {}, t('mrLedBy', K.name(x.l))), h('b', {}, t('mrSync', x.pct)))))),
+        h('p', { class: 'bigq' }, t('mrEnd')), h('p', { class: 'sec' }, t('mrNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror };
 })();
