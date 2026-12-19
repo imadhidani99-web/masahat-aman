@@ -1965,3 +1965,19 @@ Object.assign(T,{
   });
   PATH.length = 0; PATH.push(...CHAPTERS.flatMap(c => c.games));
 })();
+/* ---------------- G1: answering good news (active-constructive responding, an idea from positive psychology research; own words).
+   One situation for the situation of the day (good: true keeps it out of the "Hard moment?" list), and an eighth talk pack to practise it. ---------------- */
+SITS.push({id:'goodnews',good:true,art:'hopeful',c:'g5',l:{ar:'خبر سعيد',fr:'Une bonne nouvelle',en:'Good news'},
+  say:[{ar:'رائع! احكِ لي كل شيء. كيف حدث ذلك؟',fr:'Génial ! Raconte-moi tout. Comment ça s’est passé ?',en:'That’s great! Tell me everything. How did it happen?'},
+       {ar:'أنا فرحان لك. ما أحلى لحظة فيها؟',fr:'Je suis si content·e pour toi. Quel a été le meilleur moment ?',en:'I’m so happy for you. What was the best moment?'},
+       {ar:'كيف شعرت حين عرفت؟ ومن تحب أن تخبره أيضًا؟',fr:'Qu’as-tu ressenti en l’apprenant ? À qui as-tu envie de le dire ?',en:'How did you feel when you found out? Who else do you want to tell?'}],
+  avoid:{ar:'«جيد.» ثم تغيير الموضوع، أو «وماذا عن الواجبات؟»',fr:'« Bien. » puis changer de sujet, ou « Et tes devoirs ? »',en:'“Good.” then changing the subject, or “What about your homework?”'}});
+TALK.push([
+ {ar:'احكِ خبرًا جيدًا صغيرًا من هذا الأسبوع. الآخر يفرح معك ويسأل ثلاثة أسئلة عنه.',fr:'Raconte une petite bonne nouvelle de la semaine. L’autre s’en réjouit avec toi et pose trois questions.',en:'Share a small piece of good news from this week. The other is glad with you and asks three questions about it.'},
+ {ar:'ما الشيء الذي نجحت فيه مؤخرًا، حتى لو كان صغيرًا؟ احكِه بالتفصيل.',fr:'Qu’as-tu réussi récemment, même petit ? Raconte-le en détail.',en:'What did you manage to do lately, even something small? Tell it in detail.'},
+ {ar:'متى فرح أحد لك فرحًا حقيقيًا؟ ماذا قال أو فعل؟',fr:'Quand quelqu’un s’est-il vraiment réjoui pour toi ? Qu’a-t-il dit ou fait ?',en:'When was someone truly happy for you? What did they say or do?'},
+ {ar:'كيف تحب أن نفرح معك حين يحدث لك شيء جميل؟',fr:'Comment aimes-tu qu’on se réjouisse avec toi quand il t’arrive une belle chose ?',en:'How do you like us to be glad with you when something good happens?'},
+ {ar:'دور الوالد: احكِ خبرًا جيدًا من يومك. الابن يسأل: «كيف؟» و«ماذا شعرت؟»',fr:'Au tour du parent : raconte une bonne nouvelle de ta journée. L’ado demande : « Comment ? » et « Qu’as-tu ressenti ? »',en:'Parent’s turn: share good news from your day. The teen asks: “How?” and “How did it feel?”'},
+ {ar:'ما الخبر الجيد الذي تتمنى أن تحكيه لنا في آخر هذه السنة؟',fr:'Quelle bonne nouvelle aimerais-tu nous annoncer à la fin de cette année ?',en:'What good news would you love to share with us at the end of this year?'}
+]);
+Object.assign(T,{ lv8:['أخبار سعيدة','Bonnes nouvelles','Good news'] });

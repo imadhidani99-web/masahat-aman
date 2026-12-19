@@ -445,7 +445,7 @@ function copyText(s){ try{ navigator.clipboard.writeText(s).then(()=>toast(t('co
 function tipPost(){
   const sit=SITS[dayIdx()%SITS.length];
   return h('section',{class:'clay sky tip'},
-    h('div',{class:'ch'},h('div',{},h('h2',{},t('situationFor',tx(sit.l))),h('p',{class:'lead'},t('sayLike'))),art(sit.id)),
+    h('div',{class:'ch'},h('div',{},h('h2',{},t('situationFor',tx(sit.l))),h('p',{class:'lead'},t('sayLike'))),art(sit.art||sit.id)),
     ...sit.say.map(s=>h('blockquote',{},h('p',{},tx(s)),h('button',{class:'press','aria-label':t('copy'),title:t('copy'),onclick:()=>copyText(tx(s))},ic('copy')))),
     h('p',{class:'tavoid'},h('b',{},t('avoid')+': '),tx(sit.avoid)));
 }
@@ -1096,7 +1096,7 @@ function openSOS(sitId){
     bt.push(setTimeout(()=>{lbl.textContent=t('endT');},tm)); }},t('begin'));
   const chips=h('div',{class:'chipsrow',style:'padding:0;margin-bottom:10px'}); const box=h('div',{});
   const paint=()=>{ const s=SITS.find(x=>x.id===cur)||SITS[0];
-    chips.replaceChildren(...SITS.map(x=>h('button',{class:'chip press','aria-pressed':String(x.id===cur),onclick:()=>{cur=x.id;paint();}},tx(x.l))));
+    chips.replaceChildren(...SITS.filter(x=>!x.good||x.id===cur).map(x=>h('button',{class:'chip press','aria-pressed':String(x.id===cur),onclick:()=>{cur=x.id;paint();}},tx(x.l))));
     box.replaceChildren(h('p',{class:'sec',style:'margin:0 0 4px;font-size:.8rem;font-weight:700'},t('sayLike')),h('div',{class:'say'},...s.say.map(l=>h('div',{},h('span',{},tx(l)),h('button',{class:'press','aria-label':t('copy'),onclick:()=>copyText(tx(l))},ic('copy'))))),
       h('p',{class:'avoid'},h('b',{},t('avoid')),tx(s.avoid))); };
   paint();
