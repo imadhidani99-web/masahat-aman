@@ -98,6 +98,13 @@ E4 research again, 19 December (run 10, GitHub, ideas only, own code):
 - [x] I39. Who starts? A glowing frame that bounces between the two avatars and stops on the one who starts, for the turn games (idea from bryanonetwothree/family-game-night, MIT; idea only, own code).
 - [x] I40. Yes, and…: plan a pretend family day together; each new sentence must start with "Yes, and…" and build on the last one, never "no" (own idea, from a common theatre game).
 
+E4 research again, 19 December (run 11, GitHub, ideas only, own code):
+- [ ] I41. Tic-tac-talk: tic-tac-toe for two on one phone where each keeps only three pieces (the oldest fades away when a fourth is placed, so nobody gets stuck); each of the nine cells holds a light question, and whoever places a piece there answers it out loud (idea from wiesty/t2t, no licence: idea only).
+- [ ] I42. One word each: parent and teen build one sentence together, one word at a time, on a theme (a wish for our family, the best holiday, a funny news title); the words line up as a glowing ribbon and the sentence can be read out at the end (idea from the "three people, one word each" game in zhou2030109-glitch/icebreaker-games, no licence: idea only).
+- [ ] I43. Shrink the storm: name how big an angry or worried feeling is (small, medium, big), then breathe slowly while holding a button so the storm cloud shrinks into a light rain and a small sun; it never rewards hitting or shouting, and ends with "what can help now?" (idea from minormending/grumpy-bunny, no licence: idea only). Plain words, no health claims.
+- [ ] I44. Pass the orb: a glowing orb is handed back and forth on one phone with a tap; it stops at a random moment and whoever holds it answers a light question; the next round the other gets more time (idea from the "pass the flower" game in zhou2030109-glitch/icebreaker-games, no licence: idea only).
+- [ ] I45. Our favourite questions: in the talk cards, a star keeps the questions the family liked; a small "favourites" pack shows them again later (idea from edgar-durand/icebreakers and AnsonLai/ConversationStarters (MIT); idea only, own code).
+
 ## Needs the owner
 
 (Questions and decisions only the owner can take. Do not wait for an answer: move to the next item.)
