@@ -1165,6 +1165,7 @@ function chapterGift(c){
 }
 /** The chapter that this first win finishes, if any. Call it before the win is saved. */
 const closing=id=>{ const c=CHAPTERS.find(x=>x.games.includes(id)); return c&&!PLAY.done[id]&&chLeft(c)===1?c:null; };
+const chOpen=new Set(); // chapters opened by hand in this visit (nothing saved)
 function gamePath(){
   const n=PATH.length, done=PATH.filter(id=>PLAY.done[id]).length, nx=pathNext(), H=172; let k=0;
   const chap=(c,ci)=>{
@@ -1173,13 +1174,19 @@ function gamePath(){
     const lines=pts.slice(1).map(([x,y],i)=>{ const [a,b]=pts[i], id=c.games[i]||'', prev=c.games[i-1]; const on=id?PLAY.done[id]:PLAY.done[prev], cur=id&&id===nx;
       return `<path d="M${a} ${b}C${a} ${(b+y)/2} ${x} ${(b+y)/2} ${x} ${y}" class="${on?'on':''}${cur?' cur':''}"/>`; }).join('');
     const node=(x,y,kids,cls,on)=>h(on?'button':'div',{class:'pnode '+cls,style:`left:${x}%;top:${y}px`,onclick:on||null},...kids);
-    return h('section',{class:'chap sk-'+c.sky+(chLeft(c)?'':' full')},
-      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games'))),
-      h('div',{class:'pathb',style:`height:${tall}px`},
+    /* F16: only the chapter of the next game shows its long path; the others show a short row of their games (each still opens with one tap) */
+    const open=chOpen.has(c.sky)||(nx?c.games.includes(nx):last);
+    const mini=h('div',{class:'chmini',hidden:open||null},...c.games.map(id=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
+      return h('button',{class:'chm press '+g.c+(ok?' ok':''),onclick:()=>openGame(id)},h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))); }));
+    const tog=h('button',{class:'chtog press','aria-expanded':String(open),onclick:()=>{ const o=tog.getAttribute('aria-expanded')!=='true'; tog.setAttribute('aria-expanded',String(o)); tog.lastChild.textContent=t(o?'chFold':'chShow'); body.hidden=!o; mini.hidden=o; o?chOpen.add(c.sky):chOpen.delete(c.sky); }},ic('fwd','chev'),h('span',{},t(open?'chFold':'chShow')));
+    const body=h('div',{class:'pathb',style:`height:${tall}px`,hidden:open?null:true},
         h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${tall}" preserveAspectRatio="none">${lines}</svg>`}),
         ...c.games.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
           return node(X[i],Y(i)-44,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
-        last?node(50,m*H+32,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':'')):null));
+        last?node(50,m*H+32,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':'')):null);
+    return h('section',{class:'chap sk-'+c.sky+(chLeft(c)?'':' full')},
+      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games')),tog),
+      mini,body);
   };
   return h('div',{class:'path'},
     h('div',{class:'pathp'},h('b',{},done===n?t('pathDone'):t('pathN',done,n)),h('div',{class:'insbar'},h('i',{class:'cr',style:`width:${done/n*100}%`})),done===n?null:h('small',{},t('pathHint'))),

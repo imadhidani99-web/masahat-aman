@@ -494,6 +494,7 @@ const CHAPTERS = [
 /** Order of the stages on the game path. */
 const PATH = CHAPTERS.flatMap(c => c.games);
 Object.assign(T,{
+  chShow:['اعرض مسار الفصل','Voir le chemin du chapitre','Show the chapter path'], chFold:['اطوِ المسار','Replier le chemin','Fold the path'],
   chN:['الفصل {0}','Chapitre {0}','Chapter {0}'], chDone:['أكملتما الفصل {0}','Chapitre {0} terminé','Chapter {0} finished'], chWon:['هديتكما: {0}','Votre cadeau : {0}','Your gift: {0}'],
   chLock:['{0} · بقي {1}','{0} · encore {1}','{0} · {1} to go'], chUse:['لوّنوا السماء بها','Utiliser ce ciel','Use this sky'], chOn:['هذه سماؤكم الآن','C’est votre ciel','This is your sky now'],
   chWhere:['تظهر في صفحة الألعاب، وفي باقي الصفحات قبل تسجيل المزاج.','Visible dans les jeux, et ailleurs avant de noter l’humeur.','You see it in the games, and on other pages until you log a mood.']
