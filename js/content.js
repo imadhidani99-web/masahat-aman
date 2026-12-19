@@ -2034,3 +2034,29 @@ Object.assign(T,{
   stFam:['عائلات نقاط القوة','Familles de forces','Families of strengths'],
   stMore:['و{0} أخرى','et {0} autres','and {0} more']
 });
+/* ---------------- G4: kindness to yourself for the parent (self-compassion, an idea from research; own words).
+   A short path inside the "Hard moment?" sheet: notice, not alone, one kind sentence, one small step. Nothing is saved. ---------------- */
+const KP_SAY = [
+ {ar:'أفعل ما أستطيع، وأنا أتعلّم.',fr:'Je fais de mon mieux, et j’apprends.',en:'I am doing my best, and I am learning.'},
+ {ar:'لحظة صعبة لا تجعلني والدًا سيئًا.',fr:'Un moment difficile ne fait pas de moi un mauvais parent.',en:'One hard moment does not make me a bad parent.'},
+ {ar:'يمكنني أن أبدأ من جديد غدًا.',fr:'Je peux recommencer demain.',en:'I can start again tomorrow.'}
+];
+const KP_STEP = [
+ {ar:'أقول لابني: «صرخت عليك، وكان ذلك خطأ منّي. أنا آسف.»',fr:'Dire à mon ado : « J’ai crié, c’était une erreur. Je suis désolé·e. »',en:'Tell my teen: “I shouted, and that was my mistake. I’m sorry.”'},
+ {ar:'غدًا، آخذ نفسًا قبل أن أردّ.',fr:'Demain, je respire avant de répondre.',en:'Tomorrow, I take a breath before I answer.'},
+ {ar:'الليلة، أنام أبكر قليلًا.',fr:'Ce soir, je me couche un peu plus tôt.',en:'Tonight, I go to bed a little earlier.'}
+];
+Object.assign(T,{
+  kpT:['بعد يوم صعب؟ كن لطيفًا مع نفسك','Une journée difficile ? Soyez doux avec vous','After a hard day? Be kind to yourself'],
+  kpH:['أربع خطوات قصيرة، لك وحدك','Quatre petits pas, rien que pour vous','Four short steps, just for you'],
+  kp1T:['لاحظ','Remarquez','Notice'],
+  kp1:['هذا صعب الآن. من الطبيعي أن تشعر بالتعب أو الانزعاج أو الندم.','C’est dur en ce moment. C’est normal d’être fatigué·e, contrarié·e ou d’avoir des regrets.','This is hard right now. It is normal to feel tired, upset or sorry.'],
+  kp2T:['لست وحدك','Vous n’êtes pas seul·e','You are not alone'],
+  kp2:['كل الآباء والأمهات يمرّون بأيام مثل هذه، ويقولون أحيانًا ما يندمون عليه.','Tous les parents ont des jours comme ça, et disent parfois des choses qu’ils regrettent.','Every parent has days like this, and sometimes says things they regret.'],
+  kp3T:['قل لنفسك جملة لطيفة','Dites-vous une phrase douce','Say one kind sentence to yourself'],
+  kp3:['اختر جملة وقلها لنفسك بهدوء، كما تقولها لصديق.','Choisissez une phrase et dites-la-vous doucement, comme à un ami.','Pick one and say it to yourself gently, as you would to a friend.'],
+  kp4T:['خطوة صغيرة للغد','Un petit pas pour demain','One small step for tomorrow'],
+  kp4:['اختر واحدة فقط.','Choisissez-en un seul.','Pick just one.'],
+  kpEnd:['كن لطيفًا مع نفسك الليلة. الغد يوم جديد.','Soyez doux avec vous ce soir. Demain est un autre jour.','Be gentle with yourself tonight. Tomorrow is a new day.'],
+  kpAgain:['من جديد','Recommencer','Start again']
+});

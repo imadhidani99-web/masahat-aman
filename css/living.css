@@ -639,3 +639,17 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 .stnew{display:block;margin-top:8px;padding:10px 12px;border-radius:14px;font-size:.84rem;line-height:1.5;background:color-mix(in srgb,var(--gold,#FFCB57) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold,#FFCB57) 35%,transparent)}
 .stnew b{color:var(--fg)}
 .stextra{position:absolute;inset-inline-end:10px;bottom:6px;font-size:.72rem;color:var(--sec)}
+/* G4: kindness to yourself, a short path in the "Hard moment?" sheet */
+.pg-kind{margin:16px 0 0}
+.pg-kind .pgic{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,#FF9DB8,#E0784F);box-shadow:0 0 18px rgba(255,157,184,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+.pg-kind .pgtx b{font-size:1rem}
+.kpbody{padding:0 6px 4px}
+.kpdots{display:flex;gap:6px;margin:2px 0 12px}.kpdots i{width:24px;height:5px;border-radius:9px;background:var(--line)}
+.kpdots i.on{background:linear-gradient(90deg,#FF9DB8,#FFCB57);box-shadow:0 0 8px rgba(255,157,184,.6)}
+.kpstep.in{animation:mvin .45s cubic-bezier(.2,.9,.3,1.1) both}.kpstep b{display:block;font-size:1.02rem;margin-bottom:4px}.kpstep p{margin:0 0 12px;line-height:1.6;color:var(--sec)}
+.kpopts{display:grid;gap:8px;margin:0 0 12px}
+.kpopts button{min-height:44px;padding:10px 14px;border-radius:16px;text-align:start;font:inherit;font-weight:600;line-height:1.45;color:var(--fg);background:var(--chip)}
+.kpopts button[aria-pressed="true"]{background:color-mix(in srgb,#FF9DB8 22%,var(--chip));box-shadow:inset 0 0 0 2px #FF9DB8}
+.kpend{font-weight:700;font-size:1.05rem;line-height:1.6;margin:0 0 8px}.kpsum{margin:0 0 12px;color:var(--sec);line-height:1.6}
+@media (prefers-reduced-motion:reduce){.kpstep{animation:none}}
+:root:is([data-still],[data-fx="0"]) .kpstep{animation:none}

@@ -1103,6 +1103,20 @@ function openActivity(){
 }
 
 /* ============ SOS ============ */
+/** G4: kindness to yourself after a hard day or a shout. Four short steps in a glass group that opens and closes; nothing is saved. */
+function kindPath(){
+  let st=0, say=-1, step=-1, shown=-1; const body=h('div',{class:'kpbody','aria-live':'polite'});
+  const d=h('details',{class:'pgrp pg-kind'},h('summary',{},h('span',{class:'pgic','aria-hidden':'true'},ic('heart')),h('span',{class:'pgtx'},h('b',{},t('kpT')),h('small',{},t('kpH'))),ic('back','pgchev')),h('div',{class:'pgin'},body));
+  const pick=(list,cur,on)=>h('div',{class:'kpopts'},...list.map((x,i)=>h('button',{class:'press','aria-pressed':String(cur===i),onclick:()=>on(i)},tx(x))));
+  const paint=()=>{ const dots=h('div',{class:'kpdots','aria-hidden':'true'},...[0,1,2,3].map(i=>h('i',{class:i<=st?'on':''}))), cl='kpstep'+(shown!==st?' in':''); shown=st;
+    if(st>3){ body.replaceChildren(dots,h('div',{class:cl},h('p',{class:'kpend'},t('kpEnd')),step>=0?h('p',{class:'kpsum'},h('b',{},t('kp4T')+': '),tx(KP_STEP[step])):null),
+      h('button',{class:'btn sm',onclick:()=>{ st=0; say=-1; step=-1; paint(); }},t('kpAgain'))); return; }
+    const k=[['kp1T','kp1'],['kp2T','kp2'],['kp3T','kp3'],['kp4T','kp4']][st];
+    body.replaceChildren(dots,h('div',{class:cl},h('b',{},t(k[0])),h('p',{},t(k[1]))),
+      st===2?pick(KP_SAY,say,i=>{ say=i; paint(); }):st===3?pick(KP_STEP,step,i=>{ step=i; paint(); }):null,
+      h('button',{class:'btn pri sm',onclick:()=>{ st++; paint(); }},st===3?t('done'):t('next'))); };
+  paint(); return d;
+}
 function openSOS(sitId){
   let api, cur=sitId||'anger', bt=[];
   const ring=h('div',{class:'orb',style:'width:110px;height:110px;margin:0'},h('i',{style:'animation:none;transform:scale(.8);transition:transform 4s ease-in-out'}));
@@ -1119,7 +1133,7 @@ function openSOS(sitId){
   api=sheet(t('sosT'),h('div',{},
     h('ol',{class:'steps'},...[['s1','s1d'],['s2','s2d'],['s3','s3d'],['s4','s4d']].map(([a,b],i)=>h('li',{},h('span',{class:'n'},i+1),h('div',{},h('b',{},t(a)),h('small',{},t(b)))))),
     h('div',{style:'display:flex;gap:16px;align-items:center;margin:16px 0;padding:14px;border-radius:16px;background:var(--chip2)'},ring,h('div',{style:'display:grid;gap:8px'},lbl,bBtn)),
-    h('div',{class:'secttl',style:'padding:4px 0 8px'},t('whatSay')),chips,box,
+    h('div',{class:'secttl',style:'padding:4px 0 8px'},t('whatSay')),chips,box,kindPath(),
     h('div',{style:'display:grid;gap:8px;margin-top:14px'},
       h('button',{class:'btn full',onclick:()=>{api.close();openComposer();}},ic('plus'),t('newPost')),
       h('a',{class:'btn pri full',href:wa(t('helpMsg')),target:'_blank',rel:'noopener'},ic('send'),t('askSp'))),
