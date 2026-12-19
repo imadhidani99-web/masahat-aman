@@ -1598,3 +1598,10 @@ Object.assign(T,{
   poEnd:['أربع جولات وأربعة أجوبة. أي جواب تريدان أن تعرفا عنه أكثر؟','Quatre manches et quatre réponses. Laquelle voulez-vous approfondir ?','Four rounds and four answers. Which one do you want to hear more about?'],
   poNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- favourite questions in the talk cards (I45) ---------------- */
+Object.assign(T,{
+  favT:['المفضلة','Favoris','Favourites'],
+  favAdd:['احفظ هذا السؤال في المفضلة','Garder cette question en favori','Keep this question as a favourite'],
+  favEmpty:['لا أسئلة مفضلة بعد. المسا النجمة على بطاقة أعجبتكما.','Pas encore de favoris. Touchez l’étoile d’une carte que vous avez aimée.','No favourites yet. Tap the star on a card you liked.'],
+  favHint:['أسئلتكما المفضلة','Vos questions préférées','Your favourite questions']
+});

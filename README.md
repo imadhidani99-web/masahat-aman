@@ -60,6 +60,7 @@
 - فكرة لعبة «كلمة لكل واحد»: لعبة «三人接字» في [icebreaker-games](https://github.com/zhou2030109-glitch/icebreaker-games) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة الشريطة من Fluent Emoji (MIT).
 - فكرة لعبة «نصغّر العاصفة»: [grumpy-bunny](https://github.com/minormending/grumpy-bunny) (بلا رخصة: الفكرة العامة فقط، والكود والرسم من عندنا). صورة الغيمة من Fluent Emoji (MIT).
 - فكرة لعبة «مرّر الكرة المضيئة»: لعبة «击鼓传花» في [icebreaker-games](https://github.com/zhou2030109-glitch/icebreaker-games) (بلا رخصة: الفكرة فقط، والكود من عندنا). صورة الكرة البلورية من Fluent Emoji (MIT).
+- فكرة «الأسئلة المفضلة» في بطاقات الحوار: [icebreakers](https://github.com/edgar-durand/icebreakers) (بلا رخصة) و[ConversationStarters](https://github.com/AnsonLai/ConversationStarters) (رخصة MIT). الفكرة فقط، والكود من عندنا.
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).
