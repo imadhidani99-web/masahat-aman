@@ -1530,5 +1530,39 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm };
+  /* ============ pass the orb: tap to hand the orb to the other; it stops at a surprise moment and the holder answers a light question ============ */
+  function passorb(K, g) {
+    const { h, t, tx } = K, R = 4; let qs, round, holder, tmr = 0, log;
+    const stop = () => { clearTimeout(tmr); tmr = 0; };
+    const sh = K.shell(g, stop);
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const start = () => { stop(); qs = K.shuffle(TTQ); round = 0; log = []; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage postage' }, h('div', { class: 'pohero' }, K.art('passorb')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('poHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { holder = w; play(); }) }, t('poGo'))); sh.body.scrollTop = 0;
+    }
+    function play() {
+      stop(); const end = w => h('div', { class: 'poend', style: '--pc:' + PCOL[w] }, face(w), h('b', {}, K.name(w)));
+      const orb = h('button', { class: 'poorb', 'aria-label': t('poOrb'), disabled: true }, h('i', { 'aria-hidden': 'true' }));
+      const track = h('div', { class: 'potrack', 'data-at': holder }, end('parent'), orb, end('teen'));
+      const info = h('p', { class: 'bigq poinfo', role: 'status' }, t('poHold', K.name(holder)));
+      const card = h('div', { class: 'pocard', hidden: true });
+      orb.onclick = () => { holder = other(holder); track.dataset.at = holder; info.textContent = t('poHold', K.name(holder)); orb.classList.remove('hop'); void orb.offsetWidth; orb.classList.add('hop'); };
+      const go = h('button', { class: 'btn pri full', onclick: () => { go.disabled = true; orb.disabled = false; track.classList.add('live'); orb.focus({ preventScroll: true });
+        tmr = setTimeout(() => { orb.disabled = true; track.classList.remove('live'); track.classList.add('stopped'); K.vib();
+          const q = qs[round % qs.length]; log.push({ w: holder, q }); info.textContent = t('poStop', K.name(holder));
+          card.hidden = false; card.style.setProperty('--pc', PCOL[holder]); card.replaceChildren(h('small', {}, t('poAsk', K.name(holder))), h('b', {}, tx(q)));
+          sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { round++; round < R ? play() : finish(); } }, t('poDone'))); sh.foot.firstChild.focus({ preventScroll: true });
+        }, 5000 + Math.random() * 7000); } }, t('poStart'));
+      sh.body.replaceChildren(h('div', { class: 'wstage postage' }, h('small', { class: 'poround' }, t('poRound', round + 1, R)), track, info, card));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...log.map(x => h('div', { style: '--pc:' + PCOL[x.w] }, face(x.w), h('span', {}, h('small', {}, K.name(x.w)), h('b', {}, tx(x.q)))))),
+        h('p', { class: 'bigq' }, t('poEnd')), h('p', { class: 'sec' }, t('poNote'))));
+    }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb };
 })();

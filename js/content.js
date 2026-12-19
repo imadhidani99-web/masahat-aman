@@ -1581,3 +1581,20 @@ Object.assign(T,{
   smEnd:['المشاعر الكبيرة تمرّ مثل العواصف. يمكنكما العودة إلى هنا كلما احتجتما.','Les grandes émotions passent comme les orages. Vous pouvez revenir ici quand vous en avez besoin.','Big feelings pass like storms. You can come back here whenever you need.'],
   smNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- pass the orb (I44): tap to hand a glowing orb back and forth; it stops at a random moment and whoever holds it answers a light question ---------------- */
+GAMES.push(
+ {id:'passorb',cat:'act',c:'g4',ic:'sparkle',who:'together',mins:4,t:{ar:'مرّر الكرة المضيئة',fr:'Passe l’orbe',en:'Pass the orb'},d:{ar:'نمرّر كرة مضيئة بلمسة. تتوقف في لحظة لا يعرفها أحد، ومن يمسكها يجيب عن سؤال صغير.',fr:'On se passe un orbe lumineux d’un toucher. Il s’arrête au hasard, et celui qui le tient répond à une petite question.',en:'Hand a glowing orb back and forth with a tap. It stops at a surprise moment, and whoever holds it answers a small question.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('passorb'); PATH.push('passorb');
+Object.assign(T,{
+  poHow:['اجلسا جنبًا إلى جنب مع الهاتف بينكما. من يمسك الكرة يلمسها ليمرّرها إلى الآخر، بسرعة! الكرة تتوقف في لحظة مفاجئة، ومن تتوقف عنده يجيب عن سؤال صغير. أربع جولات.','Asseyez-vous côte à côte avec le téléphone entre vous. Celui qui tient l’orbe le touche pour le passer à l’autre, vite ! L’orbe s’arrête à un moment surprise, et celui qui l’a répond à une petite question. Quatre manches.','Sit side by side with the phone between you. Whoever holds the orb taps it to pass it to the other, quickly! The orb stops at a surprise moment, and whoever has it answers a small question. Four rounds.'],
+  poGo:['لنلعب','On joue','Let’s play'], poStart:['ابدأ الجولة','Lancer la manche','Start the round'],
+  poRound:['الجولة {0} من {1}','Manche {0} sur {1}','Round {0} of {1}'],
+  poHold:['الكرة عند {0}. المسها لتمرّرها!','L’orbe est chez {0}. Touche-le pour le passer !','{0} has the orb. Tap it to pass!'],
+  poOrb:['الكرة المضيئة: المسها لتمرّرها','L’orbe : touche-le pour le passer','The orb: tap to pass it'],
+  poStop:['توقفت الكرة عند {0}!','L’orbe s’est arrêté chez {0} !','The orb stopped with {0}!'],
+  poAsk:['{0}، أجب:','{0}, réponds :','{0}, answer:'],
+  poDone:['أجبت','J’ai répondu','Answered'],
+  poEnd:['أربع جولات وأربعة أجوبة. أي جواب تريدان أن تعرفا عنه أكثر؟','Quatre manches et quatre réponses. Laquelle voulez-vous approfondir ?','Four rounds and four answers. Which one do you want to hear more about?'],
+  poNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
+});

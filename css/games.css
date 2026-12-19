@@ -881,3 +881,32 @@
 .smhelp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.smhelp .chip{min-height:44px;height:auto;padding:8px 14px}
 @media (prefers-reduced-motion:reduce){.smhero,.smbolt,.smrain i{animation:none!important}.smsky,.smsun,.smcloud,.smshape,.smrain,.smpad.in .smcloud{transition:none!important}}
 :root[data-still] .smrain i,:root[data-still] .smbolt{animation:none}
+/* pass the orb: a glass track between the two avatars; the orb jumps to whoever holds it and shines gold when it stops */
+.postage{text-align:center;gap:14px}
+.pohero{width:136px;aspect-ratio:1;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(180,107,255,.36),rgba(92,242,255,.16) 50%,transparent 70%);animation:gnfloat 6s ease-in-out infinite}
+.pohero .art{width:92px;height:92px;margin:0;filter:drop-shadow(0 0 16px rgba(180,107,255,.5))}
+.postage h2{margin:4px 0 6px;font:700 1.45rem/1.3 var(--head)}
+.poround{font-weight:700;opacity:.8}
+.potrack{position:relative;display:flex;justify-content:space-between;align-items:center;max-width:440px;width:100%;min-height:150px;margin:0 auto;padding:12px;box-sizing:border-box;border-radius:30px;background:linear-gradient(90deg,color-mix(in srgb,var(--pp) 12%,var(--elev)),color-mix(in srgb,var(--pt) 12%,var(--elev)));box-shadow:inset 0 0 0 1.5px var(--edge)}
+.potrack::before{content:"";position:absolute;inset-inline:22%;top:50%;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fg) 30%,transparent) 0 6px,transparent 6px 12px)}
+.poend{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;width:28%}
+.poend img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--pc)}
+.poend b{font:700 .9rem/1.2 var(--head);overflow-wrap:anywhere}
+.poorb{position:absolute;z-index:2;top:50%;inset-inline-start:calc(28% - 10px);width:84px;height:84px;margin-top:-42px;padding:0;border:0;border-radius:50%;cursor:pointer;background:none;transition:inset-inline-start .28s cubic-bezier(.3,1.4,.5,1)}
+.potrack[data-at="teen"] .poorb{inset-inline-start:calc(72% - 74px)}
+.poorb i{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9B8FF 30%,#8F6BFF 62%,#3E2C8F);box-shadow:0 0 24px rgba(180,107,255,.7),inset 0 -6px 14px rgba(0,0,0,.3)}
+.poorb:disabled{cursor:default}.poorb:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.potrack.live .poorb i{animation:populse .9s ease-in-out infinite}
+.poorb.hop i{animation:pohop .3s ease-out}
+.potrack.stopped .poorb i{background:radial-gradient(circle at 35% 30%,#fff,#FFF0B0 30%,#FFD65A 62%,#C98A00);box-shadow:0 0 40px rgba(255,214,90,.85),inset 0 -6px 14px rgba(0,0,0,.25);animation:wsglow 1.6s ease-in-out infinite}
+@keyframes populse{50%{transform:scale(1.07);box-shadow:0 0 34px rgba(180,107,255,.9),inset 0 -6px 14px rgba(0,0,0,.3)}}
+@keyframes pohop{40%{transform:scale(.85)}}
+.poinfo{min-height:3em;margin:0}
+.pocard{display:grid;gap:6px;padding:16px;border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,214,90,.24),transparent 70%),var(--elev);box-shadow:inset 0 0 0 2px var(--pc),0 0 26px color-mix(in srgb,var(--pc) 30%,transparent);animation:tjin .45s both}
+.pocard b{font:700 1.35rem/1.35 var(--head)}.pocard small{opacity:.85}
+.polog{display:grid;gap:8px;margin-bottom:10px;text-align:start}
+.polog>div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--elev);box-shadow:inset 0 0 0 1px var(--edge)}
+.polog img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--pc)}
+.polog span{display:grid}.polog small{color:var(--pc);font-weight:700}
+@media (prefers-reduced-motion:reduce){.pohero,.potrack.live .poorb i,.poorb.hop i,.potrack.stopped .poorb i,.pocard{animation:none!important}.poorb{transition:none}}
+.pocard[hidden]{display:none}
