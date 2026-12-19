@@ -1115,7 +1115,8 @@ const pathNext=()=>PATH.find(id=>!PLAY.done[id]);
 function celebrate(){ if(typeof window.confetti!=='function') return; const o={disableForReducedMotion:true,zIndex:400,colors:['#FF7558','#FFC65C','#3FA87A','#4BA3D6','#8F80D6'],ticks:160};
   window.confetti(Object.assign({particleCount:70,spread:75,origin:{x:.5,y:.45}},o)); setTimeout(()=>{window.confetti(Object.assign({particleCount:35,angle:60,spread:55,origin:{x:0,y:.6}},o));window.confetti(Object.assign({particleCount:35,angle:120,spread:55,origin:{x:1,y:.6}},o));},220); }
 /* chapters: a finished chapter gives a sky. What is open comes from the finished games, so nothing else is stored but the chosen sky. */
-const chLeft=c=>c.games.filter(id=>!PLAY.done[id]).length;
+// a chapter once finished (stamped in PLAY.chd) stays finished, even when the chapters are regrouped (F5)
+const chLeft=c=>PLAY.chd&&(c.sky in PLAY.chd)?0:c.games.filter(id=>!PLAY.done[id]).length;
 const ownSky=()=>{ const c=CHAPTERS.find(x=>x.sky===PLAY.sky); return c&&!chLeft(c)?c.sky:''; };
 function useSky(k){ PLAY.sky=k; savePlay(); vib(); LIVE.mood(k); }
 /** The sky button of a chapter: locked with the number of games left, or ready to use. */

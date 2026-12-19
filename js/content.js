@@ -1950,3 +1950,18 @@ Object.assign(T,{
   pg_year:['سنتنا','Notre année','Our year'],
   pg_heart:['نقاط القوة والرسائل','Forces et lettres','Strengths and letters']
 });
+
+/* F5: no chapter with more than four games. Mirror me and Two hands, one light join chapter 15 (renamed Hand in hand, after the feelings bingo);
+   Draw it, guess it moves from Game night to Play and talk. A chapter a family already finished stays finished: see chLeft in js/app.js (PLAY.chd). */
+(() => {
+  const ch = s => CHAPTERS.find(c => c.sky === s);
+  const move = (id, to) => { CHAPTERS.forEach(c => { const i = c.games.indexOf(id); if (i > -1) c.games.splice(i, 1); }); ch(to).games.push(id); };
+  move('mirror', 'week'); move('duo', 'week'); move('drawit', 'spark');
+  Object.assign(ch('week'), {
+    t: {ar:'يدًا بيد', fr:'Main dans la main', en:'Hand in hand'},
+    s: {ar:'المصباح لا يضيء ليلة واحدة فقط. طوال الأسبوع نسمّي ما نشعر به، ونتعلّم أن نتحرك معًا: واحد يقود والآخر يتبع، ثم يدان تحملان نورًا واحدًا.',
+        fr:'La lampe ne brille pas qu’un soir. Toute la semaine, on nomme ce qu’on ressent, et on apprend à bouger ensemble : l’un guide, l’autre suit, puis deux mains portent une seule lumière.',
+        en:'The lamp does not shine for one night only. All week we name what we feel, and we learn to move together: one leads, the other follows, then two hands carry one light.'}
+  });
+  PATH.length = 0; PATH.push(...CHAPTERS.flatMap(c => c.games));
+})();
