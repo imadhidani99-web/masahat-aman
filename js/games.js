@@ -1895,5 +1895,59 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror, duo };
+  /* ============ choose the path together: a short story with three forks; both pick, and when they differ they talk and choose together ============ */
+  function fork(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g);
+    let story, step, picks, path;
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); return im; };
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    /* the road so far: one fork per step, the chosen branch glows, the other stays a faint dashed line */
+    const road = () => { const X = i => 14 + i * 62, Y = c => c === 'a' ? 10 : 34; let y = 22;
+      const svg = s('svg', { viewBox: '0 0 214 44', class: 'fkroad', 'aria-hidden': 'true' });
+      for (let i = 0; i < 3; i++) { const x0 = X(i), x1 = X(i) + 62, c = path[i];
+        ['a', 'b'].forEach(k => svg.append(s('path', { d: `M${x0} ${y}C${x0 + 30} ${y} ${x1 - 30} ${Y(k)} ${x1} ${Y(k)}`, class: c === k ? 'on' : c ? 'off' : i === step ? 'next' : 'off' })));
+        svg.append(s('circle', { cx: String(x0), cy: String(y), r: '4', class: i < step || c ? 'done' : i === step ? 'now' : '' })); if (c) y = Y(c); else break; }
+      if (path.length === 3) svg.append(s('circle', { cx: String(X(3)), cy: String(y), r: '5', class: 'end' }));
+      if (rtl()) svg.style.transform = 'scaleX(-1)'; return svg; };
+    const start = () => { path = []; step = 0; choose(); };
+    function choose() {
+      const card = (st, i) => h('button', { class: 'fkpick press', style: `--fc:${['#FFB86B', '#7FD6FF'][i]}`, onclick: () => { story = st; begin(); } }, h('b', {}, tx(st.t)), h('span', {}, tx(st.s)));
+      sh.body.replaceChildren(h('div', { class: 'wstage fkstage fkintro' }, h('div', { class: 'fkhero' }, K.art('fork')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('fkHow')),
+        h('div', { class: 'fkpicks' }, ...FK_STORIES.map(card))));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function begin() { path = []; step = 0; scene(tx(story.intro)); }
+    function scene(lead) {
+      const f = story.forks[step]; picks = { parent: null, teen: null };
+      const msg = h('p', { class: 'fkmsg', role: 'status' }, t('fkBoth'));
+      const opts = ['a', 'b'].map(k => {
+        const tog = who => h('button', { class: 'fkme', style: '--pc:' + PCOL[who], 'aria-pressed': 'false', 'aria-label': t('fkMine', K.name(who)), onclick: e => { e.stopPropagation(); pick(who, k); } }, face(who));
+        return h('div', { class: 'fkopt', 'data-k': k }, h('p', {}, tx(f[k][0])), h('div', { class: 'fkmes' }, tog('parent'), tog('teen')));
+      });
+      const box = h('div', { class: 'fkopts' }, ...opts);
+      function paint() { opts.forEach(o => o.querySelectorAll('.fkme').forEach((b, j) => { const who = j ? 'teen' : 'parent'; b.setAttribute('aria-pressed', String(picks[who] === o.dataset.k)); })); }
+      function pick(who, k) {
+        if (box.classList.contains('locked')) return; picks[who] = k; paint();
+        if (!picks.parent || !picks.teen) { msg.textContent = t('fkWait', K.name(picks.parent ? 'teen' : 'parent')); return; }
+        if (picks.parent === picks.teen) { lock(k); msg.textContent = t('fkSame'); K.vib(); setTimeout(() => go(k), still() ? 200 : 900); return; }
+        /* they differ: each says why, then one tap on a card chooses for both */
+        box.classList.add('differ'); msg.textContent = t('fkDiffer');
+        opts.forEach(o => { o.setAttribute('role', 'button'); o.setAttribute('tabindex', '0'); o.setAttribute('aria-label', t('fkTogether') + ': ' + o.querySelector('p').textContent);
+          const both = () => { if (box.classList.contains('locked')) return; lock(o.dataset.k); picks.parent = picks.teen = o.dataset.k; paint(); msg.textContent = t('fkAgreed'); setTimeout(() => go(o.dataset.k), still() ? 200 : 700); };
+          o.onclick = both; o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); both(); } }; });
+      }
+      function lock(k) { box.classList.add('locked'); opts.forEach(o => o.classList.toggle('chosen', o.dataset.k === k)); }
+      function go(k) { path.push(k); const said = tx(f[k][1]); step++; step < 3 ? scene(said) : ending(said); }
+      sh.body.replaceChildren(h('div', { class: 'wstage fkstage' }, road(), h('small', { class: 'poround' }, t('fkStep', step + 1, 3)),
+        h('div', { class: 'fkpage' }, lead ? h('p', { class: 'fklead' }, lead) : null, h('p', { class: 'fkscene' }, tx(f.s))), box, msg));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function ending(said) {
+      const open = path.filter(k => k === 'b').length, e = open === 3 ? 2 : open === 2 ? 1 : 0;
+      K.endScreen(sh, g, 20, () => { path = []; step = 0; choose(); }, h('div', { class: 'endx fkend' }, road(), h('p', { class: 'fklead' }, said), h('p', { class: 'bigq' }, t('fkEnd' + e)),
+        h('div', { class: 'duq' }, h('b', {}, t('fkTalk')), h('p', { class: 'bigq' }, tx(story.q))), h('p', { class: 'sec' }, t('fkOther'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit, mirror, duo, fork };
 })();

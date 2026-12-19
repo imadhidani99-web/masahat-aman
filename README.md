@@ -67,6 +67,7 @@
 - لعبة «قلّدني كالمرآة»: فكرة من تمرين المرآة في الألعاب المسرحية، والكود من عندنا. صورة المرآة من Fluent Emoji (MIT).
 - لعبة «يدان ونور واحد»: فكرة عامة من ألعاب التعاون التي يتحكم فيها كل لاعب باتجاه واحد، والمتاهة والكود من عندنا. صورة المصافحة من Fluent Emoji (MIT).
 - بطاقة «احفظ مذكرتك» والتحقق قبل الاستيراد: فكرة من [trace](https://github.com/ChowDeXian/trace) (بلا رخصة: الفكرة فقط، والكود من عندنا).
+- لعبة «نختار الطريق معًا»: فكرة القصة المتفرّعة من [MuteInContext](https://github.com/nnekannagbo/MuteInContext)، قصة تعاطف في Twine (بلا رخصة: الفكرة فقط، والقصتان والكود من عندنا). صورة الكتاب المفتوح من Fluent Emoji (MIT).
 - فكرة «الأسئلة المفضلة» في بطاقات الحوار: [icebreakers](https://github.com/edgar-durand/icebreakers) (بلا رخصة) و[ConversationStarters](https://github.com/AnsonLai/ConversationStarters) (رخصة MIT). الفكرة فقط، والكود من عندنا.
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
