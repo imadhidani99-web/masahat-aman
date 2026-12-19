@@ -766,3 +766,18 @@
 .oqcol.cl{animation-delay:.1s;opacity:.92}
 @media (max-width:360px){.oqcols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.oqhero,.oqhero i,.oqcard,.oqcol,.oqring.bz,.oqbuzz.bz{animation:none!important}}
+/* who starts? a glowing frame hops between the two avatars and lands on one */
+.wsstage{text-align:center;gap:16px;align-content:center;min-height:100%}
+.wsstage h2{margin:0;font:700 1.6rem/1.3 var(--head)}
+.wsduo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;width:100%;margin:0 auto}
+.wsav{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;padding:18px 8px;border-radius:26px;background:color-mix(in srgb,var(--pc) 10%,var(--elev));box-shadow:inset 0 0 0 1.5px var(--edge);transition:transform .3s}
+.wsav img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--pc)}
+.wsav b{font:700 1rem/1.25 var(--head);overflow-wrap:anywhere}
+.wsframe{position:absolute;z-index:2;top:-5px;bottom:-5px;inset-inline-start:-5px;width:calc(50% - 6px + 10px);border-radius:30px;pointer-events:none;box-shadow:inset 0 0 0 3px #FFD27A,0 0 26px rgba(255,210,122,.7),inset 0 0 22px rgba(255,111,200,.35);transition:inset-inline-start .09s ease-out}
+.wsduo[data-at="1"] .wsframe{inset-inline-start:calc(50% + 6px - 5px)}
+.wsduo.won .wsframe{transition:inset-inline-start .3s cubic-bezier(.3,1.5,.5,1);animation:wsglow 1.6s ease-in-out infinite}
+.wsav.win{transform:scale(1.05);background:color-mix(in srgb,var(--pc) 24%,var(--elev))}
+.wsav.win img{box-shadow:0 0 0 3px var(--pc),0 0 28px color-mix(in srgb,var(--pc) 70%,transparent)}
+.wsmsg{min-height:1.6em;margin:0;font:700 1.25rem/1.4 var(--head)}
+@keyframes wsglow{50%{box-shadow:inset 0 0 0 3px #FFD27A,0 0 40px rgba(255,210,122,.9),inset 0 0 30px rgba(255,111,200,.45)}}
+@media (prefers-reduced-motion:reduce){.wsframe{transition:none!important;animation:none!important}.wsav{transition:none}}

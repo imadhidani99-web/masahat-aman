@@ -16,6 +16,21 @@ const PLAYS = (() => {
     });
   }
   const other = r => r === 'parent' ? 'teen' : 'parent';
+  /** Who starts? A glowing frame hops between the two avatars, slows down and stops on one; done(role) runs on "Let's go". */
+  function whoStarts(K, sh, done) {
+    const { h, t } = K, pick = Math.random() < .5 ? 'parent' : 'teen', end = pick === 'parent' ? 0 : 1;
+    const tile = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); return h('div', { class: 'wsav', style: '--pc:' + PCOL[who] }, im, h('b', {}, K.name(who))); };
+    const tiles = [tile('parent'), tile('teen')], frame = h('i', { class: 'wsframe', 'aria-hidden': 'true' });
+    const duo = h('div', { class: 'wsduo', 'data-at': '0' }, frame, ...tiles), msg = h('p', { class: 'wsmsg', role: 'status' }, t('wsSpin'));
+    const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => done(pick) }, t('wsGo'));
+    sh.body.replaceChildren(h('div', { class: 'wstage wsstage' }, h('h2', {}, t('wsTitle')), duo, msg));
+    sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still');
+    const hops = still ? end : 10 + 2 * Math.floor(Math.random() * 3) + end; let k = 0;
+    const land = () => { duo.dataset.at = end; duo.classList.add('won'); tiles[end].classList.add('win'); msg.textContent = t('wsWho', K.name(pick)); go.disabled = false; K.vib(); go.focus({ preventScroll: true }); };
+    const hop = () => { if (k >= hops || !duo.isConnected) return duo.isConnected && land(); k++; duo.dataset.at = k % 2; setTimeout(hop, 70 * Math.pow(1.2, k)); };
+    still ? land() : setTimeout(hop, 250);
+  }
 
   /* ============ behind the words: a constellation of sentences and needs ============ */
   function under(K, g) {
@@ -1184,14 +1199,14 @@ const PLAYS = (() => {
 
   /* ============ fortunately, unfortunately: eight sentences in turns; the story draws hills that end on a high point ============ */
   function luck(K, g) {
-    const { h, t, tx } = K, sh = K.shell(g), N = 8; let deck, si, k;
+    const { h, t, tx } = K, sh = K.shell(g), N = 8; let deck, si, k, first = 'parent';
     const ORDER = ['parent', 'teen', 'teen', 'parent', 'parent', 'teen', 'teen', 'parent']; // each says both kinds of sentence
     const good = i => i % 2 === 1; // 0 unfortunately, 1 fortunately, ..., 7 fortunately
     const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
     const start = () => { deck = K.shuffle(LUCK); si = 0; intro(); };
     function intro() {
       sh.body.replaceChildren(h('div', { class: 'wstage lkstage' }, h('div', { class: 'lkhero' }, K.art('luck')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('lkHow'))));
-      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: opening }, t('lkGo'))); sh.body.scrollTop = 0;
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { first = w; opening(); }) }, t('lkGo'))); sh.body.scrollTop = 0;
     }
     function hills(n) { // the story line: up for fortunately, down for unfortunately; n points said so far
       const W = 300, H = 120, x = i => 14 + i * (W - 28) / N, ys = [H / 2]; let y = H / 2;
@@ -1208,7 +1223,7 @@ const PLAYS = (() => {
       sh.body.scrollTop = 0;
     }
     function turn() {
-      const who = ORDER[k], up = good(k);
+      const who = first === 'parent' ? ORDER[k] : other(ORDER[k]), up = good(k);
       sh.body.replaceChildren(h('div', { class: 'wstage lkstage' }, hills(k),
         h('article', { class: 'lkcard ' + (up ? 'up' : 'dn'), style: '--pc:' + PCOL[who] }, h('small', {}, t('lkN', k + 1, N)), h('div', { class: 'whos' }, face(who), h('p', {}, t('lkTurn', K.name(who)))), h('b', { class: 'lkword' }, t(up ? 'lkF' : 'lkU')))));
       sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { K.vib(); k++; k < N ? turn() : finish(); } }, t('lkSaid'))); sh.body.scrollTop = 0;
@@ -1225,11 +1240,11 @@ const PLAYS = (() => {
     const start = () => {
       const words = MOODS.map(m => K.shuffle(FINER[m])[0]);
       cards = K.shuffle(MOODS.flatMap((m, i) => [{ m: i, pic: 1 }, { m: i, pic: 0, w: words[i] }]));
-      open = []; log = []; who = 'parent'; lock = false; intro();
+      open = []; log = []; lock = false; intro();
     };
     function intro() {
       sh.body.replaceChildren(h('div', { class: 'wstage pmstage' }, h('div', { class: 'pmhero' }, K.art('pairs')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('pmHow'))));
-      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: board }, t('pmGo'))); sh.body.scrollTop = 0;
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { who = w; board(); }) }, t('pmGo'))); sh.body.scrollTop = 0;
     }
     const label = c => c.pic ? K.tv(MOOD_T, MOODS[c.m]) : tx(c.w);
     function say(msg, ask) {
@@ -1279,19 +1294,19 @@ const PLAYS = (() => {
 
   /* ============ only questions: one minute of talking in questions only; a soft buzz for whoever forgets; then open and closed questions ============ */
   function asks(K, g) {
-    const { h, t, tx } = K, SECS = 60; let deck, si, timer = 0, left;
+    const { h, t, tx } = K, SECS = 60; let deck, si, timer = 0, left, first = 'teen';
     const stop = () => { clearInterval(timer); timer = 0; };
     const sh = K.shell(g, stop);
     const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
     const start = () => { stop(); deck = K.shuffle(QTOPIC); si = 0; intro(); };
     function intro() {
       sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, h('div', { class: 'oqhero' }, K.art('asks'), h('i', { 'aria-hidden': 'true' }), h('i', { 'aria-hidden': 'true' })), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('oqHow'))));
-      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: topic }, t('oqGo'))); sh.body.scrollTop = 0;
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { first = w; topic(); }) }, t('oqGo'))); sh.body.scrollTop = 0;
     }
     const card = q => h('article', { class: 'oqcard' }, h('small', {}, t('oqTopic')), h('b', {}, tx(q)));
     function topic() {
       const q = deck[si % deck.length];
-      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, card(q), h('div', { class: 'whos', style: '--pc:' + PCOL.teen }, face('teen'), h('p', {}, t('oqFirst', K.name('teen'))))));
+      sh.body.replaceChildren(h('div', { class: 'wstage oqstage' }, card(q), h('div', { class: 'whos', style: '--pc:' + PCOL[first] }, face(first), h('p', {}, t('oqFirst', K.name(first))))));
       sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' },
         h('button', { class: 'btn', onclick: () => { si++; topic(); } }, t('oqOther')), h('button', { class: 'btn pri', onclick: () => play(q) }, t('swStart'))));
       sh.body.scrollTop = 0;

@@ -1447,3 +1447,10 @@ Object.assign(T,{
   oqEnd:['سؤال مفتوح واحد يمكن أن يفتح حديثًا طويلًا. جرّبا واحدًا الليلة على العشاء.','Une seule question ouverte peut ouvrir une longue discussion. Essayez-en une ce soir au dîner.','One open question can open a long talk. Try one tonight at dinner.'],
   oqNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- who starts? (I39): a glowing frame hops between the two avatars and stops on the one who starts ---------------- */
+Object.assign(T,{
+  wsTitle:['من يبدأ؟','Qui commence ?','Who starts?'],
+  wsSpin:['الإطار يقفز…','Le cadre saute…','The frame is jumping…'],
+  wsWho:['{0} يبدأ!','{0} commence !','{0} starts!'],
+  wsGo:['لنبدأ','C’est parti','Let’s go']
+});
