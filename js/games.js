@@ -1338,5 +1338,56 @@ const PLAYS = (() => {
     start();
   }
 
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks };
+  /* ============ yes, and…: a pretend family day built sentence on sentence; a sun crosses the sky from morning to night ============ */
+  function yesand(K, g) {
+    const { h, t, tx } = K, sh = K.shell(g), N = 8; let deck, si, k, first = 'parent', day;
+    const SKY = ['#FFB38A', '#FFD27A', '#7FD3FF', '#6FB8FF', '#FFC37A', '#FF8A6B', '#8F6BFF', '#3E4BB8'];
+    const face = who => { const im = h('img', { alt: '' }); im.src = K.avatar(who); im.style.setProperty('--pc', PCOL[who]); return im; };
+    const whoAt = i => i % 2 ? other(first) : first;
+    const start = () => { deck = K.shuffle(YESDAY); si = 0; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage yastage' }, h('div', { class: 'yahero' }, K.art('yesand')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('yaHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: pick }, t('yaGo'))); sh.body.scrollTop = 0;
+    }
+    function pick() {
+      day = deck[si % deck.length];
+      sh.body.replaceChildren(h('div', { class: 'wstage yastage' }, arc(-1), h('article', { class: 'yacard st' }, h('small', {}, t('yaDay')), h('b', {}, tx(day)))));
+      sh.foot.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 2fr;gap:8px' }, h('button', { class: 'btn', onclick: () => { si++; pick(); } }, t('yaOther')),
+        h('button', { class: 'btn pri', onclick: () => whoStarts(K, sh, w => { first = w; k = 0; turn(); }) }, t('next'))));
+      sh.body.scrollTop = 0;
+    }
+    function arc(n) { // the day: n sentences said; -1 before the first. The sun moves along the arc, the sky changes colour.
+      const W = 300, H = 150, cx = 150, cy = 136, r = 120, pt = i => { const a = Math.PI * (1 - (i + .5) / N), x = cx + r * Math.cos(a); return [rtl() ? W - x : x, cy - r * Math.sin(a)]; };
+      const lit = Math.max(n, 0), now = Math.min(Math.max(n, 0), N - 1), [sx, sy] = pt(now);
+      const d = 'M ' + (rtl() ? W - 30 : 30) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 ' + (rtl() ? 0 : 1) + ' ' + (rtl() ? 30 : W - 30) + ' ' + cy;
+      return h('div', { class: 'yasky' + (n >= N - 1 ? ' night' : ''), style: '--sky:' + SKY[now] }, s('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' },
+        s('path', { class: 'yaarc', d }), ...Array.from({ length: N }, (_, i) => { const [x, y] = pt(i); return s('circle', { class: 'yastar' + (i < lit ? ' on' : ''), cx: x, cy: y, r: 4 }); }),
+        n >= 0 ? s('circle', { class: 'yasun', cx: sx, cy: sy, r: n >= N - 1 ? 13 : 15 }) : s('g'), s('line', { class: 'yaground', x1: 10, y1: cy + 2, x2: W - 10, y2: cy + 2 })),
+        h('small', { class: 'yatime' }, n >= 0 ? t('yaT' + now) : ''));
+    }
+    function turn() {
+      const who = whoAt(k), msg = h('p', { class: 'yamsg', role: 'status' });
+      sh.body.replaceChildren(h('div', { class: 'wstage yastage' }, arc(k),
+        h('article', { class: 'yacard' + (k ? ' yes' : ''), style: '--pc:' + PCOL[who] }, h('small', {}, t('yaN', k + 1, N) + ' · ' + tx(day)),
+          h('div', { class: 'whos' }, face(who), h('p', {}, k ? t('yaTurn', K.name(who)) : t('yaStartQ', K.name(who)))), k ? h('b', { class: 'yaword' }, t('yaYes')) : null, msg)));
+      const said = h('button', { class: 'btn pri', onclick: () => { K.vib(); k++; k < N ? turn() : finish(); } }, t('yaSaid'));
+      const oops = h('button', { class: 'btn yaoops', onclick: () => { K.vib(); msg.textContent = t('yaRetry'); const c = sh.body.querySelector('.yacard'); c.classList.remove('bz'); void c.offsetWidth; c.classList.add('bz'); } }, t('yaOops'));
+      sh.foot.replaceChildren(k ? h('div', { style: 'display:grid;grid-template-columns:auto 1fr;gap:8px' }, oops, said) : (said.classList.add('full'), said)); sh.body.scrollTop = 0;
+    }
+    function real() { // one idea from the pretend day can go on "our list for this year" in the profile
+      let by = first; const inp = h('input', { class: 'yainp', maxlength: '80', placeholder: t('yaPh'), 'aria-label': t('yaPh') });
+      const chip = who => { const b = h('button', { class: 'chip press', 'aria-pressed': String(by === who), onclick: () => { by = who; for (const c of row.children) c.setAttribute('aria-pressed', String(c === b)); } }, K.name(who)); return b; };
+      const row = h('div', { class: 'yawho', role: 'group', 'aria-label': t('yaWhose') }, chip('parent'), chip('teen'));
+      const box = h('div', { class: 'yareal' }, h('p', {}, h('b', {}, t('yaReal'))), inp, h('small', {}, t('yaWhose')), row);
+      const add = h('button', { class: 'btn full', onclick: () => { const x = inp.value.trim(); if (!x) return inp.focus();
+        const P = K.play(); P.bucket = [...(P.bucket || []), { x: x.slice(0, 80), r: by, d: K.todayKey(), done: '' }].slice(-30); K.savePlay(); K.vib();
+        box.replaceChildren(h('p', { class: 'yadone', role: 'status' }, t('yaAdded'))); } }, t('yaAdd'));
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') add.click(); });
+      box.append(add); return box;
+    }
+    function finish() { K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, arc(N - 1), h('p', { class: 'bigq' }, t('yaEnd')), real(), h('p', { class: 'sec' }, t('yaNote')))); }
+    start();
+  }
+
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand };
 })();

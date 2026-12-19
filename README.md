@@ -55,6 +55,7 @@
 - فكرة لعبة «ذاكرة المشاعر»: [WWDC-2019-LittleMonsterEmotionsGame](https://github.com/pcosv/WWDC-2019-LittleMonsterEmotionsGame) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة أوراق اللعب من Fluent Emoji (MIT).
 - فكرة لعبة «أسئلة فقط»: لعبة «Only Questions» في [family-conversation-games](https://github.com/matthew-peter/family-conversation-games) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا). صورة علامة الاستفهام من Fluent Emoji (MIT).
 - فكرة شاشة «من يبدأ؟»: [family-game-night](https://github.com/bryanonetwothree/family-game-night) (رخصة MIT). الفكرة فقط، والكود من عندنا.
+- لعبة «نعم، و…»: فكرة من لعبة مسرحية معروفة، والكود والنصوص من عندنا. صورة قوس قزح من Fluent Emoji (MIT).
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
 - الخطوط: Readex Pro وBaloo Bhaijaan 2 (رخصة SIL OFL، النصوص في `fonts`).

@@ -1454,3 +1454,40 @@ Object.assign(T,{
   wsWho:['{0} يبدأ!','{0} commence !','{0} starts!'],
   wsGo:['لنبدأ','C’est parti','Let’s go']
 });
+/* ---------------- yes, and… (I40): plan a pretend family day together, every sentence starts with "Yes, and…"; one idea can go on our list ---------------- */
+const YESDAY = [
+ {ar:'يوم على جزيرة لا يسكنها أحد',fr:'Une journée sur une île déserte',en:'A day on a desert island'},
+ {ar:'يوم نكون فيه أبطالًا خارقين',fr:'Une journée où nous sommes des super-héros',en:'A day as superheroes'},
+ {ar:'يوم في سنة 2050',fr:'Une journée en 2050',en:'A day in the year 2050'},
+ {ar:'يوم نفتح فيه مطعمًا صغيرًا',fr:'Une journée à tenir un petit restaurant',en:'A day running a small restaurant'},
+ {ar:'يوم في محطة فضائية',fr:'Une journée dans une station spatiale',en:'A day on a space station'},
+ {ar:'يوم في مزرعة بلا هواتف',fr:'Une journée à la ferme, sans téléphone',en:'A day on a farm with no phones'},
+ {ar:'يوم نصوّر فيه فيلمًا عائليًا',fr:'Une journée à tourner un film en famille',en:'A day making a family film'},
+ {ar:'يوم في مدينة تحت البحر',fr:'Une journée dans une ville sous la mer',en:'A day in a city under the sea'}
+];
+GAMES.push(
+ {id:'yesand',cat:'think',c:'g3',ic:'sparkle',who:'together',mins:5,t:{ar:'نعم، و…',fr:'Oui, et…',en:'Yes, and…'},d:{ar:'نخطط معًا ليوم عائلي من الخيال. كل جملة تبدأ بـ«نعم، و…» وتبني على ما قبلها، بلا «لا».',fr:'On imagine ensemble une journée en famille. Chaque phrase commence par « Oui, et… » et continue la précédente, sans « non ».',en:'Plan a pretend family day together. Every sentence starts with “Yes, and…” and builds on the last one, never “no”.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('yesand'); PATH.push('yesand');
+Object.assign(T,{
+  yaHow:['نتخيل معًا يومًا عائليًا، من الصباح إلى الليل. الأول يقول ما نفعله، وكل جملة بعدها تبدأ بـ«نعم، و…» وتضيف شيئًا إلى ما قيل. لا نقول «لا» ولا «لكن»: كل فكرة مقبولة.','On imagine ensemble une journée en famille, du matin au soir. Le premier dit ce qu’on fait, puis chaque phrase commence par « Oui, et… » et ajoute quelque chose. On ne dit ni « non » ni « mais » : toutes les idées sont acceptées.','We imagine a family day together, from morning to night. The first one says what we do, then every sentence starts with “Yes, and…” and adds something. We never say “no” or “but”: every idea is welcome.'],
+  yaGo:['لنختر يومنا','On choisit notre journée','Pick our day'],
+  yaDay:['يومنا من الخيال','Notre journée imaginaire','Our pretend day'],
+  yaOther:['يوم آخر','Une autre journée','Another day'],
+  yaStartQ:['{0}، كيف يبدأ صباح هذا اليوم؟','{0}, comment commence le matin de cette journée ?','{0}, how does the morning of this day begin?'],
+  yaTurn:['{0}، ابدأ جملتك بـ:','{0}, commence ta phrase par :','{0}, start your sentence with:'],
+  yaYes:['نعم، و…','Oui, et…','Yes, and…'],
+  yaN:['الجملة {0} من {1}','Phrase {0} sur {1}','Sentence {0} of {1}'],
+  yaSaid:['قلتها','C’est dit','Said it'],
+  yaOops:['قلت «لا»؟','J’ai dit « non » ?','Said “no”?'],
+  yaRetry:['لا بأس! أعد الجملة وابدأها بـ«نعم، و…».','Pas grave ! Redis ta phrase en commençant par « Oui, et… ».','No problem! Say it again, starting with “Yes, and…”.'],
+  yaT0:['الصباح','Le matin','Morning'], yaT1:['الضحى','La matinée','Mid-morning'], yaT2:['الظهر','Midi','Noon'], yaT3:['بعد الظهر','L’après-midi','Afternoon'],
+  yaT4:['العصر','Le goûter','Late afternoon'], yaT5:['المغرب','Le coucher du soleil','Sunset'], yaT6:['المساء','Le soir','Evening'], yaT7:['الليل','La nuit','Night'],
+  yaEnd:['بنيتما يومًا كاملًا معًا، فكرة فوق فكرة. «نعم، و…» تجعل كل واحد يشعر أن فكرته مسموعة.','Vous avez construit une journée entière ensemble, idée après idée. « Oui, et… » montre à chacun que son idée est entendue.','You built a whole day together, idea on idea. “Yes, and…” shows each one that their idea is heard.'],
+  yaReal:['هل في يومكما فكرة يمكن أن تفعلاها حقًا؟','Y a-t-il dans votre journée une idée à faire pour de vrai ?','Is there an idea from your day you could really do?'],
+  yaPh:['فكرة نفعلها حقًا','Une idée à faire pour de vrai','An idea to really do'],
+  yaWhose:['فكرة من؟','L’idée de qui ?','Whose idea?'],
+  yaAdd:['أضفها إلى قائمتنا','L’ajouter à notre liste','Add it to our list'],
+  yaAdded:['أُضيفت إلى «قائمتنا لهذه السنة» في الملف.','Ajoutée à « Notre liste de l’année » dans le profil.','Added to “Our list for this year” in the profile.'],
+  yaNote:['لا يُحفظ شيء من الحكاية.','Rien de l’histoire n’est gardé.','Nothing of the story is saved.']
+});
