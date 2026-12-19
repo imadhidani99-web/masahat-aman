@@ -51,6 +51,7 @@ No new games, cards or features from here on. Make what exists simpler, calmer a
 - [x] F7. Lighter app: remove unused code, styles and pictures; check that FILES in sw.js matches the files the app loads; raise VERSION once at the end of each run that changed files.
 - [x] F8. Words: shorten long texts, use the same word for the same thing everywhere, simple Arabic.
 - [x] F9. Final check: play every game to its end in Arabic, then the specialist page and the printed report; fix what breaks.
+- [x] F10 (run 17). Day composer: the steps not on screen can no longer be reached by keyboard or screen reader (inert), and a back arrow beside "2 of 4" goes to the step before (before, only a swipe went back).
 
 ### G. Positive psychology, inside what exists (the owner's choice, 19 December)
 Do these after section F. Put each one inside a screen that already exists: no new card on the home, no new game, no new tab. Ideas from the general research field only (no text copied from any book). Keep the words simple and kind, with no diagnosis and no grade. Mark each as "to be read by the specialist" under "Needs the owner".
@@ -184,6 +185,7 @@ E4 research again, 19 December (run 14, GitHub, ideas only, own code):
 - Run 13: "Ask the phone to keep it" (I52) uses the browser's lasting-storage request. Chrome decides by itself without asking; Firefox may show its own small question. Fine, or keep only the backup date?
 
 ## Log
+- 2026-12-19 (run 17), F10: day composer. Hidden steps are now inert (before, Tab and screen readers reached the 30 buttons and fields of the three steps off screen); a back arrow (label "Previous") sits beside the step count, hidden on step 1; the step count is read aloud when it changes. Tested on the local server at 375 px: Arabic dark (the arrow points right, step 2 then back to step 1, only the shown step is reachable) and French light (screenshot); no console errors. Not tested: a real screen reader, 1280 px.
 
 (Newest first: date and time, item, what changed, what was tested, what was not.)
 

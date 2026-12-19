@@ -574,8 +574,9 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
-  const nextB=h('button',{class:'nx press'}); const titleEl=h('div',{class:'t'});
-  const bar=h('div',{class:'fbar'},h('button',{class:'x press','aria-label':t('close'),onclick:()=>api.close()},ic('x')),titleEl,nextB);
+  const nextB=h('button',{class:'nx press'}); const titleEl=h('span',{'aria-live':'polite'});
+  const backB=h('button',{class:'fbk press flipx','aria-label':t('aPrev'),onclick:()=>show(step-1)},ic('back'));
+  const bar=h('div',{class:'fbar'},h('button',{class:'x press','aria-label':t('close'),onclick:()=>api.close()},ic('x')),h('div',{class:'t fmid'},backB,titleEl,h('i',{'aria-hidden':'true'})),nextB);
   // pages
   const vstate={blob:null,dur:0,removed:false}; const recUI=VN.canRecord()?recorderUI(vstate):null;
   if(VN.has(k)) VN.get(k).then(r=>{ if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; recUI&&recUI.replaceWith((()=>{const n=recorderUI(vstate);return n;})()); } });
@@ -611,9 +612,9 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   function paintOpts(){ const mk=(box,map,f)=>box.replaceChildren(...Object.keys(map).map(v=>h('button',{class:'opt press','aria-pressed':String(D[f]===v),onclick:()=>{D[f]=D[f]===v?'':v;paintOpts();}},tv(map,v)))); mk(prBox,PARENT_R,'parentReaction'); mk(trBox,TEEN_R,'teenReaction'); }
   function paintAll(){ if(!Array.isArray(D.tags)) D.tags=[]; paintTags(); paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); whyIn.value=D.why||''; paintWhy(); noteIn.value=D.note; paintPlans(); }
   function show(n){ step=Math.max(0,Math.min(N-1,n)); const dir=document.documentElement.dir==='rtl'?1:-1;
-    pages.forEach(p=>p.style.transform=`translateX(${dir*step*100}%)`);
+    pages.forEach((p,i)=>{ p.style.transform=`translateX(${dir*step*100}%)`; p.inert=i!==step; });
     [...prog.children].forEach((x,i)=>x.classList.toggle('on',i<=step));
-    titleEl.textContent=t('stepOf',step+1,N); nextB.textContent=step===N-1?t('publish'):t('next');
+    titleEl.textContent=t('stepOf',step+1,N); backB.style.visibility=step?'':'hidden'; nextB.textContent=step===N-1?t('publish'):t('next');
     if(step===0) setTimeout(()=>ta.focus({preventScroll:true}),360); }
   nextB.addEventListener('click',()=>{ if(step<N-1) show(step+1); else publish(); });
   function publish(){ const out={situation:D.situation.trim(),mood:D.mood,parentReaction:D.parentReaction,teenReaction:D.teenReaction,good:D.good.map(s=>s.trim()).filter(Boolean).slice(0,3),tags:D.tags,note:D.note.trim(),applied:D.applied};

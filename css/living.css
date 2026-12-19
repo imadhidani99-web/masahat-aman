@@ -653,3 +653,7 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 .kpend{font-weight:700;font-size:1.05rem;line-height:1.6;margin:0 0 8px}.kpsum{margin:0 0 12px;color:var(--sec);line-height:1.6}
 @media (prefers-reduced-motion:reduce){.kpstep{animation:none}}
 :root:is([data-still],[data-fx="0"]) .kpstep{animation:none}
+
+/* composer: back button beside the step count (run 17) */
+.fmid{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-width:0}
+.fbk{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--sec)}
