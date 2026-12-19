@@ -276,6 +276,7 @@ function go(v,force){
   window.scrollTo(0,pos[v]||0);
 }
 const nav=v=>{ if(v===view) return go(v); LIVE.page(()=>{ go(v); LIVE.count($('#v-'+v)); LIVE.start(); }); };
+const reView=()=>{ const y=window.scrollY; render(view); window.scrollTo(0,y); };
 const refreshAll=()=>{ VIEWS.forEach(v=>dirty.add(v)); render(view); renderTop(); renderTabs(); };
 function render(v){
   dirty.delete(v);
@@ -470,7 +471,7 @@ function challengePost(){
    The parent only sees that it was found, never the choice. It stays on this phone: the backup file does not carry it. */
 function letterPost(){
   const L=TEEN.letter, wait=!!(L&&L.txt&&!L.seen);
-  const cta=wait?h('button',{class:'btn',onclick:()=>{ TEEN.letter=null; saveTeen(); render('home'); }},t('lnBack'))
+  const cta=wait?h('button',{class:'btn',onclick:()=>{ TEEN.letter=null; saveTeen(); reView(); }},t('lnBack'))
     :h('button',{class:'btn',onclick:openLetter},ic('edit'),t('lnNew'));
   return h('section',{class:'clay lnote'+(wait?' wait':'')},h('div',{class:'ch'},h('div',{},h('h2',{},t('lnT')),
       h('p',{},wait?t('lnWait',tName()):L&&L.seen?t('lnFound',tName()):t('lnS',tName()))),h('span',{class:'lnenv','aria-hidden':'true'},art('memo'))),
@@ -479,7 +480,7 @@ function letterPost(){
 function openLetter(){
   let api; const ta=h('textarea',{class:'inp',style:'min-height:110px',maxlength:'280',placeholder:t('lnPh'),'aria-label':t('lnT')});
   const go=h('button',{class:'btn pri full',style:'margin-top:12px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;}
-    TEEN.letter={txt:v,day:todayKey(),seen:false}; saveTeen(); vib(); toast(t('saved')); api.close(); render('home'); }},ic('send'),t('lnLeave'));
+    TEEN.letter={txt:v,day:todayKey(),seen:false}; saveTeen(); vib(); toast(t('saved')); api.close(); reView(); }},ic('send'),t('lnLeave'));
   api=sheet(t('lnT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('lnS',tName())),ta,
     h('div',{class:'tideas',style:'margin-top:10px'},...LETTER_IDEAS.map(x=>h('button',{class:'opt press',onclick:()=>{ta.value=tx(x);ta.focus();}},tx(x)))),go));
 }
@@ -504,7 +505,7 @@ function kindPost(){
 function pickKind(r){
   let api; const o=r==='teen'?'parent':'teen', to=o==='teen'?tName():pName();
   api=sheet(t('kdT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('kdPickS',r==='teen'?tName():pName(),to)),
-    h('div',{class:'tideas kdlist'},...KIND_ACTS[r].map((x,i)=>h('button',{class:'opt press',onclick:()=>{ PLAY.kind[r]={i,done:false}; savePlay(); vib(); api.close(); render('home'); }},tx(x))))));
+    h('div',{class:'tideas kdlist'},...KIND_ACTS[r].map((x,i)=>h('button',{class:'opt press',onclick:()=>{ PLAY.kind[r]={i,done:false}; savePlay(); vib(); api.close(); reView(); }},tx(x))))));
 }
 /* a ten-minute family meeting: three short steps once a week; the plan stays on the home until the next week (PLAY.meet, the last 8 in PLAY.meets) */
 function meetPost(){
@@ -536,13 +537,8 @@ function openMeet(){
   };
   go.onclick=()=>{ if(!ok()) return; if(st<2){ st++; paint(); return; }
     const rec={wk:weekKey(),d:todayKey(),good:D.good.map(x=>x.trim()),fix:D.fix.trim(),how:D.how.trim(),fun:D.fun.trim()};
-    PLAY.meet=rec; PLAY.meets=[...(PLAY.meets||[]).filter(m=>m.wk!==rec.wk),rec].slice(-8); savePlay(); vib(); celebrate(); api.close(); render('home'); };
+    PLAY.meet=rec; PLAY.meets=[...(PLAY.meets||[]).filter(m=>m.wk!==rec.wk),rec].slice(-8); savePlay(); vib(); celebrate(); api.close(); reView(); };
   paint(); api=sheet(t('mtT'),h('div',{},body,foot));
-}
-function homeStats(){
-  const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
-  const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
-  return h('div',{class:'hstats'},s('cal',logged().length,t('logged'),'peach'),s('chart',goods,t('goodN'),'mint'));
 }
 /** On this day (I57): a good moment from exactly one week, one month, three months, six months or one year ago comes back on the home.
     Only days with a good moment are shown, so a hard day is never brought back. Nothing new is stored. */
@@ -565,12 +561,12 @@ function vHome(){
   const body=h('div',{class:'hbody'},quickRow());
   if(!done&&L.length) body.append(h('section',{class:'clay wk7'},weekStrip()));
   if((TEEN.days[todayKey()]||TEEN.wins.some(w=>w.share&&w.day===todayKey()))&&!done) body.append(h('section',{class:'clay'},h('h2',{},t('teenToday',tName())),teenLine(todayKey())));
-  body.append(tipPost()); const otd=onThisDay(); if(otd) body.append(otd); if(L.length) body.append(homeStats()); body.append(challengePost(),glimPost(),kindPost(),meetPost(),letterPost());
+  body.append(tipPost()); const otd=onThisDay(); if(otd) body.append(otd); body.append(challengePost());
   if(shown.length) body.append(h('section',{class:'days'},h('h2',{},t('lastDays')),...shown.map(dayPost),
     L.length>feedN?h('button',{class:'btn full',onclick:()=>{const y=window.scrollY;feedN+=10;render('home');window.scrollTo(0,y);}},t('olderDays')):null));
   return h('div',{},hero(),body);
 }
-let feedN=10;
+let feedN=5;
 
 /* ============ composer ============ */
 function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
@@ -621,7 +617,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
     if(vstate.removed&&!vstate.blob) VN.del(key);
     if(!hasDay(out)&&vstate.blob){ out.note=t('vnote'); }
     if(!hasDay(out)){ api.close(); return; }
-    S.days[key]=Object.assign({},S.days[key]||{},out); if(!S.startedOn) S.startedOn=key; save(); api.close(); toast(t('posted')); feedN=Math.max(feedN,10); refreshAll(); if(view!=='home') go('home'); else window.scrollTo({top:0,behavior:'smooth'}); }
+    S.days[key]=Object.assign({},S.days[key]||{},out); if(!S.startedOn) S.startedOn=key; save(); api.close(); toast(t('posted')); refreshAll(); if(view!=='home') go('home'); else window.scrollTo({top:0,behavior:'smooth'}); }
   // swipe between steps
   let sx=null; track.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,button'))return; sx=e.clientX; });
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
@@ -957,6 +953,7 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
+    meetPost(),letterPost(),
     timelineCard(),crestCard(),bucketCard(),shelf(L),strengthsCard(),capsule(),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
@@ -1182,6 +1179,8 @@ function vGames(){
     badgesRow(),
     h('div',{class:'chipsrow'},...cats.map(([c,l])=>h('button',{class:'chip press','aria-pressed':String(gCat===c),onclick:()=>{gCat=c;render('games');}},t(l)))),
     gCat==='all'?pickCard():null,
+    gCat==='all'?glimPost():null,
+    gCat==='all'?kindPost():null,
     gCat==='all'?gamePath():null,
     ...sections.map(([l,gs])=>[h('div',{class:'gsec'},t(l)),h('div',{class:'ggrid'},...gs.map(card))]),
     h('div',{class:'cbt'},h('b',{},t('cbtT')),t('cbtD')));

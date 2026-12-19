@@ -104,9 +104,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .tip blockquote p{margin:0;flex:1;font-size:1.04rem;line-height:1.65}
 .tip blockquote button{width:44px;height:44px;display:grid;place-items:center;color:#0E6470;flex-shrink:0}.tip blockquote .i{width:20px;height:20px}
 .tavoid{margin:12px 4px 0;font-size:.95rem}.chal p{margin:4px 0 14px;font-size:1.06rem;line-height:1.65}.chal .btn{background:#1D3339;color:#fff;width:100%}
-.hstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hstats .clay{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px}
-.hstats .art{grid-row:1/3;width:50px;height:50px}.hstats b{font:800 1.9rem/1 var(--head)}.hstats span{font-size:.86rem;line-height:1.3}
 .days{display:grid;gap:14px;padding-top:6px}
 .entry,.sheet .entry{border:0;background:var(--elev);border-radius:26px;padding:16px;box-shadow:var(--clay);content-visibility:visible}
 .sheet .entry{margin:0 16px 8px}

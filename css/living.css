@@ -591,3 +591,7 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 @keyframes crbr{50%{opacity:.6;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.crglow::before,.crglow .crsvg{animation:none}.crop{transition:none}}
 :root:is([data-still],[data-fx="0"]) :is(.crglow::before,.crglow .crsvg){animation:none}
+
+/* F3: cards moved off the home keep their side margins (glimmer hunt and kindness on the games page, family meeting and note for later on the profile) */
+#v-games .glim,#v-games .kind{max-width:428px;width:calc(100% - 32px);box-sizing:border-box;margin:8px auto 4px}
+#v-profile .meet,#v-profile .lnote{margin:14px 16px 6px}

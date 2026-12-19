@@ -133,7 +133,7 @@ const LIVE = (() => {
   /** Numbers run up to their value. */
   function count(box) {
     if (quiet() || document.hidden) return;
-    box.querySelectorAll('.hstats b,.mstats b,.pts b,.pst b').forEach(b => {
+    box.querySelectorAll('.mstats b,.pts b,.pst b').forEach(b => {
       const n = [...b.childNodes].find(x => x.nodeType === 3 && /^\d+$/.test(x.data)); if (!n || +n.data < 2) return;
       const end = +n.data, t0 = performance.now(), D = 800;
       const step = now => { const p = Math.min(1, (now - t0) / D); n.data = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
