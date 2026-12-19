@@ -318,7 +318,7 @@ Object.assign(T,{
   teenToday:['سجّل {0} مزاجه اليوم','{0} a noté son humeur','{0} checked in today'], repTeen:['تسجيلات الابن','Check-ins de l’ado','Teen check-ins'],
   switchTeen:['سلّم الهاتف لـ{0}','Passer le téléphone à {0}','Hand the phone to {0}'],
   catTalk:['الحوار','Dialogue','Talk'],
-  talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'], talkD:['أسئلة تفتح حديثًا حقيقيًا على مائدة العشاء.','Des questions pour de vraies conversations à table.','Questions that open real talk at dinner.'],
+  talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'],
   lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'], lv4:['المدرسة','École','School'], lv5:['المستقبل','Avenir','Future'], lv6:['ماذا لو؟','Et si… ?','What if?'],
   newN:['{0} جديدة','{0} nouvelles','{0} new'], seenAll:['رأيتم كل بطاقات هذه المجموعة، نعيدها من جديد.','Vous avez vu toutes les cartes de ce paquet : on recommence.','You’ve seen every card in this pack: starting again.'],
   swipeHint:['اسحب للبطاقة التالية','Glissez pour la carte suivante','Swipe for the next card'], cardN:['بطاقة {0} من {1}','Carte {0} sur {1}','Card {0} of {1}'],
@@ -495,7 +495,7 @@ const CHAPTERS = [
 const PATH = CHAPTERS.flatMap(c => c.games);
 Object.assign(T,{
   chN:['الفصل {0}','Chapitre {0}','Chapter {0}'], chDone:['أكملتما الفصل {0}','Chapitre {0} terminé','Chapter {0} finished'], chWon:['هديتكما: {0}','Votre cadeau : {0}','Your gift: {0}'],
-  chLock:['{0} · بقي {1}','{0} · encore {1}','{0} · {1} to go'], chUse:['لوّنوا السماء بها','Utiliser ce ciel','Use this sky'], chOn:['هذه سماؤكم الآن','C’est votre ciel','This is your sky now'], chOff:['السماء العادية','Ciel habituel','Usual sky'],
+  chLock:['{0} · بقي {1}','{0} · encore {1}','{0} · {1} to go'], chUse:['لوّنوا السماء بها','Utiliser ce ciel','Use this sky'], chOn:['هذه سماؤكم الآن','C’est votre ciel','This is your sky now'],
   chWhere:['تظهر في صفحة الألعاب، وفي باقي الصفحات قبل تسجيل المزاج.','Visible dans les jeux, et ailleurs avant de noter l’humeur.','You see it in the games, and on other pages until you log a mood.']
 });
 /* ---------------- more questions for the first games ---------------- */
@@ -641,7 +641,7 @@ Object.assign(T,{
   sdQ:['ما الذي كان يحدث في الجانب الآخر، في رأيك؟','À votre avis, que se passait-il de l’autre côté ?','What do you think was happening on the other side?'],
   sdClose:['قريب جدًا من الجانب الآخر.','Très proche de l’autre côté.','Very close to the other side.'],
   sdMaybe:['فكرة نفكر فيها كثيرًا. وهذا ما كان في الجانب الآخر:','Une idée qui vient souvent. Voici l’autre côté :','A thought that often comes first. Here is the other side:'],
-  sdN:['مشهد {0} من {1}','Scène {0} sur {1}','Scene {0} of {1}'], sdFlip:['اقلب البطاقة','Retourner la carte','Flip the card'],
+  sdN:['مشهد {0} من {1}','Scène {0} sur {1}','Scene {0} of {1}'],
   sdTip:['اقرآها بصوت عالٍ. هل يبدو الجانب الآخر صحيحًا؟ يستطيع الابن أن يقول.','Lisez à voix haute. L’autre côté sonne-t-il vrai ? L’ado peut le dire.','Read it aloud. Does the other side sound true? The teen can say.'],
   sdEnd:['لكل قصة وجهان. أي مشهد يشبه ما يحدث عندكم؟','Chaque histoire a deux côtés. Quelle scène ressemble à chez vous ?','Every story has two sides. Which scene looks like your home?']
 });

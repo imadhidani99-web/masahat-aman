@@ -54,9 +54,6 @@ img{display:block}
 .ph .more{width:40px;height:40px;display:grid;place-items:center;color:var(--fg)}
 .mood-sad{background:linear-gradient(150deg,#7EA3C0,#365D7A)}
 .when{padding:6px 14px 0;color:var(--sec);font-size:.74rem}
-.caught{text-align:center;padding:30px 20px 40px;color:var(--sec)}
-.caught .i{width:64px;height:64px;padding:14px;border-radius:50%;background:var(--brand);color:#fff;margin-bottom:10px}
-.caught b{display:block;color:var(--fg);font-size:1.05rem}
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:10px;font-weight:700;font-size:.9rem;background:var(--chip);color:var(--fg);transition:transform .12s,filter .15s}
 .btn:active{transform:scale(.97)}
 .btn.full{width:100%}
