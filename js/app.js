@@ -965,7 +965,7 @@ const PG={week:true};
 function pGroup(id,icon,kids){
   kids=kids.filter(Boolean); if(!kids.length) return null;
   const hint=kids.map(k=>{ const x=k.querySelector('h2,h3,b'); return x?x.textContent.trim():''; }).filter(Boolean).join(' · ');
-  const d=h('details',{class:'pgrp pg-'+id},h('summary',{},h('span',{class:'pgic','aria-hidden':'true'},ic(icon)),h('span',{class:'pgtx'},h('b',{},t('pg_'+id)),h('small',{},hint)),ic('back','pgchev')),h('div',{class:'pgin'},...kids));
+  const d=h('details',{class:'pgrp pg-'+id},h('summary',{},h('span',{class:'pgic','aria-hidden':'true'},ic(icon)),h('span',{class:'pgtx'},h('b',{},t('pg_'+id)),h('span',{class:'sr'},LANG==='ar'?'، ':', '),h('small',{},hint)),ic('back','pgchev')),h('div',{class:'pgin'},...kids));
   d.open=!!PG[id]||kids.some(k=>k.classList.contains('ready')); d.addEventListener('toggle',()=>{ PG[id]=d.open; }); return d;
 }
 function vProfile(){
