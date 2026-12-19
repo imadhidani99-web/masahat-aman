@@ -269,6 +269,15 @@ function fullscreen(bar,body,foot){
   if(tt&&tt.textContent.trim()) o.setAttribute('aria-label',tt.textContent.trim()); // the dialog is named by its title
   const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
   o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock(); const back=holdFocus(o);
+  /* a step that redraws its buttons removes the one just pressed: keep the focus in the panel, on the same button drawn again (a chip that was toggled),
+     else on the new step's heading (read by screen readers) */
+  o.addEventListener('click',e=>{ const was=e.target.closest&&e.target.closest('button'), wx=was&&!was.classList.contains('pri')&&was.textContent, wc=was&&was.classList[0];
+    setTimeout(()=>{ const a=document.activeElement; if(api.closed||!o.isConnected||(a&&a!==document.body&&a.isConnected)) return;
+    const ok=x=>x.getClientRects().length&&!x.closest('[inert]')&&!x.disabled;
+    const tw=wx&&!o.querySelector('.endc')&&[...o.querySelectorAll('button'+(wc?'.'+wc:''))].find(x=>x.textContent===wx&&ok(x));
+    if(tw) return tw.focus({preventScroll:true});
+    const hd=o.querySelector('.endc h2')||[...o.querySelectorAll('h2,h3,.bigq,.qcard,[role=status]')].find(x=>x.textContent.trim()&&ok(x));
+    if(hd){ if(!hd.hasAttribute('tabindex')) hd.tabIndex=-1; hd.focus({preventScroll:true}); } else o.focus({preventScroll:true}); },60); });
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
   return api;
 }

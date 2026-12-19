@@ -128,6 +128,7 @@
 .mhead .nav button,.mhead .nav .todayb{min-width:44px;min-height:44px}.say div button{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;margin:-8px 0}.thead>button:first-child{width:44px;height:44px;display:grid;place-items:center}.thead .teenv .opt,.teenv .mic{min-height:44px}
 .sw::before{content:"";position:absolute;inset:-8px}
 .ovl,.fsx,.teenv,.lockscr{outline:none}:is(button,a,.wdial):focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.fsx:focus,.fsx [tabindex="-1"]:focus{outline:none}
 
 /* the year sky */
 .skyc1{margin:10px 16px 6px;text-align:center}.skyc1>p{margin:10px 0 4px}
