@@ -1699,5 +1699,68 @@ const PLAYS = (() => {
     }
     start();
   }
-  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose };
+
+  /* ============ draw it, guess it: one draws a secret word with glowing lines, the other guesses from four; then swap ============ */
+  function drawit(K, g) {
+    const { h, t, tx } = K, R = 4, SECS = 60; let deck, round, drawer, log, tmr = 0;
+    const stop = () => { clearInterval(tmr); tmr = 0; };
+    const sh = K.shell(g, stop);
+    const face = w => { const im = h('img', { alt: '' }); im.src = K.avatar(w); im.style.setProperty('--pc', PCOL[w]); return im; };
+    const col = w => getComputedStyle(document.documentElement).getPropertyValue(w === 'parent' ? '--pp' : '--pt').trim() || '#7FE3D0';
+    const start = () => { stop(); deck = K.shuffle(DR_WORDS); round = 0; log = []; intro(); };
+    function intro() {
+      sh.body.replaceChildren(h('div', { class: 'wstage drstage drintro' }, h('div', { class: 'drhero' }, K.art('drawit')), h('h2', {}, tx(g.t)), h('p', { class: 'bigq' }, t('drHow'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => whoStarts(K, sh, w => { drawer = w; secret(); }) }, t('drGo'))); sh.body.scrollTop = 0;
+    }
+    function secret() {
+      stop(); const word = deck[round % deck.length], guesser = other(drawer);
+      const card = h('button', { class: 'drsecret press', 'aria-label': t('drPeek') }, h('span', { class: 'drq', 'aria-hidden': 'true' }, '?'), h('small', {}, t('drPeek')));
+      const go = h('button', { class: 'btn pri full', disabled: true, onclick: () => draw(word) }, t('drStart'));
+      card.onclick = () => { card.classList.add('open'); card.replaceChildren(h('small', {}, t('drYour')), h('b', {}, tx(word))); card.disabled = true; go.disabled = false; K.vib(); };
+      sh.body.replaceChildren(h('div', { class: 'wstage drstage' }, h('small', { class: 'poround' }, t('poRound', round + 1, R)),
+        h('div', { class: 'drturn', style: '--pc:' + PCOL[drawer] }, face(drawer), h('p', { class: 'bigq' }, t('drOnly', K.name(drawer), K.name(guesser)))), card));
+      sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
+    }
+    function draw(word) {
+      stop(); const strokes = [], C = col(drawer); let size = 0, left = SECS, cur = null;
+      const cv = h('canvas', { class: 'drcv', role: 'img', 'aria-label': t('drArea') }), c = cv.getContext('2d');
+      const line = st => { if (st.length < 2) return; c.beginPath(); c.moveTo(st[0][0] * size, st[0][1] * size); for (const p of st.slice(1)) c.lineTo(p[0] * size, p[1] * size); c.stroke(); };
+      const paint = () => { c.clearRect(0, 0, size, size); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = C; c.lineWidth = size / 70; c.shadowColor = C; c.shadowBlur = size / 40; strokes.forEach(line); };
+      const fit = () => { const n = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (n && n !== size) { size = cv.width = cv.height = n; paint(); } };
+      new ResizeObserver(fit).observe(cv);
+      const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
+      const sync = () => { undo.disabled = clear.disabled = !strokes.length; };
+      drag(cv, e => { if (cur) return false; e.preventDefault(); cur = [at(e)]; strokes.push(cur); },
+        e => { const evs = e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]; for (const x of evs) { const q = at(x), l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > .004) cur.push(q); } paint(); },
+        () => { if (cur && cur.length < 2) strokes.pop(); cur = null; paint(); sync(); });
+      const undo = h('button', { class: 'btn', onclick: () => { strokes.pop(); paint(); sync(); } }, t('mdUndo')), clear = h('button', { class: 'btn', onclick: () => { strokes.length = 0; paint(); sync(); } }, t('mdClear'));
+      const clock = h('div', { class: 'drclock', style: '--p:1', 'aria-hidden': 'true' }, h('b', {}, String(left)));
+      const go = h('button', { class: 'btn pri full', onclick: () => guess(word, cv) }, t('drReady'));
+      sh.body.replaceChildren(h('div', { class: 'wstage drstage' }, h('div', { class: 'drtop', style: '--pc:' + PCOL[drawer] }, face(drawer), h('p', {}, t('drDraw', K.name(drawer))), clock),
+        h('div', { class: 'drpad' }, cv), h('p', { class: 'sec drhint' }, t('drRule')), h('div', { class: 'mact' }, undo, clear)));
+      sh.foot.replaceChildren(go); sync(); fit(); sh.body.scrollTop = 0;
+      tmr = setInterval(() => { left--; clock.style.setProperty('--p', (left / SECS).toFixed(3)); clock.firstChild.textContent = String(Math.max(left, 0)); if (left <= 10) clock.classList.add('low');
+        if (left <= 0) { stop(); K.vib(); guess(word, cv); } }, 1000);
+    }
+    function guess(word, cv) {
+      stop(); const guesser = other(drawer), opts = K.shuffle([word, ...K.shuffle(DR_WORDS.filter(w => w !== word)).slice(0, 3)]);
+      const info = h('p', { class: 'bigq drinfo', role: 'status' }, t('drWhich', K.name(guesser)));
+      const next = h('button', { class: 'btn pri full', onclick: () => { round++; if (round < R) { drawer = guesser; secret(); } else finish(); } }, t(round + 1 < R ? 'drNext' : 'drEndBtn'));
+      const grid = h('div', { class: 'drchoices' }, ...opts.map(w => { const b = h('button', { class: 'chip press drchoice', onclick: () => {
+        const ok = w === word; for (const x of grid.children) { x.disabled = true; if (x._w === word) x.classList.add('right'); } if (!ok) b.classList.add('miss');
+        log.push({ d: drawer, w: word, ok }); K.vib();
+        info.replaceChildren(h('b', {}, ok ? t('drYes') : t('drNo', tx(word))), h('br'), t('drTalk', K.name(drawer)));
+        sh.foot.replaceChildren(next); next.focus({ preventScroll: true }); } }, tx(w)); b._w = w; return b; }));
+      cv.classList.add('done');
+      sh.body.replaceChildren(h('div', { class: 'wstage drstage' }, h('div', { class: 'drpad small' }, cv), info, grid));
+      sh.foot.replaceChildren(); sh.body.scrollTop = 0;
+    }
+    function finish() {
+      const n = log.filter(x => x.ok).length;
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...log.map(x => h('div', { style: '--pc:' + PCOL[x.d] }, face(x.d), h('span', {}, h('small', {}, K.name(x.d) + (x.ok ? ' ✓' : '')), h('b', {}, tx(x.w)))))),
+        h('p', { class: 'bigq' }, t('drEnd', n, R)), h('p', { class: 'sec' }, t('drNote'))));
+    }
+    start();
+  }
+  return { under, wave, mandala, lights, echo, sides, wheel, stars, senses, jar, words, listen, compl, mime, wish, values, dice, know, goodnight, hold, weather, bridge, swap, bingo, luck, pairs, asks, yesand, ttt, oneword, storm, passorb, leaves, cats, rose, drawit };
 })();

@@ -1685,3 +1685,36 @@ Object.assign(T,{
   rbEnd:['نبتتكما فيها وردة وشوكة وبرعم، مثل كل يوم. ما الشيء الذي سمعته اليوم وأحببت أن تعرفه؟','Votre plante a une rose, une épine et un bourgeon, comme chaque journée. Qu’as-tu entendu ce soir que tu es content de savoir ?','Your plant has a rose, a thorn and a bud, like every day. What did you hear tonight that you are glad to know?'],
   rbNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
+/* ---------------- draw it, guess it (I48): one draws a secret word with glowing lines, the other guesses from four; then swap ---------------- */
+GAMES.push(
+ {id:'drawit',cat:'act',c:'g4',ic:'sparkle',who:'together',mins:6,t:{ar:'ارسم وخمّن',fr:'Dessine, devine',en:'Draw it, guess it'},d:{ar:'واحد يرسم كلمة سرية بخطوط مضيئة، والآخر يخمّن من أربع كلمات. ثم نتبادل.',fr:'L’un dessine un mot secret avec des traits lumineux, l’autre devine parmi quatre mots. Puis on échange.',en:'One draws a secret word with glowing lines, the other guesses from four words. Then swap.'}}
+);
+CHAPTERS[CHAPTERS.length - 1].games.push('drawit'); PATH.push('drawit');
+const DR_WORDS=[
+ {ar:'فرحان',fr:'Content',en:'Happy'},{ar:'متعب',fr:'Fatigué',en:'Tired'},{ar:'متفاجئ',fr:'Surpris',en:'Surprised'},{ar:'فخور',fr:'Fier',en:'Proud'},
+ {ar:'خائف',fr:'Effrayé',en:'Scared'},{ar:'عشاء العائلة',fr:'Le dîner en famille',en:'Family dinner'},{ar:'نزهة',fr:'Un pique-nique',en:'A picnic'},
+ {ar:'المطر',fr:'La pluie',en:'Rain'},{ar:'عيد ميلاد',fr:'Un anniversaire',en:'A birthday'},{ar:'البحر',fr:'La mer',en:'The sea'},
+ {ar:'عناق',fr:'Un câlin',en:'A hug'},{ar:'كتاب',fr:'Un livre',en:'A book'},{ar:'النوم',fr:'Dormir',en:'Sleeping'},
+ {ar:'كرة القدم',fr:'Le foot',en:'Football'},{ar:'قطة',fr:'Un chat',en:'A cat'},{ar:'الشمس',fr:'Le soleil',en:'The sun'},
+ {ar:'الهاتف',fr:'Le téléphone',en:'The phone'},{ar:'رحلة بالسيارة',fr:'Un trajet en voiture',en:'A car trip'},
+ {ar:'الجبل',fr:'La montagne',en:'The mountain'},{ar:'كعكة',fr:'Un gâteau',en:'A cake'}
+];
+Object.assign(T,{
+  drHow:['واحد يرى كلمة سرية ويرسمها بإصبعه في دقيقة، بلا حروف ولا أرقام. الآخر يخمّن من أربع كلمات. بعدها، يحكي الرسام متى عاش هذا الشيء أو شعر به آخر مرة. أربع جولات بالتناوب.','L’un voit un mot secret et le dessine du doigt en une minute, sans lettres ni chiffres. L’autre devine parmi quatre mots. Ensuite, le dessinateur raconte la dernière fois qu’il a vécu ou ressenti cette chose. Quatre manches, chacun son tour.','One sees a secret word and draws it with a finger in one minute, with no letters or numbers. The other guesses from four words. Then the artist tells when they last lived or felt it. Four rounds, taking turns.'],
+  drGo:['لنلعب','On joue','Let’s play'],
+  drOnly:['{0} فقط يرى الكلمة. {1}، لا تنظر!','Seul·e {0} regarde le mot. {1}, ne regarde pas !','Only {0} looks at the word. {1}, don’t peek!'],
+  drPeek:['المس لترى الكلمة السرية','Touche pour voir le mot secret','Tap to see the secret word'],
+  drYour:['ارسم:','Dessine :','Draw:'],
+  drStart:['ابدأ الرسم','Commencer le dessin','Start drawing'],
+  drArea:['لوحة الرسم','La zone de dessin','The drawing area'],
+  drDraw:['{0} يرسم','{0} dessine','{0} is drawing'],
+  drRule:['بلا حروف ولا أرقام. يمكن للآخر أن يخمّن بصوت عالٍ.','Pas de lettres ni de chiffres. L’autre peut deviner à voix haute.','No letters or numbers. The other can guess out loud.'],
+  drReady:['جاهز للتخمين','Prêt à deviner','Ready to guess'],
+  drWhich:['{0}، ماذا رُسم هنا؟','{0}, qu’est-ce qui est dessiné ?','{0}, what is this drawing?'],
+  drYes:['صحيح! أحسنتما.','Bravo, c’est ça !','Yes, that’s it!'],
+  drNo:['كانت الكلمة: {0}. رسم جميل رغم ذلك!','C’était : {0}. Joli dessin quand même !','It was: {0}. Lovely drawing anyway!'],
+  drTalk:['{0}، متى عشت هذا أو شعرت به آخر مرة؟','{0}, quand as-tu vécu ou ressenti ça la dernière fois ?','{0}, when did you last live or feel this?'],
+  drNext:['الجولة التالية','Manche suivante','Next round'], drEndBtn:['النهاية','La fin','The end'],
+  drEnd:['خمّنتما {0} من {1}. أي رسم أضحككما أكثر؟','Vous avez deviné {0} sur {1}. Quel dessin vous a fait le plus rire ?','You guessed {0} of {1}. Which drawing made you laugh the most?'],
+  drNote:['لا يُحفظ شيء، ولا الرسومات.','Rien n’est gardé, pas même les dessins.','Nothing is saved, not even the drawings.']
+});

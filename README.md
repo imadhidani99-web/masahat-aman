@@ -63,6 +63,7 @@
 - فكرة لعبة «أوراق على النهر»: [innerworlds](https://github.com/Thaumalab/innerworlds) (بلا رخصة: الفكرة العامة فقط، والكود والرسم من عندنا). صورة الورقة من Fluent Emoji (MIT).
 - فكرة لعبة «حرف وفئات سعيدة»: [wolke](https://github.com/cyaiara/wolke) (لعبة «Stadt Land Wolke»، رخصة MIT). الفكرة فقط، والكود والفئات من عندنا. صورة المصباح من Fluent Emoji (MIT).
 - لعبة «وردة وشوكة وبرعم»: فكرة معروفة لحديث آخر اليوم في العائلة، والكود والنبتة المرسومة من عندنا. صورة الوردة من Fluent Emoji (MIT).
+- لعبة «ارسم وخمّن»: فكرة من لعبة الرسم والتخمين المعروفة، والكود والكلمات من عندنا. صورة الفرشاة من Fluent Emoji (MIT).
 - فكرة «الأسئلة المفضلة» في بطاقات الحوار: [icebreakers](https://github.com/edgar-durand/icebreakers) (بلا رخصة) و[ConversationStarters](https://github.com/AnsonLai/ConversationStarters) (رخصة MIT). الفكرة فقط، والكود من عندنا.
 - فكرة «رسالة عبر الزمن»: [time-capsule-letter](https://github.com/uahz/time-capsule-letter) (بلا رخصة: الفكرة فقط، والكود والنصوص من عندنا).
 - فكرة «نقاط قوة رأيتها»: [engagement-strengths-spotting](https://github.com/philippfrenzel/engagement-strengths-spotting) (رخصة MIT). الفكرة فقط، والكود والنصوص من عندنا.
