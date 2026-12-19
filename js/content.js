@@ -1240,7 +1240,7 @@ Object.assign(T,{
   hdOrb:['كرة الضوء: اضغط وأبقِ إصبعك','Boule de lumière : appuyez et gardez le doigt','Orb of light: press and keep holding'],
   hdKey:['أو اضغط مسافة وأبقها','ou gardez la barre d’espace appuyée','or keep the space bar pressed'],
   hdEnd:['خمس مرات شدّ وإرخاء. أيّ جزء صار أخفّ؟','Cinq fois serrer et relâcher. Quelle partie est la plus légère ?','Five times hold and let go. Which part feels lightest?'],
-  hdTip:['يمكن أن تعودا إليها في أي وقت، حتى وحدكما.','Vous pouvez y revenir quand vous voulez, même seul·e.','You can come back to it any time, even on your own.']
+  hdTip:['يمكن أن تعودا إليها في أي وقت، وكلّ واحد وحده أيضًا.','Vous pouvez y revenir quand vous voulez, même seul·e.','You can come back to it any time, even on your own.']
 });
 /* ---------------- inner weather (I32): each says how they are inside as a weather, and gives a forecast for tomorrow; nothing saved ---------------- */
 const WEATHER = [
