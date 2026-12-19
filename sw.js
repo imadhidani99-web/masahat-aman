@@ -1,7 +1,7 @@
 /* مساحة أمان: offline support.
    Every file: network first, then the saved copy when offline.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
-const VERSION = 'masahat-v12';
+const VERSION = 'masahat-v13';
 const FILES = [
   './', './index.html', './specialist.html', './manifest.webmanifest',
   './css/style.css', './css/theme.css', './css/living.css', './css/games.css', './css/specialist.css',
@@ -11,7 +11,7 @@ const FILES = [
   './fonts/readex-pro-arabic.woff2', './fonts/readex-pro-latin.woff2',
   './img/icon-180.png', './img/icon-192.png', './img/icon-512.png', './img/icon-maskable-512.png',
   ...['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12'].map(n => `./img/avatars/${n}.svg`),
-  ...['anger','angry','anxious','box','cal','calm','chart','dist','echo','emo','fire','folder','friends',
+  ...['anger','angry','anxious','box','cal','calm','chart','dist','echo','emo','folder','friends',
       'game','gem','hopeful','lights','mandala','medal','memo','money','ps','reframe','refuse','repair',
       'sad','screens','sides','silence','sleep','sos','study','talk','therm','tired','tri','trophy','trust',
       'senses','stars','under','wave','wheel','jar','words','listen','compl','mime','wish','values','dice','know','goodnight','hold','weather','bridge','swap','bingo','luck','pairs','asks','yesand','ttt','oneword','storm','passorb','leaves','cats','rose','drawit','mirror','duo','fork','steps'].map(n => `./img/3d/${n}.png`)

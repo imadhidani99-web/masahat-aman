@@ -35,7 +35,7 @@ const T = {
   noteph:['شيء تريد تذكّره…','Une chose à retenir…','Something to remember…'],
   stepOf:['{0} من {1}','{0} sur {1}','{0} of {1}'],
   month:['الشهر','Mois','Month'], year:['السنة','Année','Year'], toToday:['اليوم','Aujourd’hui','Today'],
-  logged:['أيام مسجّلة','jours notés','days logged'], goodN:['لحظات جيدة','bons moments','good moments'], streak:['أيام متتالية','jours d’affilée','day streak'],
+  logged:['أيام مسجّلة','jours notés','days logged'], goodN:['لحظات جيدة','bons moments','good moments'],
   moodMonth:['المزاج هذا الشهر','Humeur du mois','Mood this month'], bestMoments:['أجمل لحظات الشهر','Plus beaux moments du mois','Best moments this month'],
   noMonth:['لا توجد أيام مسجّلة في هذا الشهر بعد.','Aucune journée notée ce mois-ci.','No days logged this month yet.'],
   yearStat:['{0} يومًا مسجّلًا من {1}','{0} jours notés sur {1}','{0} of {1} days logged'],
@@ -285,9 +285,7 @@ Object.assign(T,{
   enterPin:['أدخل الرمز','Entrez le code','Enter passcode'], newPin:['اختر رمزًا من 4 أرقام','Choisissez un code à 4 chiffres','Choose a 4-digit code'], confirmPin:['أعد إدخال الرمز','Confirmez le code','Confirm the code'],
   pinMismatch:['الرمزان غير متطابقين','Les codes ne correspondent pas','Codes don’t match'], pinWrong:['رمز غير صحيح','Code incorrect','Wrong code'], pinOn:['تم تفعيل القفل','Verrouillage activé','Lock enabled'], pinOff:['تم إيقاف القفل','Verrouillage désactivé','Lock disabled'],
   forgot:['نسيت الرمز؟','Code oublié ?','Forgot code?'], forgotQ:['لا يمكن استرجاع الرمز. لفتح التطبيق يجب مسح كل البيانات من هذا الجهاز. اضغط مرة أخرى للتأكيد.','Le code est irrécupérable. Pour rouvrir, il faut effacer toutes les données de cet appareil. Touchez encore pour confirmer.','The code can’t be recovered. To reopen, all data on this device must be erased. Tap again to confirm.'],
-  badges:['الأوسمة','Badges','Badges'], b1:['أول لعبة','Premier jeu','First game'], b2:['كل الألعاب','Tous les jeux','All games'], b3:['100 نقطة','100 points','100 points'], b4:['7 أيام متتالية','7 jours d’affilée','7-day streak'], b5:['30 يومًا مسجّلًا','30 jours notés','30 days logged'],
-  streakN:['{0} أيام متتالية','{0} jours d’affilée','{0}-day streak'],
-  goodStreak:['استمر! سلسلتك {0} أيام.','Continuez ! Série de {0} jours.','Keep going! {0}-day streak.']
+  badges:['الأوسمة','Badges','Badges'], b1:['أول لعبة','Premier jeu','First game'], b2:['كل الألعاب','Tous les jeux','All games'], b3:['100 نقطة','100 points','100 points'], b4:['7 أيام مسجّلة','7 jours notés','7 days logged'], b5:['30 يومًا مسجّلًا','30 jours notés','30 days logged']
 });
 const STATUSES=['لم تبدأ','قيد التطبيق','مطبّقة جزئياً','مكتملة','مؤجلة'];
 const STATUS_T={'لم تبدأ':['لم تبدأ','Pas commencé','Not started'],'قيد التطبيق':['قيد التطبيق','En cours','In progress'],'مطبّقة جزئياً':['مطبّقة جزئياً','Partiellement appliqué','Partly applied'],'مكتملة':['مكتملة','Terminé','Completed'],'مؤجلة':['مؤجلة','Reporté','Postponed']};
@@ -1735,7 +1733,7 @@ Object.assign(T,{
   mrGood:['جميل! كنتما معًا في أوقات كثيرة.','Bien ! Vous étiez souvent ensemble.','Nice! You were together a lot of the time.'],
   mrTry:['ليس سهلًا! القائد يمكنه أن يبطئ أكثر.','Pas facile ! Le guide peut aller encore plus lentement.','Not easy! The leader can go even slower.'],
   mrSwap:['تبادلا الأدوار','On échange','Swap roles'],
-  mrLedBy:['قاد {0}','Guidé par {0}','Led by {0}'], mrSync:['معًا {0}٪ من الوقت','Ensemble {0} % du temps','Together {0}% of the time'],
+  mrLedBy:['قاد {0}','Guidé par {0}','Led by {0}'],
   mrEnd:['أن نتبع بعضنا يحتاج انتباهًا وصبرًا، في اللعب وفي الحديث. ماذا كان أصعب: أن تقود أم أن تتبع؟','Se suivre demande attention et patience, au jeu comme dans la discussion. Le plus dur : guider ou suivre ?','Following each other takes attention and patience, in play and in talking. What was harder: leading or following?'],
   mrNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });

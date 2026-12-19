@@ -85,7 +85,7 @@ img{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 14px;font-size:.76rem;color:var(--sec)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
-.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 12px}
+.mstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 12px}
 .mstats div{background:var(--chip2);border-radius:14px;padding:10px;text-align:center}
 .mstats b{display:block;font-size:1.3rem}
 .mstats small{color:var(--sec);font-size:.74rem}

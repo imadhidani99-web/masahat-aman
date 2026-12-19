@@ -72,7 +72,6 @@ const likes=()=>new Set(lsGet(LIKEK,[]));
 function setLike(k,on){const s=likes();on?s.add(k):s.delete(k);lsSet(LIKEK,[...s]);}
 const seen=()=>{const o=lsGet(SEENK,{});return o.d===todayKey()?new Set(o.ids||[]):new Set();};
 const markSeen=id=>{const s=seen();s.add(id);lsSet(SEENK,{d:todayKey(),ids:[...s]});};
-function streak(){let n=0,k=hasDay(S.days[todayKey()])?todayKey():addDays(todayKey(),-1);while(hasDay(S.days[k])&&n<999){n++;k=addDays(k,-1);}return n;}
 const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};
 
 /* ============ icons ============ */
@@ -543,7 +542,7 @@ function openMeet(){
 function homeStats(){
   const goods=logged().reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0);
   const s=(img,n,l,c)=>h('div',{class:'clay '+c},art(img),h('b',{},n),h('span',{},l));
-  return h('div',{class:'hstats'},s('fire',streak(),t('streak'),'peach'),s('chart',goods,t('goodN'),'mint'));
+  return h('div',{class:'hstats'},s('cal',logged().length,t('logged'),'peach'),s('chart',goods,t('goodN'),'mint'));
 }
 /** On this day (I57): a good moment from exactly one week, one month, three months, six months or one year ago comes back on the home.
     Only days with a good moment are shown, so a hard day is never brought back. Nothing new is stored. */
@@ -709,7 +708,7 @@ function monthView(){
   const max=Math.max(1,...Object.values(moods));
   if(mk.length) head.lastChild.prepend(h('button',{class:'todayb press',style:'background:var(--brand);color:#fff',onclick:()=>{const w=wrapStory(calY,calM);if(w)openStory(-1,[w]);}},t('wrapBtn')));
   const out=h('div',{},head,h('div',{class:'wk'},...WEEK().map(w=>h('span',{},w))),grid,legend(),
-    h('div',{class:'mstats'},h('div',{},h('b',{},mk.length),h('small',{},t('logged'))),h('div',{},h('b',{},goods.length),h('small',{},t('goodN'))),h('div',{},h('b',{},streak()),h('small',{},t('streak')))));
+    h('div',{class:'mstats'},h('div',{},h('b',{},mk.length),h('small',{},t('logged'))),h('div',{},h('b',{},goods.length),h('small',{},t('goodN')))));
   if(mk.length){
     out.append(h('div',{class:'secttl'},t('moodMonth')),h('div',{class:'bars'},...MOODS.map(m=>h('div',{class:'r'},h('span',{},tv(MOOD_T,m)),h('span',{class:'tr'},h('i',{class:'c-'+MOOD_KEY[m],style:`width:${moods[m]/max*100}%`})),h('b',{},moods[m])))));
     if(goods.length) out.append(h('div',{class:'secttl'},t('bestMoments')),h('ul',{class:'goodlist'},...goods.slice(-6).reverse().map(([k,g])=>h('li',{},ic('sparkle'),h('span',{style:'flex:1'},g),h('small',{},fmt(k,{day:'numeric',month:'short'}))))));
@@ -953,7 +952,7 @@ function vProfile(){
   return h('div',{},
     h('div',{class:'prof'},
       h('div',{class:'prow'},h('button',{class:'duo press','aria-label':t('avT'),onclick:()=>openAvatar('parent')},h('img',{class:'a',src:avatar('parent'),alt:''}),h('img',{class:'b',src:avatar('teen'),alt:''})),
-        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))),h('div',{},h('b',{style:'display:inline-flex;align-items:center;gap:2px'},art('fire'),streak()),h('span',{},t('streak'))))),
+        h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},t('posts'))),h('div',{},h('b',{},goods),h('span',{},t('goodN'))))),
       h('p',{class:'pname'},pName()+' & '+tName()),
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
@@ -1454,7 +1453,7 @@ function setupPin(onDone){
 
 /* ============ badges ============ */
 function badgeList(){ const ids=Object.keys(PLAY.done);
-  return [['b1','medal',ids.length>=1],['b2','trophy',GAMES.every(g=>PLAY.done[g.id])],['b3','gem',PLAY.points>=100],['b4','fire',streak()>=7],['b5','cal',logged().length>=30]]; }
+  return [['b1','medal',ids.length>=1],['b2','trophy',GAMES.every(g=>PLAY.done[g.id])],['b3','gem',PLAY.points>=100],['b4','memo',logged().length>=7],['b5','cal',logged().length>=30]]; }
 function badgesRow(){ return h('div',{class:'badges'},...badgeList().map(([l,i,on])=>h('div',{class:'bdg'+(on?' on':'')},h('span',{},art(i)),h('small',{},t(l))))); }
 
 

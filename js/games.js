@@ -1817,12 +1817,12 @@ const PLAYS = (() => {
         h('div', { class: 'mrpad' }, h('small', { class: 'mrlab mrt' }, K.name(leader)), cv, h('small', { class: 'mrlab mrb' }, K.name(fol))), meter, tip));
       sh.foot.replaceChildren(); fit(); sh.body.scrollTop = 0; raf = requestAnimationFrame(frame);
       tmr = setInterval(() => { left--; clock.textContent = String(Math.max(left, 0)); if (left > 0) return;
-        stop(); K.vib(); const pct = n ? Math.round(sum / n * 100) : 0; scores.push({ l: leader, pct });
-        tip.textContent = t(pct >= 60 ? 'mrGreat' : pct >= 30 ? 'mrGood' : 'mrTry');
+        stop(); K.vib(); const pct = n ? Math.round(sum / n * 100) : 0, kind = pct >= 60 ? 'mrGreat' : pct >= 30 ? 'mrGood' : 'mrTry'; scores.push({ l: leader, kind });
+        tip.textContent = t(kind);
         sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: () => { round++; if (round < R) { leader = fol; ready(); } else finish(); } }, t(round + 1 < R ? 'mrSwap' : 'drEndBtn'))); }, 1000);
     }
     function finish() {
-      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...scores.map(x => h('div', { style: '--pc:' + PCOL[x.l] }, face(x.l), h('span', {}, h('small', {}, t('mrLedBy', K.name(x.l))), h('b', {}, t('mrSync', x.pct)))))),
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...scores.map(x => h('div', { style: '--pc:' + PCOL[x.l] }, face(x.l), h('span', {}, h('small', {}, t('mrLedBy', K.name(x.l))), h('b', {}, t(x.kind)))))),
         h('p', { class: 'bigq' }, t('mrEnd')), h('p', { class: 'sec' }, t('mrNote'))));
     }
     start();
