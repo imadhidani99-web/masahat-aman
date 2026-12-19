@@ -939,6 +939,15 @@ function addBucket(){
   const ideas=h('div',{class:'cnideas cnsug blideas'},...BL_IDEAS.filter(i=>!have.has(tx(i))).map(i=>h('button',{class:'press',onclick:()=>{ ta.value=tx(i); go.disabled=false; ta.focus(); }},tx(i))));
   paint(); api=sheet(t('blAdd'),h('div',{class:'stflow'},h('p',{class:'kwh'},t('blWho')),seg,h('p',{class:'kwh'},t('blWhat')),ta,h('p',{class:'kwh'},t('blIdeas')),ideas,go));
 }
+/** F4: the profile cards sit in three groups that open and close (PG keeps which are open while the app runs; "this week" starts open).
+    A group also opens by itself when something in it waits for the family, like a letter in time whose day has come. */
+const PG={week:true};
+function pGroup(id,icon,kids){
+  kids=kids.filter(Boolean); if(!kids.length) return null;
+  const hint=kids.map(k=>{ const x=k.querySelector('h2,h3,b'); return x?x.textContent.trim():''; }).filter(Boolean).join(' · ');
+  const d=h('details',{class:'pgrp pg-'+id},h('summary',{},h('span',{class:'pgic','aria-hidden':'true'},ic(icon)),h('span',{class:'pgtx'},h('b',{},t('pg_'+id)),h('small',{},hint)),ic('back','pgchev')),h('div',{class:'pgin'},...kids));
+  d.open=!!PG[id]||kids.some(k=>k.classList.contains('ready')); d.addEventListener('toggle',()=>{ PG[id]=d.open; }); return d;
+}
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
@@ -953,8 +962,9 @@ function vProfile(){
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
       h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
-    meetPost(),letterPost(),
-    timelineCard(),crestCard(),bucketCard(),shelf(L),strengthsCard(),capsule(),
+    pGroup('week','cal',[meetPost(),letterPost()]),
+    pGroup('year','star',[timelineCard(),shelf(L),bucketCard()]),
+    pGroup('heart','heart',[strengthsCard(),crestCard(),capsule()]),
     h('div',{class:'ptabs',role:'tablist'},
       h('button',{role:'tab','aria-selected':String(pTab==='grid'),'aria-label':t('allDays'),onclick:()=>{pTab='grid';render('profile');}},ic('grid')),
       h('button',{role:'tab','aria-selected':String(pTab==='liked'),'aria-label':t('specials'),onclick:()=>{pTab='liked';render('profile');}},ic('heart'))),

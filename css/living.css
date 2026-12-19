@@ -595,3 +595,29 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 /* F3: cards moved off the home keep their side margins (glimmer hunt and kindness on the games page, family meeting and note for later on the profile) */
 #v-games .glim,#v-games .kind{max-width:428px;width:calc(100% - 32px);box-sizing:border-box;margin:8px auto 4px}
 #v-profile .meet,#v-profile .lnote{margin:14px 16px 6px}
+
+/* F4: profile groups that open and close: a glass bar with an orb icon, the title and the names of the cards inside */
+.pgrp{margin:12px 16px 0;border-radius:26px;background:color-mix(in srgb,var(--elev) 70%,transparent);box-shadow:inset 0 0 0 1.5px var(--edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pgrp>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;cursor:pointer;border-radius:26px}
+.pgrp>summary::-webkit-details-marker{display:none}
+.pgrp>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.pgic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 55%),var(--brand);box-shadow:0 0 18px rgba(22,128,138,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+.pgic .i{width:20px;height:20px}
+.pgtx{flex:1;min-width:0;display:grid;gap:2px}
+.pgtx b{font:800 1.08rem/1.25 var(--head)}
+.pgtx small{color:color-mix(in srgb,var(--ink) 72%,transparent);font-size:.8rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgchev{flex:none;width:20px;height:20px;transform:rotate(-90deg);transition:transform .3s ease;opacity:.75}
+[dir=rtl] .pgchev{transform:rotate(-90deg) scaleY(-1)}
+.pgrp[open]>summary .pgchev{transform:rotate(90deg)}
+[dir=rtl] .pgrp[open]>summary .pgchev{transform:rotate(90deg) scaleY(-1)}
+.pgrp[open]>summary .pgtx small{opacity:0;height:0}
+.pgin{padding:0 0 12px}
+.pgin>*{margin-inline:10px!important}
+.pgrp[open] .pgin{animation:pgopen .35s ease both}
+@keyframes pgopen{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.pgchev{transition:none}.pgrp[open] .pgin{animation:none}}
+:root:is([data-still],[data-fx="0"]) .pgrp[open] .pgin{animation:none}
+:root[data-fx="0"] .pgrp{-webkit-backdrop-filter:none;backdrop-filter:none}
+.pg-year .pgic{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,#8E6BFF,#4B2FA8);box-shadow:0 0 18px rgba(142,107,255,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+.pg-heart .pgic{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,#F2789B,#A8325A);box-shadow:0 0 18px rgba(242,120,155,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+.pgrp+.ptabs{margin-top:16px}

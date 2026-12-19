@@ -1943,3 +1943,10 @@ Object.assign(T,{
   crW:['الكلمة {0}','Mot {0}','Word {0}'],
   crSave:['هذا شعارنا','C’est notre blason','This is our crest']
 });
+
+/* F4: the three groups of the profile */
+Object.assign(T,{
+  pg_week:['هذا الأسبوع','Cette semaine','This week'],
+  pg_year:['سنتنا','Notre année','Our year'],
+  pg_heart:['نقاط القوة والرسائل','Forces et lettres','Strengths and letters']
+});
