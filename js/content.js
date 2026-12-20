@@ -305,7 +305,7 @@ Object.assign(T,{
   tNotePh:['اكتب ما تريد، لنفسك فقط…','Écris ce que tu veux, juste pour toi…','Write anything, just for you…'],
   tKeep:['احفظ في دفتري','Garder dans mon carnet','Keep in my notes'], tNoNotes:['لا شيء هنا بعد.','Rien ici pour l’instant.','Nothing here yet.'],
   tWinQ:['ما انتصارك الصغير اليوم؟','Ta petite victoire du jour ?','What is your small win today?'],
-  tWinPh:['مثلًا: أنهيت واجبي قبل العشاء','Par ex. : j’ai fini mes devoirs avant le dîner','e.g. I finished my homework before dinner'],
+  tWinPh:['مثلًا: أنهيت واجبي قبل العشاء','Ex. : j’ai fini mes devoirs avant le dîner','e.g. I finished my homework before dinner'],
   tWinShare:['يمكن لـ{0} أن يراه','{0} peut le voir','{0} can see it'], tWinSeen:['يراه {0}','{0} le voit','{0} sees it'],
   tWinAdd:['أضف إلى جرّتي','Ajouter à mon bocal','Add to my jar'],
   tWinsN:[{one:'في جرّتك انتصار صغير واحد. وهو مهم.',two:'في جرّتك انتصاران صغيران. كل واحد منهما مهم.',few:'في جرّتك {0} انتصارات صغيرة. كل واحد منها مهم.',many:'في جرّتك {0} انتصارًا صغيرًا. كل واحد منها مهم.'},{one:'{0} petite victoire dans ton bocal. Elle compte.',other:'{0} petites victoires dans ton bocal. Chacune compte.'},{one:'{0} small win in your jar. It counts.',other:'{0} small wins in your jar. Each one counts.'}],
