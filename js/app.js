@@ -1604,7 +1604,7 @@ function openTeen(){
     moods.setAttribute('role','group'); moods.setAttribute('aria-label',t('tq1'));
     return [moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
       h('p',{class:'bigq'},t('tq3')),ta,h('div',{class:'vrow',style:'margin-top:8px'},tmic),h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('priv')),sw),
-      h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){moods.scrollIntoView({behavior:'smooth'});return;}
+      h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){ /* F79: say why nothing was sent */ moods.scrollIntoView({behavior:'smooth'}); toast(t('tq1')); const m=moods.querySelector('button'); m&&m.focus({preventScroll:true}); return;}
         TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl()];
   }
   // a notebook that stays in the teen space: no parent screen, report, recap or backup file reads TEEN.notes
