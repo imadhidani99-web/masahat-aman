@@ -1426,7 +1426,7 @@ GAMES.push(
 );
 CHAPTERS[CHAPTERS.length - 1].games.push('asks'); PATH.push('asks');
 Object.assign(T,{
-  oqHow:['لمدة دقيقة، نتكلم بالأسئلة فقط! كل جملة يجب أن تكون سؤالًا. من ينسى ويقول جملة عادية، يلمس الآخر زرّه. ثم نرى أي الأسئلة فتحت الكلام أكثر.','Pendant une minute, on ne parle qu’avec des questions ! Chaque phrase doit être une question. Si quelqu’un oublie et dit une phrase normale, l’autre touche son bouton. Puis on voit quelles questions ont le plus ouvert la discussion.','For one minute, we talk only in questions! Every sentence must be a question. If someone forgets and says a normal sentence, the other taps their button. Then we see which questions opened up the talk the most.'],
+  oqHow:['دقيقة نتكلم فيها بالأسئلة فقط! من يقول جملة ليست سؤالًا، يلمس الآخر زرّه. ثم نرى أي سؤال فتح الكلام أكثر.','Une minute à ne parler qu’avec des questions ! Si quelqu’un dit une phrase qui n’est pas une question, l’autre touche son bouton. Puis on voit quelle question a le plus fait parler.','One minute of talking only in questions! If someone says a sentence that is not a question, the other taps their button. Then we see which question got us talking most.'],
   oqGo:['لنختر موضوعًا','On choisit un sujet','Pick a topic'],
   oqTopic:['الموضوع','Le sujet','The topic'],
   oqOther:['موضوع آخر','Un autre sujet','Another topic'],
@@ -1533,7 +1533,7 @@ GAMES.push(
 );
 CHAPTERS[CHAPTERS.length - 1].games.push('oneword'); PATH.push('oneword');
 Object.assign(T,{
-  owHow:['نختار موضوعًا، ثم نكتب جملة واحدة معًا: كل واحد يضيف كلمة واحدة فقط في دوره، ثم يعطي الهاتف للآخر. لا أحد يعرف إلى أين تذهب الجملة!','On choisit un sujet, puis on écrit une seule phrase ensemble : chacun ajoute un seul mot à son tour, puis passe le téléphone. Personne ne sait où va la phrase !','Pick a topic, then write one sentence together: each adds only one word on their turn, then passes the phone. Nobody knows where the sentence will go!'],
+  owHow:['نختار موضوعًا، ثم نكتب جملة واحدة معًا: كلمة واحدة لكل واحد في دوره. لا أحد يعرف إلى أين تذهب الجملة!','On choisit un sujet, puis on écrit une phrase ensemble : un mot chacun, à son tour. Personne ne sait où elle va !','Pick a topic, then write one sentence together: one word each, in turn. Nobody knows where it will go!'],
   owGo:['لنختر موضوعًا','On choisit un sujet','Pick a topic'],
   owTheme:['الموضوع','Le sujet','The topic'],
   owOther:['موضوع آخر','Un autre sujet','Another topic'],
