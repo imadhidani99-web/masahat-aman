@@ -22,7 +22,7 @@ const T = {
   delQ:['حذف هذا اليوم نهائيًا؟','Supprimer définitivement cette journée ?','Delete this day for good?'],
   deleted:['تم الحذف','Supprimé','Deleted'], shareSp:['شارك مع المختص','Partager avec le spécialiste','Share with the specialist'],
   copy:['نسخ','Copier','Copy'], copied:['تم النسخ','Copié','Copied'],
-  next:['التالي','Suivant','Next'], publish:['مشاركة','Publier','Share'], saved:['تم الحفظ','Enregistré','Saved'],
+  next:['التالي','Suivant','Next'], publish:['احفظ','Enregistrer','Save'], saved:['تم الحفظ','Enregistré','Saved'],
   posted:['تمت إضافة يومك','Journée ajoutée','Your day was added'],
   q1:['ماذا حدث اليوم؟','Que s’est-il passé aujourd’hui ?','What happened today?'],
   q1ph:['اكتب الموقف كما حدث، بكلماتك. لا يلزم أن يكون مهمًا.','Décrivez la situation avec vos mots. Elle n’a pas besoin d’être importante.','Describe what happened in your own words. It doesn’t have to be big.'],
