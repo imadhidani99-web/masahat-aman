@@ -1,6 +1,13 @@
 /* The living layer: a mood-coloured sky, a WebGL orb, page transitions and small motion helpers.
    Loaded before app.js. Everything is decorative: without WebGL or with reduced motion the app works the same.
    The cursor glow and border light follow ideas from Magic UI (MIT), rewritten here in plain CSS and JS. */
+/* run 27: iPhones before iOS 13.4 have no ResizeObserver (the year sky and four games use it): a small stand-in calls back after observe and on each window resize */
+if (!window.ResizeObserver) window.ResizeObserver = class {
+  constructor(cb) { this.on = () => cb([], this); }
+  observe(el) { if (!this.n) { this.n = 1; addEventListener('resize', this.on); addEventListener('orientationchange', this.on); }
+    let k = 0; const go = () => { if (el.isConnected && el.clientWidth) this.on(); else if (k++ < 180) requestAnimationFrame(go); }; requestAnimationFrame(go); } // first call once the element is on the page
+  unobserve() {} disconnect() { removeEventListener('resize', this.on); removeEventListener('orientationchange', this.on); }
+};
 const LIVE = (() => {
   'use strict';
   const root = document.documentElement;
