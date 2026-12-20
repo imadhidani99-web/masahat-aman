@@ -1115,6 +1115,7 @@ Object.assign(T,{
   sdHow:['ارميا النرد. ثم احكيا قصة واحدة معًا، جملة لكل واحد بالتناوب، واستعملا كل الصور.','Lancez les dés. Puis racontez une histoire ensemble, une phrase chacun à tour de rôle, avec toutes les images.','Roll the dice. Then tell one story together, one sentence each in turn, using every picture.'],
   dsN:['قصة {0} من {1}','Histoire {0} sur {1}','Story {0} of {1}'],
   sdRoll:['ارمِ النرد','Lancer les dés','Roll the dice'],
+  sdDie:['حجر النرد {0}، لم يُرمَ بعد','Dé {0}, pas encore lancé','Die {0}, not rolled yet'],
   sdAgain:['ارمِ من جديد','Relancer','Roll again'],
   sdStart:['{0} يبدأ القصة. ثم بالتناوب، جملة لكل واحد.','{0} commence l’histoire. Puis chacun son tour, une phrase chacun.','{0} starts the story. Then take turns, one sentence each.'],
   sdTap:['المسا الصورة حين تدخل القصة.','Touchez une image quand elle entre dans l’histoire.','Tap a picture when it comes into the story.'],

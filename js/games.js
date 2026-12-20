@@ -840,7 +840,7 @@ const PLAYS = (() => {
     const start = () => { k = 0; sets = []; round(); };
     function round() {
       const teller = k % 2 ? 'teen' : 'parent', used = new Set(); let faces = null;
-      const dice = [0, 1, 2].map(i => { const b = h('button', { class: 'sddie press', style: '--d:' + (i * .12) + 's', disabled: true, 'aria-pressed': 'false', 'aria-label': '?' }, h('span', { class: 'sdpic' }, K.ic('sparkle')), h('small', {}, '?'));
+      const dice = [0, 1, 2].map(i => { const b = h('button', { class: 'sddie press', style: '--d:' + (i * .12) + 's', disabled: true, 'aria-pressed': 'false', 'aria-label': t('sdDie', i + 1) }, h('span', { class: 'sdpic' }, K.ic('sparkle')), h('small', {}, '?'));
         b.onclick = () => { if (!faces) return; const on = !used.has(i); on ? used.add(i) : used.delete(i); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('used', on); K.vib(); told.disabled = used.size < N; }; return b; });
       const info = h('p', { class: 'sec sdinfo', role: 'status' }, t('sdHow'));
       const told = h('button', { class: 'btn pri full', disabled: true, onclick: () => { sets.push(faces); k++; k < STORIES ? round() : finish(); } }, t('sdDone'));
