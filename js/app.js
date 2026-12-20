@@ -1067,6 +1067,16 @@ function openAvatar(role,onDone,only){
 
 /* ============ settings ============ */
 function resizePhoto(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,420/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.82)); }; img.onerror=rej; img.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
+/* run 32: a backup file replaces the journal, but games won, chapters won and letters in time on this phone are kept (rule: never lose what a family won) */
+function mergePlay(f){ const was={done:PLAY.done||{},chd:PLAY.chd,cap:PLAY.cap,caps:Array.isArray(PLAY.caps)?PLAY.caps:[]};
+  PLAY=Object.assign(PLAY,f); const done=Object.assign({},PLAY.done&&typeof PLAY.done==='object'?PLAY.done:{});
+  for(const id in was.done) done[id]=Math.max(+done[id]||0,+was.done[id]||0)||1; PLAY.done=done;
+  if(was.chd&&typeof was.chd==='object'){ const c=Object.assign({},PLAY.chd&&typeof PLAY.chd==='object'?PLAY.chd:{}); for(const k in was.chd) c[k]=c[k]||was.chd[k]||0; PLAY.chd=c; }
+  const kc=c=>c&&[c.made,c.open,c.p,c.t].join('|'), seen=new Set();
+  PLAY.caps=[...(Array.isArray(PLAY.caps)?PLAY.caps:[]),...was.caps].filter(c=>{ const k=kc(c); if(!c||!c.open||seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>a.made<b.made?-1:a.made>b.made?1:0);
+  if(!PLAY.cap&&was.cap) PLAY.cap=was.cap; if(PLAY.cap&&seen.has(kc(PLAY.cap))) PLAY.cap=null;
+  stampCh(); }
+
 function openSettings(){
   let api;
   const inp=(val,ph,on,attrs)=>{const x=h('input',Object.assign({class:'inp',placeholder:ph||''},attrs||{}));x.value=val||'';x.addEventListener('change',()=>{on(x.value.trim());save();refreshAll();});return x;};
@@ -1076,7 +1086,7 @@ function openSettings(){
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
   /* I56: read the file, show what it holds, and replace the journal only after one more tap */
   const impBox=h('div',{class:'impbox',hidden:true,'aria-live':'polite'});
-  const doImport=o=>{ const app=o.app||o, was=S; S=fill(app); if(!S.onboarded){S.onboarded=true;S.startedOn=S.startedOn||was.startedOn||todayKey();} ['parent','teen'].forEach(r=>{ if(!S.names[r]) S.names[r]=was.names[r]; }); save(); if(o.likes)lsSet(LIKEK,o.likes); if(typeof o.bio==='string')lsSet(BIOK,o.bio.slice(0,150)); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;for(const k in o.teen.days){const f=o.teen.days[k],m=keep.days[k];if(f&&f.priv&&!f.msg&&m&&m.priv&&m.msg)o.teen.days[k]=Object.assign({},f,{msg:m.msg});}TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); };
+  const doImport=o=>{ const app=o.app||o, was=S; S=fill(app); if(!S.onboarded){S.onboarded=true;S.startedOn=S.startedOn||was.startedOn||todayKey();} ['parent','teen'].forEach(r=>{ if(!S.names[r]) S.names[r]=was.names[r]; }); save(); if(o.likes)lsSet(LIKEK,o.likes); if(typeof o.bio==='string')lsSet(BIOK,o.bio.slice(0,150)); if(o.play&&typeof o.play==='object'){mergePlay(o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;for(const k in o.teen.days){const f=o.teen.days[k],m=keep.days[k];if(f&&f.priv&&!f.msg&&m&&m.priv&&m.msg)o.teen.days[k]=Object.assign({},f,{msg:m.msg});}TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); };
   const impMsg=(cls,kids)=>{ impBox.hidden=false; impBox.className='impbox '+cls; impBox.replaceChildren(...kids); };
   imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; imp.value=''; if(!f)return; const r=new FileReader();
     r.onload=()=>{ let o; try{ o=JSON.parse(r.result); }catch(e){ o=null; }
@@ -1085,7 +1095,8 @@ function openSettings(){
       const ks=Object.keys(app.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&hasDay(app.days[k])).sort(), n=ks.length;
       const when=o.exportedAt&&!isNaN(Date.parse(o.exportedAt))?new Date(o.exportedAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}):'';
       impMsg('ask',[h('b',{},t('impHolds',n)),
-        n?h('p',{},t('impRange',fmt(ks[0],{day:'numeric',month:'short',year:'numeric'}),fmt(ks[n-1],{day:'numeric',month:'short',year:'numeric'}))):null,
+        n>1?h('p',{},t('impRange',fmt(ks[0],{day:'numeric',month:'short',year:'numeric'}),fmt(ks[n-1],{day:'numeric',month:'short',year:'numeric'})))
+        :n===1?h('p',{},t('impOne',fmt(ks[0],{day:'numeric',month:'long',year:'numeric'}))):null,
         when?h('p',{},t('impMade',when)):null,
         h('p',{class:'note'},t('impWarn',Object.keys(S.days).filter(k=>hasDay(S.days[k])).length)),
         h('div',{class:'impbtns'},h('button',{class:'btn',onclick:()=>{impBox.hidden=true;impBox.replaceChildren();}},t('cancel')),h('button',{class:'btn pri',onclick:()=>doImport(o)},t('impGo')))]);

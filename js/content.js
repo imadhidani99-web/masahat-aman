@@ -1752,10 +1752,11 @@ Object.assign(T,{
   bkNever:['لا توجد نسخة بعد.','Pas encore de sauvegarde.','No backup yet.'],
   bkOld:['مرّ وقت. ملف النسخة يحفظ أيامكم إذا تغيّر الهاتف.','Cela fait un moment. Un fichier garde vos jours si vous changez de téléphone.','It has been a while. A file keeps your days if you change phones.'],
   impBad:['هذا الملف ليس نسخة من مساحة أمان، أو أنه تالف. لم يتغيّر شيء.','Ce fichier n’est pas une sauvegarde de Masahat Aman, ou il est abîmé. Rien n’a changé.','This file is not a Masahat Aman backup, or it is damaged. Nothing was changed.'],
-  impHolds:['الأيام المسجّلة في هذا الملف: {0}.','Ce fichier contient {0} jours notés.','This file holds {0} logged days.'],
+  impHolds:['الأيام المسجّلة في هذا الملف: {0}.','Jours notés dans ce fichier : {0}.','Logged days in this file: {0}.'],
   impRange:['من {0} إلى {1}.','Du {0} au {1}.','From {0} to {1}.'],
+  impOne:['يوم {0}.','Le {0}.','On {0}.'],
   impMade:['صُنع يوم {0}.','Créé le {0}.','Made on {0}.'],
-  impWarn:['سيحلّ محلّ الدفتر الحالي (الأيام المسجّلة: {0}). دفتر الابن الخاص يبقى كما هو.','Il remplacera le journal actuel ({0} jours). Le carnet privé de l’ado reste tel quel.','It will replace the journal on this phone ({0} days). The teen’s private notebook stays as it is.'],
+  impWarn:['سيحلّ محلّ الدفتر الحالي (الأيام المسجّلة: {0}). دفتر الابن الخاص يبقى كما هو، وتبقى أيضًا الألعاب المنتهية والرسائل عبر الزمن.','Il remplacera le journal actuel (jours notés : {0}). Le carnet privé de l’ado reste tel quel ; les jeux finis et les lettres dans le temps sont gardés aussi.','It will replace the journal on this phone (logged days: {0}). The teen’s private notebook stays as it is; finished games and letters in time are kept too.'],
   impGo:['استبدل','Remplacer','Replace']
 });
 /* ---------------- two hands, one light (I53): a co-op maze; one moves left and right, the other up and down ---------------- */
