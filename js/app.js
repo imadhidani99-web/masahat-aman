@@ -432,7 +432,7 @@ function openStory(start,custom){
 /* ============ posts ============ */
 function dayPost(k){
   const d=S.days[k]; let liked=likes().has(k);
-  const likeB=h('button',{class:'like press','aria-label':t('specialDay'),title:t('specialDay')},ic('heart','',1.9));
+  const dn=fmt(k,{day:'numeric',month:'long'}) /* run 22: buttons of a day card name the day */, likeB=h('button',{class:'like press','aria-label':t('specialDay')+' · '+dn,title:t('specialDay')},ic('heart','',1.9));
   const paint=()=>likeB.setAttribute('aria-pressed',String(liked));
   const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on){vib();toast(t('likedLine'));}};
   likeB.addEventListener('click',()=>toggle(!liked)); paint();
@@ -441,7 +441,7 @@ function dayPost(k){
   return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
     h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
       h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
-      likeB,h('button',{class:'more press','aria-label':t('edit')+' / '+t('shareSp'),onclick:()=>postMenu(k)},ic('more'))),
+      likeB,h('button',{class:'more press','aria-label':t('edit')+' / '+t('shareSp')+' · '+dn,onclick:()=>postMenu(k)},ic('more'))),
     d.situation?h('p',{class:'etext'},d.situation):null,
     d.tags&&d.tags.length?h('div',{class:'etags'},...d.tags.map(x=>h('span',{},tv(TAGS,x)))):null,
     facts.length?h('dl',{class:'facts'},...facts.map(([l,v])=>h('div',{},h('dt',{},l),h('dd',{},v)))):null,
@@ -474,7 +474,7 @@ function tipPost(){
   const sit=SITS[dayIdx()%SITS.length];
   return h('section',{class:'clay sky tip'},
     h('div',{class:'ch'},h('div',{},h('h2',{},t('situationFor',tx(sit.l))),h('p',{class:'lead'},t('sayLike'))),art(sit.art||sit.id)),
-    ...sit.say.map(s=>h('blockquote',{},h('p',{},tx(s)),h('button',{class:'press','aria-label':t('copy'),title:t('copy'),onclick:()=>copyText(tx(s))},ic('copy')))),
+    ...sit.say.map(s=>h('blockquote',{},h('p',{},tx(s)),h('button',{class:'press','aria-label':t('copy')+' · '+tx(s).slice(0,40),title:t('copy'),onclick:()=>copyText(tx(s))},ic('copy')))),
     h('p',{class:'tavoid'},h('b',{},t('avoid')+': '),tx(sit.avoid)));
 }
 /** Glimmer hunt (I60): three small good things to spot together today, a new three each day from GLIMMERS.
@@ -1156,7 +1156,7 @@ function openSOS(sitId){
   const chips=h('div',{class:'chipsrow',style:'padding:0;margin-bottom:10px'}); const box=h('div',{});
   const paint=()=>{ const s=SITS.find(x=>x.id===cur)||SITS[0];
     chips.replaceChildren(...SITS.filter(x=>!x.good||x.id===cur).map(x=>h('button',{class:'chip press','aria-pressed':String(x.id===cur),onclick:()=>{cur=x.id;paint();}},tx(x.l))));
-    box.replaceChildren(h('p',{class:'sec',style:'margin:0 0 4px;font-size:.8rem;font-weight:700'},t('sayLike')),h('div',{class:'say'},...s.say.map(l=>h('div',{},h('span',{},tx(l)),h('button',{class:'press','aria-label':t('copy'),onclick:()=>copyText(tx(l))},ic('copy'))))),
+    box.replaceChildren(h('p',{class:'sec',style:'margin:0 0 4px;font-size:.8rem;font-weight:700'},t('sayLike')),h('div',{class:'say'},...s.say.map(l=>h('div',{},h('span',{},tx(l)),h('button',{class:'press','aria-label':t('copy')+' · '+tx(l).slice(0,40),onclick:()=>copyText(tx(l))},ic('copy'))))),
       h('p',{class:'avoid'},h('b',{},t('avoid')),tx(s.avoid))); };
   paint();
   api=sheet(t('sosT'),h('div',{},
@@ -1203,14 +1203,14 @@ function gamePath(){
     const open=chOpen.has(c.sky)||(nx?c.games.includes(nx):last);
     const mini=h('div',{class:'chmini',hidden:open||null},...c.games.map(id=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
       return h('button',{class:'chm press '+g.c+(ok?' ok':''),onclick:()=>openGame(id)},h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))); }));
-    const tog=h('button',{class:'chtog press','aria-expanded':String(open),onclick:()=>{ const o=tog.getAttribute('aria-expanded')!=='true'; tog.setAttribute('aria-expanded',String(o)); tog.lastChild.textContent=t(o?'chFold':'chShow'); body.hidden=!o; mini.hidden=o; o?chOpen.add(c.sky):chOpen.delete(c.sky); }},ic('fwd','chev'),h('span',{},t(open?'chFold':'chShow')));
+    const tog=h('button',{class:'chtog press','aria-expanded':String(open),'aria-describedby':'chh'+ci,onclick:()=>{ const o=tog.getAttribute('aria-expanded')!=='true'; tog.setAttribute('aria-expanded',String(o)); tog.lastChild.textContent=t(o?'chFold':'chShow'); body.hidden=!o; mini.hidden=o; o?chOpen.add(c.sky):chOpen.delete(c.sky); }},ic('fwd','chev'),h('span',{},t(open?'chFold':'chShow')));
     const body=h('div',{class:'pathb',style:`height:${tall}px`,hidden:open?null:true},
         h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${tall}" preserveAspectRatio="none">${lines}</svg>`}),
         ...c.games.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
           return node(X[i],Y(i)-44,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
         last?node(50,m*H+32,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':'')):null);
     return h('section',{class:'chap sk-'+c.sky+(chLeft(c)?'':' full')},
-      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games')),tog),
+      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{id:'chh'+ci},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games')),tog),
       mini,body);
   };
   return h('div',{class:'path'},
