@@ -624,7 +624,15 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   if(VN.has(k)) VN.get(k).then(r=>{ if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; recUI&&recUI.replaceWith((()=>{const n=recorderUI(vstate);return n;})()); } });
   const ta=h('textarea',{class:'inp',placeholder:t('q1ph'),'aria-label':t('q1')}); ta.value=D.situation; ta.addEventListener('input',()=>{D.situation=ta.value;});
   const dateIn=h('input',{type:'date',class:'inp',value:key,'aria-label':t('aDate'),max:todayKey(),style:'width:auto'});
-  dateIn.addEventListener('change',()=>{ if(dateIn.value&&dateIn.value<=todayKey()){ key=dateIn.value; const b=S.days[key]; if(b){ Object.assign(D,JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); ta.value=D.situation; paintAll(); } } });
+  /* run 30: a saved day loads alone (no leftovers of the day shown before); moving to a day with no entry empties the steps
+     only when they still hold another saved day untouched, so nothing the parent typed is lost and no day is copied by mistake */
+  const BLANK=()=>({situation:'',mood:'',parentReaction:'',teenReaction:'',good:['','',''],tags:[],note:'',applied:'',why:''});
+  let loaded=S.days[k]&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
+  dateIn.addEventListener('change',()=>{ if(!(isKey(dateIn.value)&&dateIn.value<=todayKey())) return; key=dateIn.value; const b=S.days[key];
+    if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); }
+    else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; }
+    else return;
+    ta.value=D.situation; paintAll(); });
   const tagBox=h('div',{class:'opts',style:'margin:0'});
   const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
   const p1=h('div',{class:'pg'},h('div',{style:'display:flex;gap:10px;align-items:center;margin-bottom:12px'},h('img',{src:avatar('parent'),alt:'',style:'width:40px;height:40px;border-radius:50%;object-fit:cover'}),h('b',{},pName()),h('span',{style:'flex:1'}),dateIn),
