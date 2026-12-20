@@ -225,19 +225,20 @@ function voicePlayer(getRec){
 }
 function recorderUI(state){ // state: {blob,dur,removed}
   const wrap=h('div',{class:'vrec'});
-  let mr=null, chunks=[], t0=0, tick=null, stream=null;
+  let mr=null, chunks=[], t0=0, tick=null, stream=null, dead=false;
   const paint=()=>{
     if(mr){ const s=(performance.now()-t0)/1000; wrap.replaceChildren(h('button',{class:'vrb on press',onclick:stopRec},ic('square','',2.4)),h('span',{class:'vdot'}),h('b',{},fmtDur(s)),h('span',{class:'sec',style:'flex:1;font-size:.8rem'},t('vstop'))); return; }
     if(state.blob){ wrap.replaceChildren(voicePlayer(async()=>({blob:state.blob,dur:state.dur})),h('button',{class:'press vdel','aria-label':t('vdel'),title:t('vdel'),onclick:()=>{state.blob=null;state.dur=0;state.removed=true;paint();}},ic('trash'))); return; }
     wrap.replaceChildren(h('button',{class:'vrb press',onclick:startRec,'aria-label':t('vrec')},ic('mic','',2)),h('div',{style:'flex:1'},h('b',{style:'font-size:.88rem'},t('vrec')),h('small',{class:'sec',style:'display:block;font-size:.74rem'},t('vhint'))));
   };
   async function startRec(){ try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast(t('micNo')); return; }
+    if(dead){ stream.getTracks().forEach(x=>x.stop()); return; }
     const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
     mr=new MediaRecorder(stream,type?{mimeType:type}:{}); chunks=[]; mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-    mr.onstop=()=>{ state.dur=(performance.now()-t0)/1000; state.blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); state.removed=false; stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; paint(); };
+    mr.onstop=()=>{ if(dead){ stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; return; } state.dur=(performance.now()-t0)/1000; state.blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); state.removed=false; stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; paint(); };
     mr.start(); t0=performance.now(); vib(); tick=setInterval(()=>{ paint(); if((performance.now()-t0)>120000) stopRec(); },500); paint(); }
   function stopRec(){ if(mr&&mr.state!=='inactive') mr.stop(); }
-  wrap.cleanup=()=>{ stopRec(); };
+  wrap.cleanup=()=>{ dead=true; clearInterval(tick); stopRec(); };
   paint(); return wrap;
 }
 
