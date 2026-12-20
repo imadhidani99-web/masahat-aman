@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-{ const rc=Element.prototype.replaceChildren; Element.prototype.replaceChildren=function(...k){ return rc.apply(this,k.flat(9).filter(x=>x!=null&&x!==false)); }; }
+{ const rc=Element.prototype.replaceChildren||function(...k){ this.textContent=""; this.append(...k); }; Element.prototype.replaceChildren=function(...k){ return rc.apply(this,k.flat(9).filter(x=>x!=null&&x!==false)); }; }
 /* ============ storage ============ */
 const KEY='masahat_v3', LANGK='masahat_v3_lang', THEMEK='masahat_v3_theme', LIKEK='masahat_v3_likes', SEENK='masahat_v3_seen', PLAYK='masahat_v3_play', BIOK='masahat_v3_bio';
 const DEFAULT_CONTACT=''; // set by each family in Settings; never hard-code a number
@@ -18,6 +18,7 @@ function fill(o){
     o.days[k]=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:''},d); for(const f of ['good','tags']) if(!Array.isArray(o.days[k][f])) o.days[k][f]=[]; }
   return o;
 }
+{ const raw=lsRaw(KEY); if(raw){ try{JSON.parse(raw);}catch(e){ /* unreadable: keep a copy once, before a save writes over it */ if(lsRaw(KEY+'_unread')==null) try{localStorage.setItem(KEY+'_unread',raw);}catch(e2){} } } }
 let S=fill(lsGet(KEY,null));
 const save=()=>{ if(!lsSet(KEY,S)) toast('⚠'); };
 let PLAY=Object.assign({points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]},lsGet(PLAYK,{}));

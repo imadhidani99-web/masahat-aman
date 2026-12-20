@@ -1,6 +1,7 @@
 /* Specialist space. All data stays in this browser (localStorage); nothing is sent anywhere. */
 (() => {
 'use strict';
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...k) { this.textContent = ''; this.append(...k); }; // older phones
 const KEY = 'masahat_sp_v1';
 const STAGES = ['ملاحظة', 'استماع', 'تحليل', 'تدخل', 'تتبع', 'مراجعة'];
 const TYPES = {
@@ -19,7 +20,7 @@ function clean(o) {
   return { v: 1, cases: o.cases.filter(isObj).map(c => ({
     id: str(c.id) || uid(), code: str(c.code) || '؟', level: str(c.level), reason: str(c.reason), opened: str(c.opened),
     stage: Number.isInteger(c.stage) && STAGES[c.stage] ? c.stage : 0,
-    notes: (Array.isArray(c.notes) ? c.notes : []).filter(n => isObj(n) && Object.hasOwn(TYPES, n.type)).map(n => ({ id: str(n.id) || uid(), type: n.type, text: str(n.text), at: str(n.at) })),
+    notes: (Array.isArray(c.notes) ? c.notes : []).filter(n => isObj(n) && Object.prototype.hasOwnProperty.call(TYPES, n.type)).map(n => ({ id: str(n.id) || uid(), type: n.type, text: str(n.text), at: str(n.at) })),
     risk: { on: !!(c.risk && c.risk.on), what: str(c.risk && c.risk.what), reported: str(c.risk && c.risk.reported) },
     next: isDate(c.next) ? c.next : '',
     reports: (Array.isArray(c.reports) ? c.reports : []).filter(r => isObj(r) && str(r.text)).map(r => ({ id: str(r.id) || uid(), at: isDate(r.at) ? r.at : '', text: str(r.text).slice(0, 20000) })),
@@ -39,7 +40,10 @@ function uid() { return Date.now().toString(36) + Math.random().toString(36).sli
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 let db = { v: 1, cases: [] }, openId = null;
-try { db = clean(JSON.parse(localStorage.getItem(KEY))) || db; } catch (e) { /* first visit or unreadable data */ }
+try { db = clean(JSON.parse(localStorage.getItem(KEY))) || db; } catch (e) {
+  /* unreadable data: keep a copy once, before a later save writes over it */
+  try { const raw = localStorage.getItem(KEY); if (raw && !localStorage.getItem(KEY + '_unread')) localStorage.setItem(KEY + '_unread', raw); } catch (e2) { /* storage closed */ }
+}
 
 const $ = s => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -169,7 +173,7 @@ function chart(c, big) {
   if (pts.length < 2) return null;
   const W = big ? 340 : 84, H = big ? 170 : 30, P = big ? [16, 14, 26, 14] : [4, 3, 4, 3];
   const t0 = +new Date(pts[0].at), t1 = Math.max(+new Date(pts[pts.length - 1].at), t0 + 864e5);
-  const vmax = Math.max(1, ...pts.map(p => p.v), g.target ?? 0) * 1.12;
+  const vmax = Math.max(1, ...pts.map(p => p.v), g.target || 0) * 1.12;
   const X = at => (P[3] + (1 - (new Date(at) - t0) / (t1 - t0)) * (W - P[1] - P[3])).toFixed(1);
   const Y = v => (P[0] + (1 - v / vmax) * (H - P[0] - P[2])).toFixed(1);
   const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p.at) + ' ' + Y(p.v)).join(' ');
@@ -190,7 +194,7 @@ function chart(c, big) {
 function goalCard(c) {
   const g = c.goal;
   const set = () => { g.hist.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)); g.now = g.hist.length ? g.hist[g.hist.length - 1].v : null; save(); render(); };
-  const field = (k, l) => h('label', {}, l, h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', value: g[k] ?? '', onchange: e => { g[k] = e.target.value === '' ? null : num(Number(e.target.value)); save(); render(); } }));
+  const field = (k, l) => h('label', {}, l, h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', value: g[k] == null ? '' : g[k], onchange: e => { g[k] = e.target.value === '' ? null : num(Number(e.target.value)); save(); render(); } }));
   const val = h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', placeholder: 'القيمة', 'aria-label': 'قيمة القياس' });
   const at = h('input', { class: 'inp', type: 'date', max: today(), value: today(), 'aria-label': 'تاريخ القياس' });
   const err = h('p', { class: 'sp-err', role: 'alert' });
