@@ -34,8 +34,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .c-calm{background:#3FA87A!important}.c-hopeful{background:#E9B02F!important}.c-tired{background:#8F80D6!important}
 .c-anxious{background:#4BA3D6!important}.c-angry{background:#E5604F!important}.c-sad{background:#6C8DBE!important}.c-none{background:#93A4A9!important}
 .g0{--p:var(--sky)}.g1{--p:var(--lilac)}.g2{--p:var(--peach)}.g3{--p:var(--mint)}.g4{--p:var(--rose)}.g5{--p:var(--butter)}
-.g0{background:linear-gradient(160deg,#1C8791,#0B4A57)}.g1{background:linear-gradient(160deg,#6C6BC4,#3F3F8E)}.g2{background:linear-gradient(160deg,#D8593A,#9C3320)}
-.g3{background:linear-gradient(160deg,#25896A,#0F5347)}.g4{background:linear-gradient(160deg,#B34A6C,#73294A)}.g5{background:linear-gradient(160deg,#A66A12,#70430A)}
+.g0{background:linear-gradient(160deg,#187D87,#0B4A57)}.g1{background:linear-gradient(160deg,#6C6BC4,#3F3F8E)}.g2{background:linear-gradient(160deg,#C4482B,#9C3320)}
+.g3{background:linear-gradient(160deg,#218263,#0F5347)}.g4{background:linear-gradient(160deg,#B34A6C,#73294A)}.g5{background:linear-gradient(160deg,#9C6311,#70430A)}
 
 /* Buttons and fields */
 .btn{border-radius:16px;min-height:46px}.btn.sm{min-height:44px;border-radius:13px}

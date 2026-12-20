@@ -241,7 +241,7 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 /* game screens */
 .gbody{flex:1;overflow:auto;padding:16px}
 .qcard{border-radius:20px;padding:22px 18px;color:#fff;margin-bottom:16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.qcard small{opacity:.85;font-weight:700;font-size:.78rem}
+.qcard small{font-weight:700;font-size:.78rem}
 .qcard p{margin:0;font-size:1.2rem;font-weight:800;line-height:1.5}
 .ans{display:grid;gap:10px}
 .ans button{min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);text-align:start;font-weight:600;line-height:1.45;transition:background .2s,border-color .2s,transform .12s}
