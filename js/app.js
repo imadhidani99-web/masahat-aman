@@ -73,7 +73,7 @@ const nL=(n,k)=>t(n===1?k+'1':k); /* one day logged, one good moment: singular l
 const dayIdx=()=>Math.floor(parseKey(todayKey()).getTime()/864e5);
 const pName=()=>S.names.parent||t('parent'); const tName=()=>S.names.teen||t('teen');
 /** 3D artwork: img/3d, Microsoft Fluent Emoji (MIT). */
-const art=(name,cls)=>h('img',{class:'art '+(cls||''),src:'img/3d/'+name+'.png',alt:'',width:'64',height:'64',draggable:'false'});
+const art=(name,cls)=>h('img',{class:'art '+(cls||''),src:'img/3d/'+name+'.png',alt:'',width:'64',height:'64',loading:'lazy',decoding:'async',draggable:'false'});
 const pair=cls=>h('div',{class:'pair '+(cls||'')},h('img',{src:avatar('parent'),alt:''}),h('img',{src:avatar('teen'),alt:''}));
 const face=m=>art(MOOD_KEY[m]||'memo');
 const avatar=r=>S.photos[r]||(r==='teen'?AV_TEEN:AV_PARENT);
