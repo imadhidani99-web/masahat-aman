@@ -103,7 +103,6 @@ const T = {
   thermQ4:['والآن، كم شدّته؟','Et maintenant, quelle intensité ?','And now, how strong?'],
   thermRes:['انخفض الشعور من {0} إلى {1}. أنت تتعلّم التحكم فيه.','L’émotion est passée de {0} à {1}. Vous apprenez à la réguler.','The feeling went from {0} to {1}. You’re learning to regulate it.'],
   thermSame:['لا بأس إن لم ينخفض كثيرًا. تسمية الشعور أول خطوة، جرّب طريقة أخرى.','Pas grave si ça baisse peu. Nommer l’émotion est déjà un pas ; essayez une autre stratégie.','It’s fine if it didn’t drop much. Naming the feeling is a first step; try another strategy.'],
-  chartT:['جدول السلوك بالنجوم','Tableau des étoiles','Star behaviour chart'],
   chartS:['اختر حتى 3 سلوكات، وضع نجمة كل يوم يتحقق فيه السلوك.','Choisissez jusqu’à 3 comportements et ajoutez une étoile chaque jour réussi.','Pick up to 3 behaviours and add a star each day it happens.'],
   addBeh:['أضف سلوكًا','Ajouter','Add behaviour'], behPh:['سلوك آخر…','Autre comportement…','Another behaviour…'],
   reward:['المكافأة المتفق عليها','Récompense convenue','Agreed reward'], rewardPh:['مثلًا: نزهة يوم الأحد','Ex. : sortie dimanche','e.g. a Sunday outing'],
