@@ -620,8 +620,12 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const backB=h('button',{class:'fbk press flipx','aria-label':t('aPrev'),onclick:()=>show(step-1)},ic('back'));
   const bar=h('div',{class:'fbar'},h('button',{class:'x press','aria-label':t('close'),onclick:()=>api.close()},ic('x')),h('div',{class:'t fmid'},backB,titleEl,h('i',{'aria-hidden':'true'})),nextB);
   // pages
-  const vstate={blob:null,dur:0,removed:false}; const recUI=VN.canRecord()?recorderUI(vstate):null;
-  if(VN.has(k)) VN.get(k).then(r=>{ if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; recUI&&recUI.replaceWith((()=>{const n=recorderUI(vstate);return n;})()); } });
+  /* run 31: the voice note lives in a slot that follows the date, so another day's note is never shown, saved or deleted here */
+  const vstate={blob:null,dur:0,removed:false}; let recUI=VN.canRecord()?recorderUI(vstate):null; const recSlot=recUI?h('div',{},recUI):null; let vTok=0;
+  const repaintVoice=()=>{ if(!recSlot) return; recUI.cleanup&&recUI.cleanup(); recUI=recorderUI(vstate); recSlot.replaceChildren(recUI); };
+  const loadVoice=kk=>{ const my=++vTok; if(!VN.has(kk)) return; VN.get(kk).then(r=>{ if(my!==vTok) return; if(r&&r.blob&&!vstate.blob&&!vstate.removed){ vstate.blob=r.blob; vstate.dur=r.dur||0; vstate.orig=true; repaintVoice(); } }); };
+  const resetVoice=kk=>{ vTok++; Object.assign(vstate,{blob:null,dur:0,removed:false,orig:false}); repaintVoice(); loadVoice(kk); };
+  loadVoice(k);
   const ta=h('textarea',{class:'inp',placeholder:t('q1ph'),'aria-label':t('q1')}); ta.value=D.situation; ta.addEventListener('input',()=>{D.situation=ta.value;});
   const dateIn=h('input',{type:'date',class:'inp',value:key,'aria-label':t('aDate'),max:todayKey(),style:'width:auto'});
   /* run 30: a saved day loads alone (no leftovers of the day shown before); moving to a day with no entry empties the steps
@@ -629,9 +633,9 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const BLANK=()=>({situation:'',mood:'',parentReaction:'',teenReaction:'',good:['','',''],tags:[],note:'',applied:'',why:''});
   let loaded=S.days[k]&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
   dateIn.addEventListener('change',()=>{ if(!(isKey(dateIn.value)&&dateIn.value<=todayKey())) return; key=dateIn.value; const b=S.days[key];
-    if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); }
-    else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; }
-    else return;
+    if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); resetVoice(key); }
+    else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; resetVoice(key); }
+    else { if(vstate.orig||vstate.removed){ resetVoice(key); } return; }
     ta.value=D.situation; paintAll(); });
   const tagBox=h('div',{class:'opts',style:'margin:0'});
   const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
@@ -639,7 +643,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
     h('p',{class:'bigq'},t('q1')),ta,
     h('div',{class:'vrow'},micFor(ta),STT.ok()?h('small',{class:'sec'},t('voiceTip')):null),
     h('p',{class:'tagq'},t('tagsQ')),tagBox,
-    VN.canRecord()?recUI:null);
+    recSlot);
   const moodBox=h('div',{class:'moods'});
   const p2=h('div',{class:'pg'},h('p',{class:'bigq'},t('q2')),moodBox);
   const prBox=h('div',{class:'opts'}), trBox=h('div',{class:'opts'});
