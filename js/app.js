@@ -1125,16 +1125,19 @@ function openActivity(){
   const paint=()=>{
     const mon=addDays(mondayOf(todayKey()),repWeek*7); const txt=weekText(mon);
     const w=Object.assign({situation:'',myState:'',worked:'',teenFeeling:'',next:''},S.weeks[mon]||{});
-    const fld=(f,l)=>{const x=h('textarea',{class:'inp',style:'min-height:64px'});x.value=w[f];x.addEventListener('change',()=>{w[f]=x.value.trim();S.weeks[mon]=w;save();paint();});return h('label',{class:'fld'},h('span',{},t(l)),x);};
+    /* F78: a reflection is saved on change without drawing the sheet again, so the box the parent taps next keeps the focus (and the phone keyboard) */
+    let pre, waA, cur=txt; const fld=(f,l)=>{const x=h('textarea',{class:'inp',style:'min-height:64px'});x.value=w[f];x.addEventListener('change',()=>{w[f]=x.value.trim();S.weeks[mon]=w;save();cur=weekText(mon);pre.textContent=cur;waA.href=wa(cur);});return h('label',{class:'fld'},h('span',{},t(l)),x);};
+    const sent=()=>{S.sent.push({from:mon,to:addDays(mon,6),at:new Date().toISOString()});save();renderTop();};
+    const cp=h('button',{class:'btn full',onclick:()=>copyText(cur)},ic('copy'),t('copy'));
+    pre=h('pre',{class:'inp',style:'white-space:pre-wrap;font:inherit;font-size:.86rem;min-height:0;max-height:240px;overflow:auto'},txt);
+    waA=h('a',{class:'btn pri full',href:wa(txt),target:'_blank',rel:'noopener',onclick:sent},ic('send'),t('sendWa'));
     body.replaceChildren(
       h('div',{class:'segs',style:'margin-bottom:12px'},h('button',{'aria-pressed':String(repWeek===-1),onclick:()=>{repWeek=-1;paint();}},t('prevWeek')),h('button',{'aria-pressed':String(repWeek===0),onclick:()=>{repWeek=0;paint();}},t('thisWeek'))),
       h('button',{class:'btn full',style:'margin-bottom:12px',onclick:openInsights},art('dist'),t('insT')),
       reportDue()?h('div',{class:'toggle',style:'margin-bottom:12px'},ic('bell'),h('span',{style:'flex:1'},t('repDue'))):null,
       h('p',{class:'sec',style:'margin:0 0 8px'},t('repSub')),
-      h('pre',{class:'inp',style:'white-space:pre-wrap;font:inherit;font-size:.86rem;min-height:0;max-height:240px;overflow:auto'},txt),
-      h('div',{style:'display:grid;gap:8px;margin:12px 0 18px'},
-        h('a',{class:'btn pri full',href:wa(txt),target:'_blank',rel:'noopener',onclick:()=>{S.sent.push({from:mon,to:addDays(mon,6),at:new Date().toISOString()});save();renderTop();}},ic('send'),t('sendWa')),
-        h('button',{class:'btn full',onclick:()=>copyText(txt)},ic('copy'),t('copy'))),
+      pre,
+      h('div',{style:'display:grid;gap:8px;margin:12px 0 18px'},waA,cp),
       h('div',{class:'secttl',style:'padding:6px 0'},t('reflTitle')),
       fld('situation','r1'),fld('myState','r2'),fld('worked','r3'),fld('teenFeeling','r4'),fld('next','r5'));
   };
