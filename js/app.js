@@ -1,6 +1,15 @@
 (() => {
 'use strict';
 { const rc=Element.prototype.replaceChildren||function(...k){ this.textContent=""; this.append(...k); }; Element.prototype.replaceChildren=function(...k){ return rc.apply(this,k.flat(9).filter(x=>x!=null&&x!==false)); }; }
+/* run 27: browsers without inert (iOS before 15.5, Chrome before 102): the property becomes an attribute that also hides the layer from screen readers,
+   and a Tab that lands behind the top layer is sent back to the first button of the layer that can be reached */
+if(!('inert' in HTMLElement.prototype)){
+  Object.defineProperty(HTMLElement.prototype,'inert',{configurable:true,get(){ return this.hasAttribute('inert'); },
+    set(v){ if(v){ this.setAttribute('inert',''); this.setAttribute('aria-hidden','true'); } else { this.removeAttribute('inert'); this.removeAttribute('aria-hidden'); } }});
+  document.addEventListener('focusin',e=>{ const x=e.target; if(!x||!x.closest||!x.closest('[inert]')) return;
+    const to=[...document.querySelectorAll('button,a[href],input,textarea,select,summary,[tabindex]:not([tabindex="-1"])')].find(n=>!n.disabled&&n.getClientRects().length&&!n.closest('[inert]'));
+    if(to) to.focus({preventScroll:true}); else x.blur(); });
+}
 /* ============ storage ============ */
 const KEY='masahat_v3', LANGK='masahat_v3_lang', THEMEK='masahat_v3_theme', LIKEK='masahat_v3_likes', SEENK='masahat_v3_seen', PLAYK='masahat_v3_play', BIOK='masahat_v3_bio';
 const DEFAULT_CONTACT=''; // set by each family in Settings; never hard-code a number
