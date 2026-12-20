@@ -5,7 +5,7 @@ const T = {
   home:['الرئيسية','Accueil','Home'], cal:['التقويم','Calendrier','Calendar'], newPost:['تدوين جديد','Nouvelle entrée','New entry'],
   games:['الألعاب','Jeux','Games'], profile:['الملف','Profil','Profile'],
   sos:['لحظة صعبة؟','Moment difficile ?','Hard moment?'], activity:['النشاط','Activité','Activity'],
-  yourDay:['يومك','Ma journée','Your day'], phrase:['جملة اليوم','Phrase du jour','Phrase of the day'],
+  phrase:['جملة اليوم','Phrase du jour','Phrase of the day'],
   challenge:['تحدّي اليوم','Défi du jour','Today’s challenge'], breathe:['تنفّس','Respirer','Breathe'],
   gameOfDay:['لعبة اليوم','Jeu du jour','Game of the day'], memory:['ذكرى','Souvenir','Memory'],
   promptQ:['كيف كان يومك مع {0}؟','Comment s’est passée la journée avec {0} ?','How was your day with {0}?'],
@@ -16,7 +16,6 @@ const T = {
   acceptCh:['سجّلها كلحظة جيدة','Noter comme bon moment','Log as a good moment'],
   specialDay:['يوم مميّز','Jour marquant','Special day'],
   likedLine:['أضفته إلى أيامك المميّزة','Ajouté à vos jours marquants','Added to your special days'],
-  dblHint:['اضغط مرتين على البطاقة لتجعله يومًا مميّزًا','Touchez deux fois la carte pour en faire un jour marquant','Double-tap the card to mark it special'],
   myMood:['مزاجي','Mon humeur','My mood'], iReacted:['تصرّفت','Ma réaction','I reacted'], teenTook:['ابني','Mon ado','My teen'],
   good:['لحظات جيدة','Bons moments','Good moments'], note:['ملاحظة','Note','Note'], plan:['طبّقت خطة المختص','Plan du spécialiste appliqué','Specialist plan applied'],
   edit:['تعديل','Modifier','Edit'], del:['حذف','Supprimer','Delete'], cancel:['إلغاء','Annuler','Cancel'],
@@ -315,7 +314,6 @@ Object.assign(T,{
   back2:['رجوع','Retour','Back'],
   teenSaid:['{0} قال','{0} a dit','{0} said'], needs:['يحتاج','Besoin','Needs'], privMsg:['رسالة خاصة','Message privé','Private message'],
   teenToday:['سجّل {0} مزاجه اليوم','{0} a noté son humeur','{0} checked in today'], repTeen:['تسجيلات الابن','Check-ins de l’ado','Teen check-ins'],
-  switchTeen:['سلّم الهاتف لـ{0}','Passer le téléphone à {0}','Hand the phone to {0}'],
   catTalk:['الحوار','Dialogue','Talk'],
   talkT:['بطاقات الحوار','Cartes de dialogue','Conversation cards'],
   lv1:['خفيفة','Légères','Light'], lv2:['أعمق','Plus profondes','Deeper'], lv3:['عنّا','Sur nous','About us'], lv4:['المدرسة','École','School'], lv5:['المستقبل','Avenir','Future'], lv6:['ماذا لو؟','Et si… ?','What if?'],
@@ -383,7 +381,6 @@ Object.assign(T,{
   newShort:['تدوين','Noter','Log'], quick:['دقيقة لك','Une minute pour vous','A minute for you'], lastDays:['الأيام الأخيرة','Derniers jours','Recent days'],
   olderDays:['عرض أيام أقدم','Voir les jours précédents','Show older days'], logDay:['سجّل يومك','Noter ma journée','Log your day'], viewDay:['اقرأ يومك','Relire ma journée','Read your day'],
   heroDone:['سجّلت يومك. أحسنت.','Journée notée. Bravo.','Your day is logged. Well done.'],
-  dblHint:['اضغط على القلب لتجعله يومًا مميّزًا','Touchez le cœur pour en faire un jour marquant','Tap the heart to mark a day as special'],
   noSpecialSub:['اضغط على القلب في أي يوم لتضيفه هنا.','Touchez le cœur d’une journée pour l’ajouter ici.','Tap the heart on any day to add it here.']
 });
 
@@ -1297,7 +1294,6 @@ Object.assign(T,{
   brStop:['إذا كان الغضب ما زال كبيرًا، توقفا وعودا لاحقًا. هذه أيضًا خطوة جيدة.','Si la colère est encore grande, arrêtez-vous et revenez plus tard. C’est aussi un bon pas.','If the anger is still big, stop and come back later. That is a good step too.'],
   brEnd:['عبرتما الجسر معًا. الخلاف لا يعني أن العلاقة انكسرت.','Vous avez traversé le pont ensemble. Une dispute ne veut pas dire que le lien est cassé.','You crossed the bridge together. An argument does not mean the bond is broken.'],
   brBuilt:['الجسر جاهز. يمكن أن تعبراه بعد الخلاف الصغير القادم.','Le pont est prêt. Vous pourrez le traverser après la prochaine petite dispute.','The bridge is ready. You can cross it after the next small argument.'],
-  brSide:['ضفة {0}','Rive de {0}','{0}’s side'],
   brNote:['لا يُحفظ شيء.','Rien n’est gardé.','Nothing is saved.']
 });
 /* ---------------- role swap (I34): the parent plays the teen and the teen plays the parent for one minute; nothing saved ---------------- */
