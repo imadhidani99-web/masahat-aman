@@ -1097,7 +1097,9 @@ function openSettings(){
     h('label',{class:'fld'},h('span',{},t('bio')),bio),
     h('label',{class:'fld'},h('span',{},t('spName')),inp(S.specialistName,'',v=>S.specialistName=v)),
     h('label',{class:'fld'},h('span',{},t('spNum')),inp(S.contact,'2126…',v=>S.contact=v.replace(/\D/g,'')||DEFAULT_CONTACT,{inputmode:'tel',dir:'ltr'})),
-    h('div',{class:'fld'},h('span',{},t('lang')),segs(LANG,[['ar','العربية'],['fr','Français'],['en','English']],v=>{LANG=v;lsSetRaw(LANGK,v);applyLang();api.close();refreshAll();})),
+    h('div',{class:'fld'},h('span',{},t('lang')),segs(LANG,[['ar','العربية'],['fr','Français'],['en','English']],v=>{LANG=v;lsSetRaw(LANGK,v);applyLang();api.close();refreshAll();
+      /* run 30: Settings opens again in the new language, on the language row, so the theme can be chosen next without looking for Settings */
+      setTimeout(()=>{ openSettings(); setTimeout(()=>{ const lb={ar:'العربية',fr:'Français',en:'English'}[v], b=[...document.querySelectorAll('[role=dialog] button[aria-pressed="true"]')].reverse().find(x=>x.textContent===lb); if(b){ b.focus(); } },60); },0); })),
     h('div',{class:'fld'},h('span',{},t('theme')),segs(THEME,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],v=>{THEME=v;try{localStorage.setItem(THEMEK,v);}catch(e){}LIVE.reveal(applyTheme);})),
     h('div',{class:'fld'},h('span',{},t('fxT')),segs(FX,[['auto',t('auto')],['on',t('fxOn')],['off',t('fxOff')]],v=>{FX=v;lsSetRaw(FXK,v);LIVE.fx(v);}),h('p',{class:'note'},t('fxS'))),
     h('div',{class:'fld'},h('span',{},t('lockT')),h('div',{class:'toggle'},h('span',{style:'flex:1;font-weight:500;font-size:.86rem'},t('lockS')),lockSw)),
