@@ -214,13 +214,14 @@ const VN=(()=>{
     canRecord:()=>!window.claude&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder) };
 })();
 const fmtDur=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const PLAYING=new Set(); /* run 31: one voice note at a time (the players are not in the page, so a page query found none) */
 function voicePlayer(getRec){
   const audio=new Audio(); let url=null; const bars=h('span',{class:'vbars'},...Array.from({length:28},(_,i)=>h('i',{style:`height:${30+Math.round(Math.abs(Math.sin(i*1.7))*60)}%`})));
   const btn=h('button',{class:'vplay press','aria-label':t('vnote')},ic('play')); const time=h('small',{},'0:00');
   const box=h('div',{class:'vnote'},btn,bars,time);
   (async()=>{ const r=await getRec(); if(!r||!r.blob){ box.hidden=true; return; } url=URL.createObjectURL(r.blob); audio.src=url; time.textContent=fmtDur(r.dur||0); })();
-  btn.addEventListener('click',()=>{ if(audio.paused){ document.querySelectorAll('audio.__p').forEach(a=>a.pause()); audio.play().catch(()=>{}); } else audio.pause(); });
-  audio.addEventListener('play',()=>btn.replaceChildren(ic('pause'))); audio.addEventListener('pause',()=>btn.replaceChildren(ic('play')));
+  btn.addEventListener('click',()=>{ if(audio.paused){ PLAYING.forEach(a=>a!==audio&&a.pause()); audio.play().catch(()=>{}); } else audio.pause(); });
+  audio.addEventListener('play',()=>{ PLAYING.add(audio); btn.replaceChildren(ic('pause')); }); audio.addEventListener('pause',()=>{ PLAYING.delete(audio); btn.replaceChildren(ic('play')); });
   audio.addEventListener('timeupdate',()=>{ const p=audio.duration?audio.currentTime/audio.duration:0; [...bars.children].forEach((b,i)=>b.classList.toggle('on',i/bars.children.length<p)); time.textContent=fmtDur(audio.currentTime||0); });
   audio.addEventListener('ended',()=>{ [...bars.children].forEach(b=>b.classList.remove('on')); });
   return box;
