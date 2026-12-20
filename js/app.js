@@ -1005,7 +1005,7 @@ function vProfile(){
         h('div',{class:'pst'},h('div',{},h('b',{},L.length),h('span',{},nL(L.length,'logged'))),h('div',{},h('b',{},goods),h('span',{},nL(goods,'goodN'))))),
       h('p',{class:'pname'},pName()+' & '+tName()),
       h('p',{class:'pbio'},lsGet(BIOK,'')||t('bioDefault')),
-      h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openPlans},t('plans')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
+      h('div',{class:'pbtns'},h('button',{class:'btn press',onclick:openSettings},t('editProfile')),h('button',{class:'btn press',onclick:openActivity},t('weekly')))),
     h('div',{class:'hl'},h('button',{class:'press',onclick:openTeen},h('span',{class:'c'},h('img',{src:avatar('teen'),alt:'',style:'width:100%;height:100%;border-radius:50%;object-fit:cover'})),h('span',{},t('teenMode'))),h('button',{class:'press',onclick:openPlans},h('span',{class:'c'},art('folder')),h('span',{},t('plans'))),...SITS.map(s=>h('button',{class:'press',onclick:()=>openSOS(s.id)},h('span',{class:'c'},art(s.id)),h('span',{},tx(s.l))))),
     pGroup('week','cal',[meetPost(),letterPost()]),
     pGroup('year','star',[timelineCard(),shelf(L),bucketCard()]),

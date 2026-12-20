@@ -292,7 +292,6 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 .onb .inp{text-align:start}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* v2.1 */
-.pbtns{grid-template-columns:1fr 1fr 1fr}
 .pill{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
 .steps .n .i{width:14px;height:14px}
 .plan{padding:14px;border-radius:16px;background:var(--chip2);border:1px solid var(--line)}
