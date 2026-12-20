@@ -387,7 +387,7 @@ function hero(){
     h('button',{class:'btn hpri full press',onclick:()=>done?openDay(todayKey()):openComposer()},done?t('viewDay'):t('logDay')));
 }
 let SV=null;
-function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.node; SV=null; n.classList.remove('on'); setTimeout(()=>n.remove(),200); document.removeEventListener('keydown',storyKey,true); lock(); dirty.add('home'); if(view==='home'){pos.home=window.scrollY;render('home');window.scrollTo(0,pos.home);} }
+function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.node, back=SV.back; SV=null; n.classList.remove('on'); setTimeout(()=>n.remove(),200); document.removeEventListener('keydown',storyKey,true); lock(); dirty.add('home'); if(view==='home'){pos.home=window.scrollY;render('home');window.scrollTo(0,pos.home);} if(back) back(); }
 function storyKey(e){ if(!SV)return; const rtl=document.documentElement.dir==='rtl';
   if(e.key==='Escape'){e.stopPropagation();closeStory();}
   if(e.key==='ArrowRight'){e.stopPropagation();SV.step(rtl?-1:1);} if(e.key==='ArrowLeft'){e.stopPropagation();SV.step(rtl?1:-1);} }
@@ -399,6 +399,7 @@ function openStory(start,custom){
   let t0=0,el=0,paused=false,raf=0;
   const showStory=(n,dir)=>{ if(n<0){ i=0; return showSlide(0); } if(n>=list.length){closeStory();return;} si=n; i=dir<0?list[si].slides.length-1:0; markSeen(list[si].id);
     const s=list[si]; bars.replaceChildren(...s.slides.map(()=>h('span',{},h('i',{}))));
+    node.setAttribute('aria-label',s.title||t('appName')) /* run 22: a name for screen readers */;
     head.replaceChildren(h('span',{class:'lg'},s.own?h('img',{class:'ph',src:avatar('parent'),alt:''}):h('img',{src:LOGO,alt:''})),h('div',{},h('b',{},s.own?pName():t('appName')),' ',h('small',{},s.title)),h('button',{class:'x press','aria-label':t('close'),onclick:e=>{e.stopPropagation();closeStory();}},ic('x')));
     frame.classList.remove('swap'); void frame.offsetWidth; frame.classList.add('swap'); showSlide(i); };
   const showSlide=n=>{ const s=list[si]; if(n<0){ if(si>0) return showStory(si-1,-1); n=0; } if(n>=s.slides.length) return showStory(si+1,1);
@@ -420,7 +421,7 @@ function openStory(start,custom){
     const r=frame.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width; const back=rtl?x>.68:x<.32; showSlide(i+(back?-1:1)); };
   frame.addEventListener('pointerup',end); frame.addEventListener('pointercancel',end);
   document.body.append(node); document.addEventListener('keydown',storyKey,true);
-  SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden'; shield();
+  SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden'; shield(); SV.back=holdFocus(node) /* run 22: focus into the story, back to its opener on close */;
   showStory(si,1); requestAnimationFrame(()=>node.classList.add('on')); SV.raf=requestAnimationFrame(tick);
 }
 
