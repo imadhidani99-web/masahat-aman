@@ -111,9 +111,9 @@ img{display:block}
 .duo{position:relative;width:96px;height:86px;flex-shrink:0}
 .duo img{position:absolute;width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
 .duo .a{top:0;inset-inline-start:0}.duo .b{bottom:0;inset-inline-end:0}
-.pst{flex:1;display:flex;justify-content:space-around;text-align:center}
+.pst{flex:1;display:flex;justify-content:space-around;gap:12px;text-align:center}
 .pst b{display:block;font-size:1.1rem;font-weight:700}
-.pst span{font-size:.82rem}
+.pst span{font-size:.82rem;line-height:1.25;display:block}
 .pname{margin:10px 0 0;font-weight:700;font-size:.92rem}
 .pbio{margin:2px 0 12px;font-size:.88rem;white-space:pre-line}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
