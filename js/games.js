@@ -560,7 +560,7 @@ const PLAYS = (() => {
     const { h, t, tx } = K, sh = K.shell(g), P = K.play(); let last = -1, who = 'parent', drawn = 0;
     P.words = Array.isArray(P.words) ? P.words : [];
     const deck = () => [...KIND_WORDS.map(x => ({ x: tx(x) })), ...P.words];
-    function main(open) {
+    function main(open, at) {
       const all = deck(), cardIn = h('div', { class: 'kwface kwback' }), front = h('div', { class: 'kwface kwfront' }, h('i', { class: 'kwsp', 'aria-hidden': 'true' }), h('b', {}, t('kwDraw')));
       const card = h('button', { class: 'kwcard press', 'aria-label': t('kwDraw') }, front, cardIn), live = h('p', { class: 'sr', 'aria-live': 'polite' });
       let busy = false;
@@ -574,11 +574,14 @@ const PLAYS = (() => {
       card.addEventListener('click', draw);
       const mine = P.words.slice().reverse().map(w => h('div', { class: 'kwmine', style: `--pc:${PCOL[w.r]}` }, h('p', {}, w.x), h('small', {}, t('kwBy', K.name(w.r))),
         h('button', { class: 'kwdel press', 'aria-label': t('del') + ' · ' + w.x.slice(0, 40) }, K.ic('trash'))));
-      mine.forEach((el, k) => { const b = el.querySelector('.kwdel'); let arm = false; b.onclick = () => { if (!arm) { arm = true; b.classList.add('arm'); b.setAttribute('aria-label', t('tSure')); b.append(h('span', {}, t('tSure'))); return; } const w = P.words[P.words.length - 1 - k]; P.words = P.words.filter(x => x !== w); K.savePlay(); main(); }; });
+      mine.forEach((el, k) => { const b = el.querySelector('.kwdel'); let arm = false; b.onclick = () => { if (!arm) { arm = true; b.classList.add('arm'); b.setAttribute('aria-label', t('tSure')); b.append(h('span', {}, t('tSure'))); return; } const w = P.words[P.words.length - 1 - k]; P.words = P.words.filter(x => x !== w); K.savePlay(); main(false, k); }; });
+      const y = sh.body.scrollTop, wide = at != null && at >= 5; // run 23: after a delete, stay in place, on the next delete button
       sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwT')), h('p', { class: 'sec' }, t('kwS'))),
         h('div', { class: 'kwdeck' }, h('i', { class: 'kwunder', 'aria-hidden': 'true' }), h('i', { class: 'kwunder two', 'aria-hidden': 'true' }), card), live,
-        h('h3', { class: 'kwh' }, t('kwMine', P.words.length)), mine.length ? h('div', { class: 'kwlist' }, ...mine.slice(0, 5), mine.length > 5 ? h('button', { class: 'btn full', onclick: e => { const rest = mine.slice(5); e.currentTarget.replaceWith(...rest); rest[0].querySelector('button').focus({ preventScroll: true }); } }, t('showMore') + ' (' + mine.length + ')') : null) : h('p', { class: 'sec' }, t('kwNone'))));
-      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: add }, K.ic('plus'), t('kwAdd'))); sh.body.scrollTop = 0;
+        h('h3', { class: 'kwh' }, t('kwMine', P.words.length)), mine.length ? h('div', { class: 'kwlist' }, ...mine.slice(0, wide ? mine.length : 5), mine.length > 5 && !wide ? h('button', { class: 'btn full', onclick: e => { const rest = mine.slice(5); e.currentTarget.replaceWith(...rest); rest[0].querySelector('button').focus({ preventScroll: true }); } }, t('showMore') + ' (' + mine.length + ')') : null) : h('p', { class: 'sec' }, t('kwNone'))));
+      sh.foot.replaceChildren(h('button', { class: 'btn pri full', onclick: add }, K.ic('plus'), t('kwAdd')));
+      if (at == null) sh.body.scrollTop = 0;
+      else { sh.body.scrollTop = y; const next = mine[Math.min(at, mine.length - 1)], hd = sh.body.querySelector('.kwh'); if (next) next.querySelector('button').focus(); else { hd.tabIndex = -1; hd.focus(); } }
       if (open) draw();
     }
     function add() {
