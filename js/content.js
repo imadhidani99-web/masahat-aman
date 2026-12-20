@@ -330,9 +330,9 @@ Object.assign(T,{
   mvTimes:[{one:'حضر مرة واحدة هذا الشهر',two:'حضر مرتين هذا الشهر',few:'حضر {0} مرات هذا الشهر',many:'حضر {0} مرة هذا الشهر'},'{0} fois ce mois-ci',{one:'Once this month',other:'{0} times this month'}],
   mvMoments:['لحظات تستحق أن تبقى','Des moments à garder','Moments worth keeping'],
   mvHelp:['الأيام الطيبة جاءت غالبًا مع','Les bons jours venaient souvent avec','Good days often came with'],
-  mvHelpN:['أيام طيبة: {0} من {1}','{0} bons jours sur {1}','{0} good days out of {1}'],
+  mvHelpN:['أيام طيبة: {0} من {1}',{one:'{0} bon jour sur {1}',other:'{0} bons jours sur {1}'},{one:'{0} good day out of {1}',other:'{0} good days out of {1}'}],
   mvStep:['خطوة إلى الأمام','Un pas en avant','A step forward'],
-  mvMore:['لحظات جيدة أكثر من الشهر الماضي: +{0}','{0} bons moments de plus que le mois dernier','{0} more good moments than last month'],
+  mvMore:['لحظات جيدة أكثر من الشهر الماضي: +{0}',{one:'{0} bon moment de plus que le mois dernier',other:'{0} bons moments de plus que le mois dernier'},{one:'{0} more good moment than last month',other:'{0} more good moments than last month'}],
   mvTeenK:['صوت {0}','La voix de {0}','{0}’s voice'],
   mvTeen:['أيام شارك فيها {0} مزاجه: {1}','{0} a partagé son humeur {1} jours','{0} shared a mood on {1} days']
 });
@@ -397,7 +397,7 @@ Object.assign(T,{
   insAll:['كل الأيام','Tous les jours','All days'], insD:['{0} يومًا','{0} jours','{0} days'],
   insGood:['الأيام الجيدة','Bons jours','Good days'], insHard:['الأيام الصعبة','Jours difficiles','Hard days'],
   insWithGood:['يتكرر مع الأيام الجيدة','Revient les bons jours','Shows up on good days'], insWithHard:['يتكرر مع الأيام الصعبة','Revient les jours difficiles','Shows up on hard days'],
-  insGoodN:['أيام جيدة: {0} من {1}','{0} jours sur {1} étaient bons','{0} of {1} days were good'], insHardN:['أيام صعبة: {0} من {1}','{0} jours sur {1} étaient difficiles','{0} of {1} days were hard'],
+  insGoodN:['أيام جيدة: {0} من {1}',{one:'{0} jour sur {1} était bon',other:'{0} jours sur {1} étaient bons'},{one:'{0} of {1} days was good',other:'{0} of {1} days were good'}], insHardN:['أيام صعبة: {0} من {1}',{one:'{0} jour sur {1} était difficile',other:'{0} jours sur {1} étaient difficiles'},{one:'{0} of {1} days was hard',other:'{0} of {1} days were hard'}],
   insNone:['لا يوجد فرق واضح بعد.','Pas encore de différence nette.','No clear difference yet.'],
   insFew:['سجّل المزاج في 7 أيام على الأقل لتظهر المقارنة. لديك الآن {0}.','Notez votre humeur au moins 7 jours pour comparer. Vous en avez {0}.','Log your mood on at least 7 days to compare. You have {0}.'],
   insNote:['الأيام الجيدة: هادئ ومتفائل. الأيام الصعبة: متعب وقلق وغاضب وحزين. يظهر الشيء إذا تكرر 3 مرات. هذا يعني أنهما جاءا معًا، لا أنه السبب. ناقشه مع المختص.','Bons jours : calme, optimiste. Jours difficiles : fatigué, anxieux, en colère, triste. Un élément apparaît à partir de 3 fois. Cela montre ce qui arrive ensemble, pas une cause. Parlez-en au spécialiste.','Good days: calm, hopeful. Hard days: tired, anxious, angry, sad. An item appears after 3 times. This shows what happens together, not what causes it. Discuss it with the specialist.'],
@@ -1654,7 +1654,7 @@ Object.assign(T,{
   hcTap:['قولا كلمة، ثم المسا صورتكما.','Dites un mot, puis touchez votre visage.','Say a word, then tap your face.'],
   hcCount:['الكلمات حتى الآن: {0}. رائع!',{one:'{0} mot pour l’instant. Bravo !',other:'{0} mots pour l’instant. Bravo !'},{one:'{0} word so far. Great!',other:'{0} words so far. Great!'}],
   hcDone:['انتهينا','On a fini','We’re done'], hcSee:['لنرَ النتيجة','Voir le résultat','See how we did'],
-  hcEnd:['كلمات وجدتماها معًا: {0}. وفئات وجد فيها كل واحد كلمته: {1}. أي كلمة أضحكتكما؟','Vous avez trouvé {0} mots ensemble, et dans {1} catégories chacun a trouvé le sien. Quel mot vous a fait rire ?','You found {0} words together, and in {1} categories you each found one. Which word made you laugh?'],
+  hcEnd:['كلمات وجدتماها معًا: {0}. وفئات وجد فيها كل واحد كلمته: {1}. أي كلمة أضحكتكما؟','Mots trouvés ensemble : {0}. Catégories où chacun a trouvé le sien : {1}. Quel mot vous a fait rire ?','Words found together: {0}. Categories where you each found one: {1}. Which word made you laugh?'],
   hcEnd0:['هذا الحرف كان صعبًا! جرّبا حرفًا آخر.','Cette lettre était difficile ! Essayez-en une autre.','That letter was a hard one! Try another.'],
   hcNote:['لا يُحفظ شيء. «العب مرة أخرى» يسحب حرفًا جديدًا.','Rien n’est gardé. « Rejouer » tire une nouvelle lettre.','Nothing is saved. “Play again” draws a new letter.']
 });
@@ -2030,7 +2030,7 @@ const ST_FAM = [
 Object.assign(T,{
   stNew:['جرّبها بطريقة جديدة هذا الأسبوع:','Essayez-la autrement cette semaine :','Try it in a new way this week:'],
   stFam:['عائلات نقاط القوة','Familles de forces','Families of strengths'],
-  stMore:['و{0} أخرى','et {0} autres','and {0} more']
+  stMore:['و{0} أخرى',{one:'et {0} autre',other:'et {0} autres'},'and {0} more']
 });
 /* ---------------- G4: kindness to yourself for the parent (self-compassion, an idea from research; own words).
    A short path inside the "Hard moment?" sheet: notice, not alone, one kind sentence, one small step. Nothing is saved. ---------------- */
