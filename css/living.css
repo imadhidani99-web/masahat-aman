@@ -663,3 +663,19 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 :is(.etext,.facts dd,.morb>span,.mwhy,.tile .x,.stext,.tlp,.lnq,.twin p,.tnote>p,.mvbub .b p,.mvbub .b em),:is(textarea,input:not([type]),input[type="text"],input[type="search"]){unicode-bidi:plaintext}
 /* light mode: the "avoid" word on the tinted card of the day reads at 4.5:1 or more (run 18) */
 :root:not([data-mode="dark"]) .tavoid b{color:#9E1F2C}
+/* older phones without color-mix (iOS before 16.2, Chrome before 111): plain colours for the surfaces that would turn see-through or white (run 25) */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  :root{--mint:rgba(25,169,116,.22);--butter:rgba(201,138,0,.22);--lilac:rgba(122,104,232,.22);--sky:rgba(20,136,204,.22);--rose:rgba(222,75,59,.22);--peach:rgba(255,138,92,.22);
+    --veil:radial-gradient(120% 55% at 50% -8%,rgba(25,169,150,.2),transparent 70%),var(--bg)}
+  :root[data-mode="dark"]{--mint:rgba(79,240,176,.19);--butter:rgba(255,203,87,.19);--lilac:rgba(176,162,255,.19);--sky:rgba(85,200,255,.19);--rose:rgba(255,124,108,.19);--peach:rgba(255,138,92,.19);
+    --veil:radial-gradient(120% 55% at 50% -8%,rgba(69,230,208,.2),transparent 70%),radial-gradient(90% 50% at 100% 105%,rgba(255,122,92,.12),transparent 70%),var(--bg)}
+  .mood-sad{background:rgba(74,114,216,.22)}
+  .aura i:nth-child(1){background:radial-gradient(closest-side,rgba(69,230,208,.26),transparent)}
+  .aura i:nth-child(2){background:radial-gradient(closest-side,rgba(255,122,92,.22),transparent)}
+  .aura i:nth-child(3){background:radial-gradient(closest-side,rgba(85,200,255,.14),transparent)}
+  .top,:root[data-mode="dark"] .top{background:rgba(230,239,243,.82)}:root[data-mode="dark"] .top{background:rgba(5,21,27,.82)}
+  .tabbar .in{background:rgba(243,248,250,.92)}:root[data-mode="dark"] .tabbar .in{background:rgba(10,33,41,.92)}
+  .tabbar .ind{background:rgba(69,230,208,.24);box-shadow:inset 0 0 0 1px rgba(69,230,208,.55)}
+  .hpri{background:linear-gradient(120deg,#5CF2D8,#35C6EA);box-shadow:0 12px 34px rgba(60,215,220,.3)}
+  .nodes .bub{background:var(--chip);box-shadow:inset 0 0 0 1.5px var(--nc,var(--sec))}
+}
