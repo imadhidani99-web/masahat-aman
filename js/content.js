@@ -1617,7 +1617,7 @@ Object.assign(T,{
   lvGo:['إلى النهر','Vers la rivière','To the river'],
   lvWho:['من يكتب الآن؟','Qui écrit maintenant ?','Who is writing now?'],
   lvAsk:['الفكرة التي تريد وضعها على الورقة','La pensée à poser sur la feuille','The thought to put on the leaf'],
-  lvPh:['فكرة في كلمات قليلة…','Une pensée en quelques mots…','A thought in a few words…'],
+  lvPh:['فكرة قصيرة…','Une pensée…','A thought…'],
   lvPut:['على النهر','Sur la rivière','On the river'],
   lvIdeas:['أو اختر واحدة','Ou choisis-en une','Or pick one'],
   lvFirst:['اكتب فكرة، ثم ضعها على النهر.','Écris une pensée, puis pose-la sur la rivière.','Write a thought, then put it on the river.'],
