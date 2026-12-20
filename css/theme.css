@@ -61,6 +61,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 /* Floating tab bar with the raised add button */
 .tabbar[hidden]{display:none}
 .tabbar{background:none;border:0;inset-inline:0;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 14px;pointer-events:none}
+.toast{bottom:116px;bottom:calc(116px + env(safe-area-inset-bottom))}
 .tabbar .in{max-width:440px;background:#0F323B;border-radius:28px;padding:0 6px;box-shadow:0 16px 34px rgba(8,40,50,.38),inset 0 2px 2px rgba(255,255,255,.12);pointer-events:auto}
 .tabbar button{height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#B4CBD0}
 .tabbar button .i,.tabbar .av{width:25px;height:25px}
@@ -175,6 +176,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(min-width:900px){
   body.navon{padding-inline-start:236px}
   #app{max-width:760px;padding-bottom:48px}
+  .toast{bottom:28px;bottom:calc(28px + env(safe-area-inset-bottom))}
   .tabbar{inset:16px auto 16px auto;inset-inline-start:16px;width:212px;padding:0;align-items:stretch}
   .tabbar .in{flex-direction:column;gap:6px;padding:84px 12px 12px}
   .tabbar button{flex:none;height:52px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;border-radius:18px}

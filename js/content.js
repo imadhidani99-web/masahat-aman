@@ -721,16 +721,16 @@ const LETTER_IDEAS = [
  {ar:'لاحظتُ مجهودك، وأنا فخور بك.',fr:'J’ai vu tes efforts. Bravo à toi.',en:'I saw your effort, and I am proud of you.'}
 ];
 Object.assign(T,{
-  lnT:['رسالة لوقت لاحق','Un mot pour plus tard','A note for later'],
+  lnT:['كلمة لوقت لاحق','Un mot pour plus tard','A note for later'],
   lnS:['اكتب كلمة طيبة يجدها {0} عندما يفتح مساحته. تبقى على هذا الهاتف.','Écrivez un mot gentil que {0} trouvera en ouvrant son espace. Il reste sur ce téléphone.','Write a kind note that {0} will find when opening their space. It stays on this phone.'],
   lnPh:['مثلًا: سعدت بحديثنا اليوم','Par exemple : j’ai aimé notre discussion','For example: I enjoyed our talk today'],
-  lnLeave:['اترك الرسالة','Laisser le mot','Leave the note'], lnNew:['اكتب رسالة','Écrire un mot','Write a note'], lnBack:['استرجع الرسالة','Reprendre le mot','Take the note back'],
-  lnWait:['رسالتك تنتظر {0}.','Votre mot attend {0}.','Your note is waiting for {0}.'],
-  lnFound:['وجد {0} رسالتك. يمكنك أن تكتب أخرى متى شئت.','{0} a trouvé votre mot. Vous pouvez en écrire un autre quand vous voulez.','{0} found your note. You can write another one any time.'],
-  lnFor:['رسالة لك من {0}','Un mot pour toi de {0}','A note for you from {0}'], lnOpen:['افتحها','L’ouvrir','Open it'],
+  lnLeave:['اترك الكلمة','Laisser le mot','Leave the note'], lnNew:['اكتب كلمة','Écrire un mot','Write a note'], lnBack:['استرجع الكلمة','Reprendre le mot','Take the note back'],
+  lnWait:['كلمتك تنتظر {0}.','Votre mot attend {0}.','Your note is waiting for {0}.'],
+  lnFound:['وجد {0} كلمتك. يمكنك أن تكتب أخرى متى شئت.','{0} a trouvé votre mot. Vous pouvez en écrire un autre quand vous voulez.','{0} found your note. You can write another one any time.'],
+  lnFor:['كلمة لك من {0}','Un mot pour toi de {0}','A note for you from {0}'], lnOpen:['افتحها','L’ouvrir','Open it'],
   lnKeep:['احتفظ بها','La garder','Keep it'], lnLet:['دعها تمضي','La laisser partir','Let it go'],
   lnPriv:['{0} يعرف فقط أنك وجدتها، لا ما اخترت.','{0} saura seulement que tu l’as trouvé, pas ton choix.','{0} will only know you found it, not what you chose.'],
-  lnKept:['رسائل احتفظتَ بها','Mots gardés','Notes you kept'], lnFrom:['من {0}','De {0}','From {0}']
+  lnKept:['كلمات احتفظتَ بها','Mots gardés','Notes you kept'], lnFrom:['من {0}','De {0}','From {0}']
 });
 /* ---------------- shake for a memory (I11): one good moment at random, from the shelf ---------------- */
 Object.assign(T,{
