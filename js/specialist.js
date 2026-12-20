@@ -196,20 +196,24 @@ function chart(c, big) {
 function goalCard(c) {
   const g = c.goal;
   const set = () => { g.hist.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)); g.now = g.hist.length ? g.hist[g.hist.length - 1].v : null; save(); render(); };
-  const field = (k, l) => h('label', {}, l, h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', value: g[k] == null ? '' : g[k], onchange: e => { g[k] = e.target.value === '' ? null : num(Number(e.target.value)); save(); render(); } }));
+  // "before" and "target" redraw only the chart, so the next tap (often the other field) is not lost.
+  const live = h('div', {});
+  const paintLive = () => { const pr = progress(g); live.replaceChildren(...[
+    chart(c, true) || h('p', { class: 'sp-hint', style: 'margin-top:12px' }, 'أدخل قيمة "قبل التدخل" وقياسًا واحدًا على الأقل ليظهر خط التطور.'),
+    pr == null ? null : h('div', { class: 'sp-prog' + (pr < 0 ? ' away' : '') }, h('span', {}, pr < 0 ? 'ابتعد المؤشر عن الهدف' : pr >= 1 ? 'بلغ المؤشر الهدف' : 'التقدم نحو الهدف'),
+      h('div', {}, h('i', { style: `width:${Math.max(0, Math.min(1, Math.abs(pr))) * 100}%` })), h('b', {}, Math.round(pr * 100) + '%'))].filter(Boolean)); };
+  paintLive();
+  const field = (k, l) => h('label', {}, l, h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', value: g[k] == null ? '' : g[k], onchange: e => { g[k] = e.target.value === '' ? null : num(Number(e.target.value)); save(); paintLive(); } }));
   const val = h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', placeholder: 'القيمة', 'aria-label': 'قيمة القياس' });
   const at = h('input', { class: 'inp', type: 'date', max: today(), value: today(), 'aria-label': 'تاريخ القياس' });
   const err = h('p', { class: 'sp-err', role: 'alert' });
   const add = e => { e.preventDefault(); const v = num(Number(val.value)); if (val.value === '' || v == null) { err.textContent = 'أدخل قيمة صحيحة.'; return val.focus(); }
     if (!isDate(at.value) || at.value > today()) { err.textContent = 'اختر تاريخًا لا يتجاوز اليوم.'; return at.focus(); }
     g.hist.push({ id: uid(), at: at.value, v }); set(); toast('أضيف القياس'); };
-  const pr = progress(g);
   return h('section', { class: 'sp-card' }, h('h2', {}, 'قياس النتيجة'),
     h('label', { class: 'fld' }, h('span', {}, 'المؤشر'), h('input', { class: 'inp', placeholder: 'مثل: عدد الغيابات في الشهر', maxlength: '80', value: g.name, onchange: e => { g.name = e.target.value.trim(); save(); } })),
     h('div', { class: 'sp-row' }, field('before', 'قبل التدخل'), field('target', 'الهدف')),
-    chart(c, true) || h('p', { class: 'sp-hint', style: 'margin-top:12px' }, 'أدخل قيمة "قبل التدخل" وقياسًا واحدًا على الأقل ليظهر خط التطور.'),
-    pr == null ? null : h('div', { class: 'sp-prog' + (pr < 0 ? ' away' : '') }, h('span', {}, pr < 0 ? 'ابتعد المؤشر عن الهدف' : pr >= 1 ? 'بلغ المؤشر الهدف' : 'التقدم نحو الهدف'),
-      h('div', {}, h('i', { style: `width:${Math.max(0, Math.min(1, Math.abs(pr))) * 100}%` })), h('b', {}, Math.round(pr * 100) + '%')),
+    live,
     h('h3', { class: 'sp-h3' }, 'قياس جديد'),
     h('form', { class: 'sp-row', onsubmit: add }, val, at, h('button', { class: 'btn pri', type: 'submit' }, 'أضف')), err,
     g.hist.length ? h('ul', { class: 'sp-hist' }, [...g.hist].reverse().map(p => h('li', {}, h('span', {}, p.at), h('b', {}, String(p.v)), confirmBtn('حذف', () => { g.hist = g.hist.filter(x => x !== p); set(); })))) : null);
