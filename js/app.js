@@ -1108,11 +1108,13 @@ function openSettings(){
 
 /* ============ activity / weekly report ============ */
 let repWeek=0;
+/* F80: full month names, written once when the week is in one month: "14 to 20 December", "du 14 au 20 décembre", "December 14 to 20" */
+const wkRange=(a,b)=>{ const L={day:'numeric',month:'long'}, D={day:'numeric'}, one=a.slice(0,7)===b.slice(0,7); return [fmt(a,one&&LANG!=='en'?D:L),fmt(b,one&&LANG==='en'?D:L)]; };
 function weekText(mon){
   const ks=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)); const L=ks.filter(k=>hasDay(S.days[k])); const moods={};
   L.forEach(k=>{const m=S.days[k].mood;if(m)moods[m]=(moods[m]||0)+1;});
   const out=[t('hi')+(S.specialistName?' '+S.specialistName:'')+(LANG==='ar'?'،':','),
-    t('repHead',fmt(ks[0],{day:'numeric',month:'short'}),fmt(ks[6],{day:'numeric',month:'short'})),'', t('repDays',L.length)];
+    t('repHead',...wkRange(ks[0],ks[6])),'', t('repDays',L.length)];
   if(Object.keys(moods).length) out.push(t('repMoods')+col()+' '+Object.entries(moods).map(([m,n])=>tv(MOOD_T,m)+' ×'+n).join(comma()));
   if(L.length){ out.push('',t('repSits')+col()); L.forEach(k=>{const d=S.days[k]; let s='- '+fmt(k,{weekday:'short',day:'numeric'})+col()+' '+(d.situation||'—'); if(d.parentReaction)s+=' | '+t('iReacted')+col()+' '+tv(PARENT_R,d.parentReaction); if(d.teenReaction)s+=' | '+t('teenTook')+col()+' '+tv(TEEN_R,d.teenReaction); out.push(s); const g=d.good.filter(Boolean); if(g.length) out.push('  ✦ '+g.join(' · ')); }); }
   const ap=[...new Set(L.map(k=>S.days[k].applied).filter(Boolean))]; if(ap.length) out.push('',t('repPlans')+col()+' '+ap.map(id=>planLabel(id)+' ('+L.filter(k=>String(S.days[k].applied)===String(id)).length+')').join(comma()));
