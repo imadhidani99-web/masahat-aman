@@ -274,6 +274,9 @@ function keepFocus(o,api){
     if(tw) return tw.focus({preventScroll:true});
     const hd=o.querySelector('.endc h2')||[...o.querySelectorAll('h2,h3,.bigq,.qcard,.kpstep,[role=status]')].find(x=>x.textContent.trim()&&ok(x));
     if(hd){ if(!hd.hasAttribute('tabindex')) hd.tabIndex=-1; hd.focus({preventScroll:true}); } else o.focus({preventScroll:true}); },60); });
+  /* run 22: an ending that comes by itself (a timer, as in box breathing) gets the focus when only the panel had it */
+  let seen=null; new MutationObserver(()=>{ const e=o.querySelector('.endc h2'); if(!e||e===seen||api.closed) return; seen=e;
+    setTimeout(()=>{ const a=document.activeElement; if(api.closed||!e.isConnected||(a&&a!==o&&a!==document.body&&a.isConnected)) return; if(!e.hasAttribute('tabindex')) e.tabIndex=-1; e.focus({preventScroll:true}); },80); }).observe(o,{childList:true,subtree:true});
 }
 function fullscreen(bar,body,foot){
   const o=h('div',{class:'fsx',role:'dialog','aria-modal':'true'},bar,body,foot||null), tt=bar&&bar.querySelector&&bar.querySelector('.t');
