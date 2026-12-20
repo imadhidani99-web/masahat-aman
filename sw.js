@@ -1,7 +1,7 @@
 /* مساحة أمان: offline support.
    Every file: network first, then the saved copy when offline.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
-const VERSION = 'masahat-v21';
+const VERSION = 'masahat-v22';
 const FILES = [
   './', './index.html', './specialist.html', './manifest.webmanifest',
   './css/style.css', './css/theme.css', './css/living.css', './css/games.css', './css/specialist.css',
