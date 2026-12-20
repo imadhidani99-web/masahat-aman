@@ -98,4 +98,4 @@
 .sp-d{white-space:nowrap}
 /* light mode: the gold of good moments was 2.2:1 on the light card; a deeper gold reads at 4.5:1 or more */
 :root:not([data-mode="dark"]) .sp-good{color:#8A5A00}
-.sp-dl{display:block;margin-top:6px;color:var(--sec);font-size:.84rem}.sp-dl:empty{display:none}
+.sp-dl{display:block;margin-top:6px;color:var(--sec);font-size:.84rem}.sp-dl:empty{display:none}.sp-risk .sp-dl{color:inherit}
