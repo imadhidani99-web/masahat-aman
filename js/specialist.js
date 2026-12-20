@@ -62,6 +62,9 @@ function h(tag, attrs, ...kids) {
 const bi = t => h('bdi', {}, t);
 /* A date such as 2026-12-10 after Arabic words would show as 10-12-2026: each date is isolated too. */
 const bd = d => h('bdi', { class: 'sp-d' }, d);
+/* A date field shows the browser's own format (12/24/2026 on an English computer): an Arabic line under it says the day in words. */
+const arDay = k => { if (!isDate(k)) return ''; const [y, m, d] = k.split('-').map(Number); try { return new Date(y, m - 1, d).toLocaleDateString('ar-u-nu-latn', { calendar: 'gregory', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return k; } };
+const sayDate = inp => { const s = h('small', { class: 'sp-dl', 'aria-hidden': 'true' }, arDay(inp.value)); const up = () => { s.textContent = arDay(inp.value); }; inp.addEventListener('input', up); inp.addEventListener('change', up); return [inp, s]; };
 const dates = s => String(s).split(/(\d{4}-\d\d-\d\d)/).map((x, i) => (i % 2 ? bd(x) : x)).filter(x => x !== '');
 const joinN = (parts, sep) => parts.filter(Boolean).flatMap((p, i) => (i ? [sep, p] : [p]));
 let timer;
@@ -128,7 +131,7 @@ function caseView(c) {
     h('section', { class: 'sp-card' }, h('h2', {}, 'دورة التدخل'),
       h('div', { class: 'sp-stages' }, STAGES.map((s, i) => h('button', { class: i < c.stage ? 'past' : '', 'aria-current': i === c.stage ? 'step' : null, onclick: () => { c.stage = i; save(); render(); } }, s))),
       h('label', { class: 'fld sp-next' }, h('span', {}, 'موعد المتابعة القادم'),
-        h('input', { class: 'inp', type: 'date', value: c.next, onchange: e => { c.next = isDate(e.target.value) ? e.target.value : ''; save(); } }))),
+        ...sayDate(h('input', { class: 'inp', type: 'date', value: c.next, onchange: e => { c.next = isDate(e.target.value) ? e.target.value : ''; save(); } })))),
     h('div', { class: 'sp-cols' }, notesCard(c), goalCard(c)),
     reportsCard(c),
     h('div', { style: 'margin-top:18px' }, confirmBtn('حذف الحالة', () => { db.cases = db.cases.filter(x => x !== c); openId = null; save(); render(); }))
@@ -143,7 +146,7 @@ function riskCard(c) {
   return h('section', { class: 'sp-card sp-risk' }, h('h2', {}, 'سلامة أولًا'),
     h('ol', { style: 'margin:0 0 12px;padding-inline-start:20px' }, h('li', {}, 'تأكد من أن التلميذ في أمان الآن، ولا تتركه وحده.'), h('li', {}, 'ارفع تقريرًا فوريًا إلى المدير؛ القرار له وفق المساطر.'), h('li', {}, 'عند خطر مباشر: الإسعاف 15، الشرطة 19.')),
     h('label', { class: 'fld' }, h('span', {}, 'وصف الخطر بالوقائع'), h('textarea', { class: 'inp', style: 'min-height:80px', value: r.what, onchange: e => { r.what = e.target.value.trim(); save(); } })),
-    h('label', { class: 'fld' }, h('span', {}, 'تاريخ رفع التقرير إلى المدير'), h('input', { class: 'inp', type: 'date', max: today(), value: r.reported, onchange: e => { r.reported = isDate(e.target.value) ? e.target.value : ''; miss.hidden = !!r.reported; save(); } })),
+    h('label', { class: 'fld' }, h('span', {}, 'تاريخ رفع التقرير إلى المدير'), ...sayDate(h('input', { class: 'inp', type: 'date', max: today(), value: r.reported, onchange: e => { r.reported = isDate(e.target.value) ? e.target.value : ''; miss.hidden = !!r.reported; save(); } }))),
     miss,
     confirmBtn('زال الخطر', () => {
       c.notes.unshift({ id: uid(), type: 'fact', at: today(), text: 'سُجّل زوال الخطر.' + (r.what ? ' الوصف السابق: ' + r.what : '') + (r.reported ? ' رُفع التقرير في ' + r.reported + '.' : '') });
