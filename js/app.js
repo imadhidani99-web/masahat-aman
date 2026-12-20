@@ -1559,7 +1559,8 @@ function openTeen(){
   const hero=(cur,mk)=>{ LIVE.mood(mk||''); return h('div',{class:'thero'},h('div',{class:'torb'},LIVE.orb()),h('div',{class:'ttxt'},h('p',{},t('tHi',tName())),h('b',{},cur&&cur.mood?tv(MOOD_T,cur.mood):t('tq1')))); };
   const gamesEl=()=>{ const games=['emo','tri','reframe','box','talk','words'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
     return h('div',{},h('div',{class:'gsec',style:'padding:18px 0 8px'},t('tGames')),h('div',{class:'ggrid',style:'padding:0'},...games.map(g=>h('button',{class:'gcard press '+g.c,style:'min-height:130px',onclick:()=>openGame(g.id)},art(g.id),h('b',{},tx(g.t)))))); };
-  const sure=(btn,go)=>{ let arm=false; btn.onclick=()=>{ if(!arm){ arm=true; btn.classList.add('arm'); btn.lastChild.textContent=t('tSure'); setTimeout(()=>{ if(btn.isConnected){ arm=false; btn.classList.remove('arm'); btn.lastChild.textContent=t('del'); } },3000); return; } go(); }; return btn; };
+  const delL=x=>t('del')+' · '+String(x||'').slice(0,40) /* run 22: each delete button says what it deletes */;
+  const sure=(btn,go)=>{ let arm=false; const lab=btn.getAttribute('aria-label'); btn.onclick=()=>{ if(!arm){ arm=true; btn.classList.add('arm'); btn.lastChild.textContent=t('tSure'); btn.setAttribute('aria-label',t('tSure')); setTimeout(()=>{ if(btn.isConnected){ arm=false; btn.classList.remove('arm'); btn.lastChild.textContent=t('del'); if(lab) btn.setAttribute('aria-label',lab); } },3000); return; } go(); }; return btn; };
   // the teen's mood garden: one flower for each check-in this month, in the colour of the mood; days without a check-in leave no gap
   const GCOL={calm:'#4FF0B0',hopeful:'#FFCB57',tired:'#B0A2FF',anxious:'#55C8FF',angry:'#FF7C6C',sad:'#86AAFF'};
   function garden(){
@@ -1595,7 +1596,7 @@ function openTeen(){
   function notes(){
     const ta=h('textarea',{class:'inp',style:'min-height:120px',placeholder:t('tNotePh'),maxlength:'2000','aria-label':t('tNotes')}); const list=h('div',{class:'tnotes'});
     const pl=()=>list.replaceChildren(...(TEEN.notes.length?TEEN.notes.slice().reverse().map(n=>h('article',{class:'tnote'},
-        h('div',{class:'tnh'},h('small',{},rel(n.day)),sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.notes=TEEN.notes.filter(x=>x.id!==n.id);saveTeen();pl();})),
+        h('div',{class:'tnh'},h('small',{},rel(n.day)),sure(h('button',{class:'tdel press','aria-label':delL(n.txt)},ic('trash'),h('span',{},t('del'))),()=>{TEEN.notes=TEEN.notes.filter(x=>x.id!==n.id);saveTeen();pl();})),
         h('p',{},n.txt))):[h('p',{class:'tempty'},t('tNoNotes'))]));
     pl();
     return [h('div',{class:'tlock'},ic('lock'),h('p',{},t('tNotesPriv'))),ta,h('div',{class:'vrow',style:'margin-top:8px'},micFor(ta)),
@@ -1606,7 +1607,7 @@ function openTeen(){
     if(!TEEN.kept.length) return null; const box=h('div',{class:'tkept'}); let all=false; // the five newest, then "Show all"
     const pk=()=>{ if(!TEEN.kept.length){ box.remove(); return; } const L=TEEN.kept.slice().reverse(), more=!all&&L.length>5;
       box.replaceChildren(h('h3',{},ic('heart'),t('lnKept')),...(more?L.slice(0,5):L).map(n=>h('article',{class:'tnote lnk'},
-      h('div',{class:'tnh'},h('small',{},t('lnFrom',pName())+' · '+rel(n.day)),sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.kept=TEEN.kept.filter(x=>x.id!==n.id);saveTeen();pk();})),
+      h('div',{class:'tnh'},h('small',{},t('lnFrom',pName())+' · '+rel(n.day)),sure(h('button',{class:'tdel press','aria-label':delL(n.txt)},ic('trash'),h('span',{},t('del'))),()=>{TEEN.kept=TEEN.kept.filter(x=>x.id!==n.id);saveTeen();pk();})),
       h('p',{},n.txt))),more?h('button',{class:'btn full',onclick:()=>{ all=true; pk(); const a=box.querySelectorAll('article')[5]; a&&a.querySelector('button')&&a.querySelector('button').focus(); }},t('showMore')+' ('+L.length+')'):null); };
     pk(); return box;
   }
@@ -1632,7 +1633,7 @@ function openTeen(){
       count.textContent=n?t('tWinsN',n):t('tWinsNone'); };
     const pl=()=>list.replaceChildren(...TEEN.wins.slice().reverse().slice(0,30).map(w=>h('div',{class:'twin'},ic('star'),h('div',{},h('p',{},w.txt),h('small',{},rel(w.day)+(w.share?' · '+t('tWinSeen',pName()):''))),
         h('button',{class:'tshare press','aria-pressed':String(!!w.share),'aria-label':t('tWinShare',pName()),onclick:()=>{w.share=!w.share;saveTeen();dirty.add('home');dirty.add('cal');pj();pl();}},ic('heart')),
-        sure(h('button',{class:'tdel press','aria-label':t('del')},ic('trash'),h('span',{},t('del'))),()=>{TEEN.wins=TEEN.wins.filter(x=>x.id!==w.id);saveTeen();dirty.add('home');pj();pl();}))));
+        sure(h('button',{class:'tdel press','aria-label':delL(w.txt)},ic('trash'),h('span',{},t('del'))),()=>{TEEN.wins=TEEN.wins.filter(x=>x.id!==w.id);saveTeen();dirty.add('home');pj();pl();}))));
     const add=()=>{ const v=inp.value.trim(); if(!v){inp.focus();return;} TEEN.wins.push({id:uid('w'),day:todayKey(),txt:v,share}); saveTeen(); inp.value=''; vib(); celebrate(); dirty.add('home'); dirty.add('cal'); pj(true); pl(); };
     inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();add();} });
     pj(); pl();

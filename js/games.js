@@ -573,7 +573,7 @@ const PLAYS = (() => {
       };
       card.addEventListener('click', draw);
       const mine = P.words.slice().reverse().map(w => h('div', { class: 'kwmine', style: `--pc:${PCOL[w.r]}` }, h('p', {}, w.x), h('small', {}, t('kwBy', K.name(w.r))),
-        h('button', { class: 'kwdel press', 'aria-label': t('del') }, K.ic('trash'))));
+        h('button', { class: 'kwdel press', 'aria-label': t('del') + ' · ' + w.x.slice(0, 40) }, K.ic('trash'))));
       mine.forEach((el, k) => { const b = el.querySelector('.kwdel'); let arm = false; b.onclick = () => { if (!arm) { arm = true; b.classList.add('arm'); b.setAttribute('aria-label', t('tSure')); b.append(h('span', {}, t('tSure'))); return; } const w = P.words[P.words.length - 1 - k]; P.words = P.words.filter(x => x !== w); K.savePlay(); main(); }; });
       sh.body.replaceChildren(h('div', { class: 'wstage kwstage' }, h('div', { class: 'ghd' }, h('h2', {}, t('kwT')), h('p', { class: 'sec' }, t('kwS'))),
         h('div', { class: 'kwdeck' }, h('i', { class: 'kwunder', 'aria-hidden': 'true' }), h('i', { class: 'kwunder two', 'aria-hidden': 'true' }), card), live,
