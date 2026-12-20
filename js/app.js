@@ -202,6 +202,8 @@ P.play='<path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.9l12-
 P.pause='<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/>';
 
 /* voice notes in IndexedDB */
+/* run 31: a day saved with only a voice note keeps the words "voice note" in the language of that moment; show them in the current language, and never as the parent's own note */
+const isVTag=d=>!!(d&&d.note&&T.vnote.includes(d.note)), noteOf=d=>isVTag(d)?t('vnote'):((d&&d.note)||'');
 const VN=(()=>{
   let db=null; const keys=new Set();
   const open=()=>new Promise(res=>{ try{ const r=indexedDB.open('masahat_audio',1); r.onupgradeneeded=()=>r.result.createObjectStore('notes'); r.onsuccess=()=>{db=r.result;res(db);}; r.onerror=()=>res(null); }catch(e){res(null);} });
@@ -452,7 +454,7 @@ function dayPost(k){
   const toggle=on=>{liked=on;setLike(k,on);paint();dirty.add('profile');dirty.add('cal');if(on){vib();toast(t('likedLine'));}};
   likeB.addEventListener('click',()=>toggle(!liked)); paint();
   const goods=d.good.filter(Boolean);
-  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join(comma())],[t('whyL'),goods.length&&d.why],[t('note'),d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
+  const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join(comma())],[t('whyL'),goods.length&&d.why],[t('note'),isVTag(d)?(VN.has(k)?'':noteOf(d)):d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
   return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
     h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
       h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
@@ -475,7 +477,7 @@ function postMenu(k){
 function dayText(k){ const d=S.days[k]; const L=[fmt(k,{weekday:'long',day:'numeric',month:'long'})];
   if(d.situation)L.push('• '+d.situation); if(d.mood)L.push(t('myMood')+': '+tv(MOOD_T,d.mood));
   if(d.parentReaction)L.push(t('iReacted')+': '+tv(PARENT_R,d.parentReaction)); if(d.teenReaction)L.push(t('teenTook')+': '+tv(TEEN_R,d.teenReaction));
-  const g=d.good.filter(Boolean); if(g.length)L.push(t('good')+': '+g.join(' · ')); if(d.note)L.push(t('note')+': '+d.note); return L.join('\n'); }
+  const g=d.good.filter(Boolean); if(g.length)L.push(t('good')+': '+g.join(' · ')); if(d.note)L.push(t('note')+': '+noteOf(d)); return L.join('\n'); }
 const wa=txt=>`https://wa.me/${S.contact}?text=${encodeURIComponent(txt)}`;
 function shareDay(k){
   const txt=dayText(k); let api;
@@ -613,7 +615,7 @@ let feedN=5;
 
 /* ============ composer ============ */
 function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
-  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:'',why:''},JSON.parse(JSON.stringify(base)));
+  k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:'',why:''},JSON.parse(JSON.stringify(base))); if(isVTag(D)) D.note='';
   if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
@@ -634,7 +636,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   const BLANK=()=>({situation:'',mood:'',parentReaction:'',teenReaction:'',good:['','',''],tags:[],note:'',applied:'',why:''});
   let loaded=S.days[k]&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
   dateIn.addEventListener('change',()=>{ if(!(isKey(dateIn.value)&&dateIn.value<=todayKey())) return; key=dateIn.value; const b=S.days[key];
-    if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); resetVoice(key); }
+    if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; if(isVTag(D)) D.note=''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); resetVoice(key); }
     else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; resetVoice(key); }
     else { if(vstate.orig||vstate.removed){ resetVoice(key); } return; }
     ta.value=D.situation; paintAll(); });
@@ -1523,11 +1525,11 @@ function openSearch(){
   const chips=h('div',{class:'chipsrow',style:'padding:8px 0'});
   const paint=()=>{ const q=norm(inp.value.trim());
     chips.replaceChildren(...['',...MOODS].map(m=>h('button',{class:'chip press','aria-pressed':String(mood===m),onclick:()=>{mood=m;paint();}},m?tv(MOOD_T,m):t('catAll'))));
-    const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,d.note,...d.good,planLabel(d.applied)].join(' ')).includes(q);});
+    const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,noteOf(d),...d.good,planLabel(d.applied)].join(' ')).includes(q);});
     res.replaceChildren(h('p',{class:'sec',style:'margin:4px 0 8px;font-size:.8rem'},L.length?t('results',L.length):t('noResults')),
       ...L.slice(0,60).map(k=>{const d=S.days[k];return h('button',{class:'srow press',onclick:()=>{sh.close();setTimeout(()=>openDay(k),200);}},
         h('span',{class:'sq mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):null),
-        h('span',{style:'flex:1;min-width:0'},h('b',{},fmt(k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('small',{},d.situation||d.good.filter(Boolean).join(' · ')||d.note||'—')));}));
+        h('span',{style:'flex:1;min-width:0'},h('b',{},fmt(k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('small',{},d.situation||d.good.filter(Boolean).join(' · ')||noteOf(d)||'—')));}));
   };
   inp.addEventListener('input',paint);
   sh=sheet(t('search'),h('div',{},inp,chips,res)); paint(); setTimeout(()=>inp.focus(),350);
