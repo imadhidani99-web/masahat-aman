@@ -1758,7 +1758,7 @@ function onboarding(){
 /* ============ boot ============ */
 function applyLang(){ const r=document.documentElement; r.lang=LANG; r.dir=LANG==='ar'?'rtl':'ltr'; document.title=t('appName')+' | '+t('tagline'); }
 function applyTheme(){ const dark=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-mode',dark?'dark':'light'); const m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',dark?'#05151B':'#E6EFF3'); }
-try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme); }catch(e){}
+try{ const mq=matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',applyTheme); else mq.addListener(applyTheme); }catch(e){} // run 26: addListener for iOS before 14
 function boot(){
   applyLang(); applyTheme(); shield();
   if(!S.onboarded){ onboarding(); return; }
