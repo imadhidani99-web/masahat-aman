@@ -1213,14 +1213,16 @@ function gamePath(){
     const open=chOpen.has(c.sky)||(nx?c.games.includes(nx):last);
     const mini=h('div',{class:'chmini',hidden:open||null},...c.games.map(id=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
       return h('button',{class:'chm press '+g.c+(ok?' ok':''),onclick:()=>openGame(id)},h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))); }));
-    const tog=h('button',{class:'chtog press','aria-expanded':String(open),'aria-describedby':'chh'+ci,onclick:()=>{ const o=tog.getAttribute('aria-expanded')!=='true'; tog.setAttribute('aria-expanded',String(o)); tog.lastChild.textContent=t(o?'chFold':'chShow'); body.hidden=!o; mini.hidden=o; o?chOpen.add(c.sky):chOpen.delete(c.sky); }},ic('fwd','chev'),h('span',{},t(open?'chFold':'chShow')));
+    const tog=h('button',{class:'chtog press','aria-expanded':String(open),'aria-describedby':'chh'+ci,onclick:()=>{ const o=tog.getAttribute('aria-expanded')!=='true'; tog.setAttribute('aria-expanded',String(o)); tog.lastChild.textContent=t(o?'chFold':'chShow'); body.hidden=!o; mini.hidden=o; story.hidden=!o; o?chOpen.add(c.sky):chOpen.delete(c.sky); }},ic('fwd','chev'),h('span',{},t(open?'chFold':'chShow')));
+    /* run 27: the story sentence shows with the open path only; a folded chapter keeps its name, sky and games */
+    const story=h('p',{hidden:open?null:true},tx(c.s));
     const body=h('div',{class:'pathb',style:`height:${tall}px`,hidden:open?null:true},
         h('span',{class:'pathl','aria-hidden':'true',html:`<svg viewBox="0 0 100 ${tall}" preserveAspectRatio="none">${lines}</svg>`}),
         ...c.games.map((id,i)=>{ const g=GAMES.find(x=>x.id===id), ok=!!PLAY.done[id];
           return node(X[i],Y(i)-44,[id===nx?h('span',{class:'pstart'},t('pathStart')):null,h('span',{class:'pc'},art(id),ok?h('span',{class:'pok'},ic('check','',3)):null),h('span',{class:'pl'},tx(g.t))],g.c+(ok?' ok':'')+(id===nx?' nx':''),()=>openGame(id)); }),
         last?node(50,m*H+32,[h('span',{class:'pc'},art('trophy')),h('span',{class:'pl'},t('pathEnd'))],'g5 end'+(done===n?' ok':'')):null);
     return h('section',{class:'chap sk-'+c.sky+(chLeft(c)?'':' full')},
-      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{id:'chh'+ci},tx(c.t)),h('p',{},tx(c.s)),skyChip(c,()=>render('games')),tog),
+      h('header',{class:'chead'},h('small',{},t('chN',ci+1)),h('h2',{id:'chh'+ci},tx(c.t)),story,skyChip(c,()=>render('games')),tog),
       mini,body);
   };
   return h('div',{class:'path'},
