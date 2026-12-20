@@ -173,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .onb h1{font-size:2.5rem;font-weight:800;line-height:1.2;margin-top:8px}
 
 @media(min-width:900px){
-  body:has(#tabs:not([hidden])){padding-inline-start:236px}
+  body.navon{padding-inline-start:236px}
   #app{max-width:760px;padding-bottom:48px}
   .tabbar{inset:16px auto 16px auto;inset-inline-start:16px;width:212px;padding:0;align-items:stretch}
   .tabbar .in{flex-direction:column;gap:6px;padding:84px 12px 12px}

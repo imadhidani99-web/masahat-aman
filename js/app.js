@@ -1752,7 +1752,7 @@ function onboarding(){
   const langs=h('div',{class:'segs'},...[['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>h('button',{'aria-pressed':String(LANG===v),onclick:()=>{LANG=v;lsSetRaw(LANGK,v);applyLang();boot();}},l)));
   const go1=h('button',{class:'btn brand full',style:'min-height:48px;font-size:1rem',onclick:()=>{S.names.parent=a.value.trim();S.names.teen=b.value.trim();S.onboarded=true;S.startedOn=S.startedOn||todayKey();save();boot();}},t('start'));
   $('#app').replaceChildren(h('div',{class:'onb'},oart,h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
-  $('#tabs').replaceChildren(); $('#tabs').hidden=true;
+  $('#tabs').replaceChildren(); $('#tabs').hidden=true; document.body.classList.remove('navon');
 }
 
 /* ============ boot ============ */
@@ -1762,7 +1762,7 @@ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyT
 function boot(){
   applyLang(); applyTheme(); shield();
   if(!S.onboarded){ onboarding(); return; }
-  $('#tabs').hidden=false;
+  $('#tabs').hidden=false; document.body.classList.add('navon'); // run 26: the wide layout makes room for the side menu by this class (no :has, which older browsers skip)
   $('#app').replaceChildren(h('header',{class:'top',id:'top'}),...VIEWS.map(v=>h('main',{class:'view',id:'v-'+v,hidden:v!==view?true:null})));
   VIEWS.forEach(v=>dirty.add(v)); render(view); renderTop(); renderTabs();
   if(lsRaw('masahat_v3_teenmode')==='1') openTeen();
