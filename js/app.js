@@ -285,6 +285,10 @@ function keepFocus(o,api){
     if(tw) return tw.focus({preventScroll:true});
     const hd=o.querySelector('.endc h2')||[...o.querySelectorAll('h2,h3,.bigq,.qcard,.kpstep,[role=status]')].find(x=>x.textContent.trim()&&ok(x));
     if(hd){ if(!hd.hasAttribute('tabindex')) hd.tabIndex=-1; hd.focus({preventScroll:true}); } else o.focus({preventScroll:true}); },60); });
+  /* run 30: a slider moved by keyboard (the star chart goal) draws its step again: keep the focus on the new slider */
+  o.addEventListener('change',e=>{ const s=e.target; if(!s||s.type!=='range') return; const all=[...o.querySelectorAll('input[type=range]')], i=all.indexOf(s);
+    setTimeout(()=>{ const a=document.activeElement; if(api.closed||!o.isConnected||(a&&a!==document.body&&a!==o&&a.isConnected)) return;
+      const n=[...o.querySelectorAll('input[type=range]')].filter(x=>x.getClientRects().length&&!x.closest('[inert]'))[Math.max(0,i)]; if(n) n.focus({preventScroll:true}); },0); });
   /* run 22: an ending that comes by itself (a timer, as in box breathing) gets the focus when only the panel had it */
   let seen=null; new MutationObserver(()=>{ const e=o.querySelector('.endc h2'); if(!e||e===seen||api.closed) return; seen=e;
     setTimeout(()=>{ const a=document.activeElement; if(api.closed||!e.isConnected||(a&&a!==o&&a!==document.body&&a.isConnected)) return; if(!e.hasAttribute('tabindex')) e.tabIndex=-1; e.focus({preventScroll:true}); },80); }).observe(o,{childList:true,subtree:true});
