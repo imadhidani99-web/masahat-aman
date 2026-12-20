@@ -855,8 +855,8 @@ function writeCapsule(){
     body.replaceChildren(who(r),h('p',{class:'tclook'},t('tcLook',o==='teen'?tName():pName())),ta,h('p',{class:'sec'},t('tcIdeas')));
     go.textContent=st===1?t('tcPass',tName()):t('tcSeal'); go.disabled=!ta.value.trim(); setTimeout(()=>ta.focus({preventScroll:true}),50);
   };
-  go.onclick=()=>{ if(st<2){ st++; paint(); return; } const d=parseKey(todayKey()); d.setMonth(d.getMonth()+m);
-    PLAY.cap={made:todayKey(),open:keyOf(d),p:D.p.trim().slice(0,400),t:D.t.trim().slice(0,400)}; savePlay(); vib(); celebrate(); api.close(); toast(t('tcDone')); render('profile'); };
+  go.onclick=()=>{ if(st<2){ st++; paint(); return; }
+    PLAY.cap={made:todayKey(),open:addMonths(todayKey(),m),p:D.p.trim().slice(0,400),t:D.t.trim().slice(0,400)}; savePlay(); vib(); celebrate(); api.close(); toast(t('tcDone')); render('profile'); };
   paint(); api=sheet(t('tcT'),h('div',{},body,go));
 }
 function openCapsule(){
@@ -1462,7 +1462,8 @@ function boxGame(g){
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const planById=id=>S.plans.find(p=>String(p.id)===String(id));
 const planLabel=v=>{ if(!v) return ''; const p=planById(v); return p?p.title:t('plan'); };
-function addMonths(k,n){const d=parseKey(k);d.setMonth(d.getMonth()+n);return keyOf(d);}
+/** k plus n months; a day the target month does not have becomes its last day (31 January + 1 month = 28 or 29 February, not 3 March). */
+function addMonths(k,n){const d=parseKey(k),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return keyOf(d);}
 function milestones(){ const st=S.startedOn||todayKey(); return [[t('m1'),addDays(st,7)],[t('m2'),addMonths(st,2)],[t('m3'),addMonths(st,5)]]; }
 function openPlans(){
   const body=h('div',{class:'gbody'});
