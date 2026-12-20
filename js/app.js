@@ -1056,7 +1056,7 @@ function openSettings(){
   const imp=h('input',{type:'file',accept:'application/json,.json',class:'sr'});
   /* I56: read the file, show what it holds, and replace the journal only after one more tap */
   const impBox=h('div',{class:'impbox',hidden:true,'aria-live':'polite'});
-  const doImport=o=>{ const app=o.app||o, was=S; S=fill(app); if(!S.onboarded){S.onboarded=true;S.startedOn=S.startedOn||was.startedOn||todayKey();} ['parent','teen'].forEach(r=>{ if(!S.names[r]) S.names[r]=was.names[r]; }); save(); if(o.likes)lsSet(LIKEK,o.likes); if(typeof o.bio==='string')lsSet(BIOK,o.bio.slice(0,150)); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); };
+  const doImport=o=>{ const app=o.app||o, was=S; S=fill(app); if(!S.onboarded){S.onboarded=true;S.startedOn=S.startedOn||was.startedOn||todayKey();} ['parent','teen'].forEach(r=>{ if(!S.names[r]) S.names[r]=was.names[r]; }); save(); if(o.likes)lsSet(LIKEK,o.likes); if(typeof o.bio==='string')lsSet(BIOK,o.bio.slice(0,150)); if(o.play){PLAY=Object.assign(PLAY,o.play);savePlay();} if(o.teen&&o.teen.days){const keep=TEEN;for(const k in o.teen.days){const f=o.teen.days[k],m=keep.days[k];if(f&&f.priv&&!f.msg&&m&&m.priv&&m.msg)o.teen.days[k]=Object.assign({},f,{msg:m.msg});}TEEN=Object.assign({},o.teen,{notes:keep.notes,kept:keep.kept,letter:keep.letter,wins:[...keep.wins.filter(w=>!w.share),...(Array.isArray(o.teen.wins)?o.teen.wins.filter(w=>w&&w.share):[])]});saveTeen();} toast(t('imported')); api.close(); refreshAll(); };
   const impMsg=(cls,kids)=>{ impBox.hidden=false; impBox.className='impbox '+cls; impBox.replaceChildren(...kids); };
   imp.addEventListener('change',()=>{ const f=imp.files&&imp.files[0]; imp.value=''; if(!f)return; const r=new FileReader();
     r.onload=()=>{ let o; try{ o=JSON.parse(r.result); }catch(e){ o=null; }
@@ -1557,7 +1557,8 @@ const TEENK='masahat_v3_teen', TMODEK='masahat_v3_teenmode';
 const loadTeen=()=>{ const o=Object.assign({days:{}},lsGet(TEENK,{})); if(!o.days||typeof o.days!=='object') o.days={}; if(!Array.isArray(o.notes)) o.notes=[]; if(!Array.isArray(o.wins)) o.wins=[]; if(!Array.isArray(o.kept)) o.kept=[]; if(!o.letter||typeof o.letter!=='object') o.letter=null; return o; };
 let TEEN=loadTeen();
 const saveTeen=()=>lsSet(TEENK,TEEN);
-const teenShared=()=>({days:TEEN.days,wins:TEEN.wins.filter(w=>w.share)}); // what may leave the teen space
+// what may leave the teen space. F81: a message the teen marked private keeps its mood and need, but its words stay on this phone (not in the backup file)
+const teenShared=()=>{ const days={}; for(const k in TEEN.days){ const d=TEEN.days[k]; days[k]=d&&d.priv&&d.msg?Object.assign({},d,{msg:''}):d; } return {days,wins:TEEN.wins.filter(w=>w.share)}; };
 let teenOpen=false;
 function teenLine(k){ const d=TEEN.days[k], wins=TEEN.wins.filter(w=>w.share&&w.day===k); if(!d&&!wins.length) return null;
   const parts=d?[d.mood?tv(MOOD_T,d.mood):'', d.need?t('needs')+': '+tv(NEEDS,d.need):''].filter(Boolean).join(' · '):'';
