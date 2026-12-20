@@ -681,3 +681,6 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 }
 /* older phones without aspect-ratio (iOS before 15): the mood dial on the home keeps its round shape (run 25) */
 @supports not (aspect-ratio:1){.dial::before{content:"";display:block;padding-top:100%}}
+/* older phones without the translate and scale properties (Chrome before 104, iOS before 14.5): the mood bubbles stay centred on the dial (run 26) */
+@supports not (translate:0){.nodes>button{transform:translate(-50%,-50%);transition:transform .25s}.nodes>button.sel{transform:translate(-50%,-50%) scale(1.25)}
+  @media(hover:hover){.nodes>button:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.12)}}}
