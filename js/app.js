@@ -267,10 +267,11 @@ function sheet(title,body,opts={}){
 /* a step that redraws its buttons removes the one just pressed: keep the focus in the layer, on the same button drawn again (a chip that was toggled),
    else on the new step's heading (read by screen readers), else on the layer itself */
 function keepFocus(o,api){
-  o.addEventListener('click',e=>{ const was=e.target.closest&&e.target.closest('button'), wx=was&&!was.classList.contains('pri')&&was.textContent, wc=was&&was.classList[0];
+  o.addEventListener('click',e=>{ const was=e.target.closest&&e.target.closest('button'), wp=was&&!was.classList.contains('pri'), wl=wp&&was.getAttribute('aria-label'), wx=wp&&(wl?null:was.textContent), wc=was&&was.classList[0];
     setTimeout(()=>{ const a=document.activeElement; if(api.closed||!o.isConnected||(a&&a!==document.body&&a.isConnected)) return;
     const ok=x=>x.getClientRects().length&&!x.closest('[inert]')&&!x.disabled;
-    const tw=wx&&!o.querySelector('.endc')&&[...o.querySelectorAll('button'+(wc?'.'+wc:''))].find(x=>x.textContent===wx&&ok(x));
+    /* run 22: an icon button (a star of the chart) has no text: find its twin by its name */
+    const tw=(wx||wl)&&!o.querySelector('.endc')&&[...o.querySelectorAll('button'+(wc?'.'+wc:''))].find(x=>(wl?x.getAttribute('aria-label')===wl:x.textContent===wx)&&ok(x));
     if(tw) return tw.focus({preventScroll:true});
     const hd=o.querySelector('.endc h2')||[...o.querySelectorAll('h2,h3,.bigq,.qcard,.kpstep,[role=status]')].find(x=>x.textContent.trim()&&ok(x));
     if(hd){ if(!hd.hasAttribute('tabindex')) hd.tabIndex=-1; hd.focus({preventScroll:true}); } else o.focus({preventScroll:true}); },60); });
@@ -1349,7 +1350,7 @@ function chartGame(g){
     const addCustom=()=>{const v=custom.value.trim(); if(!v||PLAY.beh.length>=3)return; PLAY.beh.push({id:'b'+Date.now(),l:v}); savePlay(); paint();};
     const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},...ks.map(k=>h('th',{},parseKey(k).toLocaleDateString(loc(),{weekday:'narrow'}))))),
       h('tbody',{},...PLAY.beh.flatMap(b=>[h('tr',{class:'bname'},h('td',{colspan:'7'},h('div',{class:'bnrow'},h('span',{},b.l),h('button',{class:'bdel press','aria-label':t('del')+' · '+b.l,onclick:e=>{const x=e.currentTarget; if(!x.classList.contains('ask')){x.classList.add('ask');x.textContent=t('del');return;} PLAY.beh=PLAY.beh.filter(y=>y!==b);savePlay();paint();}},'×')))),h('tr',{},
-        ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+' '+k,onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
+        ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+comma()+fmt(k,{weekday:'long',day:'numeric',month:'long'}),onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
     const reward=h('input',{class:'inp',placeholder:t('rewardPh'),maxlength:'80'}); reward.value=PLAY.reward||''; reward.addEventListener('change',()=>{PLAY.reward=reward.value.trim();savePlay();});
     const goalIn=h('input',{type:'range',min:'5',max:'21',value:String(goal),class:'slider','aria-label':t('goal',goal)}); goalIn.addEventListener('change',()=>{PLAY.goal=+goalIn.value;savePlay();paint();});
     sh.body.replaceChildren(
