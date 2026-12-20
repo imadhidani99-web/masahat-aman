@@ -334,7 +334,7 @@ Object.assign(T,{
   mvStep:['خطوة إلى الأمام','Un pas en avant','A step forward'],
   mvMore:['لحظات جيدة أكثر من الشهر الماضي: +{0}',{one:'{0} bon moment de plus que le mois dernier',other:'{0} bons moments de plus que le mois dernier'},{one:'{0} more good moment than last month',other:'{0} more good moments than last month'}],
   mvTeenK:['صوت {0}','La voix de {0}','{0}’s voice'],
-  mvTeen:['أيام شارك فيها {0} مزاجه: {1}','{0} a partagé son humeur {1} jours','{0} shared a mood on {1} days']
+  mvTeen:['أيام شارك فيها {0} مزاجه: {1}',{one:'{0} a partagé son humeur {1} jour',other:'{0} a partagé son humeur {1} jours'},{one:'{0} shared a mood on {1} day',other:'{0} shared a mood on {1} days'}]
 });
 const NEEDS={'أن نتكلم':['أن نتكلم','Qu’on parle','To talk'],'وقتًا وحدي':['وقتًا وحدي','Du temps seul','Time alone'],'أن نخرج معًا':['أن نخرج معًا','Sortir ensemble','To go out together'],'مساعدة في الدراسة':['مساعدة في الدراسة','De l’aide pour l’école','Help with school'],'عناق':['عناق','Un câlin','A hug'],'لا شيء الآن':['لا شيء الآن','Rien pour l’instant','Nothing right now']};
 const TALK=[
@@ -473,7 +473,7 @@ Object.assign(T,{
   ecAdd:['{0}، أضف شعورًا مرّ بك هذا الأسبوع، وقل متى','{0}, ajoutez une émotion de votre semaine et dites quand','{0}, add a feeling from your week and say when'],
   ecRep:['{0}، أعد المشاعر بالترتيب','{0}, répétez les émotions dans l’ordre','{0}, repeat the feelings in order'], ecWatch:['شاهدا السلسلة معًا','Regardez la suite ensemble','Watch the chain together'],
   ecNo:['ليس هذا. شاهدا السلسلة من جديد','Pas celle-ci. Regardez encore la suite','Not that one. Watch the chain again'], ecAgain:['أعد العرض','Revoir la suite','Show it again'],
-  ecEnd:['ستة مشاعر سمعها كل واحد من الآخر. اسأله عن واحد منها.','Six émotions entendues l’un de l’autre. Posez une question sur l’une d’elles.','Six feelings you heard from each other. Ask about one of them.'], ecN:['{0} من {1} مشاعر','{0} émotions sur {1}','{0} of {1} feelings']
+  ecEnd:['ستة مشاعر سمعها كل واحد من الآخر. اسأله عن واحد منها.','Six émotions entendues l’un de l’autre. Posez une question sur l’une d’elles.','Six feelings you heard from each other. Ask about one of them.'], ecN:['{0} من {1} مشاعر',{one:'{0} émotion sur {1}',other:'{0} émotions sur {1}'},'{0} of {1} feelings']
 });
 /* ---------------- chapters: one story along the path, one sky for each finished chapter ---------------- */
 /** sky: the key of its two colours in MOODFX (js/living.js). Every game stays open from the start. */
