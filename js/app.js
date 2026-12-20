@@ -683,7 +683,7 @@ function weekdayCard(wk){
   const name=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'long'});};
   const short=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'short'}).replace(/^ال/,'');};
   return h('section',{class:'clay inswk'},h('div',{class:'ch'},h('h2',{},t('wkT')),art('cal')),h('p',{class:'note',style:'margin:0 0 10px'},t('wkS')),
-    h('div',{class:'wkrow'},...wk.W.map((w,i)=>h('div',{class:'wkday'+(i===wk.best?' best':'')+(i===wk.worst?' hard':''),'aria-label':name(i)+': '+(w.n>=2?tv(MOOD_T,w.top)+', '+t('insGoodN',w.good,w.n):t('wkFew'))},
+    h('div',{class:'wkrow'},...wk.W.map((w,i)=>h('div',{class:'wkday'+(i===wk.best?' best':'')+(i===wk.worst?' hard':''),role:'img','aria-label':name(i)+col()+' '+(w.n>=2?tv(MOOD_T,w.top)+comma()+t('insGoodN',w.good,w.n):t('wkFew'))},
       h('span',{class:'wkorb',style:'--r:'+(w.n>=2?Math.max(w.r,.08):0).toFixed(2)},h('i',{class:w.n>=2&&w.top?'c-'+MOOD_KEY[w.top]:''})),h('b',{},short(i)),h('small',{},w.n>=2?w.good+'/'+w.n:'—')))),
     wk.best>=0?h('p',{class:'wkline'},ic('sparkle'),h('span',{},t('wkBest',name(wk.best)))):null,
     wk.worst>=0?h('p',{class:'wkline'},ic('heart'),h('span',{},t('wkHard',name(wk.worst)))):null);

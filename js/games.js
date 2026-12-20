@@ -1890,7 +1890,7 @@ const PLAYS = (() => {
       }
     }
     function finish() {
-      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...log.map((x, i) => h('div', { style: '--pc:' + PCOL[x.h] }, face(x.h), h('span', {}, h('small', {}, t('duLevel', i + 1, SIZES.length)), h('b', { class: 'duwhoh' }, h('span', { 'aria-label': t('duSideH') }, '↔'), h('bdi', {}, K.name(x.h)), h('span', { 'aria-label': t('duSideV') }, '↕'), h('bdi', {}, K.name(x.v))))))),
+      K.endScreen(sh, g, 20, start, h('div', { class: 'endx' }, h('div', { class: 'polog' }, ...log.map((x, i) => h('div', { style: '--pc:' + PCOL[x.h] }, face(x.h), h('span', {}, h('small', {}, t('duLevel', i + 1, SIZES.length)), h('b', { class: 'duwhoh' }, h('span', { role: 'img', 'aria-label': t('duSideH') }, '↔'), h('bdi', {}, K.name(x.h)), h('span', { role: 'img', 'aria-label': t('duSideV') }, '↕'), h('bdi', {}, K.name(x.v))))))),
         h('p', { class: 'bigq' }, t('duEnd')), h('p', { class: 'sec' }, t('mrNote'))));
     }
     start();
