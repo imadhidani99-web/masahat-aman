@@ -164,7 +164,7 @@ Object.assign(T,{
   voiceTip:['يمكنك أن تتكلم بدل الكتابة','Vous pouvez parler au lieu d’écrire','You can talk instead of typing']
 });
 const STT=(()=>{
-  let mode=null, d=null, cur=null, rec=null, state='idle'; const subs=new Set();
+  let mode=null, d=null, cur=null, rec=null, after=null, state='idle'; const subs=new Set();
   const langCode=()=>({ar:'ar-MA',fr:'fr-FR',en:'en-US'})[LANG];
   const setState=s=>{ state=s; subs.forEach(f=>{try{f(s);}catch(e){}}); };
   const emitPartial=txt=>{ if(cur) cur.partial(txt); };
@@ -181,25 +181,27 @@ const STT=(()=>{
   }
   function start(target){
     if(state!=='idle'&&cur===target){ stop(); return; }
-    if(state!=='idle') stop();
+    if(state!=='idle'){ stop(); if(mode==='web'){ after=target; return; } } /* run 36: the first field gets its last words, then the second one starts */
     cur=target;
     if(mode==='claude'){ setState('listening'); d.start({language:LANG}).catch(err=>{ const c=err&&err.code; if(c==='not_granted') toast(t('micNo')); else if(c!=='stopped'&&c!=='dismissed') toast(t('micErr')); if(c==='unavailable') d.start().catch(()=>{}); }); return; }
     if(mode==='web'){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; rec=new SR(); rec.lang=langCode(); rec.continuous=true; rec.interimResults=true;
       rec.onresult=e=>{ let interim=''; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) emitFinal(r[0].transcript); else interim+=r[0].transcript; } emitPartial(interim); };
       rec.onerror=e=>{ toast(e.error==='not-allowed'||e.error==='service-not-allowed'?t('micNo'):t('micErr')); };
-      rec.onend=()=>{ cur&&cur.partial(''); cur=null; rec=null; setState('idle'); };
+      rec.onend=()=>{ cur&&cur.partial(''); cur=null; rec=null; const n=after; after=null; setState('idle'); if(n&&n.live()) start(n); };
       try{ rec.start(); setState('listening'); }catch(e){ toast(t('micErr')); setState('idle'); } }
   }
-  function stop(){ if(mode==='claude'&&d) d.stop().catch(()=>{}); if(rec){ try{rec.stop();}catch(e){} } }
+  function stop(){ after=null; if(mode==='claude'&&d) d.stop().catch(()=>{}); if(rec){ try{rec.stop();}catch(e){} } }
   return { init, start, stop, ok:()=>!!mode, on:f=>{subs.add(f);return()=>subs.delete(f);}, get state(){return state;}, get cur(){return cur;} };
 })();
 /** A mic button that dictates into an <input>/<textarea>. */
 function micFor(field){
   const b=h('button',{class:'mic press',type:'button','aria-label':t('speak'),title:t('speak')},ic('mic','',2),h('span',{},t('speak')));
-  let base='';
-  const target={ partial:txt=>{ field.value=base+(txt?(base&&!/\s$/.test(base)?' ':'')+txt:''); field.dispatchEvent(new Event('input')); },
-    final:txt=>{ let s=txt; if(!base) s=s.replace(/^\s+/,''); else if(!/^\s/.test(s)&&!/\s$/.test(base)) s=' '+s; base+=s; field.value=base; field.dispatchEvent(new Event('input')); } };
-  b.addEventListener('click',()=>{ base=field.value; STT.start(target); });
+  let base='', shown='';
+  /* run 36: words typed by hand (or a box emptied by Save) while the phone listens are taken as they are; before, the next heard word wrote over them */
+  const put=v=>{ field.value=v; field.dispatchEvent(new Event('input')); }, sync=()=>{ const v=field.value; if(v!==base+shown) base=shown&&v.endsWith(shown)?v.slice(0,-shown.length):v; shown=''; };
+  const target={ live:()=>document.body.contains(field), partial:txt=>{ sync(); shown=txt?(base&&!/\s$/.test(base)?' ':'')+txt:''; if(field.value!==base+shown) put(base+shown); },
+    final:txt=>{ sync(); let s=txt; if(!base) s=s.replace(/^\s+/,''); else if(!/^\s/.test(s)&&!/\s$/.test(base)) s=' '+s; base+=s; put(base); } };
+  b.addEventListener('click',()=>{ if(STT.cur!==target){ base=field.value; shown=''; } STT.start(target); });
   const paint=s=>{ const on=s!=='idle'&&STT.cur===target; b.classList.toggle('on',on); b.lastChild.textContent=on?t('listening'):t('speak'); b.hidden=!STT.ok(); };
   const un=STT.on(paint); paint(STT.state);
   const mo=new MutationObserver(()=>{ if(!document.body.contains(b)){ un(); mo.disconnect(); if(STT.cur===target) STT.stop(); } }); setTimeout(()=>mo.observe(document.body,{childList:true,subtree:true}),0);
@@ -239,7 +241,7 @@ function voicePlayer(getRec){
 }
 function recorderUI(state){ // state: {blob,dur,removed}
   const wrap=h('div',{class:'vrec'});
-  let mr=null, chunks=[], t0=0, tick=null, stream=null, dead=false;
+  let mr=null, chunks=[], t0=0, tick=null, stream=null, dead=false, fin=null;
   const paint=()=>{
     if(mr){ const s=(performance.now()-t0)/1000; wrap.replaceChildren(h('button',{class:'vrb on press',onclick:stopRec},ic('square','',2.4)),h('span',{class:'vdot'}),h('b',{},fmtDur(s)),h('span',{class:'sec',style:'flex:1;font-size:.8rem'},t('vstop'))); return; }
     if(state.blob){ wrap.replaceChildren(voicePlayer(async()=>({blob:state.blob,dur:state.dur})),h('button',{class:'press vdel','aria-label':t('vdel'),title:t('vdel'),onclick:()=>{state.blob=null;state.dur=0;state.removed=true;paint();}},ic('trash'))); return; }
@@ -249,9 +251,10 @@ function recorderUI(state){ // state: {blob,dur,removed}
     if(dead){ stream.getTracks().forEach(x=>x.stop()); return; }
     const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
     mr=new MediaRecorder(stream,type?{mimeType:type}:{}); chunks=[]; mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-    mr.onstop=()=>{ if(dead){ stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; return; } state.dur=(performance.now()-t0)/1000; state.blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); state.removed=false; stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; paint(); };
+    mr.onstop=()=>{ if(dead){ stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; return; } state.dur=(performance.now()-t0)/1000; state.blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); state.removed=false; stream.getTracks().forEach(x=>x.stop()); clearInterval(tick); mr=null; paint(); if(fin){ const f=fin; fin=null; f(); } };
     mr.start(); t0=performance.now(); vib(); tick=setInterval(()=>{ paint(); if((performance.now()-t0)>120000) stopRec(); },500); paint(); }
   function stopRec(){ if(mr&&mr.state!=='inactive') mr.stop(); }
+  wrap.busy=()=>!!mr; wrap.finish=()=>new Promise(r=>{ if(!mr) return r(); fin=r; stopRec(); });
   wrap.cleanup=()=>{ dead=true; clearInterval(tick); stopRec(); };
   paint(); return wrap;
 }
@@ -652,7 +655,7 @@ let feedN=5;
 /* ============ composer ============ */
 function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:'',why:''},JSON.parse(JSON.stringify(base))); if(isVTag(D)) D.note='';
-  if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf('');D.good[e>-1?e:2]=prefillGood;}
+  if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf(''); if(e>-1) D.good[e]=prefillGood; else if(!D.note.includes(prefillGood)) D.note+=(D.note?'\n':'')+prefillGood; /* run 36: three good moments already: the challenge goes to the note, it replaced the third one */}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
   const nextB=h('button',{class:'nx press'}); const titleEl=h('span',{'aria-live':'polite'});
@@ -712,7 +715,10 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
     titleEl.textContent=t('stepOf',step+1,N); backB.style.visibility=step?'':'hidden'; nextB.textContent=step===N-1?t('publish'):t('next');
     if(step===0) setTimeout(()=>ta.focus({preventScroll:true}),360); }
   nextB.addEventListener('click',()=>{ if(step<N-1) show(step+1); else publish(); });
-  function publish(){ const out={situation:D.situation.trim(),mood:D.mood,parentReaction:D.parentReaction,teenReaction:D.teenReaction,good:D.good.map(s=>s.trim()).filter(Boolean).slice(0,3),tags:D.tags,note:D.note.trim(),applied:D.applied};
+  function publish(){
+    /* run 36: Save while the voice note is still recording ends the recording and keeps it (it was lost) */
+    if(recUI&&recUI.busy()){ nextB.disabled=true; recUI.finish().then(()=>{ nextB.disabled=false; if(!api.closed) publish(); }); return; }
+    const out={situation:D.situation.trim(),mood:D.mood,parentReaction:D.parentReaction,teenReaction:D.teenReaction,good:D.good.map(s=>s.trim()).filter(Boolean).slice(0,3),tags:D.tags,note:D.note.trim(),applied:D.applied};
     if(vstate.blob&&!vstate.orig) VN.put(key,{blob:vstate.blob,dur:vstate.dur,at:new Date().toISOString()});
     if(vstate.removed&&!vstate.blob) VN.del(key);
     if(!hasDay(out)&&vstate.blob){ out.note=t('vnote'); }
@@ -727,7 +733,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
   const api=fullscreen(bar,h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},prog,track)); api.node.setAttribute('aria-label',t('newPost'));
   const words=()=>JSON.stringify([D.situation,D.good,D.note,D.why||'']); let words0=words();
-  api.leave=askLeave(()=>words()!==words0||!!(vstate.blob&&!vstate.orig),()=>api.close());
+  api.leave=askLeave(()=>words()!==words0||!!(vstate.blob&&!vstate.orig)||!!(recUI&&recUI.busy()),()=>api.close());
   dateIn.addEventListener('change',()=>{ if(loaded||!(D.situation||D.note||D.good.some(Boolean))) words0=words(); });
   api.onClose=()=>{ syncMood(); STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
   paintAll(); show(step);
@@ -857,8 +863,8 @@ function shelf(L){
 let lastMemory='';
 function drawMemory(){
   const all=[]; for(const k of logged()) for(const g of S.days[k].good.filter(Boolean)) all.push([k,g]);
-  if(!all.length||stack.length||teenOpen) return; let pickd=all[Math.floor(Math.random()*all.length)];
-  if(all.length>1) while(pickd[0]+pickd[1]===lastMemory) pickd=all[Math.floor(Math.random()*all.length)];
+  if(!all.length||stack.length||teenOpen) return; /* run 36: the same words twice in one day no longer loop for ever */
+  const others=all.filter(x=>x[0]+x[1]!==lastMemory), pool=others.length?others:all, pickd=pool[Math.floor(Math.random()*pool.length)];
   const [k,g]=pickd; lastMemory=k+g; vib(); let api;
   api=sheet(t('shkT'),h('div',{class:'mdraw n-'+(MOOD_KEY[S.days[k].mood]||'none')},h('i',{class:'mdorb','aria-hidden':'true'}),
     h('small',{},rel(k)),h('p',{class:'mdtxt'},g),h('p',{class:'sec'},t('shkAsk')),
@@ -1030,7 +1036,7 @@ function openCrest(){
     h('h3',{class:'secttl'},t('crSym')),h('div',{class:'crops sym'},...CR_SYM.map((s,i)=>opt('y',i,ic(s),t('crSym')+' '+(i+1)))),
     h('h3',{class:'secttl'},t('crWords')),h('p',{class:'sec',style:'margin:0 0 8px'},t('crWordsS')),h('div',{class:'crins'},...ins),
     h('div',{class:'tideas crideas'},...CR_WORDS.map(x=>h('button',{class:'opt press',onclick:()=>{ const j=ins.findIndex(n=>!n.value.trim()); const k=j<0?2:j; ins[k].value=tx(x); C.w[k]=tx(x); paint(); }},tx(x)))),save);
-  paint(); api=sheet(t('crT'),body);
+  paint(); api=sheet(t('crT'),body,{guard:true});
 }
 let blLast=null;
 function bucketCard(){
@@ -1129,7 +1135,7 @@ function mergePlay(f){ const was={done:PLAY.done||{},chd:PLAY.chd,cap:PLAY.cap,c
 function wipe(){
   try{[KEY,LIKEK,SEENK,PLAYK,BIOK,PINK,TEENK,TMODEK,KEY+'_unread','masahat_v3_lastbk'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   VN.clear(); S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; TEEN=loadTeen();
-  [...stack].reverse().forEach(x=>x.close()); const tv0=$('#teenv'); if(tv0){ teenOpen=false; tv0.remove(); document.body.style.overflow=''; }
+  freeParent(); [...stack].reverse().forEach(x=>x.close()); const tv0=$('#teenv'); if(tv0){ teenOpen=false; tv0.remove(); document.body.style.overflow=''; }
   view='home'; for(const k in pos) delete pos[k]; feedN=5; pTab='grid'; pMax.grid=pMax.liked=24; repWeek=0; chOpen.clear(); boot(); window.scrollTo(0,0);
 }
 function openSettings(){
@@ -1199,16 +1205,18 @@ function openSettings(){
 let repWeek=0;
 /* F80: full month names, written once when the week is in one month: "14 to 20 December", "du 14 au 20 décembre", "December 14 to 20" */
 const wkRange=(a,b)=>{ const L={day:'numeric',month:'long'}, D={day:'numeric'}, one=a.slice(0,7)===b.slice(0,7); return [fmt(a,one&&LANG!=='en'?D:L),fmt(b,one&&LANG==='en'?D:L)]; };
+/* run 36: each entry of the report stays on one line: a situation typed on two lines lost its second line, and the reactions after it, in the specialist's card */
+const one=s=>String(s||'').replace(/\s*[\r\n]+\s*/g,' ').trim();
 function weekText(mon){
   const ks=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)); const L=ks.filter(k=>hasDay(S.days[k])); const moods={};
   L.forEach(k=>{const m=S.days[k].mood;if(m)moods[m]=(moods[m]||0)+1;});
   const out=[t('hi')+(S.specialistName?' '+S.specialistName:'')+(LANG==='ar'?'،':','),
     t('repHead',...wkRange(ks[0],ks[6])),'', t('repDays',L.length)];
   if(Object.keys(moods).length) out.push(t('repMoods')+col()+' '+Object.entries(moods).map(([m,n])=>tv(MOOD_T,m)+' ×'+n).join(comma()));
-  if(L.length){ out.push('',t('repSits')+col()); L.forEach(k=>{const d=S.days[k]; let s='- '+fmt(k,{weekday:'short',day:'numeric'})+col()+' '+(d.situation||'—'); if(d.parentReaction)s+=' | '+t('iReacted')+col()+' '+tv(PARENT_R,d.parentReaction); if(d.teenReaction)s+=' | '+t('teenTook')+col()+' '+tv(TEEN_R,d.teenReaction); out.push(s); const g=d.good.filter(Boolean); if(g.length) out.push('  ✦ '+g.join(' · ')); }); }
+  if(L.length){ out.push('',t('repSits')+col()); L.forEach(k=>{const d=S.days[k]; let s='- '+fmt(k,{weekday:'short',day:'numeric'})+col()+' '+(one(d.situation)||'—'); if(d.parentReaction)s+=' | '+t('iReacted')+col()+' '+tv(PARENT_R,d.parentReaction); if(d.teenReaction)s+=' | '+t('teenTook')+col()+' '+tv(TEEN_R,d.teenReaction); out.push(s); const g=d.good.filter(Boolean); if(g.length) out.push('  ✦ '+g.join(' · ')); }); }
   const ap=[...new Set(L.map(k=>S.days[k].applied).filter(Boolean))]; if(ap.length) out.push('',t('repPlans')+col()+' '+ap.map(id=>planLabel(id)+' ('+L.filter(k=>String(S.days[k].applied)===String(id)).length+')').join(comma()));
   const tk=ks.filter(k=>TEEN.days[k]); if(tk.length){ out.push('',t('repTeen')+' ('+tName()+')'+col()+' '+tk.map(k=>{const d=TEEN.days[k];return fmt(k,{weekday:'short'})+' '+tv(MOOD_T,d.mood)+(d.need?' / '+tv(NEEDS,d.need):'');}).join(comma())); }
-  const w=S.weeks[mon]; if(w&&Object.values(w).some(Boolean)){ out.push('',t('repRefl')+col()); [['situation','r1'],['myState','r2'],['worked','r3'],['teenFeeling','r4'],['next','r5']].forEach(([f,l])=>{ if(w[f]) out.push('- '+t(l)+col()+' '+w[f]); }); }
+  const w=S.weeks[mon]; if(w&&Object.values(w).some(Boolean)){ out.push('',t('repRefl')+col()); [['situation','r1'],['myState','r2'],['worked','r3'],['teenFeeling','r4'],['next','r5']].forEach(([f,l])=>{ if(w[f]) out.push('- '+t(l)+col()+' '+one(w[f])); }); }
   return out.join('\n');
 }
 function openActivity(){
@@ -1378,7 +1386,11 @@ const stayOn=()=>{ if(!navigator.wakeLock||!wakeN||document.hidden) return; clea
 document.addEventListener('visibilitychange',stayOn); document.addEventListener('pointerdown',stayOn,{passive:true});
 function gameShell(g){
   const body=h('div',{class:'gbody'}); const foot=h('div',{class:'gfoot'});
-  const api=fullscreen(fbar(tx(g.t),()=>api.close()),body,foot);
+  const api=fullscreen(fbar(tx(g.t),()=>api.leave()),body,foot);
+  /* run 36: words typed in the games that keep them ask before they are lost, as in the sheets */
+  let typed=null; body.addEventListener('input',e=>{ if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&e.target.type!=='range') typed=e.target; });
+  api.node.addEventListener('click',()=>{ if(body.querySelector('.endc')) typed=null; },true);
+  api.leave=askLeave(()=>!!typed&&!body.querySelector('.endc')&&(g.id==='ps'||(['stars','jar','words'].includes(g.id)&&typed.isConnected&&!!typed.value.trim())),()=>api.close());
   wakeN++; stayOn();
   api.onClose=()=>{ if(--wakeN<=0){ wakeN=0; sleepOk(); } if(view==='games'||view==='profile'){ render(view); } };
   return {api,body,foot};
@@ -1598,7 +1610,7 @@ function monthRefl(){
 /* ============ search ============ */
 function openSearch(){
   let mood=''; const inp=h('input',{class:'inp',type:'search',placeholder:t('searchPh')}); const res=h('div',{}); let sh;
-  const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+  const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').normalize('NFD').replace(/[\u0300-\u036f]/g,'') /* run 36: "ecole" finds "école" */;
   const chips=h('div',{class:'chipsrow',style:'padding:8px 0'});
   const paint=()=>{ const q=norm(inp.value.trim());
     chips.replaceChildren(...['',...MOODS].map(m=>h('button',{class:'chip press','aria-pressed':String(mood===m),onclick:()=>{mood=m;paint();}},m?tv(MOOD_T,m):t('catAll'))));
@@ -1630,7 +1642,7 @@ function showLock(){
   if(!pinSet()||$('#lock')) return;
   let fc=false; const forgot=h('button',{class:'link',style:'font-size:.8rem',onclick:()=>{ if(!fc){fc=true;p.setMsg(t('forgotQ'));return;} lock.remove(); unlocked=true; wipe(); }},t('forgot'));
   const p=pinPad(t('enterPin'),async val=>{ if(await hashPin(val)===lsRaw(PINK)){ unlocked=true; if($('#teenv')) closeTeen(); lock.classList.add('out'); shield(); setTimeout(()=>lock.remove(),250); document.body.style.overflow=stack.length?'hidden':''; return true; } p.setMsg(t('pinWrong')); return false; },forgot);
-  const lock=h('div',{class:'lockscr',id:'lock',tabindex:'-1'},p.node,h('button',{class:'btn teenb',onclick:()=>{ lock.remove(); openTeen(); }},h('img',{src:avatar('teen'),alt:''}),t('iAm',tName())));
+  const lock=h('div',{class:'lockscr',id:'lock',tabindex:'-1'},p.node,h('button',{class:'btn teenb',onclick:()=>{ lock.remove(); if($('#teenv')){ shield(); $('#teenv').focus({preventScroll:true}); } else openTeen(); }},h('img',{src:avatar('teen'),alt:''}),t('iAm',tName())));
   document.body.append(lock); document.body.style.overflow='hidden'; shield(); setTimeout(()=>lock.focus(),50);
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) hiddenAt=Date.now(); else if(pinSet()&&hiddenAt&&Date.now()-hiddenAt>60000){ unlocked=false; showLock(); } });
@@ -1663,8 +1675,12 @@ function teenLine(k){ const d=TEEN.days[k], wins=TEEN.wins.filter(w=>w.share&&w.
   return h('div',{class:'teenl'},h('img',{src:avatar('teen'),alt:''}),h('div',{},h('b',{},t('teenSaid',tName())),parts?h('span',{},parts):null,
     d&&d.msg?(d.priv?h('em',{},t('privMsg')):h('q',{},d.msg)):null,
     wins.length?h('span',{class:'twinl'},ic('star'),t('tWinOf')+': '+wins.map(w=>w.txt).join(' · ')):null)); }
+/* run 36: the parent's open layers (a day being written, a sheet) wait out of reach while the teen space is open from the passcode screen, and come back with their text after the code */
+let held=[];
+function holdParent(){ if(SV) closeStory(); if(!stack.length) return; STT.stop(); held=stack.splice(0); held.forEach(x=>{ x.node.inert=true; x.node.style.display='none'; }); }
+function freeParent(){ const b=held.filter(x=>!x.closed); held=[]; b.forEach(x=>{ x.node.style.display=''; }); stack.unshift(...b); }
 function openTeen(){
-  if($('#teenv')) return; teenOpen=true; lsSetRaw(TMODEK,'1'); zTop=Math.max(zTop,190);
+  if($('#teenv')) return; holdParent(); teenOpen=true; lsSetRaw(TMODEK,'1'); zTop=Math.max(zTop,190);
   const body=h('div',{class:'tbody'}); let editing=false, tt='today';
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
   const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true','aria-label':t('teenSpace',tName())},
@@ -1785,7 +1801,7 @@ function openTeen(){
   document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));
 }
-function closeTeen(){ const n=$('#teenv'); if(!n) return; teenOpen=false; try{localStorage.removeItem(TMODEK);}catch(e){} n.classList.remove('on'); setTimeout(()=>n.remove(),250); document.body.style.overflow=stack.length?'hidden':''; n.inert=true; shield(); refreshAll(); }
+function closeTeen(){ const n=$('#teenv'); if(!n) return; teenOpen=false; freeParent(); try{localStorage.removeItem(TMODEK);}catch(e){} n.classList.remove('on'); setTimeout(()=>n.remove(),250); document.body.style.overflow=stack.length?'hidden':''; n.inert=true; shield(); refreshAll(); }
 function exitTeen(){ if(pinSet()){ unlocked=false; showLock(); } else closeTeen(); }
 
 /* ============ conversation cards ============ */

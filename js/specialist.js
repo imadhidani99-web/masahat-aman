@@ -252,9 +252,10 @@ const LABELS = { moods: ['المزاج', 'Humeur', 'Mood'], sits: ['المواق
 const label = (line, k) => LABELS[k].find(l => line.startsWith(l));
 /** Reads the weekly report written by the parent app (in Arabic, French or English). What it does not recognise stays as plain lines. */
 function parseReport(text) {
-  const R = { week: '', days: null, moods: [], sits: [], refl: [], plans: '', teen: '', other: [] }; let sec = '';
+  const R = { week: '', days: null, moods: [], sits: [], refl: [], plans: '', teen: '', other: [] }; let sec = '', gap = false;
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim(); if (!line) continue;
+    const line = raw.trim(); if (!line) { gap = true; continue; }
+    const cont = !gap; gap = false;
     let m, l;
     if (!R.week && /مساحة أمان|Masahat Aman/.test(line)) { R.week = line.replace(/\s*[—-]\s*(مساحة أمان|Masahat Aman)\s*$/, ''); continue; }
     if (R.days == null && (m = line.match(/(\d+)\s*(?:من|sur|of)\s*7\b/))) { R.days = +m[1]; continue; }
@@ -267,6 +268,10 @@ function parseReport(text) {
     if (sec === 'sits' && line.startsWith('✦') && R.sits.length) { R.sits[R.sits.length - 1].good = line.replace(/^✦\s*/, ''); continue; }
     if (sec === 'sits' && line.startsWith('- ')) { const [head, ...rest] = line.slice(2).split(' | '); const i = head.indexOf(': '); R.sits.push({ day: i > 0 ? head.slice(0, i) : '', text: i > 0 ? head.slice(i + 2) : head, more: rest, good: '' }); continue; }
     if (sec === 'refl' && line.startsWith('- ')) { R.refl.push(line.slice(2)); continue; }
+    /* run 36: a situation or a reflection written on several lines (reports sent by older versions): the next line belongs to the one above */
+    const S = R.sits[R.sits.length - 1];
+    if (cont && sec === 'sits' && S) { if (S.good) S.good += ' ' + line; else { const [a, ...rest] = line.split(' | '); if (S.more.length) S.more[S.more.length - 1] += ' ' + a; else S.text += ' ' + a; S.more.push(...rest); } continue; }
+    if (cont && sec === 'refl' && R.refl.length) { R.refl[R.refl.length - 1] += ' ' + line; continue; }
     R.other.push(line);
   }
   R.ok = !!(R.week || R.days != null || R.moods.length || R.sits.length);
