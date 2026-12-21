@@ -265,7 +265,7 @@ const PLAYS = (() => {
         if (!close) b.classList.add('sdpick');
         msg.textContent = t(close ? 'sdClose' : 'sdMaybe');
         card.classList.add('flip'); back.removeAttribute('aria-hidden'); front.setAttribute('aria-hidden', 'true'); K.vib();
-        live.textContent = t('sdOther') + ': ' + tx(sc.t) + ' ' + tx(sc.n);
+        live.textContent = t('sdOther') + K.col() + ' ' + tx(sc.t) + ' ' + tx(sc.n);
         next.disabled = false; next.focus({ preventScroll: true });
       }
       sh.body.replaceChildren(h('p', { class: 'ghd' }, t('sdN', k + 1, N)), card, h('p', { class: 'sdq' }, t('sdQ')), opts, live);
@@ -812,7 +812,7 @@ const PLAYS = (() => {
       const P = L.parent, Tn = L.teen;
       const both = all.filter(i => P[i] === 3 && Tn[i] === 3), gaps = all.filter(i => Math.abs(P[i] - Tn[i]) === 2);
       const rows = all.slice().sort((a, b) => (P[b] + Tn[b]) - (P[a] + Tn[a]));
-      const lvl = (n, r) => h('span', { class: 'vllv', style: '--pc:' + PCOL[r], role: 'img', 'aria-label': K.name(r) + ': ' + t('vl' + n) }, ...[1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' })));
+      const lvl = (n, r) => h('span', { class: 'vllv', style: '--pc:' + PCOL[r], role: 'img', 'aria-label': K.name(r) + K.col() + ' ' + t('vl' + n) }, ...[1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' })));
       const mini = r => { const im = face(r); im.className = 'vlface'; return h('span', { class: 'vlwho' }, im, h('small', {}, K.name(r))); };
       let talk;
       if (gaps.length) { const i = gaps[0], ask = P[i] < Tn[i] ? 'parent' : 'teen'; talk = t('vlAsk', K.name(ask), K.name(other(ask)), tx(VALUES[i].t)); }
@@ -955,7 +955,7 @@ const PLAYS = (() => {
       words = null; // nothing is kept once the night card is shown
       K.endScreen(sh, g, 10, start, h('div', { class: 'endx' }, h('div', { class: 'gnsky', 'aria-hidden': 'true' }, dots(22), h('div', { class: 'gnmoon' }, K.art('goodnight')),
         ...all.map(([w, x], j) => h('span', { class: 'gnword' + (j > 1 ? ' hope' : ''), style: `--pc:${PCOL[w]};--d:${(.3 + j * .35).toFixed(2)}s;--x:${[24, 70, 30, 72][j]}%;--y:${[70, 78, 34, 44][j]}%` }, x))),
-        h('ul', { class: 'sr' }, ...all.map(([w, x]) => h('li', {}, K.name(w) + ': ' + x))),
+        h('ul', { class: 'sr' }, ...all.map(([w, x]) => h('li', {}, K.name(w) + K.col() + ' ' + x))),
         h('p', { class: 'bigq' }, t('gnEnd', K.name('parent'), K.name('teen'))), h('p', { class: 'sec' }, t('gnTip'))));
     }
     start();
@@ -1046,7 +1046,7 @@ const PLAYS = (() => {
       go.disabled = !pick[who][k];
       go.onclick = () => k ? (p ? show() : choose(1, 0)) : choose(p, 1);
       sh.body.replaceChildren(h('div', { class: 'wstage wxstage' }, h('div', { class: 'ghd' }, h('b', {}, k ? t('wxTmw') : t('wxToday')), h('div', { class: 'whos' }, face(who), h('p', {}, t(k ? 'wxNext' : 'wxNow', K.name(who))))),
-        k ? h('p', { class: 'sec wxwas' }, t('wxToday') + ': ', h('b', {}, tx(W(pick[who][0]).t))) : null, grid));
+        k ? h('p', { class: 'sec wxwas' }, t('wxToday') + K.col() + ' ', h('b', {}, tx(W(pick[who][0]).t))) : null, grid));
       sh.foot.replaceChildren(go); sh.body.scrollTop = 0;
     }
     function show() {
@@ -1935,7 +1935,7 @@ const PLAYS = (() => {
         if (picks.parent === picks.teen) { lock(k); msg.textContent = t('fkSame'); K.vib(); setTimeout(() => go(k), still() ? 200 : 900); return; }
         /* they differ: each says why, then one tap on a card chooses for both */
         box.classList.add('differ'); msg.textContent = t('fkDiffer');
-        opts.forEach(o => { o.setAttribute('role', 'button'); o.setAttribute('tabindex', '0'); o.setAttribute('aria-label', t('fkTogether') + ': ' + o.querySelector('p').textContent);
+        opts.forEach(o => { o.setAttribute('role', 'button'); o.setAttribute('tabindex', '0'); o.setAttribute('aria-label', t('fkTogether') + K.col() + ' ' + o.querySelector('p').textContent);
           const both = () => { if (box.classList.contains('locked')) return; lock(o.dataset.k); picks.parent = picks.teen = o.dataset.k; paint(); msg.textContent = t('fkAgreed'); setTimeout(() => go(o.dataset.k), still() ? 200 : 700); };
           o.onclick = both; o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); both(); } }; });
       }
