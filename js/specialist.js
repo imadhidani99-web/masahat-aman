@@ -67,9 +67,23 @@ const arDay = k => { if (!isDate(k)) return ''; const [y, m, d] = k.split('-').m
 const sayDate = inp => { const s = h('small', { class: 'sp-dl', 'aria-hidden': 'true' }, arDay(inp.value)); const up = () => { s.textContent = arDay(inp.value); }; inp.addEventListener('input', up); inp.addEventListener('change', up); return [inp, s]; };
 const dates = s => String(s).split(/(\d{4}-\d\d-\d\d)/).map((x, i) => (i % 2 ? bd(x) : x)).filter(x => x !== '');
 const joinN = (parts, sep) => parts.filter(Boolean).flatMap((p, i) => (i ? [sep, p] : [p]));
-let timer;
-function toast(m) { const t = $('#toast'); t.firstElementChild.textContent = m; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 2400); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { toast('تعذّر الحفظ في هذا المتصفح'); return false; } }
+let timer, failAt = -1e9;
+function toast(m) { if (performance.now() - failAt < 1500) return; const t = $('#toast'); t.firstElementChild.textContent = m; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 2400); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { failAt = -1e9; toast('تعذّر الحفظ في هذا المتصفح'); failAt = performance.now(); return false; } } // the message of the same tap ("added") must not cover it
+/* Run 34: words typed in a case but not added yet. A tap on a stage, a measure or a deleted note draws the case again and used to empty these fields.
+   They are kept in memory only, per case, until they are added; the browser asks before the page closes with one of them. */
+const DRAFT = {};
+const drafts = c => DRAFT[c.id] || (DRAFT[c.id] = {});
+const keepDraft = (c, k, el) => { const d = drafts(c); if (d[k]) el.value = d[k]; el.addEventListener('input', () => { d[k] = el.value; }); return el; };
+addEventListener('beforeunload', e => { if (Object.values(DRAFT).some(d => ['note', 'report', 'val'].some(k => d[k] && d[k].trim()))) { e.preventDefault(); e.returnValue = ''; } });
+/* Run 34: the back button of the phone or the browser closes the open case and shows the list, instead of leaving the page. */
+let pushed = false;
+function openCase(id) { openId = id; if (!pushed) { try { history.pushState({ sp: 1 }, ''); pushed = true; } catch (e) { /* no history here */ } } render(); window.scrollTo(0, 0); }
+function closeCase() { if (pushed) history.back(); else { openId = null; render(); window.scrollTo(0, 0); } }
+addEventListener('popstate', () => { pushed = false; const a = document.activeElement; if (a && a.blur) a.blur(); /* a field being typed in is saved first */ if (openId) { openId = null; render(); window.scrollTo(0, 0); } });
+/* A change made in a second window is taken in, so this one does not write over it. */
+addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+  try { const got = clean(JSON.parse(e.newValue)); if (got) { db = got; render(); } } catch (e2) { /* keep what is here */ } });
 const tag = (l, c) => h('span', { class: 'sp-tag', style: 'background:' + c }, l);
 /** A button that needs a second tap before it deletes. */
 function confirmBtn(label, act) {
@@ -90,7 +104,7 @@ function listView() {
     if (!v) { err.textContent = 'أدخل رمز الحالة.'; return code.focus(); }
     if (db.cases.some(c => c.code === v)) { err.textContent = 'هذا الرمز مستعمل في حالة أخرى.'; return code.focus(); }
     const c = { id: uid(), code: v, level: level.value.trim(), reason: reason.value.trim(), opened: today(), stage: 0, notes: [], risk: { on: false, what: '', reported: '' }, next: '', reports: [], goal: { name: '', before: null, target: null, now: null, hist: [] } };
-    db.cases.unshift(c); save(); openId = c.id; render();
+    db.cases.unshift(c); save(); openCase(c.id);
   };
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async () => {
     try {
@@ -107,7 +121,7 @@ function listView() {
     h('section', { class: 'sp-card' }, h('h2', {}, 'حالة جديدة'),
       h('p', { class: 'sp-hint' }, 'استعمل رمزًا بدل اسم التلميذ. تبقى المعطيات في هذا المتصفح فقط وبلا تشفير، فلا تستعمل حاسوبًا مشتركًا.'),
       h('form', { class: 'sp-row', onsubmit: add }, code, level, reason, h('button', { class: 'btn pri', type: 'submit' }, 'افتح الحالة')), err),
-    sorted.length ? sorted.map(c => h('button', { class: 'sp-case' + (c.risk.on ? ' risk' : ''), onclick: () => { openId = c.id; render(); window.scrollTo(0, 0); } },
+    sorted.length ? sorted.map(c => h('button', { class: 'sp-case' + (c.risk.on ? ' risk' : ''), onclick: () => openCase(c.id) },
       h('span', {}, h('b', {}, c.code), h('small', {}, joinN([c.level && bi(c.level), c.reason && bi(c.reason)], ' · '))),
       chart(c, false), c.risk.on ? tag('خطر', '#B23A48') : null, tag(STAGES[c.stage], '#2A6A92')))
       : h('p', { class: 'empty' }, 'لا توجد حالات بعد.'),
@@ -125,16 +139,16 @@ function exportAll() {
 /* ---------- one case ---------- */
 function caseView(c) {
   return [
-    h('header', { class: 'sp-top' }, h('button', { class: 'btn sm', onclick: () => { openId = null; render(); } }, 'رجوع'), h('h1', {}, c.code), h('button', { class: 'btn sm pri', onclick: () => printReport(c) }, 'تقرير للطباعة')),
+    h('header', { class: 'sp-top' }, h('button', { class: 'btn sm', onclick: closeCase }, 'رجوع'), h('h1', {}, c.code), h('button', { class: 'btn sm pri', onclick: () => printReport(c) }, 'تقرير للطباعة')),
     h('p', { class: 'sp-hint', style: 'margin-top:12px' }, joinN([c.level && bi(c.level), c.reason && bi(c.reason), ['فُتحت في ', bd(c.opened)]], ' · ')),
     riskCard(c),
     h('section', { class: 'sp-card' }, h('h2', {}, 'دورة التدخل'),
-      h('div', { class: 'sp-stages' }, STAGES.map((s, i) => h('button', { class: i < c.stage ? 'past' : '', 'aria-current': i === c.stage ? 'step' : null, onclick: () => { c.stage = i; save(); render(); } }, s))),
+      h('div', { class: 'sp-stages' }, STAGES.map((s, i) => h('button', { class: i < c.stage ? 'past' : '', 'aria-current': i === c.stage ? 'step' : null, onclick: () => { c.stage = i; save(); render(); const b = document.querySelector('.sp-stages [aria-current]'); if (b) b.focus({ preventScroll: true }); } }, s))),
       h('label', { class: 'fld sp-next' }, h('span', {}, 'موعد المتابعة القادم'),
         ...sayDate(h('input', { class: 'inp', type: 'date', value: c.next, onchange: e => { c.next = isDate(e.target.value) ? e.target.value : ''; save(); } })))),
     h('div', { class: 'sp-cols' }, notesCard(c), goalCard(c)),
     reportsCard(c),
-    h('div', { style: 'margin-top:18px' }, confirmBtn('حذف الحالة', () => { db.cases = db.cases.filter(x => x !== c); openId = null; save(); render(); }))
+    h('div', { style: 'margin-top:18px' }, confirmBtn('حذف الحالة', () => { db.cases = db.cases.filter(x => x !== c); delete DRAFT[c.id]; save(); closeCase(); }))
   ];
 }
 function riskCard(c) {
@@ -155,10 +169,11 @@ function riskCard(c) {
 }
 function notesCard(c) {
   const hint = h('p', { class: 'sp-hint', style: 'margin-top:8px' }, TYPES.fact.d);
-  const type = h('select', { class: 'inp', 'aria-label': 'نوع الملاحظة', onchange: () => { hint.textContent = TYPES[type.value].d; } }, Object.entries(TYPES).map(([k, t]) => h('option', { value: k }, t.l)));
-  const text = h('textarea', { class: 'inp', style: 'min-height:90px;margin-bottom:10px', 'aria-label': 'نص الملاحظة' });
+  const type = h('select', { class: 'inp', 'aria-label': 'نوع الملاحظة', onchange: () => { drafts(c).type = type.value; hint.textContent = TYPES[type.value].d; } }, Object.entries(TYPES).map(([k, t]) => h('option', { value: k }, t.l)));
+  if (TYPES[drafts(c).type]) { type.value = drafts(c).type; hint.textContent = TYPES[type.value].d; }
+  const text = keepDraft(c, 'note', h('textarea', { class: 'inp', style: 'min-height:90px;margin-bottom:10px', 'aria-label': 'نص الملاحظة' }));
   return h('section', { class: 'sp-card' }, h('h2', {}, 'الملاحظات'), type, hint, text,
-    h('button', { class: 'btn pri', onclick: () => { const v = text.value.trim(); if (!v) return text.focus(); c.notes.unshift({ id: uid(), type: type.value, text: v, at: today() }); save(); render(); } }, 'أضف الملاحظة'),
+    h('button', { class: 'btn pri', onclick: () => { const v = text.value.trim(); if (!v) return text.focus(); c.notes.unshift({ id: uid(), type: type.value, text: v, at: today() }); delete drafts(c).note; delete drafts(c).type; save(); render(); } }, 'أضف الملاحظة'),
     c.notes.map(n => h('div', { class: 'sp-note' }, h('div', {}, tag(TYPES[n.type].l, TYPES[n.type].c), ' ', h('small', {}, n.at), h('p', { class: 'sp-ut' }, dates(n.text))),
       confirmBtn('حذف', () => { c.notes = c.notes.filter(x => x !== n); save(); render(); }))));
 }
@@ -207,12 +222,12 @@ function goalCard(c) {
       h('div', {}, h('i', { style: `width:${Math.max(0, Math.min(1, Math.abs(pr))) * 100}%` })), h('b', {}, Math.round(pr * 100) + '%'))].filter(Boolean)); };
   paintLive();
   const field = (k, l) => h('label', {}, l, h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', value: g[k] == null ? '' : g[k], onchange: e => { g[k] = e.target.value === '' ? null : num(Number(e.target.value)); save(); paintLive(); } }));
-  const val = h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', placeholder: 'القيمة', 'aria-label': 'قيمة القياس' });
+  const val = keepDraft(c, 'val', h('input', { class: 'inp', type: 'number', min: '0', inputmode: 'decimal', placeholder: 'القيمة', 'aria-label': 'قيمة القياس' }));
   const at = h('input', { class: 'inp', type: 'date', max: today(), value: today(), 'aria-label': 'تاريخ القياس' });
   const err = h('p', { class: 'sp-err', role: 'alert' });
   const add = e => { e.preventDefault(); const v = num(Number(val.value)); if (val.value === '' || v == null) { err.textContent = 'أدخل قيمة صحيحة.'; return val.focus(); }
     if (!isDate(at.value) || at.value > today()) { err.textContent = 'اختر تاريخًا لا يتجاوز اليوم.'; return at.focus(); }
-    g.hist.push({ id: uid(), at: at.value, v }); set(); toast('أضيف القياس'); };
+    delete drafts(c).val; g.hist.push({ id: uid(), at: at.value, v }); set(); toast('أضيف القياس'); };
   return h('section', { class: 'sp-card' }, h('h2', {}, 'قياس النتيجة'),
     h('label', { class: 'fld' }, h('span', {}, 'المؤشر'), h('input', { class: 'inp', placeholder: 'مثل: عدد الغيابات في الشهر', maxlength: '80', value: g.name, onchange: e => { g.name = e.target.value.trim(); save(); } })),
     h('div', { class: 'sp-row' }, field('before', 'قبل التدخل'), field('target', 'الهدف')),
@@ -268,11 +283,11 @@ function reportView(r) {
     raw];
 }
 function reportsCard(c) {
-  const ta = h('textarea', { class: 'inp', style: 'min-height:110px', placeholder: 'ألصق هنا التقرير الأسبوعي كما وصلك من تطبيق الوالد', 'aria-label': 'نص تقرير الوالد', maxlength: '20000' });
+  const ta = keepDraft(c, 'report', h('textarea', { class: 'inp', style: 'min-height:110px', placeholder: 'ألصق هنا التقرير الأسبوعي كما وصلك من تطبيق الوالد', 'aria-label': 'نص تقرير الوالد', maxlength: '20000' }));
   const err = h('p', { class: 'sp-err', role: 'alert' });
   const keep = text => { text = String(text || '').trim().slice(0, 20000); if (!text) { err.textContent = 'لا يوجد نص.'; return ta.focus(); }
     if (c.reports.some(r => r.text === text)) { err.textContent = 'هذا التقرير محفوظ من قبل.'; return; }
-    c.reports.unshift({ id: uid(), at: today(), text }); save(); render(); toast('حُفظ تقرير الوالد'); };
+    c.reports.unshift({ id: uid(), at: today(), text }); if (text === ta.value.trim().slice(0, 20000)) delete drafts(c).report; save(); render(); toast('حُفظ تقرير الوالد'); };
   const file = h('input', { type: 'file', accept: '.txt,text/plain', class: 'sr', 'aria-label': 'ملف نصي', onchange: async () => { const f = file.files[0]; if (!f) return; if (f.size > 200000) { err.textContent = 'الملف كبير جدًا.'; return; } keep(await f.text()); } });
   return h('section', { class: 'sp-card sp-reps' }, h('h2', {}, 'تقارير الوالد'),
     h('p', { class: 'sp-hint' }, 'يُقرأ التقرير على هذا الجهاز فقط، ولا يُرسل إلى أي مكان.'),
@@ -298,7 +313,7 @@ function board() {
   return h('section', { class: 'sp-card sp-board' }, head,
     h('div', { class: 'sp-cols4' }, COLS.map(([l, col], i) => { const L = items.filter(x => x.p === i); return L.length ? h('div', { class: 'sp-col', style: '--c:' + col },
       h('h3', {}, h('i', {}), l, h('small', {}, String(L.length))),
-      L.map((x, j) => h('button', { class: 'sp-bcard', style: `--d:${(j * .06).toFixed(2)}s`, onclick: () => { openId = x.c.id; render(); window.scrollTo(0, 0); } },
+      L.map((x, j) => h('button', { class: 'sp-bcard', style: `--d:${(j * .06).toFixed(2)}s`, onclick: () => openCase(x.c.id) },
         h('b', {}, x.c.code), h('small', {}, x.r.map(r => r[1]).join(' · ')), chart(x.c, false)))) : null; })));
 }
 

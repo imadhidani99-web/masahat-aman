@@ -254,7 +254,8 @@ function recorderUI(state){ // state: {blob,dur,removed}
 
 /* ============ overlays ============ */
 const stack=[]; let zTop=80; const zNext=()=>{ if(!stack.length) zTop=(typeof teenOpen!=='undefined'&&teenOpen)?190:80; return ++zTop; };
-const leaveTop=()=>{ const x=stack[stack.length-1]; (x.leave||x.close)(); };
+/* a box still being typed in is saved first (its change event comes with the blur), as with a tap on the cross */
+const leaveTop=()=>{ const x=stack[stack.length-1], a=document.activeElement, box=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&x.node.contains(a); if(box) a.blur(); (x.leave||x.close)(); if(box&&!x.closed&&a.isConnected) a.focus({preventScroll:true}); };
 function onKey(e){ if(e.key==='Escape'&&stack.length){ e.preventDefault(); leaveTop(); } }
 document.addEventListener('keydown',onKey);
 /** Run 34: leaving by the cross, a tap outside, a swipe, Escape or the back button asks once more when typed words would be lost. */
