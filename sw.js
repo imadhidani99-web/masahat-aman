@@ -2,7 +2,7 @@
    Pages, styles and scripts: network first, then the saved copy when offline.
    Pictures and fonts: the saved copy first (they only change with VERSION), so a slow line does not hold the page back.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
-const VERSION = 'masahat-v34';
+const VERSION = 'masahat-v35';
 const FILES = [
   './', './index.html', './specialist.html', './manifest.webmanifest',
   './css/style.css', './css/theme.css', './css/living.css', './css/games.css', './css/specialist.css',

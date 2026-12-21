@@ -22,6 +22,8 @@ const T = {
   delQ:['حذف هذا اليوم نهائيًا؟','Supprimer définitivement cette journée ?','Delete this day for good?'],
   deleted:['تم الحذف','Supprimé','Deleted'], shareSp:['شارك مع المختص','Partager avec le spécialiste','Share with the specialist'],
   copy:['نسخ','Copier','Copy'], copied:['تم النسخ','Copié','Copied'], copyNo:['تعذّر النسخ. حدّد النص وانسخه بيدك.','Copie impossible. Sélectionnez le texte et copiez-le.','Could not copy. Select the text and copy it.'],
+  dayHas:['يوم {0} مسجّل من قبل','Le {0} est déjà noté','{0} is already logged'], dayHasS:['ما أضفته الآن لم يُحفظ بعد. ماذا تريد أن تفعل؟','Ce que vous venez d’ajouter n’est pas encore enregistré. Que voulez-vous faire ?','What you just added is not saved yet. What would you like to do?'],
+  dayAdd:['أضفه إلى ذلك اليوم','L’ajouter à ce jour-là','Add it to that day'], dayOpen:['افتح ذلك اليوم دونه','Ouvrir ce jour-là sans mon ajout','Open that day without it'], dayStay:['ابقَ في هذا اليوم','Rester sur ce jour','Stay on this day'],
   leaveQ:['لم يُحفظ ما كتبته. أعد المحاولة للخروج.','Texte non enregistré. Recommencez pour quitter.','Your text is not saved. Do it again to leave.'],
   saveNo:['لم يُحفظ: ذاكرة المتصفح ممتلئة.','Non enregistré : la mémoire du navigateur est pleine.','Not saved: the browser’s storage is full.'],
   next:['التالي','Suivant','Next'], publish:['احفظ','Enregistrer','Save'], saved:['تم الحفظ','Enregistré','Saved'],
@@ -1758,7 +1760,7 @@ Object.assign(T,{
   impRange:['من {0} إلى {1}.','Du {0} au {1}.','From {0} to {1}.'],
   impOne:['يوم {0}.','Le {0}.','On {0}.'],
   impMade:['صُنع يوم {0}.','Créé le {0}.','Made on {0}.'],
-  impWarn:['سيحلّ محلّ الدفتر الحالي (الأيام المسجّلة: {0}). دفتر الابن الخاص يبقى كما هو، وتبقى أيضًا الألعاب المنتهية والرسائل عبر الزمن.','Il remplacera le journal actuel (jours notés : {0}). Le carnet privé de l’ado reste tel quel ; les jeux finis et les lettres dans le temps sont gardés aussi.','It will replace the journal on this phone (logged days: {0}). The teen’s private notebook stays as it is; finished games and letters in time are kept too.'],
+  impWarn:['سيحلّ محلّ الدفتر الحالي (الأيام المسجّلة: {0}). دفتر الابن الخاص يبقى كما هو، وتبقى أيضًا الألعاب المنتهية والرسائل وكلمات الشكر ونقاط القوة وقائمتكم.','Il remplacera le journal actuel (jours notés : {0}). Le carnet privé de l’ado reste tel quel ; les jeux finis, les lettres, les mercis, les forces et votre liste sont gardés aussi.','It will replace the journal on this phone (logged days: {0}). The teen’s private notebook stays as it is; finished games, letters, thank-yous, strengths and your list are kept too.'],
   impGo:['استبدل','Remplacer','Replace']
 });
 /* ---------------- two hands, one light (I53): a co-op maze; one moves left and right, the other up and down ---------------- */

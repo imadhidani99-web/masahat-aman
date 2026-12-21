@@ -217,7 +217,8 @@ const isVTag=d=>!!(d&&d.note&&T.vnote.includes(d.note)), noteOf=d=>isVTag(d)?t('
 const VN=(()=>{
   let db=null; const keys=new Set();
   const open=()=>new Promise(res=>{ try{ const r=indexedDB.open('masahat_audio',1); r.onupgradeneeded=()=>r.result.createObjectStore('notes'); r.onsuccess=()=>{db=r.result;res(db);}; r.onerror=()=>res(null); }catch(e){res(null);} });
-  const tx=(mode,fn)=>new Promise(res=>{ if(!db) return res(null); try{ const s=db.transaction('notes',mode).objectStore('notes'); const r=fn(s); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){res(null);} });
+  const tx=(mode,fn)=>new Promise(res=>{ if(!db) return res(null); try{ const s=db.transaction('notes',mode).objectStore('notes'); const r=fn(s); r.onsuccess=()=>{ if(mode==='readonly') res(r.result); }; r.onerror=()=>res(null);
+    if(mode!=='readonly'){ s.transaction.oncomplete=()=>res(r.result); s.transaction.onabort=()=>res(null); } /* run 37: a full phone refuses the note at the very end of the write */ }catch(e){res(null);} });
   async function init(){ await open(); const ks=await tx('readonly',s=>s.getAllKeys()); (ks||[]).forEach(k=>keys.add(k)); }
   return { init, has:k=>keys.has(k), get:k=>tx('readonly',s=>s.get(k)),
     /* run 34: the list of days with a voice note changes at once, so the day card drawn right after "Save" shows it; a note that could not be stored is said */
@@ -235,19 +236,21 @@ function voicePlayer(getRec){
   (async()=>{ const r=await getRec(); if(!r||!r.blob){ box.hidden=true; return; } url=URL.createObjectURL(r.blob); audio.src=url; time.textContent=fmtDur(r.dur||0); })();
   btn.addEventListener('click',()=>{ if(audio.paused){ PLAYING.forEach(a=>a!==audio&&a.pause()); audio.play().catch(()=>{}); } else audio.pause(); });
   audio.addEventListener('play',()=>{ PLAYING.add(audio); btn.replaceChildren(ic('pause')); }); audio.addEventListener('pause',()=>{ PLAYING.delete(audio); btn.replaceChildren(ic('play')); });
-  audio.addEventListener('timeupdate',()=>{ const p=audio.duration?audio.currentTime/audio.duration:0; [...bars.children].forEach((b,i)=>b.classList.toggle('on',i/bars.children.length<p)); time.textContent=fmtDur(audio.currentTime||0); });
+  audio.addEventListener('timeupdate',()=>{ if(!box.getClientRects().length||box.closest('[inert]')){ audio.pause(); return; } /* run 37: a voice note stops when its card is closed, covered or behind the passcode (nothing on screen could stop it) */
+    const p=audio.duration?audio.currentTime/audio.duration:0; [...bars.children].forEach((b,i)=>b.classList.toggle('on',i/bars.children.length<p)); time.textContent=fmtDur(audio.currentTime||0); });
   audio.addEventListener('ended',()=>{ [...bars.children].forEach(b=>b.classList.remove('on')); });
   return box;
 }
 function recorderUI(state){ // state: {blob,dur,removed}
   const wrap=h('div',{class:'vrec'});
-  let mr=null, chunks=[], t0=0, tick=null, stream=null, dead=false, fin=null;
+  let mr=null, chunks=[], t0=0, tick=null, stream=null, dead=false, fin=null, asking=false;
   const paint=()=>{
     if(mr){ const s=(performance.now()-t0)/1000; wrap.replaceChildren(h('button',{class:'vrb on press',onclick:stopRec},ic('square','',2.4)),h('span',{class:'vdot'}),h('b',{},fmtDur(s)),h('span',{class:'sec',style:'flex:1;font-size:.8rem'},t('vstop'))); return; }
     if(state.blob){ wrap.replaceChildren(voicePlayer(async()=>({blob:state.blob,dur:state.dur})),h('button',{class:'press vdel','aria-label':t('vdel'),title:t('vdel'),onclick:()=>{state.blob=null;state.dur=0;state.removed=true;paint();}},ic('trash'))); return; }
     wrap.replaceChildren(h('button',{class:'vrb press',onclick:startRec,'aria-label':t('vrec')},ic('mic','',2)),h('div',{style:'flex:1'},h('b',{style:'font-size:.88rem'},t('vrec')),h('small',{class:'sec',style:'display:block;font-size:.74rem'},t('vhint'))));
   };
-  async function startRec(){ try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast(t('micNo')); return; }
+  /* run 37: a second tap while the phone asks for the microphone started a second recording and left the microphone on */
+  async function startRec(){ if(asking||mr) return; asking=true; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast(t('micNo')); return; } finally{ asking=false; }
     if(dead){ stream.getTracks().forEach(x=>x.stop()); return; }
     const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
     mr=new MediaRecorder(stream,type?{mimeType:type}:{}); chunks=[]; mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
@@ -295,7 +298,7 @@ function sheet(title,body,opts={}){
   const scrim=h('div',{class:'scrim'});
   const o=h('div',{class:'ovl'},scrim,sh);
   const api={node:o,close(){ if(api.closed)return; api.closed=true; dead(o); o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
-  let typed=false; if(opts.guard) sb.addEventListener('input',e=>{ typed=!!e.target.value; });
+  let typed=opts.guard==='now'; if(opts.guard) sb.addEventListener('input',e=>{ typed=!!e.target.value; });
   api.leave=askLeave(()=>typed,()=>api.close());
   scrim.addEventListener('click',api.leave);
   // drag to dismiss
@@ -472,6 +475,7 @@ function openStory(start,custom){
   frame.addEventListener('pointerdown',e=>{ if(e.target.closest('button'))return; x0=e.clientX;y0=e.clientY;down=performance.now();el+=performance.now()-t0;paused=true; });
   frame.addEventListener('pointermove',e=>{ if(!down)return; const dy=e.clientY-y0; if(dy>0) frame.style.transform=`translateY(${dy*.6}px) scale(${1-Math.min(dy,300)/1500})`; });
   const end=e=>{ if(!down)return; const dx=e.clientX-x0, dy=e.clientY-y0, held=performance.now()-down; down=0; paused=false; t0=performance.now(); frame.style.transform='';
+    if(e.type==='pointercancel') return; /* run 37: a touch the phone takes over ends at 0,0: it was read as a swipe */
     if(dy>110){closeStory();return;}
     const rtl=document.documentElement.dir==='rtl';
     if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){ const nextDir=(dx<0)!==rtl?1:-1; showStory(si+nextDir,nextDir); return; }
@@ -560,18 +564,18 @@ function challengePost(){
    The parent only sees that it was found, never the choice. It stays on this phone: the backup file does not carry it. */
 function letterPost(){
   const L=TEEN.letter, wait=!!(L&&L.txt&&!L.seen);
-  const cta=wait?h('button',{class:'btn',onclick:()=>{ TEEN.letter=null; saveTeen(); reView(); }},t('lnBack'))
-    :h('button',{class:'btn',onclick:openLetter},ic('edit'),t('lnNew'));
+  const cta=wait?h('button',{class:'btn',onclick:()=>{ const x=L.txt; TEEN.letter=null; saveTeen(); reView(); openLetter(x); }},t('lnBack')) /* run 37: the words come back in the box instead of being lost */
+    :h('button',{class:'btn',onclick:()=>openLetter()},ic('edit'),t('lnNew'));
   return h('section',{class:'clay lnote'+(wait?' wait':'')},h('div',{class:'ch'},h('div',{},h('h2',{},t('lnT')),
       h('p',{},wait?t('lnWait',tName()):L&&L.seen?t('lnFound',tName()):t('lnS',tName()))),h('span',{class:'lnenv','aria-hidden':'true'},art('memo'))),
     wait?h('q',{class:'lnq'},L.txt):null,cta);
 }
-function openLetter(){
-  let api; const ta=h('textarea',{class:'inp',style:'min-height:110px',maxlength:'280',placeholder:t('lnPh'),'aria-label':t('lnT')});
+function openLetter(was){
+  let api; const ta=h('textarea',{class:'inp',style:'min-height:110px',maxlength:'280',placeholder:t('lnPh'),'aria-label':t('lnT')}); ta.value=was||'';
   const go=h('button',{class:'btn pri full',style:'margin-top:12px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;}
     TEEN.letter={txt:v,day:todayKey(),seen:false}; saveTeen(); vib(); toast(t('saved')); api.close(); reView(); }},ic('send'),t('lnLeave'));
   api=sheet(t('lnT'),h('div',{},h('p',{class:'sec',style:'margin:0 0 10px'},t('lnS',tName())),ta,
-    h('div',{class:'tideas',style:'margin-top:10px'},...LETTER_IDEAS.map(x=>h('button',{class:'opt press',onclick:()=>{ta.value=tx(x);ta.focus();}},tx(x)))),go),{guard:true});
+    h('div',{class:'tideas',style:'margin-top:10px'},...LETTER_IDEAS.map(x=>h('button',{class:'opt press',onclick:()=>{ta.value=tx(x);ta.focus();}},tx(x)))),go),{guard:was?'now':true});
 }
 /* kindness for the week: each picks one small kind act for the other (PLAY.kind). No score and no streak: a new week simply starts with empty cards. */
 const weekKey=()=>{ const d=parseKey(todayKey()); d.setDate(d.getDate()-(d.getDay()+6)%7); return keyOf(d); };
@@ -681,11 +685,27 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
      only when they still hold another saved day untouched, so nothing the parent typed is lost and no day is copied by mistake */
   const BLANK=()=>({situation:'',mood:'',parentReaction:'',teenReaction:'',good:['','',''],tags:[],note:'',applied:'',why:''});
   let loaded=S.days[k]&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
-  dateIn.addEventListener('change',()=>{ if(!(isKey(dateIn.value)&&dateIn.value<=todayKey())) return; key=dateIn.value; const b=S.days[key];
+  const newRec=()=>!!(vstate.blob&&!vstate.orig)||!!(recUI&&recUI.busy());
+  const move=nk=>{ key=nk; dateIn.value=key; const b=S.days[key];
     if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; if(isVTag(D)) D.note=''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); resetVoice(key); }
-    else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; resetVoice(key); }
+    else if(loaded&&JSON.stringify(D)===loaded){ Object.assign(D,BLANK()); loaded=null; if(!newRec()) resetVoice(key); }
     else { if(vstate.orig||vstate.removed){ resetVoice(key); } return; }
-    ta.value=D.situation; paintAll(); });
+    ta.value=D.situation; paintAll(); words0=words(); };
+  /* run 37: words (or a voice note) not saved yet, and a date that already has an entry: the entry took their place without a word. Now the parent chooses. */
+  const mix=nk=>{ const m=JSON.parse(JSON.stringify(D)), rec=vstate.blob&&!vstate.orig?{blob:vstate.blob,dur:vstate.dur}:null; move(nk);
+    const join=(a,b)=>!b.trim()||a.includes(b.trim())?a:a.trim()?a.trim()+'\n'+b.trim():b.trim();
+    D.situation=join(D.situation,m.situation); D.note=join(D.note,m.note); D.why=D.why||m.why;
+    for(const g of m.good.map(x=>x.trim()).filter(Boolean)){ if(D.good.includes(g)) continue; const e=D.good.indexOf(''); if(e>-1) D.good[e]=g; else D.note=join(D.note,g); }
+    for(const f of ['mood','parentReaction','teenReaction','applied']) D[f]=D[f]||m[f]; D.tags=[...new Set([...D.tags,...m.tags])];
+    if(rec){ Object.assign(vstate,rec,{removed:false,orig:false}); repaintVoice(); } ta.value=D.situation; paintAll(); };
+  const askDay=nk=>{ const can=!S.days[key]&&!(newRec()&&VN.has(nk)), pickd=f=>()=>{ ask.close(); f(); };
+    const ask=sheet(t('dayHas',fmt(nk,{day:'numeric',month:'long'})),h('div',{style:'display:grid;gap:8px'},h('p',{class:'sec',style:'margin:0 0 4px'},t('dayHasS')),
+      can?h('button',{class:'btn pri full',onclick:pickd(()=>mix(nk))},t('dayAdd')):null,
+      h('button',{class:'btn full',onclick:pickd(()=>move(nk))},t('dayOpen')), h('button',{class:'btn full'+(can?'':' pri'),onclick:pickd(()=>{})},t('dayStay'))),{onClose:()=>{ dateIn.value=key; }}); };
+  dateIn.addEventListener('change',()=>{ const nk=dateIn.value; if(!(isKey(nk)&&nk<=todayKey())||nk===key) return;
+    const mine=loaded?words()!==words0:!!(D.situation.trim()||D.note.trim()||D.good.some(x=>x.trim()));
+    if(!S.days[nk]||!(mine||newRec())) return move(nk);
+    if(recUI&&recUI.busy()) recUI.finish().then(()=>{ if(!api.closed) askDay(nk); }); else askDay(nk); });
   const tagBox=h('div',{class:'opts',style:'margin:0'});
   const paintTags=()=>tagBox.replaceChildren(...Object.keys(TAGS).map(x=>h('button',{class:'opt press','aria-pressed':String(D.tags.includes(x)),onclick:()=>{D.tags=D.tags.includes(x)?D.tags.filter(y=>y!==x):[...D.tags,x];paintTags();}},tv(TAGS,x))));
   const p1=h('div',{class:'pg'},h('div',{style:'display:flex;gap:10px;align-items:center;margin-bottom:12px'},h('img',{src:avatar('parent'),alt:'',style:'width:40px;height:40px;border-radius:50%;object-fit:cover'}),h('b',{},pName()),h('span',{style:'flex:1'}),dateIn),
@@ -734,12 +754,12 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
     if(!save()){ if(prev) S.days[key]=prev; else delete S.days[key]; return; } /* no room: the composer stays open with the text */
     api.close(); toast(t('posted')); refreshAll(); if(view!=='home') go('home'); else window.scrollTo({top:0,behavior:'smooth'}); }
   // swipe between steps
-  let sx=null; track.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,button'))return; sx=e.clientX; });
+  /* run 37: a scroll of the page ends with "pointercancel"; the old start point stayed, and the next tap on a button could jump to another step */
+  let sx=null; track.addEventListener('pointerdown',e=>{ sx=e.target.closest('input,textarea,button')?null:e.clientX; }); track.addEventListener('pointercancel',()=>{ sx=null; });
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
   const api=fullscreen(bar,h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},prog,track)); api.node.setAttribute('aria-label',t('newPost'));
   const words=()=>JSON.stringify([D.situation,D.good,D.note,D.why||'']); let words0=words();
-  api.leave=askLeave(()=>words()!==words0||!!(vstate.blob&&!vstate.orig)||!!(recUI&&recUI.busy()),()=>api.close());
-  dateIn.addEventListener('change',()=>{ if(loaded||!(D.situation||D.note||D.good.some(Boolean))) words0=words(); });
+  api.leave=askLeave(()=>words()!==words0||newRec(),()=>api.close());
   api.onClose=()=>{ syncMood(); STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
   paintAll(); show(step);
 }
@@ -1067,7 +1087,7 @@ function addBucket(){
   const paint=()=>seg.replaceChildren(...['parent','teen'].map(r=>{ const im=h('img',{alt:''}); im.src=avatar(r); return h('button',{class:'press kwwhob','aria-pressed':String(who===r),onclick:()=>{ who=r; paint(); seg.querySelector('[aria-pressed="true"]').focus(); }},im,r==='teen'?tName():pName()); }));
   const have=new Set((PLAY.bucket||[]).map(b=>b.x));
   const ideas=h('div',{class:'cnideas cnsug blideas'},...BL_IDEAS.filter(i=>!have.has(tx(i))).map(i=>h('button',{class:'press',onclick:()=>{ ta.value=tx(i); go.disabled=false; ta.focus(); }},tx(i))));
-  paint(); api=sheet(t('blAdd'),h('div',{class:'stflow'},h('p',{class:'kwh'},t('blWho')),seg,h('p',{class:'kwh'},t('blWhat')),ta,h('p',{class:'kwh'},t('blIdeas')),ideas,go));
+  paint(); api=sheet(t('blAdd'),h('div',{class:'stflow'},h('p',{class:'kwh'},t('blWho')),seg,h('p',{class:'kwh'},t('blWhat')),ta,h('p',{class:'kwh'},t('blIdeas')),ideas,go),{guard:true});
 }
 /** F4: the profile cards sit in three groups that open and close (PG keeps which are open while the app runs; "this week" starts open).
     A group also opens by itself when something in it waits for the family, like a letter in time whose day has come. */
@@ -1124,14 +1144,18 @@ function openAvatar(role,onDone,only){
 }
 
 /* ============ settings ============ */
-function resizePhoto(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,420/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.82)); }; img.onerror=rej; img.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
+function resizePhoto(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const s=Math.min(1,420/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); /* a picture with a clear background turned black */ g.drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.82)); }; img.onerror=rej; img.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
 /* run 32: a backup file replaces the journal, but games won, chapters won and letters in time on this phone are kept (rule: never lose what a family won) */
-function mergePlay(f){ const was={done:PLAY.done||{},chd:PLAY.chd,cap:PLAY.cap,caps:Array.isArray(PLAY.caps)?PLAY.caps:[]};
+function mergePlay(f){ const shelf={}; for(const k of ['strengths','thanks','bucket','meets','cons','vals','words','plans','therm','talkFav']) if(Array.isArray(PLAY[k])) shelf[k]=PLAY[k]; const crest=PLAY.crest, meet=PLAY.meet; const was={done:PLAY.done||{},chd:PLAY.chd,cap:PLAY.cap,caps:Array.isArray(PLAY.caps)?PLAY.caps:[]};
   PLAY=Object.assign(PLAY,f); const done=Object.assign({},PLAY.done&&typeof PLAY.done==='object'?PLAY.done:{});
   for(const id in was.done) done[id]=Math.max(+done[id]||0,+was.done[id]||0)||1; PLAY.done=done;
   if(was.chd&&typeof was.chd==='object'){ const c=Object.assign({},PLAY.chd&&typeof PLAY.chd==='object'?PLAY.chd:{}); for(const k in was.chd) c[k]=c[k]||was.chd[k]||0; PLAY.chd=c; }
   const kc=c=>c&&[c.made,c.open,c.p,c.t].join('|'), seen=new Set();
   PLAY.caps=[...(Array.isArray(PLAY.caps)?PLAY.caps:[]),...was.caps].filter(c=>{ const k=kc(c); if(!c||!c.open||seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>a.made<b.made?-1:a.made>b.made?1:0);
+  /* run 37: strengths seen, thank-you notes, our list, meetings and the rest made on this phone after the file are kept too, each one once */
+  for(const k in shelf){ const id=k==='bucket'?x=>[x.x,x.r,x.d].join('|'):k==='meets'?x=>x.wk:x=>JSON.stringify(x), M=new Map(); for(const x of [...(Array.isArray(PLAY[k])?PLAY[k]:[]),...shelf[k]]) if(x){ const i=id(x), o=M.get(i); if(!o) M.set(i,x); else if(k==='bucket'&&!o.done&&x.done) o.done=x.done; else if(k==='meets'&&x.d>=o.d) M.set(i,x); }
+    PLAY[k]=[...M.values()]; if(PLAY[k].every(x=>isKey(x.d))) PLAY[k].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0); }
+  if(!PLAY.crest&&crest) PLAY.crest=crest; if(meet&&(!PLAY.meet||meet.wk>=PLAY.meet.wk)) PLAY.meet=meet;
   if(!PLAY.cap&&was.cap) PLAY.cap=was.cap; if(PLAY.cap&&seen.has(kc(PLAY.cap))) PLAY.cap=null;
   stampCh(); }
 
@@ -1474,11 +1498,12 @@ function thermGame(g){
 }
 function chartGame(g){
   const sh=gameShell(g); const mon=mondayOf(todayKey()); const ks=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)); const tk=todayKey();
+  let draft=''; /* run 37: a behaviour being typed stays in its box when a star is tapped */
   function stars(){ let n=0; ks.forEach(k=>{const c=PLAY.chart[k]||{}; PLAY.beh.forEach(b=>{if(c[b.id])n++;});}); return n; }
   function paint(){
     const n=stars(); const goal=PLAY.goal||15;
-    const custom=h('input',{class:'inp',placeholder:t('behPh'),maxlength:'60'});
-    const addCustom=()=>{const v=custom.value.trim(); if(!v||PLAY.beh.length>=3)return; PLAY.beh.push({id:'b'+Date.now(),l:v}); savePlay(); paint();};
+    const custom=h('input',{class:'inp',placeholder:t('behPh'),maxlength:'60'}); custom.value=draft; custom.addEventListener('input',()=>{draft=custom.value;});
+    const addCustom=()=>{const v=custom.value.trim(); if(!v||PLAY.beh.length>=3)return; draft=''; PLAY.beh.push({id:'b'+Date.now(),l:v}); savePlay(); paint();};
     const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},...ks.map(k=>h('th',{},dfmt(parseKey(k),{weekday:'narrow'}))))),
       h('tbody',{},...PLAY.beh.flatMap(b=>[h('tr',{class:'bname'},h('td',{colspan:'7'},h('div',{class:'bnrow'},h('span',{},b.l),h('button',{class:'bdel press','aria-label':t('del')+' · '+b.l,onclick:e=>{const x=e.currentTarget; if(!x.classList.contains('ask')){x.classList.add('ask');x.textContent=t('del');return;} PLAY.beh=PLAY.beh.filter(y=>y!==b);savePlay();paint();}},'×')))),h('tr',{},
         ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+comma()+fmt(k,{weekday:'long',day:'numeric',month:'long'}),onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
@@ -1616,16 +1641,18 @@ function monthRefl(){
 function openSearch(){
   let mood=''; const inp=h('input',{class:'inp',type:'search',placeholder:t('searchPh')}); const res=h('div',{}); let sh;
   const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').normalize('NFD').replace(/[\u0300-\u036f]/g,'') /* run 36: "ecole" finds "école" */;
-  const chips=h('div',{class:'chipsrow',style:'padding:8px 0'});
+  const chips=h('div',{class:'chipsrow',style:'padding:8px 0'}); let max=60;
   const paint=()=>{ const q=norm(inp.value.trim());
-    chips.replaceChildren(...['',...MOODS].map(m=>h('button',{class:'chip press','aria-pressed':String(mood===m),onclick:()=>{mood=m;paint();}},m?tv(MOOD_T,m):t('catAll'))));
+    chips.replaceChildren(...['',...MOODS].map(m=>h('button',{class:'chip press','aria-pressed':String(mood===m),onclick:()=>{mood=m;max=60;paint();}},m?tv(MOOD_T,m):t('catAll'))));
     const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,noteOf(d),...d.good,d.why,planLabel(d.applied)].join(' ')).includes(q);});
     res.replaceChildren(h('p',{class:'sec',style:'margin:4px 0 8px;font-size:.8rem'},L.length?t('results',L.length):t('noResults')),
-      ...L.slice(0,60).map(k=>{const d=S.days[k];return h('button',{class:'srow press',onclick:()=>{sh.close();setTimeout(()=>openDay(k),200);}},
+      ...L.slice(0,max).map(k=>{const d=S.days[k];return h('button',{class:'srow press',onclick:()=>{sh.close();setTimeout(()=>openDay(k),200);}},
         h('span',{class:'sq mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):null),
-        h('span',{style:'flex:1;min-width:0'},h('b',{},fmt(k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('small',{},d.situation||d.good.filter(Boolean).join(' · ')||noteOf(d)||'—')));}));
+        h('span',{style:'flex:1;min-width:0'},h('b',{},fmt(k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('small',{},d.situation||d.good.filter(Boolean).join(' · ')||noteOf(d)||'—')));}),
+      /* run 37: "120 days found" showed only the newest 60, with no way to the others */
+      L.length>max?h('button',{class:'btn full',style:'margin-top:8px',onclick:()=>{ const n=max; max+=60; paint(); const r=res.querySelectorAll('.srow')[n]; r&&r.focus({preventScroll:true}); }},t('olderDays')):null);
   };
-  inp.addEventListener('input',paint);
+  inp.addEventListener('input',()=>{ max=60; paint(); });
   sh=sheet(t('search'),h('div',{},inp,chips,res)); paint(); setTimeout(()=>inp.focus(),350);
 }
 
@@ -1687,11 +1714,14 @@ function freeParent(){ const b=held.filter(x=>!x.closed); held=[]; b.forEach(x=>
 function openTeen(){
   if($('#teenv')) return; holdParent(); teenOpen=true; lsSetRaw(TMODEK,'1'); zTop=Math.max(zTop,190);
   const body=h('div',{class:'tbody'}); let editing=false, tt='today';
+  /* run 37: words typed but not kept yet stay in their box from one tab to the other (in memory only), and "Back" asks before they are lost */
+  const dr={note:'',win:'',worry:'',d:null}, msgNew=()=>{ const c=TEEN.days[todayKey()]; return !!dr.d&&!!dr.d.msg.trim()&&dr.d.msg.trim()!==((c&&c.msg)||''); };
+  teenAsk=askLeave(()=>!!(dr.note.trim()||dr.win.trim()||msgNew()),leaveTeen);
   const exitB=h('button',{class:'btn sm',onclick:exitTeen},ic('back','flipx'),t('back2'));
   const node=h('div',{class:'teenv',id:'teenv',role:'dialog','aria-modal':'true','aria-label':t('teenSpace',tName())},
     h('div',{class:'thead'},h('button',{class:'press','aria-label':t('avT'),onclick:e=>{const i=e.currentTarget.firstChild;openAvatar('teen',()=>{i.src=avatar('teen');},true);}},h('img',{src:avatar('teen'),alt:''})),h('b',{},t('teenSpace',tName())),h('span',{style:'flex:1'}),exitB),body);
   const tabs=[['today','tToday','smile'],['notes','tNotes','lock'],['wins','tWins','star'],['letgo','twTab','wind']];
-  const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;editing=false;paint();body.scrollTop=0;}},ic(i),t(l))));
+  const seg=()=>h('div',{class:'tsegs',role:'tablist'},...tabs.map(([id,l,i])=>h('button',{role:'tab','aria-selected':String(tt===id),class:'press',onclick:()=>{tt=id;if(!msgNew()){editing=false;if(TEEN.days[todayKey()])dr.d=null;}paint();body.scrollTop=0;}},ic(i),t(l))));
   // the orb at the top takes the colour of the teen's mood of the day
   const hero=(cur,mk)=>{ LIVE.mood(mk||''); return h('div',{class:'thero'},h('div',{class:'torb'},LIVE.orb()),h('div',{class:'ttxt'},h('p',{},t('tHi',tName())),h('b',{},cur&&cur.mood?tv(MOOD_T,cur.mood):t('tq1')))); };
   const gamesEl=()=>{ const games=['emo','tri','reframe','box','talk','words'].map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
@@ -1715,8 +1745,8 @@ function openTeen(){
     if(cur&&!editing) return [h('div',{class:'tdone mood-'+(MOOD_KEY[cur.mood]||'none')},cur.mood?face(cur.mood):ic('check'),h('b',{},t('tSent')),
         h('span',{},[cur.mood?tv(MOOD_T,cur.mood):'',cur.need?tv(NEEDS,cur.need):''].filter(Boolean).join(' · ')),
         h('small',{},t('tDaysN',Object.keys(TEEN.days).length))),
-      h('button',{class:'btn full',style:'margin-top:10px',onclick:()=>{editing=true;paint();}},ic('edit'),t('tAgain')),garden(),gamesEl()];
-    const D=Object.assign({mood:'',need:'',msg:'',priv:false},cur||{});
+      h('button',{class:'btn full',style:'margin-top:10px',onclick:()=>{editing=true;dr.d=null;paint();}},ic('edit'),t('tAgain')),garden(),gamesEl()];
+    const D=dr.d||(dr.d=Object.assign({mood:'',need:'',msg:'',priv:false},cur||{})); if(D.mood) setTimeout(()=>{ if(moods.isConnected){ LIVE.mood(MOOD_KEY[D.mood]); $('.ttxt b',node).textContent=tv(MOOD_T,D.mood); } });
     const moods=h('div',{class:'moods'}); const needs=h('div',{class:'opts'});
     const pm=()=>moods.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=m;vib();LIVE.mood(MOOD_KEY[m]);$('.ttxt b',node).textContent=tv(MOOD_T,m);pm();}},face(m),tv(MOOD_T,m))));
     const pn=()=>needs.replaceChildren(...Object.keys(NEEDS).map(n=>h('button',{class:'opt press','aria-pressed':String(D.need===n),onclick:()=>{D.need=D.need===n?'':n;pn();}},tv(NEEDS,n))));
@@ -1727,17 +1757,17 @@ function openTeen(){
     return [moods,h('p',{class:'bigq',style:'margin-top:20px'},t('tq2')),needs,
       h('p',{class:'bigq'},t('tq3')),ta,h('div',{class:'vrow',style:'margin-top:8px'},tmic),h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('priv')),sw),
       h('button',{class:'btn brand full',style:'margin-top:16px;min-height:48px',onclick:()=>{ if(!D.mood){ /* F79: say why nothing was sent */ moods.scrollIntoView({behavior:'smooth'}); toast(t('tq1')); const m=moods.querySelector('button'); m&&m.focus({preventScroll:true}); return;}
-        TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl()];
+        TEEN.days[k]={mood:D.mood,need:D.need,msg:D.msg.trim(),priv:!!D.priv,at:new Date().toISOString()}; saveTeen(); editing=false; dr.d=null; vib(); dirty.add('home'); dirty.add('cal'); paint(); }},t('tSend')),gamesEl()];
   }
   // a notebook that stays in the teen space: no parent screen, report, recap or backup file reads TEEN.notes
   function notes(){
-    const ta=h('textarea',{class:'inp',style:'min-height:120px',placeholder:t('tNotePh'),maxlength:'2000','aria-label':t('tNotes')}); const list=h('div',{class:'tnotes'});
+    const ta=h('textarea',{class:'inp',style:'min-height:120px',placeholder:t('tNotePh'),maxlength:'2000','aria-label':t('tNotes')}); ta.value=dr.note; ta.addEventListener('input',()=>{dr.note=ta.value;}); const list=h('div',{class:'tnotes'});
     const pl=()=>list.replaceChildren(...(TEEN.notes.length?TEEN.notes.slice().reverse().map(n=>h('article',{class:'tnote'},
         h('div',{class:'tnh'},h('small',{},rel(n.day)),sure(h('button',{class:'tdel press','aria-label':delL(n.txt)},ic('trash'),h('span',{},t('del'))),()=>{TEEN.notes=TEEN.notes.filter(x=>x.id!==n.id);saveTeen();pl();})),
         h('p',{},n.txt))):[h('p',{class:'tempty'},t('tNoNotes'))]));
     pl();
     return [h('div',{class:'tlock'},ic('lock'),h('p',{},t('tNotesPriv'))),ta,h('div',{class:'vrow',style:'margin-top:8px'},micFor(ta)),
-      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;} TEEN.notes.push({id:uid('n'),day:todayKey(),txt:v}); saveTeen(); ta.value=''; vib(); toast(t('saved')); pl(); }},ic('lock'),t('tKeep')),list,keptList()];
+      h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;} TEEN.notes.push({id:uid('n'),day:todayKey(),txt:v}); saveTeen(); ta.value=dr.note=''; vib(); toast(t('saved')); pl(); }},ic('lock'),t('tKeep')),list,keptList()];
   }
   // notes from the parent that the teen chose to keep
   function keptList(){
@@ -1762,7 +1792,7 @@ function openTeen(){
   }
   // small wins: a jar that fills with light; no goal, no count of days in a row
   function wins(){
-    const inp=h('input',{class:'inp',placeholder:t('tWinPh'),maxlength:'140','aria-label':t('tWinPh')}); let share=false;
+    const inp=h('input',{class:'inp',placeholder:t('tWinPh'),maxlength:'140','aria-label':t('tWinPh')}); let share=false; inp.value=dr.win; inp.addEventListener('input',()=>{dr.win=inp.value;});
     const sw=h('button',{class:'sw',role:'switch','aria-checked':'false','aria-label':t('tWinShare',pName()),onclick:()=>{share=!share;sw.setAttribute('aria-checked',String(share));}});
     const jar=h('div',{class:'tjar','aria-hidden':'true'}), count=h('p',{class:'tjarn'}), list=h('div',{class:'twins'});
     const pj=fresh=>{ const n=TEEN.wins.length; jar.replaceChildren(...TEEN.wins.slice(-80).map((w,i)=>{ const j=Math.min(i,62), row=Math.floor(j/7), col=j%7, z=Math.sin(i*12.9898)*43758.5453%1;
@@ -1771,24 +1801,24 @@ function openTeen(){
     const pl=()=>list.replaceChildren(...TEEN.wins.slice().reverse().slice(0,30).map(w=>h('div',{class:'twin'},ic('star'),h('div',{},h('p',{},w.txt),h('small',{},rel(w.day)+(w.share?' · '+t('tWinSeen',pName()):''))),
         h('button',{class:'tshare press','aria-pressed':String(!!w.share),'aria-label':t('tWinShare',pName()),onclick:()=>{w.share=!w.share;saveTeen();dirty.add('home');dirty.add('cal');pj();pl();}},ic('heart')),
         sure(h('button',{class:'tdel press','aria-label':delL(w.txt)},ic('trash'),h('span',{},t('del'))),()=>{TEEN.wins=TEEN.wins.filter(x=>x.id!==w.id);saveTeen();dirty.add('home');pj();pl();}))));
-    const add=()=>{ const v=inp.value.trim(); if(!v){inp.focus();return;} TEEN.wins.push({id:uid('w'),day:todayKey(),txt:v,share}); saveTeen(); inp.value=''; vib(); celebrate(); dirty.add('home'); dirty.add('cal'); pj(true); pl(); };
+    const add=()=>{ const v=inp.value.trim(); if(!v){inp.focus();return;} TEEN.wins.push({id:uid('w'),day:todayKey(),txt:v,share}); saveTeen(); inp.value=dr.win=''; vib(); celebrate(); dirty.add('home'); dirty.add('cal'); pj(true); pl(); };
     inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();add();} });
     pj(); pl();
     return [h('div',{class:'tjarw'},h('span',{class:'tlid','aria-hidden':'true'}),jar,count),h('p',{class:'bigq'},t('tWinQ')),inp,
-      h('div',{class:'tideas'},...TEEN_WINS.map(x=>h('button',{class:'opt press',onclick:()=>{inp.value=tx(x);inp.focus();}},tx(x)))),
+      h('div',{class:'tideas'},...TEEN_WINS.map(x=>h('button',{class:'opt press',onclick:()=>{inp.value=dr.win=tx(x);inp.focus();}},tx(x)))),
       h('div',{class:'toggle',style:'margin-top:10px'},h('span',{style:'flex:1;font-size:.88rem'},t('tWinShare',pName())),sw),
       h('button',{class:'btn brand full',style:'margin-top:12px;min-height:48px',onclick:add},ic('star'),t('tWinAdd')),list];
   }
   // let a worry go: the words fly up into a small night sky and stay there as stars until the space closes; nothing is saved
   const wstars=[];
   function letgo(){
-    const ta=h('textarea',{class:'inp',style:'min-height:96px',placeholder:t('twPh'),maxlength:'280','aria-label':t('twT')});
+    const ta=h('textarea',{class:'inp',style:'min-height:96px',placeholder:t('twPh'),maxlength:'280','aria-label':t('twT')}); ta.value=dr.worry; ta.addEventListener('input',()=>{dr.worry=ta.value;});
     const sky=h('div',{class:'twsky','aria-hidden':'true'},...wstars.map(p=>h('i',{style:`left:${p[0]}%;top:${p[1]}%`})));
     const msg=h('p',{class:'twmsg',role:'status'}), card=h('div',{class:'twcard'});
     const go=()=>{ const v=ta.value.trim(); if(!v){ta.focus();return;}
       const c=card.getBoundingClientRect(), r=ta.getBoundingClientRect(), s=sky.getBoundingClientRect(), cs=getComputedStyle(ta), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
       const fly=h('div',{class:'twfly',style:`left:${r.left-c.left}px;top:${r.top-c.top}px;width:${r.width}px;padding:${cs.padding};font:${cs.font};line-height:${cs.lineHeight}`});
-      const words=v.split(/\s+/).slice(0,40); fly.append(...words.map(w=>h('span',{},w+' '))); card.append(fly); const ph=ta.placeholder; ta.placeholder=''; ta.value=''; msg.textContent=''; vib();
+      const words=v.split(/\s+/).slice(0,40); fly.append(...words.map(w=>h('span',{},w+' '))); card.append(fly); const ph=ta.placeholder; ta.placeholder=''; ta.value=dr.worry=''; msg.textContent=''; vib();
       [...fly.children].forEach((sp,i)=>{ const b=sp.getBoundingClientRect(), x=8+Math.random()*84, y=10+Math.random()*75; wstars.push([x,y]);
         sp.style.setProperty('--dx',(s.left+s.width*x/100-b.left-b.width/2)+'px'); sp.style.setProperty('--dy',(s.top+s.height*y/100-b.top-b.height/2)+'px');
         sp.style.setProperty('--rt',(Math.random()*80-40)+'deg'); sp.style.animationDelay=(still?0:i*70)+'ms';
@@ -1802,12 +1832,14 @@ function openTeen(){
     body.replaceChildren(hero(cur,cur&&MOOD_KEY[cur.mood]),letterCard(),seg(),h('div',{class:'tpane',role:'tabpanel'},...(tt==='notes'?notes():tt==='wins'?wins():tt==='letgo'?letgo():today(k,cur))));
   };
   /* run 34: a teen space left open past midnight moves to the new day, unless words are being typed */
-  teenNewDay=()=>{ if(node.isConnected&&!editing&&![...node.querySelectorAll('textarea,input')].some(x=>x.value.trim())) paint(); };
+  teenNewDay=()=>{ if(node.isConnected&&!editing&&![...node.querySelectorAll('textarea,input')].some(x=>x.value.trim())){ if(!msgNew()) dr.d=null; paint(); } };
   document.body.append(node); document.body.style.overflow='hidden'; paint(); shield(); holdFocus(node);
   requestAnimationFrame(()=>node.classList.add('on'));
 }
 function closeTeen(){ const n=$('#teenv'); if(!n) return; teenOpen=false; freeParent(); try{localStorage.removeItem(TMODEK);}catch(e){} n.classList.remove('on'); setTimeout(()=>n.remove(),250); document.body.style.overflow=stack.length?'hidden':''; n.inert=true; shield(); refreshAll(); }
-function exitTeen(){ if(pinSet()){ unlocked=false; showLock(); } else closeTeen(); }
+let teenAsk=null;
+function leaveTeen(){ if(pinSet()){ unlocked=false; showLock(); } else closeTeen(); }
+function exitTeen(){ teenAsk?teenAsk():leaveTeen(); }
 
 /* ============ conversation cards ============ */
 function talkGame(g){
@@ -1837,7 +1869,7 @@ function talkGame(g){
     const card=h('div',{class:'tcard '+C[n%C.length]+(dir?' in':'')},star,h('small',{},t('lv'+(n+1))),h('p',{},tx(q)),ic('chat','',1.6));
     let x0=null; card.addEventListener('pointerdown',e=>{x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none';});
     card.addEventListener('pointermove',e=>{ if(x0==null)return; const dx=e.clientX-x0; card.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`; });
-    const up=e=>{ if(x0==null)return; const dx=e.clientX-x0; x0=null; card.style.transition=''; if(Math.abs(dx)>80){ card.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`; setTimeout(next,180);} else card.style.transform=''; };
+    const up=e=>{ if(x0==null)return; const dx=e.type==='pointercancel'?0:e.clientX-x0 /* run 37: scrolling the page over the card is not a swipe */; x0=null; card.style.transition=''; if(Math.abs(dx)>80){ card.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`; setTimeout(next,180);} else card.style.transform=''; };
     card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
     const s=lv===F?null:S(lv);
     stage.replaceChildren(card); info.textContent=t('cardN',(i%L.length)+1,L.length)+' · '+(lv===F?t('favHint'):(!fresh&&s.length===L.length?t('seenAll'):t('swipeHint')));
@@ -1885,9 +1917,9 @@ function shareText(title,txt){ sheet(title,h('div',{},h('pre',{class:'inp',style
 
 /* ============ onboarding ============ */
 function onboarding(){
-  const a=h('input',{class:'inp',placeholder:t('parentName'),maxlength:'40'}); const b=h('input',{class:'inp',placeholder:t('teenName'),maxlength:'40'});
+  const a=h('input',{class:'inp',placeholder:t('parentName'),maxlength:'40'}); const b=h('input',{class:'inp',placeholder:t('teenName'),maxlength:'40'}); a.value=S.names.parent; b.value=S.names.teen;
   const oart=h('div',{class:'oart'}); const po=()=>oart.replaceChildren(LIVE.orb(),h('button',{class:'press',onclick:()=>openAvatar('parent',po)},pair(),h('small',{},t('avTap')))); po();
-  const langs=h('div',{class:'segs'},...[['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>h('button',{'aria-pressed':String(LANG===v),onclick:()=>{LANG=v;lsSetRaw(LANGK,v);applyLang();boot();}},l)));
+  const langs=h('div',{class:'segs'},...[['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>h('button',{'aria-pressed':String(LANG===v),onclick:()=>{S.names.parent=a.value;S.names.teen=b.value; /* run 37: names typed before the language stay */ LANG=v;lsSetRaw(LANGK,v);applyLang();boot();}},l)));
   const go1=h('button',{class:'btn brand full',style:'min-height:48px;font-size:1rem',onclick:()=>{S.names.parent=a.value.trim();S.names.teen=b.value.trim();S.onboarded=true;S.startedOn=S.startedOn||todayKey();save();boot();}},t('start'));
   $('#app').replaceChildren(h('div',{class:'onb'},oart,h('h1',{},t('appName')),h('p',{},t('welcomeS')),langs,a,b,go1));
   $('#tabs').replaceChildren(); $('#tabs').hidden=true; document.body.classList.remove('navon');
