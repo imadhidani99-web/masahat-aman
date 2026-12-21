@@ -1415,6 +1415,8 @@ const stayOn=()=>{ if(!navigator.wakeLock||!wakeN||document.hidden) return; clea
 document.addEventListener('visibilitychange',stayOn); document.addEventListener('pointerdown',stayOn,{passive:true});
 function gameShell(g){
   const body=h('div',{class:'gbody'}); const foot=h('div',{class:'gfoot'});
+  /* run 37: the buttons at the bottom change place with each step: the second tap of a quick double tap fell on the new one ("Start", then at once "Stop") */
+  let footAt=-1e9; foot.addEventListener('click',e=>{ const now=performance.now(); if(now-footAt<300){ e.stopPropagation(); e.preventDefault(); return; } footAt=now; },true);
   const api=fullscreen(fbar(tx(g.t),()=>api.leave()),body,foot);
   /* run 36: words typed in the games that keep them ask before they are lost, as in the sheets */
   let typed=null; body.addEventListener('input',e=>{ if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&e.target.type!=='range') typed=e.target; });
