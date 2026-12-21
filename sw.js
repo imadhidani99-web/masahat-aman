@@ -1,7 +1,8 @@
 /* مساحة أمان: offline support.
-   Every file: network first, then the saved copy when offline.
+   Pages, styles and scripts: network first, then the saved copy when offline.
+   Pictures and fonts: the saved copy first (they only change with VERSION), so a slow line does not hold the page back.
    To force every phone to drop its old copies, raise VERSION. Add new files to FILES. */
-const VERSION = 'masahat-v32';
+const VERSION = 'masahat-v33';
 const FILES = [
   './', './index.html', './specialist.html', './manifest.webmanifest',
   './css/style.css', './css/theme.css', './css/living.css', './css/games.css', './css/specialist.css',
@@ -33,7 +34,13 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  // Network first for every file, so a new page never runs with old scripts; the saved copy is used only offline.
+  if (/\.(png|svg|woff2)$/.test(new URL(req.url).pathname)) {
+    e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreVary: true }).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) c.put(req, res.clone()); return res;
+    }))).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || Response.error())));
+    return;
+  }
+  // Network first for the rest, so a new page never runs with old scripts; the saved copy is used only offline.
   e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;

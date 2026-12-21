@@ -1635,7 +1635,7 @@ function setupPin(onDone){
   let first=null, sh;
   const p=pinPad(t('newPin'),async val=>{ if(first==null){ first=val; p.setMsg(t('confirmPin')); p.reset(); return true; }
     if(val!==first){ first=null; p.setMsg(t('pinMismatch')); return false; }
-    try{ localStorage.setItem(PINK,await hashPin(val)); }catch(e){} unlocked=true; sh.close(); toast(t('pinOn')); onDone&&onDone(true); return true; });
+    const code=await hashPin(val); try{ localStorage.setItem(PINK,code); }catch(e){} if(lsRaw(PINK)!==code){ sh.close(); saveFail(); return true; } unlocked=true; sh.close(); toast(t('pinOn')); onDone&&onDone(true); return true; });
   sh=sheet(t('lockT'),p.node,{onClose:()=>{ if(!pinSet()) onDone&&onDone(false); }});
 }
 

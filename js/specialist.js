@@ -81,10 +81,15 @@ let pushed = false;
 function openCase(id) { openId = id; if (!pushed) { try { history.pushState({ sp: 1 }, ''); pushed = true; } catch (e) { /* no history here */ } } render(); window.scrollTo(0, 0); }
 function closeCase() { if (pushed) history.back(); else { openId = null; render(); window.scrollTo(0, 0); } }
 addEventListener('popstate', () => { pushed = false; const a = document.activeElement; if (a && a.blur) a.blur(); /* a field being typed in is saved first */ if (openId) { openId = null; render(); window.scrollTo(0, 0); } });
-/* A change made in a second window is taken in, so this one does not write over it. */
-addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
-  try { const got = clean(JSON.parse(e.newValue)); if (got) { db = got; render(); } } catch (e2) { /* keep what is here */ } });
+/* A change made in a second window is taken in, so this one does not write over it. While a field is being typed in, the open case
+   takes the new data in place (the page's buttons and fields keep pointing at it) and the page is drawn again later. */
+addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return;
+  try { const got = clean(JSON.parse(e.newValue)); if (!got) return;
+    got.cases = got.cases.map(n => { const o = db.cases.find(x => x.id === n.id); return o ? Object.assign(o, n, { goal: Object.assign(o.goal, n.goal), risk: Object.assign(o.risk, n.risk) }) : n; });
+    db = got; if (!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) render(); } catch (e2) { /* keep what is here */ } });
 const tag = (l, c) => h('span', { class: 'sp-tag', style: 'background:' + c }, l);
+/** The text of a chosen file; older phones have no file.text(). */
+const readFile = f => (f.text ? f.text() : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); }));
 /** A button that needs a second tap before it deletes. */
 function confirmBtn(label, act) {
   let armed = false;
@@ -107,8 +112,10 @@ function listView() {
     db.cases.unshift(c); save(); openCase(c.id);
   };
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async () => {
+    const f = file.files[0]; if (!f) return;
     try {
-      const got = clean(JSON.parse(await file.files[0].text()));
+      const txt = await readFile(f); file.value = ''; // the same file can be chosen again
+      const got = clean(JSON.parse(txt));
       if (!got) throw new Error('bad file');
       const have = new Set(db.cases.map(c => c.id)); const fresh = got.cases.filter(c => !have.has(c.id));
       db.cases.push(...fresh); save(); render(); toast('حالات أضيفت: ' + fresh.length);
@@ -175,7 +182,7 @@ function notesCard(c) {
   return h('section', { class: 'sp-card' }, h('h2', {}, 'الملاحظات'), type, hint, text,
     h('button', { class: 'btn pri', onclick: () => { const v = text.value.trim(); if (!v) return text.focus(); c.notes.unshift({ id: uid(), type: type.value, text: v, at: today() }); delete drafts(c).note; delete drafts(c).type; save(); render(); } }, 'أضف الملاحظة'),
     c.notes.map(n => h('div', { class: 'sp-note' }, h('div', {}, tag(TYPES[n.type].l, TYPES[n.type].c), ' ', h('small', {}, n.at), h('p', { class: 'sp-ut' }, dates(n.text))),
-      confirmBtn('حذف', () => { c.notes = c.notes.filter(x => x !== n); save(); render(); }))));
+      confirmBtn('حذف', () => { c.notes = c.notes.filter(x => x.id !== n.id); save(); render(); }))));
 }
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
@@ -234,7 +241,7 @@ function goalCard(c) {
     live,
     h('h3', { class: 'sp-h3' }, 'قياس جديد'),
     h('form', { class: 'sp-row', onsubmit: add }, val, at, h('button', { class: 'btn pri', type: 'submit' }, 'أضف')), err,
-    g.hist.length ? h('ul', { class: 'sp-hist' }, [...g.hist].reverse().map(p => h('li', {}, h('span', {}, p.at), h('b', {}, String(p.v)), confirmBtn('حذف', () => { g.hist = g.hist.filter(x => x !== p); set(); })))) : null);
+    g.hist.length ? h('ul', { class: 'sp-hist' }, [...g.hist].reverse().map(p => h('li', {}, h('span', {}, p.at), h('b', {}, String(p.v)), confirmBtn('حذف', () => { g.hist = g.hist.filter(x => x.id !== p.id); set(); })))) : null);
 }
 
 /* ---------- parent reports: the weekly text from the parent app, pasted or read from a file on this computer ---------- */
@@ -288,16 +295,16 @@ function reportsCard(c) {
   const keep = text => { text = String(text || '').trim().slice(0, 20000); if (!text) { err.textContent = 'لا يوجد نص.'; return ta.focus(); }
     if (c.reports.some(r => r.text === text)) { err.textContent = 'هذا التقرير محفوظ من قبل.'; return; }
     c.reports.unshift({ id: uid(), at: today(), text }); if (text === ta.value.trim().slice(0, 20000)) delete drafts(c).report; save(); render(); toast('حُفظ تقرير الوالد'); };
-  const file = h('input', { type: 'file', accept: '.txt,text/plain', class: 'sr', 'aria-label': 'ملف نصي', onchange: async () => { const f = file.files[0]; if (!f) return; if (f.size > 200000) { err.textContent = 'الملف كبير جدًا.'; return; } keep(await f.text()); } });
+  const file = h('input', { type: 'file', accept: '.txt,text/plain', class: 'sr', 'aria-label': 'ملف نصي', onchange: async () => { const f = file.files[0]; if (!f) return; if (f.size > 200000) { file.value = ''; err.textContent = 'الملف كبير جدًا.'; return; } const txt = await readFile(f); file.value = ''; keep(txt); } });
   return h('section', { class: 'sp-card sp-reps' }, h('h2', {}, 'تقارير الوالد'),
     h('p', { class: 'sp-hint' }, 'يُقرأ التقرير على هذا الجهاز فقط، ولا يُرسل إلى أي مكان.'),
     ta, h('div', { class: 'sp-row', style: 'margin-top:10px' }, h('button', { class: 'btn pri', onclick: () => keep(ta.value) }, 'احفظ التقرير'), h('label', { class: 'btn sm', style: 'flex:0 0 auto' }, 'أو افتح ملفًا نصيًا', file)), err,
-    c.reports.map((r, i) => h('article', { class: 'sp-rep', style: `--d:${(i * .06).toFixed(2)}s` }, reportView(r), h('div', { style: 'margin-top:8px' }, confirmBtn('حذف التقرير', () => { c.reports = c.reports.filter(x => x !== r); save(); render(); })))));
+    c.reports.map((r, i) => h('article', { class: 'sp-rep', style: `--d:${(i * .06).toFixed(2)}s` }, reportView(r), h('div', { style: 'margin-top:8px' }, confirmBtn('حذف التقرير', () => { c.reports = c.reports.filter(x => x.id !== r.id); save(); render(); })))));
 }
 
 /* ---------- board: the cases that need a look, most urgent first ---------- */
 function reasons(c) {
-  const R = [], t = today(), last = [c.opened, ...c.notes.map(n => n.at), ...c.goal.hist.map(p => p.at)].filter(isDate).sort().pop();
+  const R = [], t = today(), last = [c.opened, ...c.notes.map(n => n.at), ...c.reports.map(r => r.at), ...c.goal.hist.map(p => p.at)].filter(isDate).sort().pop();
   if (c.risk.on) R.push([0, c.risk.reported ? 'خطر مفتوح' : 'خطر لم يُرفع إلى المدير']);
   if (c.next && c.next <= t) R.push([1, c.next === t ? 'موعد المتابعة اليوم' : 'فات موعد المتابعة (' + short(c.next) + ')']);
   else if (c.next && days(t, c.next) <= 7) R.push([2, 'متابعة يوم ' + short(c.next)]);
@@ -339,7 +346,7 @@ function render() {
   const c = db.cases.find(x => x.id === openId);
   $('#sp').replaceChildren(...(c ? caseView(c) : listView()).flat().filter(Boolean));
 }
-const theme = (localStorage.getItem('masahat_v3_theme') || '').replace(/"/g, ''); // same choice as the parent app
+let theme = ''; try { theme = (localStorage.getItem('masahat_v3_theme') || '').replace(/"/g, ''); } catch (e) { /* storage closed: the page still opens */ } // same choice as the parent app
 document.documentElement.setAttribute('data-mode', theme !== 'light' && (theme !== 'auto' || matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
 render();
 })();
