@@ -1199,7 +1199,7 @@
 .chm .pl{font-size:.78rem;margin-top:4px}
 .chm.ok .pc{box-shadow:inset 0 0 0 2px var(--m1),0 0 18px color-mix(in srgb,var(--m1) 30%,transparent)}
 .chm:active .pc{transform:scale(.93)}
-.chtog{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:0 14px 0 10px;border-radius:14px;font-weight:600;font-size:.88rem;color:var(--fg);background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.chtog{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding-block:0;padding-inline-start:10px;padding-inline-end:14px;border-radius:14px;font-weight:600;font-size:.88rem;color:var(--fg);background:color-mix(in srgb,var(--bg) 40%,transparent)}
 .chtog .chev{width:16px;height:16px;transition:transform .25s}.chtog[aria-expanded="true"] .chev{transform:rotate(90deg)}
 :root[dir="rtl"] .chtog .chev svg{transform:scaleX(-1)}
 .chmini[hidden],.chap .pathb[hidden]{display:none}
