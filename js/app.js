@@ -281,6 +281,8 @@ function shield(){
   if(!$('#lock')&&(top||SV||teenOpen)) armBack();
   if(teen) teen.inert=pin||!!top; stack.forEach(x=>{ x.node.inert=pin||x!==top; });
 }
+/* run 36: a layer that is closing takes no more taps: a quick double tap on "Add" added the thing twice (the layer itself still catches the tap, so it does not reach the page behind) */
+const dead=n=>{ for(const c of n.children){ c.inert=true; c.style.pointerEvents="none"; } };
 function lock(){document.body.style.overflow=stack.length?'hidden':'';shield();}
 /** Moves the focus into a new layer and gives back a function that returns it where it was. */
 /* focus goes back after the closing sheet's onClose has run; if the opener was redrawn (the games path after a win), focus its visible twin, else the current tab */
@@ -292,7 +294,7 @@ function sheet(title,body,opts={}){
   if(!title){ const hd=sb.querySelector('h1,h2,h3,b,strong'); sh.removeAttribute('aria-label'); if(hd&&hd.textContent.trim()){ hd.id=hd.id||'sh'+Math.random().toString(36).slice(2,8); sh.setAttribute('aria-labelledby',hd.id); } } // no title: named by its first heading
   const scrim=h('div',{class:'scrim'});
   const o=h('div',{class:'ovl'},scrim,sh);
-  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
+  const api={node:o,close(){ if(api.closed)return; api.closed=true; dead(o); o.classList.remove('on'); sh.style.transform=''; const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),330); opts.onClose&&opts.onClose(); }};
   let typed=false; if(opts.guard) sb.addEventListener('input',e=>{ typed=!!e.target.value; });
   api.leave=askLeave(()=>typed,()=>api.close());
   scrim.addEventListener('click',api.leave);
@@ -328,7 +330,7 @@ function keepFocus(o,api){
 function fullscreen(bar,body,foot){
   const o=h('div',{class:'fsx',role:'dialog','aria-modal':'true'},bar,body,foot||null), tt=bar&&bar.querySelector&&bar.querySelector('.t');
   if(tt&&tt.textContent.trim()) o.setAttribute('aria-label',tt.textContent.trim()); // the dialog is named by its title
-  const api={node:o,close(){ if(api.closed)return; api.closed=true; o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
+  const api={node:o,close(){ if(api.closed)return; api.closed=true; dead(o); o.classList.remove('on'); const i=stack.indexOf(api); if(i>-1)stack.splice(i,1); lock(); back(); setTimeout(()=>o.remove(),360); api.onClose&&api.onClose(); }};
   o.style.zIndex=zNext(); document.body.append(o); stack.push(api); lock(); const back=holdFocus(o); keepFocus(o,api);
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('on')));
   return api;
@@ -437,13 +439,13 @@ function hero(){
     h('button',{class:'btn hpri full press',onclick:()=>done?openDay(todayKey()):openComposer()},done?t('viewDay'):t('logDay')));
 }
 let SV=null;
-function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.node, back=SV.back; SV=null; n.classList.remove('on'); setTimeout(()=>n.remove(),200); document.removeEventListener('keydown',storyKey,true); lock(); dirty.add('home'); if(view==='home'){pos.home=window.scrollY;render('home');window.scrollTo(0,pos.home);} if(back) back(); }
+function closeStory(){ if(!SV)return; cancelAnimationFrame(SV.raf); const n=SV.node, back=SV.back; SV=null; dead(n); n.classList.remove('on'); setTimeout(()=>n.remove(),200); document.removeEventListener('keydown',storyKey,true); lock(); dirty.add('home'); if(view==='home'){pos.home=window.scrollY;render('home');window.scrollTo(0,pos.home);} if(back) back(); }
 function storyKey(e){ if(!SV)return; const rtl=document.documentElement.dir==='rtl';
   if(e.key==='Escape'){e.stopPropagation();closeStory();}
   if(e.key==='ArrowRight'){e.stopPropagation();SV.step(rtl?-1:1);} if(e.key==='ArrowLeft'){e.stopPropagation();SV.step(rtl?1:-1);} }
 function openStory(start,custom){
   const list=custom||storyList(); let si=Math.max(0,start), i=0;
-  const bars=h('div',{class:'sbars'}); const body=h('div',{class:'sbody'});
+  const bars=h('div',{class:'sbars'}); const body=h('div',{class:'sbody','aria-live':'polite'});
   const head=h('div',{class:'shd'}); const frame=h('div',{class:'sframe'},bars,head,body);
   const node=h('div',{class:'story',role:'dialog','aria-modal':'true'},frame);
   let t0=0,el=0,paused=false,raf=0;
@@ -461,8 +463,11 @@ function openStory(start,custom){
     [...bars.children].forEach((b,j)=>{b.firstChild.style.width=j<i?'100%':'0%';});
     body.replaceChildren(...[h('p',{class:'skick'},sl.k), sl.orb?h('div',{class:'orb'},h('i',{})):null, sl.viz?sl.viz():null, sl.txt?h('p',{class:'stext'},sl.txt):null, sl.sub?h('p',{class:'ssub'},sl.sub):null,
       sl.btn?h('button',{class:'sbtn press',onclick:e=>{e.stopPropagation();sl.btn[1]();}},sl.btn[0]):null].filter(Boolean)); fit(); };
-  const tick=now=>{ if(!SV)return; const sl=list[si].slides[i]; const dur=sl.dur||6000; const p=paused?el:el+(now-t0);
-    const bar=bars.children[i]; if(bar) bar.firstChild.style.width=Math.min(100,p/dur*100)+'%'; if(!paused&&p>=dur) showSlide(i+1); if(SV) SV.raf=raf=requestAnimationFrame(tick); };
+  /* run 36: a slide stays long enough to read its words slowly; in calm mode it waits for a tap; time away from the app does not count */
+  const long=sl=>Math.max(sl.dur||6000,2500+80*(String(sl.txt||'').length+String(sl.sub||'').length)); let awayAt=0;
+  const away=()=>{ if(!node.isConnected){ document.removeEventListener('visibilitychange',away); return; } if(document.hidden) awayAt=performance.now(); else if(awayAt){ if(!paused) t0+=performance.now()-awayAt; awayAt=0; } };
+  const tick=now=>{ if(!SV)return; const sl=list[si].slides[i], dur=long(sl), wait=LIVE.still&&!sl.orb; const p=wait?dur:paused?el:el+(now-t0);
+    const bar=bars.children[i]; if(bar) bar.firstChild.style.width=Math.min(100,p/dur*100)+'%'; if(!paused&&!wait&&p>=dur) showSlide(i+1); if(SV) SV.raf=raf=requestAnimationFrame(tick); };
   let x0=0,y0=0,down=0;
   frame.addEventListener('pointerdown',e=>{ if(e.target.closest('button'))return; x0=e.clientX;y0=e.clientY;down=performance.now();el+=performance.now()-t0;paused=true; });
   frame.addEventListener('pointermove',e=>{ if(!down)return; const dy=e.clientY-y0; if(dy>0) frame.style.transform=`translateY(${dy*.6}px) scale(${1-Math.min(dy,300)/1500})`; });
@@ -473,7 +478,7 @@ function openStory(start,custom){
     if(held>250||e.target.closest('button'))return;
     const r=frame.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width; const back=rtl?x>.68:x<.32; showSlide(i+(back?-1:1)); };
   frame.addEventListener('pointerup',end); frame.addEventListener('pointercancel',end);
-  document.body.append(node); addEventListener('resize',fit); document.addEventListener('keydown',storyKey,true);
+  document.body.append(node); addEventListener('resize',fit); document.addEventListener('visibilitychange',away); document.addEventListener('keydown',storyKey,true);
   SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden'; shield(); SV.back=holdFocus(node) /* run 22: focus into the story, back to its opener on close */;
   showStory(si,1); requestAnimationFrame(()=>node.classList.add('on')); SV.raf=requestAnimationFrame(tick);
 }
@@ -1389,8 +1394,8 @@ function gameShell(g){
   const api=fullscreen(fbar(tx(g.t),()=>api.leave()),body,foot);
   /* run 36: words typed in the games that keep them ask before they are lost, as in the sheets */
   let typed=null; body.addEventListener('input',e=>{ if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&e.target.type!=='range') typed=e.target; });
-  api.node.addEventListener('click',()=>{ if(body.querySelector('.endc')) typed=null; },true);
-  api.leave=askLeave(()=>!!typed&&!body.querySelector('.endc')&&(g.id==='ps'||(['stars','jar','words'].includes(g.id)&&typed.isConnected&&!!typed.value.trim())),()=>api.close());
+  api.node.addEventListener('click',()=>{ if(g.id==='ps'?body.querySelector('.endc'):typed&&!typed.isConnected) typed=null; },true);
+  api.leave=askLeave(()=>!!typed&&(g.id==='ps'?!body.querySelector('.endc'):['stars','jar','words','yesand'].includes(g.id)&&typed.isConnected&&!!typed.value.trim()),()=>api.close());
   wakeN++; stayOn();
   api.onClose=()=>{ if(--wakeN<=0){ wakeN=0; sleepOk(); } if(view==='games'||view==='profile'){ render(view); } };
   return {api,body,foot};
@@ -1866,7 +1871,7 @@ function wrapStory(y,m){
     sl(name,t('wrapDays',ks.length),{viz:()=>MV.count(ks.length),sub:t('wrapGood',goods.length)}),
     sl(t('mvColors'),long,{viz:()=>MV.ribbon(days,mlist.map(([md,n])=>[MOOD_KEY[md],n])),sub:t('mvColorsS'),dur:7000})];
   if(top) slides.push(sl(t('wrapMood'),tv(MOOD_T,top[0]),{ab:[c1,c1],viz:()=>MV.orb(MOOD_KEY[top[0]]),sub:t('mvTimes',top[1])}));
-  if(best.length) slides.push(sl(t('mvMoments'),'',{viz:()=>MV.bubbles(best.slice(0,3).map(([k,g],i,a)=>[g,fmt(k,{day:'numeric',month:'long'}),a.findIndex(x=>x[0]===k)===i&&S.days[k].why?t('whyL')+': '+S.days[k].why:''])),dur:8000}));
+  if(best.length) slides.push(sl(t('mvMoments'),'',{viz:()=>MV.bubbles(best.slice(0,3).map(([k,g],i,a)=>[g,fmt(k,{day:'numeric',month:'long'}),a.findIndex(x=>x[0]===k)===i&&S.days[k].why?t('whyL')+': '+S.days[k].why:''])),dur:Math.max(8000,2500+80*best.slice(0,3).reduce((n,x)=>n+x[1].length,0))}));
   if(help) slides.push(sl(t('mvHelp'),tv(TAGS,help[0]),{ab:[MV.col('calm'),MV.col('hopeful')],viz:()=>MV.orb('calm'),sub:t('mvHelpN',help[1].g,help[1].n)}));
   if(more) slides.push(sl(t('mvStep'),t('mvMore',more),{viz:()=>MV.rise(pg,goods.length,mon(pm),mon(first))}));
   if(tn) slides.push(sl(t('mvTeenK',tName()),t('mvTeen',tName(),tn),{viz:()=>h('div',{class:'mvpair'},h('img',{src:avatar('teen'),alt:''}))}));
