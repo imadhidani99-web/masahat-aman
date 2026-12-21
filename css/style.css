@@ -180,7 +180,7 @@ img{display:block}
 .fbar .nx:disabled{opacity:.35}
 .prog{display:flex;gap:4px;padding:8px 14px 0}
 .prog i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .25s}
-.track{flex:1;display:flex;overflow:hidden}
+.track{flex:1;min-height:0;min-width:0;display:flex;overflow:hidden;overflow:clip}
 .track>.pg{flex:0 0 100%;touch-action:pan-y pinch-zoom;overflow:auto;padding:16px;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 .fld{display:block;margin-bottom:14px}
 .fld>span{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
@@ -192,7 +192,7 @@ textarea.inp{resize:none;min-height:150px;line-height:1.6}
 .mo .i{width:40px;height:40px}
 .mo[aria-pressed="true"]{opacity:1;transform:scale(1.03);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.opt{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem}
 .opt[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--chip2);font-weight:600}
 .sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex-shrink:0}

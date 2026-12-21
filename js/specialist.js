@@ -69,10 +69,15 @@ const dates = s => String(s).split(/(\d{4}-\d\d-\d\d)/).map((x, i) => (i % 2 ? b
 const joinN = (parts, sep) => parts.filter(Boolean).flatMap((p, i) => (i ? [sep, p] : [p]));
 let timer, failAt = -1e9;
 function toast(m) { if (performance.now() - failAt < 1500) return; const t = $('#toast'); t.firstElementChild.textContent = m; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 2400); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { failAt = -1e9; toast('تعذّر الحفظ في هذا المتصفح'); failAt = performance.now(); return false; } } // the message of the same tap ("added") must not cover it
+function save() { storeDrafts(); try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { failAt = -1e9; toast('تعذّر الحفظ في هذا المتصفح'); failAt = performance.now(); return false; } } // the message of the same tap ("added") must not cover it
 /* Run 34: words typed in a case but not added yet. A tap on a stage, a measure or a deleted note draws the case again and used to empty these fields.
-   They are kept in memory only, per case, until they are added; the browser asks before the page closes with one of them. */
-const DRAFT = {};
+   They are kept per case until they are added; the browser asks before the page closes with one of them.
+   Run 38: they are also written on this device when the page goes out of sight (a phone can close it without asking) and come back at the next start. */
+const DRAFTK = KEY + '_drafts', DRAFT = {};
+try { const o = JSON.parse(localStorage.getItem(DRAFTK)); if (isObj(o)) for (const id in o) if (isObj(o[id]) && (id === ' new' || db.cases.some(c => c.id === id))) { DRAFT[id] = {}; for (const k in o[id]) DRAFT[id][k] = str(o[id][k]); } } catch (e) { /* no drafts */ }
+function storeDrafts() { try { if (Object.values(DRAFT).some(d => Object.keys(d).some(k => k !== 'type' && d[k].trim()))) localStorage.setItem(DRAFTK, JSON.stringify(DRAFT)); else localStorage.removeItem(DRAFTK); } catch (e) { /* storage closed or full */ } }
+const outOfSight = () => { const a = document.activeElement; if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|number)$/.test(a.type)))) a.dispatchEvent(new Event('change')); storeDrafts(); }; // a field that saves when it is left is saved too
+document.addEventListener('visibilitychange', () => { if (document.hidden) outOfSight(); }); addEventListener('pagehide', outOfSight);
 const drafts = c => DRAFT[c.id] || (DRAFT[c.id] = {});
 const NEWC = { id: ' new' }; // run 37: the "new case" fields keep their words too, while a case is opened or a file is imported
 const keepDraft = (c, k, el) => { const d = drafts(c); if (d[k]) el.value = d[k]; el.addEventListener('input', () => { d[k] = el.value; }); return el; };
@@ -118,8 +123,9 @@ function listView() {
       const txt = await readFile(f); file.value = ''; // the same file can be chosen again
       const got = clean(JSON.parse(txt));
       if (!got) throw new Error('bad file');
-      const have = new Set(db.cases.map(c => c.id)); const fresh = got.cases.filter(c => !have.has(c.id));
-      db.cases.push(...fresh); save(); render(); toast('حالات أضيفت: ' + fresh.length);
+      const fresh = []; let more = 0;
+      for (const n of got.cases) { const o = db.cases.find(c => c.id === n.id); if (!o) fresh.push(n); else if (joinCase(o, n)) more++; }
+      db.cases.push(...fresh); if (save()) toast('حالات أضيفت: ' + fresh.length + (more ? '، حالات اكتملت: ' + more : '')); render();
     } catch (e) { toast('ملف غير صالح'); }
   } });
   const sorted = [...db.cases].sort((a, b) => b.risk.on - a.risk.on);
@@ -137,6 +143,17 @@ function listView() {
       h('button', { class: 'btn sm', disabled: !db.cases.length, onclick: exportAll }, 'تنزيل نسخة احتياطية'),
       h('label', { class: 'btn sm', style: 'flex:0 0 auto' }, 'استيراد نسخة', file))
   ];
+}
+/** Run 38: a case that is already here takes from the file only what it does not have (notes, reports, measures, empty fields). Before, all of it was left out without a word.
+    Nothing here is replaced or deleted. An open risk in the file is taken too, unless this device recorded that the risk is over. */
+function joinCase(o, n) {
+  let k = 0; const add = (a, b) => { const have = new Set(a.map(x => x.id)); const L = b.filter(x => !have.has(x.id)); k += L.length; return [...a, ...L]; }, late = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+  o.notes = add(o.notes, n.notes).sort(late); o.reports = add(o.reports, n.reports).sort(late);
+  const g = o.goal; g.hist = add(g.hist, n.goal.hist).sort((a, b) => late(b, a)); g.now = g.hist.length ? g.hist[g.hist.length - 1].v : null;
+  for (const f of ['level', 'reason', 'next']) if (!o[f] && n[f]) { o[f] = n[f]; k++; }
+  if (!g.name && n.goal.name) { g.name = n.goal.name; k++; } for (const f of ['before', 'target']) if (g[f] == null && n.goal[f] != null) { g[f] = n.goal[f]; k++; }
+  if (n.risk.on && !o.risk.on && !o.notes.some(x => x.text.startsWith('سُجّل زوال الخطر'))) { o.risk = n.risk; k++; }
+  return k;
 }
 function exportAll() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: 'application/json' }));

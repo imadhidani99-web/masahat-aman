@@ -25,6 +25,9 @@ function fill(o){
   for(const k of ['plans','sent']) if(!Array.isArray(o[k])) o[k]=[];
   for(const [k,d] of Object.entries(o.days)){ if(!d||typeof d!=='object'){delete o.days[k];continue;}
     o.days[k]=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:''},d); for(const f of ['good','tags']) if(!Array.isArray(o.days[k][f])) o.days[k][f]=[]; }
+  /* run 38: a changed or damaged file: pictures come from this phone only (never an address on the internet), and a broken plan does not stop the app */
+  for(const r of ['parent','teen']) if(!/^(data:image\/|img\/avatars\/)/.test(o.photos[r])) o.photos[r]='';
+  o.plans=o.plans.filter(p=>p&&typeof p==='object');
   return o;
 }
 { const raw=lsRaw(KEY); if(raw){ try{JSON.parse(raw);}catch(e){ /* unreadable: keep a copy once, before a save writes over it */ if(lsRaw(KEY+'_unread')==null) try{localStorage.setItem(KEY+'_unread',raw);}catch(e2){} } } }
@@ -220,7 +223,7 @@ const VN=(()=>{
   const tx=(mode,fn)=>new Promise(res=>{ if(!db) return res(null); try{ const s=db.transaction('notes',mode).objectStore('notes'); const r=fn(s); r.onsuccess=()=>{ if(mode==='readonly') res(r.result); }; r.onerror=()=>res(null);
     if(mode!=='readonly'){ s.transaction.oncomplete=()=>res(r.result); s.transaction.onabort=()=>res(null); } /* run 37: a full phone refuses the note at the very end of the write */ }catch(e){res(null);} });
   async function init(){ await open(); const ks=await tx('readonly',s=>s.getAllKeys()); (ks||[]).forEach(k=>keys.add(k)); }
-  return { init, has:k=>keys.has(k), get:k=>tx('readonly',s=>s.get(k)),
+  return { init, any:()=>keys.size>0, has:k=>keys.has(k), get:k=>tx('readonly',s=>s.get(k)),
     /* run 34: the list of days with a voice note changes at once, so the day card drawn right after "Save" shows it; a note that could not be stored is said */
     put:async(k,v)=>{ const had=keys.has(k); keys.add(k); if(await tx('readwrite',s=>s.put(v,k))==null){ if(!had) keys.delete(k); toast(t('vnNo'),5200); return false; } return true; },
     del:async k=>{ keys.delete(k); await tx('readwrite',s=>s.delete(k)); },
@@ -270,13 +273,16 @@ function onKey(e){ if(e.key==='Escape'&&stack.length){ e.preventDefault(); leave
 document.addEventListener('keydown',onKey);
 /** Run 34: leaving by the cross, a tap outside, a swipe, Escape or the back button asks once more when typed words would be lost. */
 const askLeave=(dirtyNow,close)=>{ let at=-1e9; return ()=>{ if(dirtyNow()&&performance.now()-at>4000){ at=performance.now(); toast(t('leaveQ'),3800); return false; } close(); return true; }; };
-/** Run 34: the phone's back button closes the top layer (sheet, game, story, teen space) instead of leaving the app. One history entry is kept while something is open. */
-let backOn=false; try{ backOn=!!(history.state&&history.state.ma); }catch(e){}
-const armBack=()=>{ if(backOn) return; try{ history.pushState({ma:1},''); backOn=true; }catch(e){} };
-addEventListener('popstate',()=>{ if(!backOn) return; backOn=false;
-  if($('#lock')||!(SV||stack.length||teenOpen)){ history.back(); return; }
+/** Run 34: the phone's back button closes the top layer (sheet, game, story, teen space) instead of leaving the app. */
+/* Run 38: one entry for each open layer, added when the layer opens (after a touch). Before, the entry was added again inside "back", without a touch:
+   Chrome skips such entries, so pressing back twice with two layers open left the app. depth = how many of our entries are behind this page. */
+let depth=0; try{ depth=+(history.state&&history.state.ma)||0; }catch(e){}
+let shutAt=-1e9; const layers=()=>stack.length+(SV?1:0)+(teenOpen?1:0);
+const armBack=()=>{ while(depth<layers()){ try{ history.pushState({ma:depth+1},''); depth++; }catch(e){ return; } } };
+addEventListener('popstate',()=>{ const was=depth; depth=+(history.state&&history.state.ma)||0; if(depth>=was) return; /* forward */
+  if($('#lock')||!layers()){ if(performance.now()-shutAt>350) history.back(); return; } /* a layer closed by a tap in the same moment: stay */
   if(SV) closeStory(); else if(stack.length) leaveTop(); else exitTeen();
-  if(!$('#lock')&&(SV||stack.length||teenOpen)) armBack(); });
+  if(!$('#lock')) armBack(); });
 /** Only the top layer can be reached by keyboard and screen reader; behind the passcode screen nothing can. */
 function shield(){
   const pin=!!$('#lock:not(.out)')||!!SV, top=stack[stack.length-1], teen=$('#teenv');
@@ -285,7 +291,7 @@ function shield(){
   if(teen) teen.inert=pin||!!top; stack.forEach(x=>{ x.node.inert=pin||x!==top; });
 }
 /* run 36: a layer that is closing takes no more taps: a quick double tap on "Add" added the thing twice (the layer itself still catches the tap, so it does not reach the page behind) */
-const dead=n=>{ for(const c of n.children){ c.inert=true; c.style.pointerEvents="none"; } };
+const dead=n=>{ shutAt=performance.now(); for(const c of n.children){ c.inert=true; c.style.pointerEvents="none"; } };
 function lock(){document.body.style.overflow=stack.length?'hidden':'';shield();}
 /** Moves the focus into a new layer and gives back a function that returns it where it was. */
 /* focus goes back after the closing sheet's onClose has run; if the opener was redrawn (the games path after a win), focus its visible twin, else the current tab */
@@ -401,7 +407,8 @@ function storyList(){
   ];
   { const d=new Date(); if(d.getDate()<=7){ const pm=new Date(d.getFullYear(),d.getMonth()-1,1); const w=wrapStory(pm.getFullYear(),pm.getMonth()); if(w&&w.slides.length>=3) list.unshift(w); } }
   const ls=[...likes()].filter(k=>hasDay(S.days[k])&&k!==todayKey());
-  if(ls.length){const k=ls[di%ls.length];const d=S.days[k];list.push({id:'memory',title:t('memory'),c:'g5',icn:'sparkle',slides:[{bg:'g4',k:fmt(k,{day:'numeric',month:'long',year:'numeric'}),txt:d.situation||d.good[0]||tv(MOOD_T,d.mood),sub:d.good.filter(Boolean).join(' · ')}]});}
+  if(ls.length){const k=ls[di%ls.length];const d=S.days[k];const gs=d.good.filter(Boolean), txt=d.situation||gs[0]||noteOf(d)||tv(MOOD_T,d.mood); /* run 38: a special day with only a note showed an empty slide, and a day without a situation said its good moment twice */
+    if(txt) list.push({id:'memory',title:t('memory'),c:'g5',icn:'sparkle',slides:[{bg:'g4',k:fmt(k,{day:'numeric',month:'long',year:'numeric'}),txt,sub:(d.situation?gs:gs.slice(1)).join(' · ')}]});}
   return list;
 }
 function quickRow(){
@@ -518,7 +525,7 @@ function postMenu(k){
 function dayText(k){ const d=S.days[k]; const L=[fmt(k,{weekday:'long',day:'numeric',month:'long'})];
   if(d.situation)L.push('• '+d.situation); if(d.mood)L.push(t('myMood')+': '+tv(MOOD_T,d.mood));
   if(d.parentReaction)L.push(t('iReacted')+': '+tv(PARENT_R,d.parentReaction)); if(d.teenReaction)L.push(t('teenTook')+': '+tv(TEEN_R,d.teenReaction));
-  const g=d.good.filter(Boolean); if(g.length)L.push(t('good')+': '+g.join(' · ')); if(d.note)L.push(t('note')+': '+noteOf(d)); return L.join('\n'); }
+  const g=d.good.filter(Boolean); if(g.length)L.push(t('good')+': '+g.join(' · ')); if(g.length&&d.why)L.push(t('whyL')+': '+d.why); if(d.note)L.push(t('note')+': '+noteOf(d)); return L.join('\n'); }
 const wa=txt=>`https://wa.me/${S.contact}?text=${encodeURIComponent(txt)}`;
 function shareDay(k){
   const txt=dayText(k); let api;
@@ -662,8 +669,18 @@ function vHome(){
 let feedN=5;
 
 /* ============ composer ============ */
-function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
+/* run 38: a phone short of memory can close the app while the parent looks at another one, and the day being written was lost.
+   When the app goes out of sight the words are kept in DRAFTK; the next start opens "Log your day" with them. Saving or leaving the day removes them. */
+const DRAFTK='masahat_v3_draft';
+function openDraft(){ const d=lsGet(DRAFTK,null); if(!d) return;
+  if(!d.D||typeof d.D!=='object'||!isKey(d.k)||d.k>todayKey()){ try{localStorage.removeItem(DRAFTK);}catch(e){} return; }
+  openComposer(d.k,+d.step||0,'','','',d.D); if(!pinSet()&&lsRaw('masahat_v3_teenmode')!=='1') toast(t('draftBack'),4200); }
+/* a box that saves when it is left (month and week reflections, Settings) is saved too when the app goes out of sight or the day changes */
+const flushBox=()=>{ const a=document.activeElement; if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|tel|search)$/.test(a.type)))) a.dispatchEvent(new Event('change')); };
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushBox(); }); addEventListener('pagehide',flushBox);
+function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood,draft){
   k=k||todayKey(); const base=S.days[k]||{}; const D=Object.assign({situation:'',mood:'',parentReaction:'',teenReaction:'',good:[],tags:[],note:'',applied:'',why:''},JSON.parse(JSON.stringify(base))); if(isVTag(D)) D.note='';
+  if(draft){ for(const f of ['situation','mood','parentReaction','teenReaction','note','why']) if(typeof draft[f]==='string') D[f]=draft[f]; for(const f of ['good','tags']) if(Array.isArray(draft[f])) D[f]=draft[f].map(String); D.applied=draft.applied||''; }
   if(prefillPlan) D.applied=prefillPlan; if(prefillMood) D.mood=prefillMood; D.good=[0,1,2].map(i=>D.good[i]||''); if(prefillGood&&!D.good.includes(prefillGood)){const e=D.good.indexOf(''); if(e>-1) D.good[e]=prefillGood; else if(!D.note.includes(prefillGood)) D.note+=(D.note?'\n':'')+prefillGood; /* run 36: three good moments already: the challenge goes to the note, it replaced the third one */}
   const N=4; let step=startStep||0; let key=k;
   const prog=h('div',{class:'prog'},...Array.from({length:N},()=>h('i',{})));
@@ -684,7 +701,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   /* run 30: a saved day loads alone (no leftovers of the day shown before); moving to a day with no entry empties the steps
      only when they still hold another saved day untouched, so nothing the parent typed is lost and no day is copied by mistake */
   const BLANK=()=>({situation:'',mood:'',parentReaction:'',teenReaction:'',good:['','',''],tags:[],note:'',applied:'',why:''});
-  let loaded=S.days[k]&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
+  let loaded=S.days[k]&&!draft&&!prefillGood&&!prefillPlan&&!prefillMood?JSON.stringify(D):null;
   const newRec=()=>!!(vstate.blob&&!vstate.orig)||!!(recUI&&recUI.busy());
   const move=nk=>{ key=nk; dateIn.value=key; const b=S.days[key];
     if(b){ Object.assign(D,BLANK(),JSON.parse(JSON.stringify(b))); D.why=b.why||''; if(isVTag(D)) D.note=''; D.good=[0,1,2].map(i=>D.good[i]||''); loaded=JSON.stringify(D); resetVoice(key); }
@@ -730,7 +747,7 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
       ...ps.map(p=>h('button',{class:'opt press','aria-pressed':String(String(D.applied)===String(p.id)),onclick:()=>{D.applied=p.id;paintPlans();}},p.title))); };
   const p4=h('div',{class:'pg'},h('p',{class:'bigq'},t('q4')),h('div',{style:'display:grid;gap:8px;margin-bottom:16px'},...goodIns),whyBox,
     h('label',{class:'fld'},h('span',{},t('note')),noteIn,h('div',{class:'vrow',style:'margin-top:8px'},micFor(noteIn))),h('p',{class:'bigq',style:'font-size:1.05rem'},t('planQ')),planBox);
-  const pages=[p1,p2,p3,p4]; const track=h('div',{class:'track'},...pages);
+  const pages=[p1,p2,p3,p4]; const track=h('div',{class:'track'},...pages); track.addEventListener("scroll",()=>{ track.scrollLeft=0; }); /* run 38: a field tapped while the step was still sliding in left the page shifted to the side */
   function paintMoods(){ LIVE.mood(MOOD_KEY[D.mood]||''); moodBox.replaceChildren(...MOODS.map(m=>h('button',{class:'mo press mood-'+MOOD_KEY[m],'aria-pressed':String(D.mood===m),onclick:()=>{D.mood=D.mood===m?'':m;paintMoods();if(D.mood){vib();setTimeout(()=>show(2),260);}}},face(m),tv(MOOD_T,m)))); }
   function paintOpts(){ const mk=(box,map,f)=>box.replaceChildren(...Object.keys(map).map(v=>h('button',{class:'opt press','aria-pressed':String(D[f]===v),onclick:()=>{D[f]=D[f]===v?'':v;paintOpts();}},tv(map,v)))); mk(prBox,PARENT_R,'parentReaction'); mk(trBox,TEEN_R,'teenReaction'); }
   function paintAll(){ if(!Array.isArray(D.tags)) D.tags=[]; paintTags(); paintMoods(); paintOpts(); goodIns.forEach((x,i)=>x.value=D.good[i]); whyIn.value=D.why||''; paintWhy(); noteIn.value=D.note; paintPlans(); }
@@ -758,9 +775,12 @@ function openComposer(k,startStep,prefillGood,prefillPlan,prefillMood){
   let sx=null; track.addEventListener('pointerdown',e=>{ sx=e.target.closest('input,textarea,button')?null:e.clientX; }); track.addEventListener('pointercancel',()=>{ sx=null; });
   track.addEventListener('pointerup',e=>{ if(sx==null)return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<60)return; const rtl=document.documentElement.dir==='rtl'; show(step+(((dx<0)!==rtl)?1:-1)); });
   const api=fullscreen(bar,h('div',{style:'display:flex;flex-direction:column;flex:1;min-height:0'},prog,track)); api.node.setAttribute('aria-label',t('newPost'));
-  const words=()=>JSON.stringify([D.situation,D.good,D.note,D.why||'']); let words0=words();
+  const words=()=>JSON.stringify([D.situation,D.good,D.note,D.why||'']); let words0=draft?'':words();
+  const keep=()=>{ if(words()!==words0) lsSet(DRAFTK,{k:key,step,D}); }, hid=()=>{ if(document.hidden) keep(); };
+  document.addEventListener('visibilitychange',hid); addEventListener('pagehide',keep);
   api.leave=askLeave(()=>words()!==words0||newRec(),()=>api.close());
-  api.onClose=()=>{ syncMood(); STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
+  api.onClose=()=>{ document.removeEventListener('visibilitychange',hid); removeEventListener('pagehide',keep); try{localStorage.removeItem(DRAFTK);}catch(e){}
+    syncMood(); STT.stop(); document.querySelectorAll('.vrec').forEach(n=>n.cleanup&&n.cleanup()); };
   paintAll(); show(step);
 }
 
@@ -888,7 +908,7 @@ function shelf(L){
 let lastMemory='';
 function drawMemory(){
   const all=[]; for(const k of logged()) for(const g of S.days[k].good.filter(Boolean)) all.push([k,g]);
-  if(!all.length||stack.length||teenOpen) return; /* run 36: the same words twice in one day no longer loop for ever */
+  if(!all.length||stack.length||teenOpen||SV||$('#lock')) return; /* run 38: not behind a story or the passcode screen */ /* run 36: the same words twice in one day no longer loop for ever */
   const others=all.filter(x=>x[0]+x[1]!==lastMemory), pool=others.length?others:all, pickd=pool[Math.floor(Math.random()*pool.length)];
   const [k,g]=pickd; lastMemory=k+g; vib(); let api;
   api=sheet(t('shkT'),h('div',{class:'mdraw n-'+(MOOD_KEY[S.days[k].mood]||'none')},h('i',{class:'mdorb','aria-hidden':'true'}),
@@ -912,7 +932,7 @@ function capsule(){
   else if(daysTo(C.open)>0){ let arm=false; const n=daysTo(C.open);
     const cancel=h('button',{class:'btn sm tccancel',onclick:()=>{ if(!arm){ arm=true; cancel.textContent=t('tcSure'); return; } PLAY.cap=null; savePlay(); render('profile'); }},t('tcCancel'));
     box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('tcT')),h('p',{},t('tcSealed',fmt(C.open,{day:'numeric',month:'long',year:'numeric'})))),orb),
-      h('div',{class:'tcwait'},h('b',{},String(n)),h('span',{},t('tcDays'))),h('p',{class:'note'},t('tcNote')),cancel); }
+      h('div',{class:'tcwait'},h('b',{},String(n)),h('span',{},t('tcDays',n))),h('p',{class:'note'},t('tcNote')),cancel); }
   else box.append(h('div',{class:'ch'},h('div',{},h('h2',{},t('tcT')),h('p',{},t('tcReady'))),orb),h('button',{class:'btn pri',onclick:openCapsule},ic('sparkle'),t('tcOpen')));
   const old=(PLAY.caps||[]).slice().reverse();
   if(old.length) box.append(h('details',{class:'tcold'},h('summary',{},t('tcOld',old.length)),...old.map(c=>h('div',{class:'tcone'},h('small',{},fmt(c.made,{month:'short',year:'numeric'})+' → '+fmt(c.open,{month:'short',year:'numeric'})),
@@ -1162,7 +1182,7 @@ function mergePlay(f){ const shelf={}; for(const k of ['strengths','thanks','buc
 /** Erase all data (Settings, or a forgotten code). Run 34: also the teen space held in memory, the voice notes, the unreadable copy and the backup date,
     which stayed on the phone before. The language, the theme and the specialist space are not touched. */
 function wipe(){
-  try{[KEY,LIKEK,SEENK,PLAYK,BIOK,PINK,TEENK,TMODEK,KEY+'_unread','masahat_v3_lastbk'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  try{[KEY,LIKEK,SEENK,PLAYK,BIOK,PINK,TEENK,TMODEK,KEY+'_unread','masahat_v3_lastbk',DRAFTK].forEach(k=>localStorage.removeItem(k));}catch(e){}
   VN.clear(); S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; TEEN=loadTeen();
   freeParent(); [...stack].reverse().forEach(x=>x.close()); const tv0=$('#teenv'); if(tv0){ teenOpen=false; tv0.remove(); document.body.style.overflow=''; }
   view='home'; for(const k in pos) delete pos[k]; feedN=5; pTab='grid'; pMax.grid=pMax.liked=24; repWeek=0; chOpen.clear(); boot(); window.scrollTo(0,0);
@@ -1199,7 +1219,7 @@ function openSettings(){
   const paintSafe=()=>{ let last=''; try{ last=localStorage.getItem(BKK)||''; }catch(e){}
     const nDays=Object.keys(S.days).filter(k=>hasDay(S.days[k])).length, age=last?Math.round((parseKey(todayKey())-parseKey(last))/864e5):-1;
     safeBk.textContent=last?t('bkLast',fmt(last,{day:'numeric',month:'long',year:'numeric'})):t('bkNever');
-    safeBk.classList.toggle('old',nDays>=7&&(age<0||age>30)); if(nDays>=7&&(age<0||age>30)) safeBk.textContent+=' '+t('bkOld');
+    safeBk.classList.toggle('old',nDays>=7&&(age<0||age>30)); if(nDays>=7&&(age<0||age>30)) safeBk.textContent+=' '+t(last?'bkOld':'bkWhy');
     if(!SM){ safeSt.hidden=true; return; }
     SM.persisted().then(p=>{ safeSt.replaceChildren(ic(p?'check':'lock'),h('span',{},t(p?'safeOn':'safeOff'))); safeSt.classList.toggle('on',p); safeBtn.hidden=p; }).catch(()=>{ safeSt.hidden=true; }); };
   safeBtn.addEventListener('click',()=>{ if(!SM||!SM.persist)return; SM.persist().then(ok=>{ if(!ok) toast(t('safeNo')); paintSafe(); }).catch(()=>toast(t('safeNo'))); });
@@ -1222,7 +1242,7 @@ function openSettings(){
     h('div',{class:'fld'},h('span',{},t('fxT')),segs(FX,[['auto',t('auto')],['on',t('fxOn')],['off',t('fxOff')]],v=>{FX=v;lsSetRaw(FXK,v);LIVE.fx(v);}),h('p',{class:'note'},t('fxS'))),
     h('div',{class:'fld'},h('span',{},t('lockT')),h('div',{class:'toggle'},h('span',{style:'flex:1;font-weight:500;font-size:.86rem'},t('lockS')),lockSw)),
     h('div',{class:'fld'},h('span',{},t('backup')),h('div',{style:'display:grid;gap:8px'},
-      h('div',{class:'safe glassy'},safeSt,safeBk,safeBtn),
+      h('div',{class:'safe glassy'},safeSt,safeBk,VN.any()?h('p',{class:'note'},t('bkVoice')):null,safeBtn),
       h('button',{class:'btn full',onclick:()=>copyText(bundle()).then(ok=>{ if(ok) markBk(); })},ic('copy'),t('copyData')),
       h('button',{class:'btn full',onclick:()=>{ try{ const a=h('a',{href:URL.createObjectURL(new Blob([bundle()],{type:'application/json'})),download:'masahat-aman-'+todayKey()+'.json'}); document.body.append(a); a.click(); a.remove(); }catch(e){ copyText(bundle()); } markBk(); }},ic('report'),t('dlData')),
       h('label',{class:'btn full'},ic('book'),t('importData'),imp),impBox)),
@@ -1635,7 +1655,7 @@ function openPlans(){
 /* ============ monthly reflection ============ */
 function monthRefl(){
   const mk=`${calY}-${pad(calM+1)}`; const m=Object.assign({intention:'',challenge:'',gratitude:'',reflection:''},S.months[mk]||{});
-  const f=(k,l)=>{ const x=h('textarea',{class:'inp',style:'min-height:60px'}); x.value=m[k]; x.addEventListener('change',()=>{m[k]=x.value.trim();S.months[mk]=m;save();toast(t('saved'));}); return h('label',{class:'fld'},h('span',{},t(l)),x); };
+  const f=(k,l)=>{ const x=h('textarea',{class:'inp',style:'min-height:60px'}); x.value=m[k]; x.addEventListener('change',()=>{if(x.value.trim()===m[k])return;m[k]=x.value.trim();S.months[mk]=m;save();toast(t('saved'));}); return h('label',{class:'fld'},h('span',{},t(l)),x); };
   return h('div',{style:'padding:0 14px 20px'},h('div',{class:'secttl',style:'padding:16px 0 8px'},t('monthRefl')),f('intention','mr1'),f('challenge','mr2'),f('gratitude','mr3'),f('reflection','mr4'));
 }
 
@@ -1646,7 +1666,7 @@ function openSearch(){
   const chips=h('div',{class:'chipsrow',style:'padding:8px 0'}); let max=60;
   const paint=()=>{ const q=norm(inp.value.trim());
     chips.replaceChildren(...['',...MOODS].map(m=>h('button',{class:'chip press','aria-pressed':String(mood===m),onclick:()=>{mood=m;max=60;paint();}},m?tv(MOOD_T,m):t('catAll'))));
-    const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,noteOf(d),...d.good,d.why,planLabel(d.applied)].join(' ')).includes(q);});
+    const L=logged().filter(k=>{const d=S.days[k]; if(mood&&d.mood!==mood)return false; if(!q)return true; return norm([d.situation,noteOf(d),...d.good,d.why,planLabel(d.applied),...(d.tags||[]).map(x=>tv(TAGS,x))].join(' ')).includes(q);});
     res.replaceChildren(h('p',{class:'sec',style:'margin:4px 0 8px;font-size:.8rem'},L.length?t('results',L.length):t('noResults')),
       ...L.slice(0,max).map(k=>{const d=S.days[k];return h('button',{class:'srow press',onclick:()=>{sh.close();setTimeout(()=>openDay(k),200);}},
         h('span',{class:'sq mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):null),
@@ -1931,12 +1951,14 @@ function onboarding(){
 function applyLang(){ const r=document.documentElement; r.lang=LANG; r.dir=LANG==='ar'?'rtl':'ltr'; document.title=t('appName')+' | '+t('tagline'); }
 function applyTheme(){ const dark=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-mode',dark?'dark':'light'); const m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',dark?'#05151B':'#E6EFF3'); }
 try{ const mq=matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',applyTheme); else mq.addListener(applyTheme); }catch(e){} // run 26: addListener for iOS before 14
+let drafted=false;
 function boot(){
   applyLang(); applyTheme(); shield();
   if(!S.onboarded){ onboarding(); return; }
   $('#tabs').hidden=false; document.body.classList.add('navon'); // run 26: the wide layout makes room for the side menu by this class (no :has, which older browsers skip)
   $('#app').replaceChildren(h('header',{class:'top',id:'top'}),...VIEWS.map(v=>h('main',{class:'view',id:'v-'+v,hidden:v!==view?true:null})));
   VIEWS.forEach(v=>dirty.add(v)); render(view); renderTop(); renderTabs();
+  if(!drafted){ drafted=true; openDraft(); }
   if(lsRaw('masahat_v3_teenmode')==='1') openTeen();
   if(pinSet()&&!unlocked) showLock();
 }
@@ -1945,7 +1967,7 @@ STT.init().then(()=>{}); VN.init().then(()=>{ VIEWS.forEach(v=>dirty.add(v)); if
 let shownDay=todayKey();
 const newDay=()=>{ if(document.hidden||todayKey()===shownDay||!S.onboarded||stack.length||SV) return; const was=shownDay; shownDay=todayKey();
   const [y,m]=was.split('-').map(Number); if(calY===y&&calM===m-1){ calY=+shownDay.slice(0,4); calM=+shownDay.slice(5,7)-1; }
-  const at=window.scrollY; refreshAll(); window.scrollTo(0,at); if(teenOpen&&teenNewDay) teenNewDay(); };
+  const at=window.scrollY; flushBox(); refreshAll(); window.scrollTo(0,at); if(teenOpen&&teenNewDay) teenNewDay(); };
 document.addEventListener('visibilitychange',newDay); addEventListener('focus',newDay); setInterval(newDay,30000);
 /* run 34: the games and family cards too follow a change made in a second window, so the older window does not write over it */
 window.addEventListener('storage',e=>{ if(e.key===PLAYK&&e.newValue&&!stack.length&&!SV){ PLAY=Object.assign(PLAY,lsGet(PLAYK,{})); refreshAll(); } if(e.key===KEY){ S=fill(lsGet(KEY,null)); refreshAll(); } if(e.key===TEENK){ TEEN=loadTeen(); refreshAll(); } });
