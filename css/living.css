@@ -684,3 +684,14 @@ button.tlbtn:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,
 /* older phones without the translate and scale properties (Chrome before 104, iOS before 14.5): the mood bubbles stay centred on the dial (run 26) */
 @supports not (translate:0){.nodes>button{transform:translate(-50%,-50%);transition:transform .25s}.nodes>button.sel{transform:translate(-50%,-50%) scale(1.25)}
   @media(hover:hover){.nodes>button:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.12)}}}
+
+/* run 35: short screens (small phones with the browser's bars, a phone held sideways): every key of the passcode can be reached */
+.lockscr{overflow-y:auto}
+@media (max-height:640px){.pinbox{gap:10px;padding:10px 20px}.plogo{width:44px;height:44px}.keypad{grid-template-columns:repeat(3,58px);gap:8px 22px}.keypad button,.keypad .link{width:58px;height:58px}}
+@media (max-height:460px) and (min-width:560px){.pinbox{display:grid;grid-template-columns:1fr auto;column-gap:48px;justify-items:center;width:auto}.pinbox .plogo{align-self:end}.pinbox .pdots{align-self:start}.keypad{grid-column:2;grid-row:1/4;margin:0;grid-template-columns:repeat(3,54px)}.keypad button,.keypad .link{width:54px;height:54px}}
+/* run 35: stories on a short screen: the slide keeps its room (js/app.js fit() makes a tall one smaller) and the pictures shrink before the words do */
+.sbody{min-height:0}.sbody>*{flex-shrink:0}
+@media (max-height:480px){.sframe{height:100vh;height:100dvh;border-radius:0;padding:8px 14px 12px}.sbars{margin-bottom:4px}.sbody,.mvs .sbody{gap:8px}.stext{font-size:1.3rem;line-height:1.35}.mvgrid{width:168px;gap:5px}.mvnum{font-size:3.6rem}.mvlines{height:84px}.mvorb,.orb{width:96px;height:96px}.orb i{width:40px;height:40px}.mvrise{height:120px}.mvbub{gap:7px}.mvbub .b{padding:7px 16px}}
+/* run 35: a phone held sideways: the side menu shows its five buttons (Profile was below the screen) and the bottom bar takes less of the page */
+@media (max-height:480px) and (min-width:900px){.tabbar .in{padding:12px;gap:4px}.tabbar button{height:48px}.tabbar .plus{margin-bottom:4px}}
+@media (max-height:480px) and (max-width:899px){.tabbar{bottom:calc(6px + env(safe-area-inset-bottom))}.tabbar button{height:54px;gap:1px}.tabbar .plus .i{width:44px;height:44px;padding:10px;margin-top:-14px}.tabbar .ind{inset:4px 6%}}

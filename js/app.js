@@ -444,6 +444,9 @@ function openStory(start,custom){
   const head=h('div',{class:'shd'}); const frame=h('div',{class:'sframe'},bars,head,body);
   const node=h('div',{class:'story',role:'dialog','aria-modal':'true'},frame);
   let t0=0,el=0,paused=false,raf=0;
+  /* run 35: a slide taller than the screen (a phone held sideways, long good moments) was cut at the top and bottom; it is now drawn a little smaller, so all of it shows */
+  const fit=()=>{ if(!body.isConnected){ removeEventListener('resize',fit); return; } const a=body.firstElementChild, z=body.lastElementChild; if(!a) return;
+    const need=z.offsetTop+z.offsetHeight-a.offsetTop, room=body.clientHeight; body.style.transform=need>room?`scale(${(room/need).toFixed(3)})`:''; };
   const showStory=(n,dir)=>{ if(n<0){ i=0; return showSlide(0); } if(n>=list.length){closeStory();return;} si=n; i=dir<0?list[si].slides.length-1:0; markSeen(list[si].id);
     const s=list[si]; bars.replaceChildren(...s.slides.map(()=>h('span',{},h('i',{}))));
     node.setAttribute('aria-label',s.title||t('appName')) /* run 22: a name for screen readers */;
@@ -454,7 +457,7 @@ function openStory(start,custom){
     frame.className='sframe '+sl.bg+(frame.classList.contains('swap')?' swap':''); frame.style.removeProperty('--a'); frame.style.removeProperty('--b'); if(sl.ab){ frame.style.setProperty('--a',sl.ab[0]); frame.style.setProperty('--b',sl.ab[1]); }
     [...bars.children].forEach((b,j)=>{b.firstChild.style.width=j<i?'100%':'0%';});
     body.replaceChildren(...[h('p',{class:'skick'},sl.k), sl.orb?h('div',{class:'orb'},h('i',{})):null, sl.viz?sl.viz():null, sl.txt?h('p',{class:'stext'},sl.txt):null, sl.sub?h('p',{class:'ssub'},sl.sub):null,
-      sl.btn?h('button',{class:'sbtn press',onclick:e=>{e.stopPropagation();sl.btn[1]();}},sl.btn[0]):null].filter(Boolean)); };
+      sl.btn?h('button',{class:'sbtn press',onclick:e=>{e.stopPropagation();sl.btn[1]();}},sl.btn[0]):null].filter(Boolean)); fit(); };
   const tick=now=>{ if(!SV)return; const sl=list[si].slides[i]; const dur=sl.dur||6000; const p=paused?el:el+(now-t0);
     const bar=bars.children[i]; if(bar) bar.firstChild.style.width=Math.min(100,p/dur*100)+'%'; if(!paused&&p>=dur) showSlide(i+1); if(SV) SV.raf=raf=requestAnimationFrame(tick); };
   let x0=0,y0=0,down=0;
@@ -467,7 +470,7 @@ function openStory(start,custom){
     if(held>250||e.target.closest('button'))return;
     const r=frame.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width; const back=rtl?x>.68:x<.32; showSlide(i+(back?-1:1)); };
   frame.addEventListener('pointerup',end); frame.addEventListener('pointercancel',end);
-  document.body.append(node); document.addEventListener('keydown',storyKey,true);
+  document.body.append(node); addEventListener('resize',fit); document.addEventListener('keydown',storyKey,true);
   SV={node,raf:0,step:d=>showSlide(i+d)}; document.body.style.overflow='hidden'; shield(); SV.back=holdFocus(node) /* run 22: focus into the story, back to its opener on close */;
   showStory(si,1); requestAnimationFrame(()=>node.classList.add('on')); SV.raf=requestAnimationFrame(tick);
 }
