@@ -1359,10 +1359,18 @@ function vGames(){
     h('div',{class:'cbt'},h('b',{},t('cbtT')),t('cbtD')));
 }
 function award(id,pts){ PLAY.points+=pts; PLAY.done[id]=Math.max(PLAY.done[id]||0,pts)||1; savePlay(); dirty.add('games'); dirty.add('profile'); }
+/** Run 34: the phone's screen stays on while a game is open (the breathing and the one-minute turns are played without touching it).
+    It may sleep again when the game closes, or after four minutes without a touch. Browsers without this call are left as they are. */
+let wakeL=null, wakeN=0, wakeT=0;
+const sleepOk=()=>{ clearTimeout(wakeT); if(wakeL){ const w=wakeL; wakeL=null; w.release().catch(()=>{}); } };
+const stayOn=()=>{ if(!navigator.wakeLock||!wakeN||document.hidden) return; clearTimeout(wakeT); wakeT=setTimeout(sleepOk,240000);
+  if(!wakeL) navigator.wakeLock.request('screen').then(w=>{ if(!wakeN||wakeL){ w.release().catch(()=>{}); return; } wakeL=w; w.addEventListener('release',()=>{ if(wakeL===w) wakeL=null; }); }).catch(()=>{}); };
+document.addEventListener('visibilitychange',stayOn); document.addEventListener('pointerdown',stayOn,{passive:true});
 function gameShell(g){
   const body=h('div',{class:'gbody'}); const foot=h('div',{class:'gfoot'});
   const api=fullscreen(fbar(tx(g.t),()=>api.close()),body,foot);
-  api.onClose=()=>{ if(view==='games'||view==='profile'){ render(view); } };
+  wakeN++; stayOn();
+  api.onClose=()=>{ if(--wakeN<=0){ wakeN=0; sleepOk(); } if(view==='games'||view==='profile'){ render(view); } };
   return {api,body,foot};
 }
 function endScreen(sh,g,pts,replay,extra){

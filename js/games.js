@@ -400,7 +400,7 @@ const PLAYS = (() => {
     }
     function finish(nm) {
       const used = [...new Set(ln.flatMap(l => [l[0], l[1]]))], map = new Map(used.map((v, i) => [v, i]));
-      const rec = { d: new Date().toISOString().slice(0, 10), n: nm.slice(0, 40), s: used.map(i => st[i]), l: ln.map(l => [map.get(l[0]), map.get(l[1]), l[2]]) };
+      const rec = { d: K.todayKey(), n: nm.slice(0, 40), s: used.map(i => st[i]), l: ln.map(l => [map.get(l[0]), map.get(l[1]), l[2]]) };
       const P = K.play(), past = (P.cons || []).slice(-5).reverse(); P.cons = [...(P.cons || []), rec]; K.savePlay();
       K.endScreen(sh, g, 25, start, h('div', { class: 'endx' }, h('div', { class: 'cnwrap cnfin' }, consSvg(rec.s, rec.l, 'lit'), h('b', { class: 'cnttl' }, rec.n)),
         h('p', { class: 'bigq' }, t('cnEnd')), h('p', { class: 'sec' }, t('cnTip')),
@@ -1940,7 +1940,7 @@ const PLAYS = (() => {
           o.onclick = both; o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); both(); } }; });
       }
       function lock(k) { box.classList.add('locked'); opts.forEach(o => o.classList.toggle('chosen', o.dataset.k === k)); }
-      function go(k) { path.push(k); const said = tx(f[k][1]); step++; step < 3 ? scene(said) : ending(said); }
+      function go(k) { if (!box.isConnected) return; path.push(k); const said = tx(f[k][1]); step++; step < 3 ? scene(said) : ending(said); }
       sh.body.replaceChildren(h('div', { class: 'wstage fkstage' }, road(), h('small', { class: 'poround' }, t('fkStep', step + 1, 3)),
         h('div', { class: 'fkpage' }, lead ? h('p', { class: 'fklead' }, lead) : null, h('p', { class: 'fkscene' }, tx(f.s))), box, msg));
       sh.foot.replaceChildren(); sh.body.scrollTop = 0;
