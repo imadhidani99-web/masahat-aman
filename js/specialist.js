@@ -74,8 +74,9 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return tr
    They are kept in memory only, per case, until they are added; the browser asks before the page closes with one of them. */
 const DRAFT = {};
 const drafts = c => DRAFT[c.id] || (DRAFT[c.id] = {});
+const NEWC = { id: ' new' }; // run 37: the "new case" fields keep their words too, while a case is opened or a file is imported
 const keepDraft = (c, k, el) => { const d = drafts(c); if (d[k]) el.value = d[k]; el.addEventListener('input', () => { d[k] = el.value; }); return el; };
-addEventListener('beforeunload', e => { if (Object.values(DRAFT).some(d => ['note', 'report', 'val'].some(k => d[k] && d[k].trim()))) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('beforeunload', e => { if (Object.values(DRAFT).some(d => ['note', 'report', 'val', 'reason'].some(k => d[k] && d[k].trim()))) { e.preventDefault(); e.returnValue = ''; } });
 /* Run 34: the back button of the phone or the browser closes the open case and shows the list, instead of leaving the page. */
 let pushed = false;
 function openCase(id) { openId = id; if (!pushed) { try { history.pushState({ sp: 1 }, ''); pushed = true; } catch (e) { /* no history here */ } } render(); window.scrollTo(0, 0); }
@@ -99,9 +100,9 @@ function confirmBtn(label, act) {
 
 /* ---------- case list ---------- */
 function listView() {
-  const code = h('input', { class: 'inp', placeholder: 'رمز الحالة، مثل: ت-01', maxlength: '20', 'aria-label': 'رمز الحالة' });
-  const level = h('input', { class: 'inp', placeholder: 'المستوى الدراسي', maxlength: '40', 'aria-label': 'المستوى الدراسي' });
-  const reason = h('input', { class: 'inp', placeholder: 'سبب المواكبة', maxlength: '120', 'aria-label': 'سبب المواكبة' });
+  const code = keepDraft(NEWC, 'code', h('input', { class: 'inp', placeholder: 'رمز الحالة، مثل: ت-01', maxlength: '20', 'aria-label': 'رمز الحالة' }));
+  const level = keepDraft(NEWC, 'level', h('input', { class: 'inp', placeholder: 'المستوى الدراسي', maxlength: '40', 'aria-label': 'المستوى الدراسي' }));
+  const reason = keepDraft(NEWC, 'reason', h('input', { class: 'inp', placeholder: 'سبب المواكبة', maxlength: '120', 'aria-label': 'سبب المواكبة' }));
   const err = h('p', { class: 'sp-err', role: 'alert' });
   const add = e => {
     e.preventDefault();
@@ -109,7 +110,7 @@ function listView() {
     if (!v) { err.textContent = 'أدخل رمز الحالة.'; return code.focus(); }
     if (db.cases.some(c => c.code === v)) { err.textContent = 'هذا الرمز مستعمل في حالة أخرى.'; return code.focus(); }
     const c = { id: uid(), code: v, level: level.value.trim(), reason: reason.value.trim(), opened: today(), stage: 0, notes: [], risk: { on: false, what: '', reported: '' }, next: '', reports: [], goal: { name: '', before: null, target: null, now: null, hist: [] } };
-    db.cases.unshift(c); save(); openCase(c.id);
+    delete DRAFT[NEWC.id]; db.cases.unshift(c); save(); openCase(c.id);
   };
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async () => {
     const f = file.files[0]; if (!f) return;
