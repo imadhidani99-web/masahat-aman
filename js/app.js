@@ -75,9 +75,13 @@ const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(
 const todayKey=()=>keyOf(new Date());
 const mondayOf=k=>{const d=parseKey(k);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return keyOf(d);};
 const loc=()=>LANG==='ar'?'ar-u-nu-latn':LANG;
-const fmt=(k,o)=>{try{return parseKey(k).toLocaleDateString(loc(),Object.assign({calendar:'gregory'},o));}catch(e){return k;}};
+/* run 34: one date formatter per language and shape, made once: making one for each date was most of the work of the calendar and of the profile on slow phones */
+const DFM={}; const dfmt=(d,o)=>{ const id=LANG+JSON.stringify(o); return (DFM[id]||(DFM[id]=new Intl.DateTimeFormat(loc(),Object.assign({calendar:'gregory'},o)))).format(d); };
+const fmt=(k,o)=>{try{return dfmt(parseKey(k),o||{});}catch(e){return k;}};
+/* run 34: a day of another year says its year (5 January 2025 and 5 January 2026 looked the same) */
+const yr=k=>k.slice(0,4)===todayKey().slice(0,4)?{}:{year:'numeric'};
 const diffDays=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
-function rel(k){const n=diffDays(k,todayKey());if(n===0)return t('today');if(n===1)return t('yesterday');if(n<7)return t('daysAgo',n);return fmt(k,{day:'numeric',month:'long'});}
+function rel(k){const n=diffDays(k,todayKey());if(n===0)return t('today');if(n===1)return t('yesterday');if(n<7)return t('daysAgo',n);return fmt(k,Object.assign({day:'numeric',month:'long'},yr(k)));}
 const hasDay=d=>!!(d&&(d.situation||d.mood||d.parentReaction||d.teenReaction||(d.good&&d.good.filter(Boolean).length)||d.note||d.applied));
 const logged=()=>Object.keys(S.days).filter(k=>hasDay(S.days[k])).sort().reverse();
 const nL=(n,k)=>t(n===1?k+'1':k); /* one day logged, one good moment: singular label (run 17) */
@@ -479,7 +483,7 @@ function dayPost(k){
   const facts=[[t('iReacted'),d.parentReaction&&tv(PARENT_R,d.parentReaction)],[t('teenTook'),d.teenReaction&&tv(TEEN_R,d.teenReaction)],[t('good'),goods.join(comma())],[t('whyL'),goods.length&&d.why],[t('note'),isVTag(d)?(VN.has(k)?'':noteOf(d)):d.note],[t('appliedPlan'),d.applied&&planLabel(d.applied)]].filter(x=>x[1]);
   return h('article',{class:'post entry','data-k':k,ondblclick:()=>toggle(true)},
     h('div',{class:'eh'},h('span',{class:'em mood-'+(MOOD_KEY[d.mood]||'none')},d.mood?face(d.mood):art('memo')),
-      h('div',{class:'who'},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
+      h('div',{class:'who'},h('b',{},fmt(k,Object.assign({weekday:'long',day:'numeric',month:'long'},yr(k)))),h('small',{},d.mood?tv(MOOD_T,d.mood):rel(k))),
       likeB,h('button',{class:'more press','aria-label':t('edit')+' / '+t('shareSp')+' · '+dn,onclick:()=>postMenu(k)},ic('more'))),
     d.situation?h('p',{class:'etext'},d.situation):null,
     d.tags&&d.tags.length?h('div',{class:'etags'},...d.tags.map(x=>h('span',{},tv(TAGS,x)))):null,
@@ -748,8 +752,8 @@ function weekdayData(ks,isGood){
   return {W,best:best.r-worst.r>=.25?W.indexOf(best):-1,worst:best.r-worst.r>=.25?W.indexOf(worst):-1};
 }
 function weekdayCard(wk){
-  const name=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'long'});};
-  const short=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'short'}).replace(/^ال/,'');};
+  const name=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return dfmt(d,{weekday:'long'});};
+  const short=i=>{const d=parseKey('2024-01-01');d.setDate(1+i);return dfmt(d,{weekday:'short'}).replace(/^ال/,'');};
   return h('section',{class:'clay inswk'},h('div',{class:'ch'},h('h2',{},t('wkT')),art('cal')),h('p',{class:'note',style:'margin:0 0 10px'},t('wkS')),
     h('div',{class:'wkrow'},...wk.W.map((w,i)=>h('div',{class:'wkday'+(i===wk.best?' best':'')+(i===wk.worst?' hard':''),role:'img','aria-label':name(i)+col()+' '+(w.n>=2?tv(MOOD_T,w.top)+comma()+t('insGoodN',w.good,w.n):t('wkFew'))},
       h('span',{class:'wkorb',style:'--r:'+(w.n>=2?Math.max(w.r,.08):0).toFixed(2)},h('i',{class:w.n>=2&&w.top?'c-'+MOOD_KEY[w.top]:''})),h('b',{},short(i)),h('small',{},w.n>=2?w.good+'/'+w.n:'—')))),
@@ -777,7 +781,7 @@ const insightCard=()=>h('button',{class:'clay sky inscard press',onclick:openIns
 
 /* ============ calendar ============ */
 let calMode='month', calY=new Date().getFullYear(), calM=new Date().getMonth();
-const WEEK=()=>{const base=parseKey('2024-01-01');return Array.from({length:7},(_,i)=>{const d=new Date(base);d.setDate(1+i);return d.toLocaleDateString(loc(),{weekday:'narrow'});});};
+const WEEK=()=>{const base=parseKey('2024-01-01');return Array.from({length:7},(_,i)=>{const d=new Date(base);d.setDate(1+i);return dfmt(d,{weekday:'narrow'});});};
 function vCal(){
   const wrap=h('div',{});
   const seg=h('div',{class:'seg',role:'group'},h('button',{'aria-pressed':String(calMode==='month'),onclick:()=>{calMode='month';render('cal');}},t('month')),h('button',{'aria-pressed':String(calMode==='year'),onclick:()=>{calMode='year';render('cal');}},t('year')));
@@ -787,7 +791,7 @@ function vCal(){
 function legend(){ return h('div',{class:'legend'},...MOODS.map(m=>h('span',{},h('i',{class:'c-'+MOOD_KEY[m]}),tv(MOOD_T,m))),h('span',{},h('i',{style:'background:var(--chip)'}),t('legendEmpty'))); }
 function monthView(){
   const first=new Date(calY,calM,1); const days=new Date(calY,calM+1,0).getDate(); const off=(first.getDay()+6)%7; const tk=todayKey(); const lk=likes();
-  const title=first.toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'});
+  const title=dfmt(first,{calendar:'gregory',month:'long',year:'numeric'});
   const mv=n=>{calM+=n;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}render('cal');};
   const head=h('div',{class:'mhead'},h('h2',{},title),h('div',{class:'nav'},
     h('button',{class:'todayb press',onclick:()=>{const d=new Date();calY=d.getFullYear();calM=d.getMonth();render('cal');}},t('toToday')),
@@ -814,7 +818,7 @@ function monthView(){
 }
 /** The living picture of the year, above the twelve small months. */
 function skyCard(n){
-  const names=Array.from({length:12},(_,m)=>new Date(calY,m,1).toLocaleDateString(loc(),{calendar:'gregory',month:LANG==='ar'?'long':'short'}).replace('.','')), lk=likes();
+  const names=Array.from({length:12},(_,m)=>dfmt(new Date(calY,m,1),{calendar:'gregory',month:LANG==='ar'?'long':'short'}).replace('.','')), lk=likes();
   const get=k=>{ const D=S.days[k]; return hasDay(D)?{mood:MOOD_KEY[D.mood]||'none',good:D.good.filter(Boolean).length,special:lk.has(k)}:null; };
   const open=k=>{ const D=S.days[k], has=hasDay(D); return {go:()=>has?openDay(k):openComposer(k),kids:[has&&D.mood?face(D.mood):ic(has?'check':'plus','',2.2),h('span',{},h('b',{},fmt(k,{weekday:'long',day:'numeric',month:'long'})),h('small',{},has?tv(MOOD_T,D.mood)||t('viewDay'):t('logDay'))),ic('fwd','flipx')]}; };
   return h('section',{class:'skyc1'},yearSky({year:calY,today:todayKey(),get,months:names,open,label:t('ysLabel',calY,n),center:[h('b',{},n),h('small',{},nL(n,'logged'))]}),h('p',{class:'sec'},n?t('ysHint'):t('ysNone')));
@@ -827,13 +831,13 @@ function yearView(){
   for(let m=0;m<12;m++){ const first=new Date(calY,m,1); const days=new Date(calY,m+1,0).getDate(); const off=(first.getDay()+6)%7; const g=h('div',{class:'g'});
     for(let i=0;i<off;i++) g.append(h('i',{class:'e'}));
     for(let d=1;d<=days;d++){ const k=`${calY}-${pad(m+1)}-${pad(d)}`; const D=S.days[k]; const has=hasDay(D); if(has)n++; g.append(h('i',{class:(has?'c-'+(MOOD_KEY[D.mood]||'none'):'')+(k===tk?' t':'')})); }
-    grid.append(h('button',{class:'ym press',onclick:()=>{calM=m;calMode='month';render('cal');window.scrollTo(0,0);}},h('h3',{},first.toLocaleDateString(loc(),{calendar:'gregory',month:'long'})),g)); }
+    grid.append(h('button',{class:'ym press',onclick:()=>{calM=m;calMode='month';render('cal');window.scrollTo(0,0);}},h('h3',{},dfmt(first,{calendar:'gregory',month:'long'})),g)); }
   return h('div',{},head,skyCard(n),legend(),h('p',{class:'sec',style:'margin:14px 14px 0'},t('yearStat',n,total)),grid);
 }
 function openDay(k){ if(!S.days[k]) return openComposer(k); sheet(null,h('div',{style:'margin:-12px -16px'},dayPost(k)),{onClose:()=>{ if(dirty.has(view)){ const y=window.scrollY; render(view); window.scrollTo(0,y);} }}); }
 
 /* ============ profile ============ */
-let pTab='grid';
+let pTab='grid'; const pMax={grid:24,liked:24};
 /** Shelf of good moments (I4): the latest good moments the parent logged, as small orbs in the colour of the day's mood. Nothing new is stored. */
 function shelf(L){
   /* the day's "why" (G2) goes with its first good moment only */
@@ -983,7 +987,7 @@ function openTimeline(){
     const more=h('span',{class:'tlx',hidden:true},m.x);
     return h('li',{class:'tlitem '+m.c,style:st},h('button',{class:'tlbtn press','aria-expanded':'false',onclick:e=>{ const o=more.hidden; more.hidden=!o; e.currentTarget.setAttribute('aria-expanded',String(o)); }},...head,more)); };
   const body=h('div',{class:'tlfull'},h('p',{class:'sec'},t('tlHow')),
-    ...groups.map(g=>h('section',{class:'tlmonth'},h('h3',{},parseKey(g.mo+'-01').toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'})),h('ol',{},...g.items.map(item)))),
+    ...groups.map(g=>h('section',{class:'tlmonth'},h('h3',{},dfmt(parseKey(g.mo+'-01'),{calendar:'gregory',month:'long',year:'numeric'})),h('ol',{},...g.items.map(item)))),
     h('p',{class:'note'},t('tlNote')));
   api=sheet(t('tlT'),body);
 }
@@ -1063,8 +1067,11 @@ function pGroup(id,icon,kids){
 function vProfile(){
   const L=logged(); const goods=L.reduce((n,k)=>n+S.days[k].good.filter(Boolean).length,0); const lk=likes();
   const list=pTab==='grid'?L:L.filter(k=>lk.has(k));
-  const grid=list.length?h('div',{class:'pgrid'},...list.map(k=>{const d=S.days[k];const dt=parseKey(k);return h('button',{class:'tile press mood-'+(MOOD_KEY[d.mood]||'none'),onclick:()=>openDay(k),'aria-label':fmt(k,{day:'numeric',month:'long'})},
-      h('span',{class:'d'},dt.getDate(),h('small',{},dt.toLocaleDateString(loc(),{calendar:'gregory',month:'short'}))),d.situation?h('span',{class:'x'},d.situation):null,d.mood?face(d.mood):null,lk.has(k)?ic('heart','hr'):null);}))
+  /* run 34: the newest 24 days first, the others on demand: with two years of days the page was 58,000 px long */
+  const more=()=>list.length>pMax[pTab]?h('button',{class:'btn full pmore',onclick:e=>{ const from=pMax[pTab]; pMax[pTab]+=48; const b=e.currentTarget, add=list.slice(from,pMax[pTab]).map(tile); grid.firstChild.append(...add); const n=more(); n?b.replaceWith(n):b.remove(); add[0].focus({preventScroll:true}); }},t('olderDays')):null;
+  const tile=k=>{const d=S.days[k];const dt=parseKey(k);return h('button',{class:'tile press mood-'+(MOOD_KEY[d.mood]||'none'),onclick:()=>openDay(k),'aria-label':fmt(k,Object.assign({day:'numeric',month:'long'},yr(k)))+(d.mood?comma()+tv(MOOD_T,d.mood):'')},
+      h('span',{class:'d'},dt.getDate(),h('small',{},dfmt(dt,{calendar:'gregory',month:'short'})),yr(k).year?h('small',{class:'ty'},dt.getFullYear()):null),d.situation?h('span',{class:'x'},d.situation):null,d.mood?face(d.mood):null,lk.has(k)?ic('heart','hr'):null);};
+  const grid=list.length?h('div',{},h('div',{class:'pgrid'},...list.slice(0,pMax[pTab]).map(tile)),more())
     : h('div',{class:'empty'},ic(pTab==='grid'?'plus':'heart'),h('b',{},pTab==='grid'?t('noPosts'):t('noSpecial')),h('span',{},pTab==='grid'?t('noPostsSub'):t('noSpecialSub')),pTab==='grid'?h('div',{style:'margin-top:14px'},h('button',{class:'btn pri',onclick:()=>openComposer()},t('newPost'))):null);
   return h('div',{},
     h('div',{class:'prof'},
@@ -1120,7 +1127,7 @@ function wipe(){
   try{[KEY,LIKEK,SEENK,PLAYK,BIOK,PINK,TEENK,TMODEK,KEY+'_unread','masahat_v3_lastbk'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   VN.clear(); S=fill({}); PLAY={points:0,done:{},beh:[],chart:{},reward:'',goal:15,plans:[],therm:[]}; TEEN=loadTeen();
   [...stack].reverse().forEach(x=>x.close()); const tv0=$('#teenv'); if(tv0){ teenOpen=false; tv0.remove(); document.body.style.overflow=''; }
-  view='home'; for(const k in pos) delete pos[k]; feedN=5; pTab='grid'; repWeek=0; chOpen.clear(); boot(); window.scrollTo(0,0);
+  view='home'; for(const k in pos) delete pos[k]; feedN=5; pTab='grid'; pMax.grid=pMax.liked=24; repWeek=0; chOpen.clear(); boot(); window.scrollTo(0,0);
 }
 function openSettings(){
   let api;
@@ -1138,7 +1145,7 @@ function openSettings(){
       const app=o&&(o.app||o), ok=app&&app.days&&typeof app.days==='object'&&!Array.isArray(app.days);
       if(!ok){ impMsg('bad',[ic('triangle'),h('p',{},t('impBad'))]); return; }
       const ks=Object.keys(app.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&hasDay(app.days[k])).sort(), n=ks.length;
-      const when=o.exportedAt&&!isNaN(Date.parse(o.exportedAt))?new Date(o.exportedAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}):'';
+      const when=o.exportedAt&&!isNaN(Date.parse(o.exportedAt))?dfmt(new Date(o.exportedAt),{day:'numeric',month:'long',year:'numeric'}):'';
       impMsg('ask',[h('b',{},t('impHolds',n)),
         n>1?h('p',{},t('impRange',fmt(ks[0],{day:'numeric',month:'short',year:'numeric'}),fmt(ks[n-1],{day:'numeric',month:'short',year:'numeric'})))
         :n===1?h('p',{},t('impOne',fmt(ks[0],{day:'numeric',month:'long',year:'numeric'}))):null,
@@ -1452,7 +1459,7 @@ function chartGame(g){
     const n=stars(); const goal=PLAY.goal||15;
     const custom=h('input',{class:'inp',placeholder:t('behPh'),maxlength:'60'});
     const addCustom=()=>{const v=custom.value.trim(); if(!v||PLAY.beh.length>=3)return; PLAY.beh.push({id:'b'+Date.now(),l:v}); savePlay(); paint();};
-    const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},...ks.map(k=>h('th',{},parseKey(k).toLocaleDateString(loc(),{weekday:'narrow'}))))),
+    const table=PLAY.beh.length?h('table',{class:'bgrid'},h('thead',{},h('tr',{},...ks.map(k=>h('th',{},dfmt(parseKey(k),{weekday:'narrow'}))))),
       h('tbody',{},...PLAY.beh.flatMap(b=>[h('tr',{class:'bname'},h('td',{colspan:'7'},h('div',{class:'bnrow'},h('span',{},b.l),h('button',{class:'bdel press','aria-label':t('del')+' · '+b.l,onclick:e=>{const x=e.currentTarget; if(!x.classList.contains('ask')){x.classList.add('ask');x.textContent=t('del');return;} PLAY.beh=PLAY.beh.filter(y=>y!==b);savePlay();paint();}},'×')))),h('tr',{},
         ...ks.map(k=>{const on=!!(PLAY.chart[k]&&PLAY.chart[k][b.id]);return h('td',{},h('button',{class:'press','aria-pressed':String(on),disabled:k>tk?true:null,'aria-label':b.l+comma()+fmt(k,{weekday:'long',day:'numeric',month:'long'}),onclick:()=>{PLAY.chart[k]=PLAY.chart[k]||{};PLAY.chart[k][b.id]=!on;if(!on){PLAY.points+=5;vib();}else PLAY.points=Math.max(0,PLAY.points-5);savePlay();paint();}},on?ic('star','',2.2):null));}))]))):null;
     const reward=h('input',{class:'inp',placeholder:t('rewardPh'),maxlength:'80'}); reward.value=PLAY.reward||''; reward.addEventListener('change',()=>{PLAY.reward=reward.value.trim();savePlay();});
@@ -1820,8 +1827,8 @@ function talkGame(g){
 function wrapStory(y,m){
   // the monthly story: an animated recap made only from the days logged in that month (pictures in js/month.js)
   const pre=`${y}-${pad(m+1)}-`; const ks=logged().filter(k=>k.startsWith(pre)).sort(); if(!ks.length) return null;
-  const first=new Date(y,m,1), nd=new Date(y,m+1,0).getDate(), off=(first.getDay()+6)%7, lk=likes(), mon=d=>d.toLocaleDateString(loc(),{calendar:'gregory',month:'short'}).replace('.','');
-  const name=first.toLocaleDateString(loc(),{calendar:'gregory',month:'long',year:'numeric'}), long=first.toLocaleDateString(loc(),{calendar:'gregory',month:'long'});
+  const first=new Date(y,m,1), nd=new Date(y,m+1,0).getDate(), off=(first.getDay()+6)%7, lk=likes(), mon=d=>dfmt(d,{calendar:'gregory',month:'short'}).replace('.','');
+  const name=dfmt(first,{calendar:'gregory',month:'long',year:'numeric'}), long=dfmt(first,{calendar:'gregory',month:'long'});
   const days=Array.from({length:nd},(_,i)=>{ const D=S.days[pre+pad(i+1)]; return hasDay(D)?{mood:MOOD_KEY[D.mood]||'',good:D.good.filter(Boolean).length}:null; });
   const mc={}; ks.forEach(k=>{const md=S.days[k].mood; if(md) mc[md]=(mc[md]||0)+1;}); const mlist=Object.entries(mc).sort((a,b)=>b[1]-a[1]); const top=mlist[0];
   const goods=ks.flatMap(k=>S.days[k].good.filter(Boolean).map(g=>[k,g])); const best=[...goods.filter(([k])=>lk.has(k)),...goods.filter(([k])=>!lk.has(k))].filter((x,i,a)=>a.findIndex(y=>y[1].toLowerCase()===x[1].toLowerCase())===i);
